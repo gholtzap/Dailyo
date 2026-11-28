@@ -23,7 +23,7 @@ const tokens = {
   font: {
     "font-sans": "sans-serif",
     "font-size-13": "13px",
-    "font-weight-regular": "400",
+    "font-weight-body": "400",
   },
   breakpoint: { "breakpoint-mobile": "700px" },
   space: { "space-2": "8px" },

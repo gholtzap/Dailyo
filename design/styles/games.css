@@ -15,7 +15,7 @@
 .rot-main h2 {
   margin: 0 0 var(--space-3);
   font-size: var(--font-size-24);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   line-height: var(--leading-1-2);
   overflow-wrap: anywhere;
 }
@@ -324,7 +324,7 @@
 }
 .practice-settings label {
   color: var(--ink);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
 }
 .practice-settings select {
   --practice-settings-min-width: 136px;
@@ -339,7 +339,7 @@
   line-height: var(--leading-1-5);
 }
 .solution-label {
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   color: var(--muted);
   margin: var(--space-6) 0 var(--space-3);
 }
@@ -364,7 +364,7 @@
 }
 .rot-review > h3 {
   font-size: var(--font-size-14);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   margin: 0 0 var(--space-2);
 }
 .rot-recap {
@@ -482,7 +482,7 @@
 .rot-city-label {
   --rot-city-label-ink: #302d29;
   color: var(--rot-city-label-ink);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   max-width: calc(100% - var(--space-4));
   white-space: normal;
 }
@@ -504,7 +504,7 @@
 }
 .estimate-comparison .estimate-actual {
   font-size: var(--font-size-24);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
 }
 .visual-figure {
   margin: 0 0 var(--space-4);
@@ -595,7 +595,7 @@
 }
 .visual-price-label {
   color: var(--ink);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   line-height: var(--leading-1-6);
 }
 .visual-choice:disabled {
@@ -645,7 +645,7 @@
 .visual-reveal h3 {
   margin: 0 0 var(--space-2);
   font-size: var(--font-size-14);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
 }
 .visual-reveal p {
   margin: var(--space-2) 0;
@@ -783,7 +783,7 @@
 }
 #quiz > h3 {
   font-size: var(--font-size-14);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   margin: var(--space-6) 0 var(--space-2);
 }
 .review-photo {
@@ -845,7 +845,7 @@
 }
 .price-comparison .price-actual {
   font-size: var(--font-size-24);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
 }
 .price-comparison .price-error {
   color: var(--muted);
@@ -910,7 +910,7 @@
 }
 .perception-feedback h3 {
   font-size: var(--font-size-14);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   margin: 0 0 var(--space-2);
 }
 .perception-feedback p {
@@ -980,7 +980,7 @@
 }
 .vocabulary-word {
   font-size: var(--font-size-24);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -1190,7 +1190,7 @@ body[data-game=yearrot] .main {
   display: grid;
   place-items: center;
   font-size: var(--font-size-24);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   pointer-events: none;
 }
 @media (max-width: breakpoint(mobile)) {
@@ -1296,7 +1296,7 @@ body:not(.daily-feed) > .main.puzzle-main { max-width: var(--layout-dialog); }
 .path-grid { touch-action: none; user-select: none; }
 .puzzle-progress { color: var(--muted); margin: 0; }
 .puzzle-clues { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-4); margin-top: var(--space-4); }
-.puzzle-clues h3 { font-size: var(--font-size-14); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-2); }
+.puzzle-clues h3 { font-size: var(--font-size-14); font-weight: var(--font-weight-bold); margin: 0 0 var(--space-2); }
 .puzzle-grid.columns-4 { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .puzzle-grid:empty { display: none; }
 

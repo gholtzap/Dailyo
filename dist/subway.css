@@ -13,7 +13,7 @@
   align-items: center;
   gap: var(--space-3);
   font-size: var(--font-size-18);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   letter-spacing: var(--tracking-title);
 }
 .site-header nav {
@@ -51,13 +51,13 @@
   display: grid;
   place-items: center;
   border-radius: var(--radius-round);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   position: relative;
   z-index: var(--layer-base);
 }
 .endpoint strong {
   display: block;
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   letter-spacing: var(--tracking-label);
 }
 .endpoint small {
@@ -77,7 +77,7 @@
   color: var(--route-ink-light);
   background: var(--route-color,var(--train-badge-paint));
   font-size: var(--font-size-14);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   line-height: var(--leading-1);
 }
 .train-badge.express {
@@ -141,7 +141,7 @@
   --map-label-paint: #5c6f60;
   --map-label-paint-alternate: #f6f5ee;
   fill: var(--map-label-paint);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-body);
   letter-spacing: var(--tracking-map);
   font-size: var(--font-size-16);
   paint-order: stroke;
@@ -347,7 +347,7 @@
   border: var(--stroke-3) solid var(--map-marker-badge-edge-ink);
   border-radius: var(--radius-round);
   font-size: var(--font-size-14);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
 }
 .map-marker-name {
   position: absolute;
@@ -362,7 +362,7 @@
   padding: var(--space-1) var(--space-2);
   border-radius: var(--space-1);
   font-size: var(--font-size-13);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   line-height: var(--leading-1-4);
 }
 .error-layout {
@@ -755,7 +755,7 @@
   position: absolute;
   font-size: var(--font-size-12);
   line-height: var(--space-3);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
 }
 .train-choice .train-badge {
   font-size: var(--font-size-14);
@@ -1029,7 +1029,7 @@ body[data-world-city] .world-bar {
 }
 .world-bar h1 {
   font-size: var(--font-size-24);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   letter-spacing: var(--tracking-heading);
 }
 .world-bar p {
@@ -1096,7 +1096,7 @@ body[data-world-city] .world-bar {
 }
 #city-results strong {
   font-size: var(--font-size-14);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
 }
 #city-results span {
   font-size: var(--font-size-12);
