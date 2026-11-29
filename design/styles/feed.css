@@ -339,6 +339,10 @@
   border: 0;
   box-shadow: 0 var(--lip-large) 0 var(--panel-lip), var(--shadow-drop);
 }
+.daily-feed:not(.rush-feed):has(iframe[title=zoomrot]:not([hidden])) > :is(.feed-body, .feed-actions) {
+  --feed-body-closeup-width: 520px;
+  max-width: var(--feed-body-closeup-width);
+}
 .rush-feed .feed-actions {
   width: min(var(--layout-playfield), calc(100% - var(--control-size-large)));
   margin: var(--space-6) auto 0;

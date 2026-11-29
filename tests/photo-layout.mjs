@@ -132,6 +132,81 @@ try {
       await p.unroute("**/games/media/**");
       await reload.press("Enter");
       await p.locator(".visual-choice:not(:disabled)").first().waitFor();
+      await p.evaluate(() => {
+        localStorage.setItem(
+          "dailyo:daily-feed:skipped:2026-11-29",
+          JSON.stringify([
+            "train",
+            "flags",
+            "languages",
+            "vocabulary",
+            "maprot",
+            "yearrot",
+            "borderrot",
+            "ladderrot",
+            "cluerot",
+            "skyrot",
+            "pricerot",
+            "skylinerot",
+          ]),
+        );
+      });
+      await p.goto(`${base}/daily/`);
+      const daily = p.frameLocator('iframe[title="zoomrot"]');
+      await daily.locator(".visual-choice:not(:disabled)").first().waitFor();
+      await p.waitForFunction(() => {
+        const frame = document.querySelector('iframe[title="zoomrot"]');
+        return (
+          frame?.hasAttribute("data-content-sized") &&
+          frame.contentDocument.documentElement.scrollHeight <=
+            frame.clientHeight + 2
+        );
+      });
+      const dailyChoices = await daily.locator(".visual-choices").boundingBox();
+      assert.ok(
+        dailyChoices.y + dailyChoices.height <= viewport.height,
+        "Daily Close-up keeps all answers in the opening viewport",
+      );
+      const dailyPhoto = await daily.locator(".visual-viewport").boundingBox();
+      assert.ok(
+        Math.abs(
+          dailyPhoto.width / dailyPhoto.height -
+            (viewport.width < 700 ? 4 / 3 : 16 / 10),
+        ) < 0.01,
+        "Daily uses the same proportional clue as standalone Close-up",
+      );
+      await p.screenshot({
+        path: `test-results/photo-layout/${name}-daily.png`,
+      });
+      if (engine === chromium) {
+        const frame = await p
+          .locator('iframe[title="zoomrot"]')
+          .elementHandle();
+        const report = await checkPage(await frame.contentFrame(), policy);
+        reports.push({
+          viewport,
+          colorScheme,
+          state: "daily-closeup",
+          ...report,
+        });
+        assert.deepEqual(
+          report.findings.filter((finding) => finding.status !== "unresolved"),
+          [],
+        );
+      }
+      await daily
+        .getByRole("button", { name: "Show answer", exact: true })
+        .press("Enter");
+      await daily.locator(".visual-next").waitFor();
+      const dailyNext = await daily.locator(".visual-next").boundingBox();
+      assert.ok(
+        dailyNext.y + dailyNext.height <= viewport.height,
+        "Daily Next stays visible",
+      );
+      await daily
+        .getByRole("button", { name: "Next", exact: true })
+        .press("Enter");
+      await daily.locator(".visual-choice:not(:disabled)").first().waitFor();
       await p.close();
     }
   }
