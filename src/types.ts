@@ -12,7 +12,7 @@ export type Game =
   | "zoomrot"
   | "orderrot";
 export type RotGame = "maprot" | "yearrot" | "borderrot";
-export type ExtraGame = "ladderrot" | "cluerot" | "scalerot" | "swaprot";
+export type ExtraGame = "ladderrot" | "cluerot";
 export type QuizGame = "flags" | "languages" | "vocabulary";
 export type Mode = "daily" | "practice";
 export interface Station {

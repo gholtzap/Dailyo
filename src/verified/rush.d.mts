@@ -15,7 +15,7 @@ export type RushEvent =
   | { $: "RushLoad" | "RushFail" | "RushComplete"; generation: number }
   | { $: "RushReady"; generation: number; now: number; duration: Maybe<number> }
   | {
-      $: "RushAnswer" | "RushDeadlineAnswer";
+      $: "RushAnswer";
       generation: number;
       now: number;
       correct: boolean;

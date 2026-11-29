@@ -1,1 +1,0 @@
-const t=Symbol.for("dailyo.rush.audio"),i=()=>window.parent;export function acquireRushAudio(){const o=i();if(!o[t]||o[t].state==="closed")o[t]=new o.AudioContext;return o[t]}export function closeRushAudio(){const o=i(),e=o[t];delete o[t];if(e)e.close().catch(()=>{})}

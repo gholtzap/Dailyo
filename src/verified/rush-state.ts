@@ -76,14 +76,6 @@ export class RushMachine {
       correct,
     });
   }
-  deadlineAnswer(correct: boolean, now: number, generation = this.generation) {
-    return this.send({
-      $: "RushDeadlineAnswer",
-      generation,
-      now: micros(now),
-      correct,
-    });
-  }
   timeout(now: number, generation = this.generation) {
     return this.send({ $: "RushTimeout", generation, now: micros(now) });
   }

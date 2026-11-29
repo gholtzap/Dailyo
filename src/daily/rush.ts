@@ -12,7 +12,6 @@ interface Round {
   ready: boolean;
 }
 import { rushDate, shuffle } from "./puzzles.js";
-import { closeRushAudio } from "./rush-audio.js";
 import { gameName } from "../game-names.js";
 
 import { rushGames as rotation, individualRushGames } from "./rush-games.js";
@@ -251,7 +250,6 @@ let current: Round | null | undefined,
   visible: HTMLIFrameElement | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined,
   ticker: ReturnType<typeof setInterval> | undefined;
-let deadlineTimer: ReturnType<typeof setTimeout> | undefined;
 const upcoming = new Map<string, Round>();
 
 // Feedback + press -> held until release; Feedback + Keep -> held until Next; inspection/background resume on close/return.
@@ -421,7 +419,6 @@ function openReview() {
   }
   review = { state: "previous", from, scroll: panel.parentElement!.scrollTop };
   clearInterval(ticker);
-  clearTimeout(deadlineTimer);
   if (visible) {
     visible.hidden = true;
     visible.inert = true;
@@ -489,7 +486,6 @@ reviewButton.onclick = openReview;
 recapReview.onclick = openReview;
 
 function stopClock(preserveDisplay = false) {
-  clearTimeout(deadlineTimer);
   clearTimeout(timer);
   clearInterval(ticker);
   if (!preserveDisplay) {
@@ -521,7 +517,6 @@ function openRound(
   generation = run.generation,
 ) {
   if (run.load(generation).$ === "NoChange") return;
-  if (gameIndex !== index) closeRushAudio();
   review = { state: "closed" };
   heldPointers.clear();
   advance = null;
@@ -641,34 +636,12 @@ function showRound() {
   }
   checkpoint();
   actions.style.removeProperty("min-height");
-  armDraftDeadline();
-  if (run.phase === "playing")
-    frame.contentWindow?.postMessage("rush-activate", location.origin);
   if (!document.hidden && !navigator.connection?.saveData) {
     preload(index, round + 1);
     preload(index + 1, 0);
   }
 }
 
-function armDraftDeadline() {
-  clearTimeout(deadlineTimer);
-  if (
-    games[index]?.label !== "trackrot" ||
-    run.phase !== "playing" ||
-    !Number.isFinite(run.deadline)
-  )
-    return;
-  const generation = run.generation;
-  deadlineTimer = setTimeout(
-    () => {
-      if (generation === run.generation && run.phase === "playing") {
-        if (performance.now() < run.deadline) armDraftDeadline();
-        else finishRound(false, true);
-      }
-    },
-    Math.max(0, run.deadline - performance.now()),
-  );
-}
 function updateClock() {
   const remaining = run.deadline - performance.now();
   if (remaining <= 0) {
@@ -687,20 +660,6 @@ function updateClock() {
 }
 
 function finishRound(correct: boolean, expired = false) {
-  if (
-    expired &&
-    games[index]?.label === "trackrot" &&
-    run.phase === "playing"
-  ) {
-    const snapshot: { correct?: boolean } = {};
-    current?.frame.contentWindow?.dispatchEvent(
-      new CustomEvent("rush-submit-draft", { detail: snapshot }),
-    );
-    if (typeof snapshot.correct === "boolean") {
-      showFinish(run.deadlineAnswer(snapshot.correct, performance.now()), true);
-      return;
-    }
-  }
   showFinish(
     expired
       ? run.timeout(performance.now())
@@ -767,7 +726,6 @@ function showFinish(effect: RushEffect, atDeadline = false) {
 
 function showRecap() {
   if (run.complete().$ === "NoChange") return;
-  closeRushAudio();
   updatePauseControl();
   current = null;
   visible = null;
@@ -848,14 +806,8 @@ window.addEventListener(
       run.phase === "playing" &&
       reported === "answered" &&
       typeof correct === "boolean"
-    ) {
-      if (
-        games[index]?.label === "trackrot" &&
-        performance.now() >= run.deadline
-      )
-        finishRound(false, true);
-      else showFinish(run.answer(correct, performance.now()));
-    }
+    )
+      showFinish(run.answer(correct, performance.now()));
   },
 );
 
@@ -923,7 +875,6 @@ $("#rush-copy").onclick = async () => {
 };
 
 function start() {
-  closeRushAudio();
   lastAnswer?.frame.remove();
   lastAnswer = null;
   review = { state: "closed" };
@@ -957,14 +908,6 @@ function skipGame() {
 }
 next.onclick = skipGame;
 function pauseRound() {
-  if (
-    games[index]?.label === "trackrot" &&
-    run.phase === "playing" &&
-    performance.now() >= run.deadline
-  ) {
-    finishRound(false, true);
-    return;
-  }
   const effect = run.pause(performance.now());
   if (effect.$ === "Finished") {
     showFinish(effect);
@@ -973,12 +916,10 @@ function pauseRound() {
   if (effect.$ !== "Suspended") return;
   updatePauseControl();
   clearInterval(ticker);
-  clearTimeout(deadlineTimer);
   if (visible) {
     visible.inert = !helpOpen();
     visible.contentDocument!.documentElement.dataset.rushPaused = "";
   }
-  visible?.contentWindow?.postMessage("rush-pause", location.origin);
   status.textContent = `${gameName(games[index].label)} · Paused`;
   $("#rush-game-name").textContent = gameName(games[index].label);
   next.setAttribute("disabled", "");
@@ -993,14 +934,11 @@ function resumeRound() {
     visible.inert = false;
     delete visible.contentDocument!.documentElement.dataset.rushPaused;
   }
-  visible?.contentWindow?.postMessage("rush-resume", location.origin);
-  visible?.contentWindow?.postMessage("rush-activate", location.origin);
   status.textContent = `${gameName(games[index].label)} · Round ${round + 1}`;
   $("#rush-game-name").textContent = gameName(games[index].label);
   next.removeAttribute("disabled");
   updateClock();
   ticker = setInterval(updateClock, 100);
-  armDraftDeadline();
   visible?.contentDocument
     ?.querySelector<HTMLElement>(
       "#question-title, #rush-journey, #round-title, #extra-title",
@@ -1023,7 +961,6 @@ document.addEventListener("visibilitychange", () => {
 // Playing + help/background/leave -> Paused; Paused + explicit Resume -> Playing.
 // Reload + valid checkpoint -> Loading -> Paused (or untimed Playing); feedback checkpoints the next round once.
 window.addEventListener("pagehide", () => {
-  closeRushAudio();
   if (run.phase === "playing") pauseRound();
   if (run.phase !== "feedback" && run.phase !== "loading") checkpoint();
 });

@@ -5,12 +5,10 @@ import type {
   ExtraState,
   LadderRow,
   ClueRow,
-  ScaleRow,
 } from "./extra-types.js";
 import { releasedPool } from "./pool-version.js";
 import { shuffle } from "./rot-puzzles.js";
 
-import { maxScore } from "./extra-score.js";
 export { extraGames, extraScoreLabel, lowerIsBetter } from "./extra-score.js";
 const letters = /^[a-z]{4}$/;
 const nonempty = (value: JsonValue): value is string =>
@@ -25,15 +23,6 @@ const normalized = (value: string) =>
     .replace(/^the /, "");
 const oneLetter = (from: string, to: string) =>
   [...from].filter((letter, index) => letter !== to[index]).length === 1;
-const sorted = [1, 2, 3, 4, 5, 6, 7];
-const ordered = (board: number[]) =>
-  board.every((tile, index) => tile === sorted[index]);
-const inversions = (board: number[]) =>
-  board.reduce(
-    (count, tile, i) =>
-      count + board.slice(i + 1).filter((next) => next < tile).length,
-    0,
-  );
 export const moveLimit = 100;
 
 function shortest(buckets: Map<string, string[]>, start: string, goal: string) {
@@ -59,7 +48,6 @@ export function prepareExtra(
   raw?: JsonValue,
   dictionary?: JsonValue,
 ): ExtraData {
-  if (game === "swaprot") return { game };
   if (!Array.isArray(raw) || raw.length < 5)
     throw new Error("Not enough puzzles");
   if (game === "ladderrot") {
@@ -98,32 +86,21 @@ export function prepareExtra(
     return { game, rows: raw as LadderRow[], words, buckets };
   }
   const valid =
-    game === "cluerot"
-      ? raw.every(
-          (row) =>
-            Array.isArray(row) &&
-            row.length === 3 &&
-            nonempty(row[0]) &&
-            Array.isArray(row[1]) &&
-            row[1].length &&
-            row[1].every(nonempty) &&
-            Array.isArray(row[2]) &&
-            row[2].length === 5 &&
-            row[2].every(nonempty),
-        )
-      : game === "scalerot" &&
-        raw.every(
-          (row) =>
-            Array.isArray(row) &&
-            row.length === 5 &&
-            row.slice(0, 3).every(nonempty) &&
-            Number.isFinite(row[3]) &&
-            row[3] !== 0 &&
-            typeof row[4] === "string",
-        );
+    game === "cluerot" &&
+    raw.every(
+      (row) =>
+        Array.isArray(row) &&
+        row.length === 3 &&
+        nonempty(row[0]) &&
+        Array.isArray(row[1]) &&
+        row[1].length &&
+        row[1].every(nonempty) &&
+        Array.isArray(row[2]) &&
+        row[2].length === 5 &&
+        row[2].every(nonempty),
+    );
   if (!valid) throw new Error("Invalid puzzle data");
-  if (game === "cluerot") return { game, rows: raw as ClueRow[] };
-  return { game: "scalerot", rows: raw as ScaleRow[] };
+  return { game, rows: raw as ClueRow[] };
 }
 
 export function extraPuzzle(
@@ -131,17 +108,7 @@ export function extraPuzzle(
   data: ExtraData,
   seed: string,
 ): ExtraPuzzle {
-  if (data.game === "swaprot") {
-    let board = shuffle(sorted, seed);
-    if (ordered(board)) board = [board[1], board[0], ...board.slice(2)];
-    return {
-      game: "swaprot",
-      id: board.join(""),
-      board,
-      minimum: inversions(board),
-    };
-  }
-  const rows = releasedPool<LadderRow | ClueRow | ScaleRow>(
+  const rows = releasedPool<LadderRow | ClueRow>(
     game,
     data.rows,
     seed,
@@ -155,14 +122,14 @@ export function extraPuzzle(
   const rush = /^(rush:[^:]+:\d{4}-\d{2}-\d{2}:[^:]+):(\d+)$/.exec(seed);
   const index = indexed ? Number(indexed[1]) : -1;
   const row = rush
-    ? shuffle<LadderRow | ClueRow | ScaleRow>(rows, rush[1])[
+    ? shuffle<LadderRow | ClueRow>(rows, rush[1])[
         Number(rush[2]) % rows.length
       ]
     : indexed && Number.isSafeInteger(index) && index < rows.length
       ? rows[index]
       : Number.isInteger(day)
         ? rows[((day! % rows.length) + rows.length) % rows.length]
-        : shuffle<LadderRow | ClueRow | ScaleRow>(rows, seed)[0];
+        : shuffle<LadderRow | ClueRow>(rows, seed)[0];
   if (data.game === "ladderrot") {
     const [start, goal] = row as LadderRow;
     const solution = shortest(data.buckets, start, goal);
@@ -176,18 +143,14 @@ export function extraPuzzle(
       solution,
     };
   }
-  if (data.game === "cluerot") {
-    const [answer, aliases, clues] = row as ClueRow;
-    return {
-      game: data.game,
-      id: answer,
-      answer,
-      aliases: [answer, ...aliases].map(normalized),
-      clues,
-    };
-  }
-  const [id, prompt, unit, actual, explanation] = row as ScaleRow;
-  return { game: "scalerot", id, prompt, unit, actual, explanation };
+  const [answer, aliases, clues] = row as ClueRow;
+  return {
+    game: data.game,
+    id: answer,
+    answer,
+    aliases: [answer, ...aliases].map(normalized),
+    clues,
+  };
 }
 
 export function initialExtra(game: string, puzzle: ExtraPuzzle): ExtraState {
@@ -195,13 +158,10 @@ export function initialExtra(game: string, puzzle: ExtraPuzzle): ExtraState {
     phase: "playing",
     moves: [],
     score: null,
-    board: [],
     path: [],
     clue: 0,
   };
-  if (puzzle.game === "swaprot") state.board = puzzle.board;
   if (puzzle.game === "ladderrot") state.path = [puzzle.start];
-  if (game === "cluerot") state.clue = 0;
   return state;
 }
 
@@ -226,8 +186,7 @@ export function stepExtra(
   }
   if (state.phase !== "playing" || state.moves.length >= moveLimit)
     return state;
-  if (typeof move !== "string" && typeof move !== "number" && move !== null)
-    return state;
+  if (typeof move !== "string" && move !== null) return state;
   const moves = [...state.moves, move];
   const finish = (score: number | null): ExtraState => ({
     ...state,
@@ -235,36 +194,6 @@ export function stepExtra(
     moves,
     score,
   });
-  if (puzzle.game === "scalerot") {
-    if (
-      typeof move !== "number" ||
-      !Number.isFinite(move) ||
-      Math.abs(move) > 1e9
-    )
-      return state;
-    return finish(
-      Math.min(
-        maxScore,
-        Math.round(
-          (10000 * Math.abs(move - puzzle.actual)) / Math.abs(puzzle.actual),
-        ),
-      ),
-    );
-  }
-  if (puzzle.game === "swaprot") {
-    if (
-      typeof move !== "number" ||
-      !Number.isInteger(move) ||
-      move < 0 ||
-      move >= state.board.length - 1
-    )
-      return state;
-    const board = [...state.board];
-    [board[move], board[move + 1]] = [board[move + 1], board[move]];
-    return ordered(board)
-      ? { ...finish(moves.length), board }
-      : { ...state, board, moves };
-  }
   if (puzzle.game === "ladderrot") {
     if (move === null) return finish(null);
     if (
@@ -279,7 +208,6 @@ export function stepExtra(
       ? { ...finish(moves.length), path }
       : { ...state, moves, path };
   }
-  if (puzzle.game !== "cluerot") return state;
   if (move === null) return finish(null);
   if (move === "")
     return state.clue < puzzle.clues.length - 1
@@ -321,11 +249,6 @@ export function nextPracticePuzzle(
   currentId?: string,
   stored: JsonValue = null,
 ) {
-  if (data.game === "swaprot")
-    return {
-      token: `practice:${nonce}`,
-      cycle: { version: 1, seen: [] as string[] },
-    };
   const ids = data.rows.map((row) =>
     data.game === "ladderrot" ? `${row[0]}-${row[1]}` : row[0],
   );

@@ -1,1 +1,0 @@
-export function isExtraGame(t){return["ladderrot","cluerot"].includes(t)}

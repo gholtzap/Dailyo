@@ -70,11 +70,11 @@ risks are covered; no browser or API checks are removed for CI speed.
 
 ## Proof scope and trust boundary
 
-`LAWS.bend` contains 23 quantified laws; `PROOF.bend` supplies their proof terms.
+`LAWS.bend` contains 19 quantified laws; `PROOF.bend` supplies their proof terms.
 Train laws cover the terminal state, revealed edit rejection, fresh-state reset,
 hints, answer reveal, retry eligibility/assistance, and rejection at six or more
 guesses. Rush laws cover stale generations, feedback/paused answer rejection,
-expiry scoring, deadline snapshot grading, and pause/resume time accounting. They are statements about the
+expiry scoring, and pause/resume time accounting. They are statements about the
 functions that generate the application modules.
 
 The TypeScript adapters supply routing assessments and translate domain values to

@@ -252,9 +252,7 @@ export function grade(
         game,
         prepareExtra(
           game,
-          game === "swaprot"
-            ? undefined
-            : readData("games/data/" + game + ".json"),
+          readData("games/data/" + game + ".json"),
           game === "ladderrot"
             ? readData("games/data/ladder-words.json")
             : undefined,
