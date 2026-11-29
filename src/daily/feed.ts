@@ -10,6 +10,8 @@ import { watchDay } from "./day-change.js";
 import { SHARE_ORIGIN, writeClipboard } from "../share.js";
 import { gameName } from "../game-names.js";
 import { required } from "../dom.js";
+import { designDuration, designValue } from "../design.js";
+import { revealMotionAllowed } from "../games/round-verdict.js";
 import type { DailyMessage } from "../types.js";
 import { dailyDate } from "./bridge.js";
 
@@ -55,6 +57,13 @@ let day = dailyDate(),
   skipped = readSkips(),
   results = new Map<string, string>();
 let savedProgress: DailyProgress = readProgress(day, version);
+// When the player last pressed or tapped, so only their own action plays motion.
+let lastInput = -Infinity;
+for (const type of ["pointerdown", "keydown"] as const)
+  addEventListener(type, () => (lastInput = performance.now()), {
+    capture: true,
+    passive: true,
+  });
 type Phase = "loading" | "playing" | "complete" | "error" | "recap";
 // Loading restores completed games; a newly completed game waits for Next.
 let index = -1,
@@ -158,18 +167,43 @@ function showGame(position: number) {
     gamePanel.replaceChildren();
     progress.textContent = "";
     const completed = games.filter(({ id }) => results.has(id)).length;
+    const score = $("#feed-score");
+    score.textContent = `${completed} of ${games.length}`;
+    // Only a day with games in it is celebrated.
+    score.classList.toggle("result-score", completed > 0);
     $("#feed-summary").textContent =
-      `${completed} of ${games.length} games completed${completed < games.length ? ` · ${games.length - completed} skipped` : ""}`;
+      `games completed${completed < games.length ? ` · ${games.length - completed} skipped` : ""}`;
     const rows = games.map(({ id, label }) => {
       const li = document.createElement("li");
       const name = document.createElement("span"),
         status = document.createElement("span");
+      const result = results.get(id);
       name.textContent = gameName(label);
-      status.textContent = results.get(id) ?? "Skipped";
+      status.textContent = result ?? "Skipped";
+      li.dataset.state = !result
+        ? "skipped"
+        : /^(?:Answer shown|Not solved)$/.test(result)
+          ? "assisted"
+          : "played";
       li.append(name, status);
       return li;
     });
     $("#feed-results").replaceChildren(...rows);
+    // Arriving from the last game deals the rows in; a reload shows them settled.
+    if (performance.now() - lastInput < 2500 && revealMotionAllowed())
+      for (const [i, row] of rows.entries())
+        row.animate(
+          [
+            { opacity: 0, translate: "0 var(--space-4)" },
+            { opacity: 1, translate: "0 0" },
+          ],
+          {
+            delay: designDuration("--duration-reveal") + i * 45,
+            duration: designDuration("--duration-connect"),
+            easing: designValue("--ease-snap"),
+            fill: "backwards",
+          },
+        );
     copyStatus.textContent = "";
     copyText.hidden = true;
     replay.hidden = games.every(({ id }) => results.has(id));

@@ -53,15 +53,14 @@
     <section id="feed-recap" class="main result" hidden>
       <div class="feed-recap-heading">
         <h2 tabindex="-1">Daily recap</h2>
-        <span class="feed-recap-copy">
-          <button id="feed-copy" class="game-icon copy-icon" type="button" aria-label="Copy results">Copy results</button>
-        </span>
       </div>
+      <p id="feed-score"></p>
       <p id="feed-summary"></p>
-      <p id="feed-copy-status" role="status"></p>
-      <textarea id="feed-copy-text" aria-label="Daily recap to copy" rows="17" readonly hidden></textarea>
       <ul id="feed-results"></ul>
       <button id="feed-replay" class="secondary" type="button" hidden>Play skipped games</button>
+      <button id="feed-copy" class="secondary" type="button">Copy results</button>
+      <p id="feed-copy-status" role="status"></p>
+      <textarea id="feed-copy-text" aria-label="Daily recap to copy" rows="17" readonly hidden></textarea>
     </section>
   </main>
   <footer class="feed-actions" hidden>

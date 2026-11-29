@@ -70,6 +70,19 @@ try {
     }
     await p.locator("#feed-recap").waitFor();
     assert.match(await p.locator("#feed-summary").innerText(), /14 skipped/);
+    // A fully skipped day shows its count without celebrating it.
+    assert.equal(await p.locator("#feed-score").innerText(), "0 of 14");
+    assert.equal(await p.locator("#feed-score.result-score").count(), 0);
+    assert.deepEqual(
+      [
+        ...new Set(
+          await p
+            .locator("#feed-results li")
+            .evaluateAll((rows) => rows.map((row) => row.dataset.state)),
+        ),
+      ],
+      ["skipped"],
+    );
     await p.close();
   }
 } finally {
