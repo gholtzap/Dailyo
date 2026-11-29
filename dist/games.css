@@ -115,8 +115,7 @@
   vector-effect: non-scaling-stroke;
 }
 .rot-map:focus-visible {
-  --rot-map-paint: #e4e5e7;
-  outline: var(--stroke-2) solid var(--rot-map-paint);
+  outline: var(--stroke-2) solid var(--focus-quiet);
   outline-offset: var(--stroke-3);
 }
 .rot-land {
@@ -143,8 +142,7 @@
   stroke-width: 2;
 }
 .rot-connector {
-  --rot-connector-paint: #71685f;
-  stroke: var(--rot-connector-paint);
+  stroke: var(--map-connector);
   stroke-width: 2;
   stroke-dasharray: 1 5;
   stroke-linecap: round;
@@ -177,8 +175,7 @@
   font-variant-numeric: tabular-nums;
 }
 .rot-event.highlight {
-  --rot-event-highlight-edge-ink: #83c896;
-  border: var(--stroke-1) solid var(--rot-event-highlight-edge-ink);
+  border: var(--stroke-1) solid var(--success);
 }
 .rot-year-event {
   margin: 0 0 var(--space-4);
@@ -269,15 +266,13 @@
   margin-bottom: var(--space-3);
 }
 .border-marker {
-  --border-marker-edge-ink: #e3e9e4;
-  --border-marker-paint: #b0e6c6;
   pointer-events: none;
   position: absolute;
   width: var(--space-2);
   height: var(--space-2);
-  border: var(--stroke-1) solid var(--border-marker-edge-ink);
+  border: var(--stroke-1) solid var(--map-marker-edge);
   border-radius: var(--radius-round);
-  background: var(--border-marker-paint);
+  background: var(--map-marker-fill);
   transform: translate(-50%, -50%);
 }
 .border-selectable {
@@ -289,7 +284,6 @@
 .border-map-label {
   --border-map-label-left: 11px;
   --border-map-label-max-width: 108px;
-  --border-map-label-edge-ink: #527568;
   --border-map-label-border-radius: 5px;
   position: absolute;
   z-index: var(--layer-base);
@@ -300,7 +294,7 @@
   width: max-content;
   max-width: var(--border-map-label-max-width);
   overflow-wrap: anywhere;
-  border: var(--stroke-1) solid var(--border-map-label-edge-ink);
+  border: var(--stroke-1) solid var(--success);
   border-radius: var(--border-map-label-border-radius);
   font-size: var(--font-size-12);
 }
@@ -431,9 +425,8 @@
   cursor: grab;
 }
 .rot-country-outline {
-  --rot-country-outline-paint: #819295;
   fill: none;
-  stroke: var(--rot-country-outline-paint);
+  stroke: var(--line);
   stroke-width: 0.5;
   vector-effect: non-scaling-stroke;
 }
@@ -447,38 +440,34 @@
   overflow: hidden;
 }
 .rot-country-label {
-  --rot-country-label-paint: #e3e9e4;
   --rot-country-label-padding-min: 1px;
   --rot-country-label-padding-fluid: 3px;
   --rot-country-label-border-radius: 2px;
   position: absolute;
   font-size: var(--font-size-12);
   line-height: var(--leading-1-2);
-  background: var(--rot-country-label-paint);
+  background: var(--panel);
   padding: var(--rot-country-label-padding-min) var(--rot-country-label-padding-fluid);
   border-radius: var(--rot-country-label-border-radius);
   white-space: nowrap;
 }
 .rot-city-label {
-  --rot-city-label-paint: #e3e9e4;
   --rot-city-label-padding-min: 1px;
   --rot-city-label-padding-fluid: 3px;
   --rot-city-label-border-radius: 2px;
   position: absolute;
   font-size: var(--font-size-12);
   line-height: var(--leading-1-2);
-  background: var(--rot-city-label-paint);
+  background: var(--success-surface);
   padding: var(--rot-city-label-padding-min) var(--rot-city-label-padding-fluid);
   border-radius: var(--rot-city-label-border-radius);
 }
 .rot-country-label {
-  --rot-country-label-ink: #4f6258;
-  color: var(--rot-country-label-ink);
+  color: var(--muted);
   transform: translate(-50%, -50%);
 }
 .rot-city-label {
-  --rot-city-label-ink: #302d29;
-  color: var(--rot-city-label-ink);
+  color: var(--success-ink);
   font-weight: var(--font-weight-bold);
   max-width: calc(100% - var(--space-4));
   white-space: normal;
@@ -570,11 +559,6 @@
   line-height: var(--leading-1-6);
   margin: 0 0 var(--space-4);
 }
-.visual-price-label {
-  color: var(--ink);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--leading-1-6);
-}
 .visual-choice:disabled {
   cursor: default;
   opacity: var(--opacity-secondary);
@@ -593,6 +577,10 @@
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
   counter-increment: order;
+  background: var(--well);
+  border: var(--stroke-1) solid var(--line);
+  border-left: var(--space-1) solid var(--accent);
+  border-radius: var(--radius-action);
 }
 .visual-order li::before {
   content: counter(order);
@@ -772,7 +760,7 @@
   object-fit: contain;
   object-position: left center;
   margin: var(--space-2) 0;
-  border-radius: var(--space-1);
+  border-radius: var(--radius-tag);
 }
 #quiz > .rot-actions:has(.primary) {
   margin: var(--space-4) 0;
@@ -786,24 +774,6 @@
 }
 .visual-recap .visual-reveal {
   padding: 0 var(--space-2) var(--space-4);
-}
-.visual-order li {
-  border-bottom: var(--stroke-1) solid var(--line);
-}
-.price-input {
-  position: relative;
-}
-.price-input input {
-  width: 100%;
-  padding-left: var(--space-8);
-}
-.price-currency {
-  position: absolute;
-  left: var(--space-3);
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
-  pointer-events: none;
 }
 .price-comparison {
   display: grid;
@@ -848,23 +818,12 @@
   border-color: var(--line);
   border-radius: var(--radius-panel);
 }
-.visual-order li {
-  border-color: var(--line);
-}
 .visual-reveal {
   border-color: var(--line);
 }
 .rot-feedback {
   border-color: var(--line);
-}
-.rot-feedback {
   background: transparent;
-}
-.visual-order li {
-  background: var(--well);
-  border: var(--stroke-1) solid var(--line);
-  border-left: var(--space-1) solid var(--accent);
-  border-radius: var(--radius-action);
 }
 .visual-order li:nth-child(2n) {
   border-left-color: var(--order-alternate);
@@ -925,13 +884,6 @@ body[data-game=yearrot] .main {
   max-width: var(--layout-playfield);
 }
 /* Text-led puzzle fields use the shared type scale. */
-.price-input input.country-search {
-  padding-left: var(--space-8);
-}
-.visual-price-label {
-  --visual-price-label-margin: 1em;
-  margin-block: var(--visual-price-label-margin);
-}
 .extra-metric {
   line-height: normal;
 }
@@ -1086,9 +1038,6 @@ body[data-game=maprot] > .city-main {
 .city-main .rot-pin.guess {
   opacity: 0;
 }
-.city-main .rot-country-outline {
-  stroke: var(--line);
-}
 .city-main .city-bottom-modes {
   margin-bottom: 0;
 }
@@ -1103,14 +1052,6 @@ body[data-game=maprot] > .city-main {
   max-width: 50%;
   margin: 0;
   pointer-events: none;
-}
-.city-main .rot-country-label {
-  background: var(--panel);
-  color: var(--muted);
-}
-.city-main .rot-city-label {
-  background: var(--success-surface);
-  color: var(--success-ink);
 }
 .city-main .rot-map:focus-visible {
   outline: var(--stroke-2) solid var(--focus);

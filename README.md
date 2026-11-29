@@ -4,20 +4,19 @@
 
 Daily board games: [Path](https://trainrot.vercel.app/path/), [Crowns](https://trainrot.vercel.app/crowns/), [Word grid](https://trainrot.vercel.app/wordgrid/), [Mini crossword](https://trainrot.vercel.app/crossword/), [Groups](https://trainrot.vercel.app/groups/), and [Mini Sudoku](https://trainrot.vercel.app/sudoku/). Each has a shared daily puzzle, saved progress, answer review, and practice. Open them through Games.
 
-[Rush](https://trainrot.vercel.app/rush/) opens with the first puzzle and rotates through eight games. Play again starts a fresh random puzzle sequence. Refreshing restores the current run in this tab; timed rounds return paused. Only the opening puzzle of the run is untimed. Keep answering correctly to stay in a game. The clock gets shorter until it reaches the game’s minimum. A miss or timeout shows the answer briefly, then advances automatically. Press and hold an answer to stop automatic progression, or choose Keep answer until you are ready to continue. Review answer reopens the last result while preserving the current puzzle and its clock. Timed rounds pause when the tab is hidden; choose Resume when you return. Opening How to play also pauses the clock. Choose Resume after closing help. Paused puzzles are hidden. You can also pause a timed round yourself. Choose a game from the Rush menu to open its shareable URL, such as [flagrot Rush](https://trainrot.vercel.app/rush/flagrot/).
+[Rush](https://trainrot.vercel.app/rush/) rotates through eight quick games on a clock that shortens as you keep answering correctly. A miss or timeout shows the answer, then advances. Timed rounds pause while the tab is hidden or How to play is open. Each game also has its own Rush, such as [Flags Rush](https://trainrot.vercel.app/rush/flagrot/).
 
 [Daily mix](https://trainrot.vercel.app/daily/) plays all fourteen daily games in one session. It resumes from the first unfinished game, shares progress with the individual game pages, and shows a recap. Skipped games can be played from the recap.
 
-[trainrot](https://trainrot.vercel.app/trainrot/) is a subway routing game. See two stations, choose the trains you would take, then compare your route with the fastest one.
+[Subway](https://trainrot.vercel.app/trainrot/) is a routing game. See two stations, choose the trains you would take, then compare your route with the fastest one.
 
-The site also has [flagrot](https://trainrot.vercel.app/flags/), [langrot](https://trainrot.vercel.app/languages/), and [Vocabulary](https://trainrot.vercel.app/vocabulary/). Each has a shared five-question daily set and unlimited practice. Daily sets reset at midnight in New York; progress is stored in the browser. flagrot includes all 249 ISO country and territory codes, plus England, Scotland, Wales, and Kosovo. langrot uses up to 32 written excerpts per language across 64 languages. Vocabulary asks you to match English words to definitions and shows an example sentence after each answer.
+The site also has [Flags](https://trainrot.vercel.app/flags/), [Languages](https://trainrot.vercel.app/languages/), and [Words](https://trainrot.vercel.app/vocabulary/). Each has a shared five-question daily set and unlimited practice. Daily sets reset at midnight in New York; progress is stored in the browser. Flags includes all 249 ISO country and territory codes, plus England, Scotland, Wales, and Kosovo. Languages uses up to 32 written excerpts per language across 64 languages. Words asks you to match English words to definitions and shows an example sentence after each answer.
 
-- [maprot](https://trainrot.vercel.app/maprot/) asks you to pin five cities on a blank world map. Enlarge the map, zoom with the controls or pinch, drag to pan, and drag your pin for precision. Arrow keys move the pin; hold Shift for finer adjustment. Your score is the total distance from the answers.
-- [yearrot](https://trainrot.vercel.app/yearrot/) asks you to place five events on a timeline that grows with each turn.
-- [borderrot](https://trainrot.vercel.app/borderrot/) asks you to connect countries by crossing as few land borders as possible.
-
-- [ladderrot](https://trainrot.vercel.app/ladderrot/) challenges you to connect two words one letter at a time.
-- [cluerot](https://trainrot.vercel.app/cluerot/) gives you up to five clues to identify the answer.
+- [Cities](https://trainrot.vercel.app/maprot/) asks you to pin five cities on a blank world map. Enlarge the map, zoom with the controls or pinch, drag to pan, and drag your pin for precision. Arrow keys move the pin; hold Shift for finer adjustment. Your score is the total distance from the answers.
+- [Timeline](https://trainrot.vercel.app/yearrot/) asks you to place five events on a timeline that grows with each turn.
+- [Borders](https://trainrot.vercel.app/borderrot/) asks you to connect countries by crossing as few land borders as possible.
+- [Word ladder](https://trainrot.vercel.app/ladderrot/) challenges you to connect two words one letter at a time.
+- [Clues](https://trainrot.vercel.app/cluerot/) gives you up to five clues to identify the answer.
 
 These games have daily puzzles and practice. The daily results can be copied without revealing the answers.
 
@@ -38,9 +37,9 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [localhost:4173](http://localhost:4173). The local build includes all fourteen games and uses Harbour City, a fictional subway network. No API keys or downloads of transit feeds are needed to play.
+Open [localhost:4173](http://localhost:4173). The local build includes all twenty games and uses Harbour City, a fictional subway network. No API keys or downloads of transit feeds are needed to play.
 
-## trainrot
+## Subway
 
 Find the fastest subway route between the two endpoints in six guesses. Tap trains in order, then choose **Check route**. The router finds the transfers for the exact train sequence. An incomplete sequence earns partial credit and stays editable. **Show answer** reveals the fastest route. Revealing the subway map makes the journey unscored.
 
@@ -76,11 +75,7 @@ modules and do not download the proof toolchain.
 The laws prove the stated lifecycle properties under Bend's semantics. They do
 not prove routing/scoring calculations, the JS compiler, browser events, or the
 database. Existing browser, HTTP, scoring, and database checks cover those
-boundaries. See [the transition table and proof scope](verification/README.md). CI also runs score-protection and train-score replay checks against a disposable Postgres service.
-For local API checks, compile with `bun run build:api`, then run
-`DATABASE_URL=postgres://... node scripts/test-score-api.mjs` with an empty,
-disposable loopback database. The runner applies the schema, starts a fresh
-score API for each scenario, and cleans up its test rows.
+boundaries. See [the transition table and proof scope](verification/README.md).
 
 ## Build and test
 
@@ -90,21 +85,45 @@ bun run build
 bunx playwright install chromium
 ```
 
-With the local server running in another terminal, run `bun run test:e2e` for desktop and mobile browser checks. Use `bun run lint:ui` for trainrot. Use `bun run lint:ui:feed` for the Daily Feed. Reports go in `test-results/`. Daily Feed and Rush browser suites cover game loading, progression, restoration, and recaps.
+With the local server running in another terminal, run `bun run test:e2e` for desktop and mobile browser checks. Use `bun run lint:ui` for Subway. Use `bun run lint:ui:feed` for the Daily Feed. Reports go in `test-results/`. Daily Feed and Rush browser suites cover game loading, progression, restoration, and recaps.
 
 `bun run data:demo` creates the fictional stations, line geometry, and puzzles in `dist/data/`. Local builds, local dev, and GitHub CI generate this dataset. The build independently checks all shortest routes before adding the license and notices to the static site output.
+
+## CI
+
+`bun test` runs source tests without compiling them first. `bun check` owns type
+checking; Bun emits the browser modules and TypeScript emits the API JavaScript.
+`bun fmt --check` checks changed source and configuration files. `bun lint` runs
+the pinned Oxlint dependency.
+
+CI builds the browser and backend once and requires the committed JavaScript to
+match fresh compiler output. Browser tests run across 24 shards, three browser
+processes each, balanced by recorded timings. Failed shards upload their receipts
+as artifacts. Proof checks reuse a successful job from the exact base commit only
+when every proof input and verifier file is unchanged. The final `verify` check
+requires source, browser, database and proof checks, and fails when total CI wall
+time exceeds 60 seconds.
+
+`bun run ci:feedback origin/main` selects source tests through transitive imports;
+unknown configuration or resource changes run the full set. CI runs the full
+suite.
+
+Run `bun run hooks:install` to install the pre-push hook. It checks formatting,
+lint and types for the pushed range without rewriting files, within a nine-second
+budget. The production-NYC router suite needs production data and runs only with
+`bun run test:nyc`.
 
 ## Geography data tools
 
 `python3 scripts/build-atlas-data.py land.geojson places.geojson countryInfo.txt` rebuilds the map and border data from local Natural Earth 110m land and populated-place GeoJSON files and the GeoNames country information extract. See the [data sources](THIRD_PARTY_NOTICES.md).
 
-`python3 scripts/build-border-map.py ne_50m_admin_0_map_units.geojson` rebuilds Borderrot’s country outlines and label positions from Natural Earth 50m map units.
+`python3 scripts/build-border-map.py ne_50m_admin_0_map_units.geojson` rebuilds Borders’ country outlines and label positions from Natural Earth 50m map units.
 
 To optimize newly fetched photo decks, run `uv run --with pillow==13.0.0 python scripts/optimize-visual-assets.py`. Photos larger than 500 KB become WebP at quality 85, with width capped at 1000 pixels and their aspect ratios and crop positions preserved. The shipped files need no image tools at build time. Original files are backed up in `.cache/visual-originals/` locally.
 
 ## Transit data tools
 
-`scripts/build-data.py` converts a local GTFS archive, borough GeoJSON, and optional station CSV to trainrot's JSON format. `scripts/build-challenges.mjs` builds the NYC puzzle deck from that network and a locally supplied `scripts/original-challenges.json` seed file. For these scripts, supply your own source files and check their terms. See [third-party notices](THIRD_PARTY_NOTICES.md).
+`scripts/build-data.py` converts a local GTFS archive, borough GeoJSON, and optional station CSV to Subway's JSON format. `scripts/build-challenges.mjs` builds the NYC puzzle deck from that network and a locally supplied `scripts/original-challenges.json` seed file. For these scripts, supply your own source files and check their terms. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 A compatible NYC data bundle can be checked locally with `node scripts/validate-release.mjs`, `bun run test:nyc`, and `bun run test:e2e:nyc`. Serve the prepared `dist/` directory directly for those browser tests. The normal dev and build commands generate the demo data instead.
 
@@ -118,7 +137,7 @@ The published game sends the NYC data to the browser for routing and map display
 
 Daily results are saved in the browser. The hosted scores API also records the first
 ranked finish per browser, game, and daily puzzle. The result screen compares
-scores with other finishers. Assisted and skipped Trainrot rounds and Practice
+scores with other finishers. Assisted and skipped Subway rounds and Practice
 rounds stay outside the rankings.
 
 Set a server-side `DATABASE_URL` to a pooled Postgres connection and apply
@@ -167,32 +186,27 @@ the linked Vercel project separately from deployment. Its rule
 regions and groups IPv6 addresses by /64. The firewall catches malformed traffic
 before function execution; it does not replace the shared application limit.
 
-For real Postgres checks, build the browser and API, then run
-`DATABASE_URL=postgres://... node scripts/test-score-api.mjs` against an empty
-disposable loopback database. Two independent API processes exercise concurrent
-rate limiting, cache reuse/expiry/isolation, first-score preservation, database
-failure, and authenticated retention boundaries. A repeatable result receipt is
-written to `test-results/score-hardening/receipt.json`.
-
-To check the request limits and cookie migration, run
-`node tests/score-protection.mjs` with `TRAINROT_TEST_URL` set to a loopback
-server running the score API and `DATABASE_URL` set to its empty test database.
-To exercise rankings against an empty loopback test database, set
-`DATABASE_URL` and run `node scripts/test-score-api.mjs`.
+To check the API against real Postgres, run `bun run build` and
+`bun run build:api`, then run
+`DATABASE_URL=postgres://... node scripts/test-score-api.mjs` against an empty,
+disposable loopback database. It applies the schema and starts fresh score API
+processes for request limits, cookie migration, ranking replays, concurrent
+rate limiting, cache reuse and expiry, database failure and retention. The
+receipt is written to `test-results/score-hardening/receipt.json`.
 
 ## Visual and everyday games
 
-- **skyrot** identifies cities from overhead NASA photography. Daily and Practice reveal wider views after misses; Rush gives one guess.
-- **pricerot** estimates recorded US supermarket prices before tax, with the exact package size, retailer, currency, and snapshot date displayed. Images are locally bundled photographs of the exact products. Items without sourced product photographs are excluded from Daily, Practice, and Rush. Rush accepts estimates within 20%.
-- **skylinerot** identifies cities from skyline photos.
-- **zoomrot** identifies everyday objects from cropped photos, revealing more after misses.
-- **orderrot** arranges four items from lowest to highest across facts, measurements, and chronology. Results show your submitted order beside the correct order. Rush uses three.
+- **From above** identifies cities from overhead NASA photography. Daily and Practice reveal wider views after misses; Rush gives one guess.
+- **Prices** estimates recorded US supermarket prices before tax, with the exact package size, retailer, currency, and snapshot date displayed. Images are locally bundled photographs of the exact products. Items without sourced product photographs are excluded from Daily, Practice, and Rush. Rush accepts estimates within 20%.
+- **Skylines** identifies cities from skyline photos.
+- **Close-up** identifies everyday objects from cropped photos, revealing more after misses.
+- **Ordering** arranges four items from lowest to highest across facts, measurements, and chronology. Results show your submitted order beside the correct order. Rush uses three.
 
-Each has five daily questions, unlimited Practice sets, local progress, shareable results, daily rankings when configured, and a dedicated `/rush/<game>/` route. All five join the full Daily Feed and Rush rotation. Photo and answer sources appear after each round.
+Each has five daily questions, unlimited Practice sets, local progress, shareable results, daily rankings when configured, and a dedicated `/rush/<game>/` route. All five are in Daily mix; all but Ordering also join the mixed Rush rotation. Photo and answer sources appear after each round.
 
-## trainrot world
+## Subway world cities
 
-`/trainrot-world/` defaults to `/trainrot-world/nyc/`. The new edition includes 98 city networks, each with its own URL, daily puzzle, practice difficulty, saved progress and ranking puzzle identity. `/trainrot/` retains the original game. Search **Change city** by city or country; larger networks also have a line search.
+`/trainrot-world/` defaults to `/trainrot-world/nyc/`. It includes 98 city networks, each with its own URL, daily puzzle, practice difficulty, saved progress and ranking puzzle identity. `/trainrot/` keeps the original game. Search **Change city** by city or country; larger networks also have a line search.
 
 The 97 additional frozen networks and their puzzle decks are bundled in `dist/world-data/`; NYC uses the existing production data bundle. Each additional city has 366 validated, solvable puzzles. Daily puzzles reset at midnight in New York. Each network is a documented snapshot, rather than a guarantee of complete or live transit coverage.
 
@@ -204,7 +218,7 @@ To rebuild source data, run `node scripts/rebuild-world.mjs` with Python 3, Node
 
 ## Practice difficulty and puzzle review
 
-skyrot, skylinerot, zoomrot, and yearrot offer Easy, Standard, and Hard in Practice.
+From above, Skylines, Close-up, and Timeline offer Easy, Standard, and Hard in Practice.
 Each level keeps its own progress, including after a reload. Daily and Rush use the
 shared Standard puzzle; practice difficulty does not change daily rankings.
 Hard photo rounds use tighter crops and curated lookalikes. Hard timelines use
@@ -222,44 +236,7 @@ before starting another cycle. The current puzzle and cycle progress resume
 on reload. Map, timeline, and country-route results include a review of each
 completed question; opening a review does not change the saved score.
 
-### CI performance
-
-`bun test` runs source tests without compiling them first. `bun check` owns type
-checking; Bun emits the browser modules and TypeScript emits the API JavaScript. `bun fmt --check`
-checks changed source/configuration files, leaving existing unformatted files and
-generated output alone. Bun 1.4.5 does not expose the documented native linter, so
-`bun lint` currently runs the pinned Oxlint dependency.
-
-CI builds the browser and backend once. Browser shards start immediately using
-committed JavaScript; the build gate requires that output to match fresh compiler
-output exactly. Database tests use the one backend build. Shards use timings recorded from real
-runs. Successful shard receipts remain in GitHub logs; failures also upload them
-as artifacts. Expanded photo pools split by game and viewport; the other large suites
-split by viewport. Every original browser case and all 98 cities remain covered.
-Three independent browser processes run per shard. Unchanged proofs reuse a
-successful job from the exact base commit only when every proof input and verifier
-file is identical. Missing evidence or changed inputs run the full prover.
-The final `verify` check requires source, browser, database, and proof checks and
-fails when total CI wall time exceeds 60 seconds, including runner waiting.
-Two measured warm-cache runs completed in [59 seconds](https://github.com/gholtzap/Dailyo/actions/runs/44968559653)
-and [56 seconds](https://github.com/gholtzap/Dailyo/actions/runs/44968823813), compared
-with 5:38–8:59 for the five preceding Rush PRs. These measurements do not establish cold-cache or p95 latency below one minute.
-
-This uses 24 standard browser runners, with three worker queues per runner. It uses
-more aggregate compute to reduce waiting. Standard runners are
-[free for this public repository](https://docs.github.com/en/actions/reference/runners/github-hosted-runners);
-no paid capacity was added.
-
-`bun run ci:feedback origin/main` selects source tests through transitive imports;
-unknown configuration/resource changes use the full set. Browser runtime URLs
-fall back to full journeys. Authoritative CI still runs the full suite before
-merge: this personal repository cannot enable GitHub's native merge queue.
-`merge_group` is supported if the repository moves to an eligible account.
-
-Run `bun run hooks:install` to install the pre-push hook. It checks formatting,
-lint and types for the actual pushed range without rewriting files; the local
-budget is nine seconds. The optional production-NYC router suite still requires
-production data and is run explicitly with `bun run test:nyc`.
+## Price catalog
 
 To import the full grocery catalog, run `uv run --with curl_cffi==0.17.0 --with pillow==13.0.0 python scripts/fetch-product-images.py`. The importer reads the frozen official records in `scripts/product-catalog-snapshot.json`, preserves existing product IDs and price snapshots, and appends distinct food and beverage products with positive USD prices, exact package sizes, and decoded product photos. It bundles optimized, content-addressed WebP files and records every exclusion in `scripts/product-catalog-report.json`. The catalog is replaced only after at least 2,000 products are verified. `--refresh-catalog` takes a new official snapshot before adding newly discovered products. `scripts/product-image-fallbacks.json` records credited alternate photo sources. Normal builds use the bundled files and do not contact the retailer.
 
@@ -274,24 +251,26 @@ Product image downloads use sequential attempts with these transitions. A failed
 | Backoff    | Bounded delay expires                          | Requesting with the next attempt number |
 | Requesting | Third attempt fails                            | Failed; abort publication               |
 
-Ladderrot includes 1,000 solvable word pairs. `python3 scripts/expand-ladders.py` reproduces the expansion from the original 129 pairs and the bundled dictionary. Daily puzzles issued through 2026-11-27 retain their original pool.
+## Puzzle pools
 
-Maprot includes 1,000 cities. Rebuild the expansion with `python3 scripts/expand-map-cities.py ne_10m_populated_places.geojson` using Natural Earth v5.1.2. The original 214 cities remain the pool for daily puzzles issued through 2026-11-27.
+Word ladder includes 1,000 solvable word pairs. `python3 scripts/expand-ladders.py` reproduces the expansion from the original 129 pairs and the bundled dictionary. Daily puzzles issued through 2026-11-27 retain their original pool.
 
-Langrot retains up to 32 qualifying excerpts per language from the bundled UDHR source. Daily and dated Rush puzzles issued through 2026-11-27 retain their original eight-excerpt selection.
+Cities includes 1,000 cities. Rebuild the expansion with `python3 scripts/expand-map-cities.py ne_10m_populated_places.geojson` using Natural Earth v5.1.2. The original 214 cities remain the pool for daily puzzles issued through 2026-11-27.
+
+Languages retains up to 32 qualifying excerpts per language from the bundled UDHR source. Daily and dated Rush puzzles issued through 2026-11-27 retain their original eight-excerpt selection.
 
 Word grid and Mini crossword share 1,000 crossing layouts built from 280 clued words. `python3 scripts/expand-word-boards.py` rebuilds the layouts. Issued daily puzzles through 2026-11-27 retain the original 120 layouts.
 
-Vocabulary includes 122 words, with original definitions, example sentences, and three alternative meanings for each. Daily and dated Rush puzzles through 2026-11-27 retain the original 30-word pool.
+Words includes 122 words, with original definitions, example sentences, and three alternative meanings for each. Daily and dated Rush puzzles through 2026-11-27 retain the original 30-word pool.
 
-Cluerot includes 72 answers, each with five progressively revealing clues and accepted aliases. Daily puzzles through 2026-11-27 retain the original 24-answer pool.
+Clues includes 72 answers, each with five progressively revealing clues and accepted aliases. Daily puzzles through 2026-11-27 retain the original 24-answer pool.
 
-Yearrot includes 200 events with distinct years, spanning ancient history, science, arts, technology, and sport. Daily puzzles issued through 2026-11-27 retain the original 54-event pool.
+Timeline includes 200 events with distinct years, spanning ancient history, science, arts, technology, and sport. Daily puzzles issued through 2026-11-27 retain the original 54-event pool.
 
-Orderrot includes 40 categories covering planetary measurements, atomic numbers, Nobel award years, film releases, geometry, and the original measurement categories. Each category links to its source; issued daily puzzles through 2026-11-27 retain the original 15 categories.
+Ordering includes 40 categories covering planetary measurements, atomic numbers, Nobel award years, film releases, geometry, and the original measurement categories. Each category links to its source; issued daily puzzles through 2026-11-27 retain the original 15 categories.
 
-Skyrot includes 60 cities in locally bundled, attributed NASA photography. Added cities include Kuala Lumpur, Delhi, Taipei, Wellington, and Alexandria. Daily and dated Rush puzzles through 2026-11-27 retain the prior pool.
+From above includes 60 cities in locally bundled, attributed NASA photography. Added cities include Kuala Lumpur, Delhi, Taipei, Wellington, and Alexandria. Daily and dated Rush puzzles through 2026-11-27 retain the prior pool.
 
-Skylinerot includes 60 cities, with attributed photographs and nearby-city alternatives for Hard practice. Issued Daily and dated Rush puzzles through 2026-11-27 retain the prior 36-city pool.
+Skylines includes 60 cities, with attributed photographs and nearby-city alternatives for Hard practice. Issued Daily and dated Rush puzzles through 2026-11-27 retain the prior 36-city pool.
 
-Zoomrot includes 68 everyday objects, with attributed photographs, focused crops, and three curated lookalikes per added object for Hard practice. Issued Daily and dated Rush puzzles through 2026-11-27 retain the prior 36-object pool.
+Close-up includes 68 everyday objects, with attributed photographs, focused crops, and three curated lookalikes per added object for Hard practice. Issued Daily and dated Rush puzzles through 2026-11-27 retain the prior 36-object pool.

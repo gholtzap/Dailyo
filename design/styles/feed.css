@@ -210,7 +210,7 @@
 .rush-time[hidden] {
   display: none;
 }
-.rush-time:not([data-timed]) :is(.rush-track, .rush-clock-icon) {
+.rush-time:not([data-timed]) .rush-track {
   display: none;
 }
 .rush-time[data-timed] {
@@ -324,20 +324,6 @@
 #rush-next.rush-continue {
   margin-top: 0;
 }
-.result-review > summary {
-  cursor: pointer;
-  min-height: var(--control-size-large);
-  padding: var(--space-3) var(--space-2);
-  line-height: var(--space-6);
-  color: var(--muted);
-}
-.rush-breakdown > summary {
-  cursor: pointer;
-  min-height: var(--control-size-large);
-  padding: var(--space-3) var(--space-2);
-  line-height: var(--space-6);
-  color: var(--muted);
-}
 .feed-actions {
   background: transparent;
   border-color: transparent;
@@ -401,9 +387,9 @@
 }
 .streak-block {
   --streak-block-border-radius: 3px;
-  --streak-block-paint: #36cd66;
-  --streak-block-shadow-ink: #afffc766;
-  --streak-block-shadow-ink-alternate: #158b3a;
+  --streak-block-paint: var(--streak);
+  --streak-block-shadow-ink: var(--streak-glow);
+  --streak-block-shadow-ink-alternate: var(--streak-lip);
   --streak-block-box-shadow-min: 2px;
   width: var(--space-4);
   height: var(--space-5);
@@ -413,9 +399,9 @@
   box-shadow: inset 0 var(--streak-block-box-shadow-min) var(--streak-block-shadow-ink), inset 0 calc(var(--streak-block-border-radius) * -1) var(--streak-block-shadow-ink-alternate);
 }
 .streak-block:nth-last-child(-n+2) {
-  --streak-block-paint: #ffac32;
-  --streak-block-shadow-ink: #ffe19c88;
-  --streak-block-shadow-ink-alternate: #bc6509;
+  --streak-block-paint: var(--streak-hot);
+  --streak-block-shadow-ink: var(--streak-hot-glow);
+  --streak-block-shadow-ink-alternate: var(--streak-hot-lip);
   --streak-block-box-shadow-min: 2px;
   --streak-block-box-shadow-fluid: 3px;
   background: var(--streak-block-paint);
@@ -818,10 +804,6 @@ body:has(iframe.feed-map-expanded[title]:not([hidden])) { overflow: hidden; }
   transition: none;
 }
 .rush-feed:is([data-rush-phase=feedback],[data-rush-phase=loading]) #rush-clock { color: var(--muted); }
-.rush-feed:is([data-rush-phase=feedback],[data-rush-phase=loading]) .feed-actions:has(.rush-time[data-timed]) #rush-pause[hidden] {
-  display: block !important;
-  visibility: hidden;
-}
 
 /* Stable header columns prevent Help and Pause reflow when the streak changes. */
 .rush-feed .feed-actions {
