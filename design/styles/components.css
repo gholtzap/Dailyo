@@ -618,8 +618,8 @@ input.country-search {
   box-shadow: 0 var(--lip) 0 var(--answer-lip), var(--shadow-drop), var(--shadow-gloss);
   transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), filter var(--duration-enter) var(--ease-out);
 }
-/* Use the compact answer recipe around the aerial photo, including Daily. */
-:root:not([data-rush]) body[data-game=skyrot] .visual-choice {
+/* Use the compact answer recipe around city photos, including Daily. */
+:root:not([data-rush]) body:is([data-game=skyrot], [data-game=skylinerot]) .visual-choice {
   min-height: var(--space-14);
   padding: var(--space-2) var(--space-3);
 }
@@ -1300,7 +1300,7 @@ body:has(#app) .game-help-header h2 {
   }
 }
 /* The phone frame retains the same view as desktop instead of cropping to a strip. */
-:root:not([data-rush]) .visual-viewport[data-kind=skyrot] {
+:root:not([data-rush]) .visual-viewport:is([data-kind=skyrot], [data-kind=skylinerot]) {
   --visual-viewport-mobile-height: none;
 }
 @media (max-width: breakpoint(mobile)) and (height > breakpoint(mobile)) {
