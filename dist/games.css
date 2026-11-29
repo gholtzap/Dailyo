@@ -305,6 +305,54 @@
   background: var(--well);
   visibility: hidden;
 }
+/* The answer to a Clues puzzle, with a pip for every clue. */
+.clue-pips {
+  --clue-pips-face: var(--candy-blue);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.clue-pips[data-route="solved"] {
+  --clue-pips-face: var(--candy-green);
+}
+.clue-pip {
+  width: var(--space-3);
+  height: var(--space-3);
+  border: var(--stroke-2) solid var(--line-strong);
+  border-radius: var(--radius-pill);
+}
+.clue-pip.is-read {
+  border-color: var(--clue-pips-face);
+  background: var(--clue-pips-face);
+}
+.clue-answer {
+  --clue-answer-face: var(--candy-blue);
+  position: relative;
+  margin: var(--space-4) 0;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--clue-answer-face);
+  color: var(--ink);
+  text-align: center;
+}
+.clue-answer[data-route="solved"] {
+  --clue-answer-face: var(--candy-green);
+}
+.clue-answer-text {
+  margin: 0;
+  font-size: var(--font-size-32);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-1-2);
+  overflow-wrap: anywhere;
+}
+.clue-answer-back {
+  position: absolute;
+  inset: 0;
+  border: var(--stroke-2) solid var(--line-strong);
+  border-radius: inherit;
+  background: var(--well);
+  visibility: hidden;
+}
 .clue-list {
   display: grid;
   gap: var(--space-2);

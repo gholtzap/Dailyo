@@ -34,6 +34,7 @@ import {
 import { showRank } from "../daily/rank.js";
 import { playRoundVerdict, roundVerdict } from "./round-verdict.js";
 import { ladderClimb, playLadderClimb } from "./ladder-reveal.js";
+import { clueAnswer, cluePips, playClueReveal } from "./clue-reveal.js";
 import {
   extraPuzzle,
   extraScoreLabel,
@@ -147,7 +148,7 @@ function move(value: ExtraMove) {
       .querySelector<HTMLElement>("#extra-title")!
       .focus({ preventScroll: inFeed });
     // The result plays out once, right after the move that ended the puzzle.
-    const landed = playLadderClimb(quiz);
+    const landed = ladder ? playLadderClimb(quiz) : playClueReveal(quiz);
     if (landed !== undefined) playRoundVerdict(quiz, landed);
   } else quiz.querySelector("input")?.focus();
   return true;
@@ -310,7 +311,24 @@ function result({ puzzle, state }: ExtraSession): HTMLElement[] {
       content.push(review);
     } else
       content.push(ladderClimb(puzzle.solution, "Shortest solution", "shown"));
-  } else content.push(el("h2", label), el("p", puzzle.answer, "rot-feedback"));
+  } else {
+    const solved = state.score !== null;
+    const read = state.clue + 1;
+    // Rush ends on a wrong guess or a timeout; only the clock says Time's up.
+    const said = rushRound !== null ? rushFeedback(solved) : label;
+    const verdict = roundVerdict(
+      said,
+      "",
+      solved ? "hit" : said === "Missed" ? "miss" : "plain",
+      "extra-title",
+    );
+    verdict.append(cluePips(puzzle.clues.length, read, solved));
+    content.push(
+      verdict,
+      clueAnswer(puzzle.answer, solved),
+      list(puzzle.clues.slice(0, read), "Clues", "clue-list"),
+    );
+  }
 
   if (
     rushRound === null &&
