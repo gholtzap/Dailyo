@@ -125,6 +125,32 @@ try {
           .locator("#visual-feedback")
           .filter({ hasText: "100 / 100 points" })
           .waitFor();
+        if (game === "skyrot") {
+          // The answer is stamped on the photo and the guessed tile stays green.
+          assert.equal(
+            await page.locator(".photo-answer-tag").textContent(),
+            q.item.name,
+          );
+          assert.equal(
+            await page.locator(".round-verdict-detail").textContent(),
+            "First guess",
+          );
+          assert.match(
+            await page
+              .locator(".visual-reveal")
+              .getByRole("button", { name: q.item.name, exact: true })
+              .getAttribute("class"),
+            /\bcorrect\b/,
+          );
+          assert.equal(
+            await page.locator(".visual-reveal .choice.correct").count(),
+            1,
+          );
+          assert.equal(
+            await page.locator(".visual-figure figcaption").count(),
+            0,
+          );
+        }
         if (index === 0) {
           // Reload a completed round: the next unanswered daily round is restored.
           await page.reload();
@@ -335,6 +361,46 @@ try {
       "Visual games browser checks passed at desktop and mobile sizes.",
     );
   }
+  // With motion on, a final From above guess pulls the photo back, stamps the
+  // answer and lands the verdict, then rests exactly where quiet motion does.
+  const moving = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+  });
+  await moving.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, "webdriver", {
+      get: () => false,
+    }),
+  );
+  await moving.goto(`${base}/skyrot/`);
+  await moving
+    .getByRole("button", { name: "Show answer", exact: true })
+    .click();
+  await moving.locator(".photo-answer-tag").waitFor();
+  assert.ok(await moving.evaluate(() => document.getAnimations().length > 0));
+  await moving.waitForFunction(() => document.getAnimations().length === 0);
+  const rest = () =>
+    moving
+      .locator(".photo-answer-tag, .round-verdict, .visual-viewport img")
+      .evaluateAll((nodes) =>
+        nodes.map((n) => {
+          const { x, y, width, height } = n.getBoundingClientRect();
+          return [x, y, width, height].map(Math.round);
+        }),
+      );
+  const settled = await rest();
+  await moving.evaluate(
+    () => (document.documentElement.dataset.quietMotion = ""),
+  );
+  assert.deepEqual(settled, await rest());
+  assert.equal(
+    await moving.locator(".visual-reveal .choice.correct").count(),
+    0,
+  );
+  assert.equal(
+    await moving.locator(".visual-reveal .choice.is-answer").count(),
+    1,
+  );
+  await moving.close();
 } finally {
   await browser.close();
 }

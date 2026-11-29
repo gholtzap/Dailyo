@@ -8,6 +8,7 @@ import {
   priceRuler,
 } from "./price-ruler.js";
 import { playRoundVerdict, roundVerdict } from "./round-verdict.js";
+import { photoAnswerTag, playPhotoReveal } from "./photo-reveal.js";
 import { cardsInPlace, orderReveal, playOrderReveal } from "./order-reveal.js";
 import type { RoundTone } from "./round-verdict.js";
 import { RUSH_PRICE_TOLERANCE } from "./game-rules.js";
@@ -70,6 +71,8 @@ const controls = [
   ...document.querySelectorAll<HTMLButtonElement>(".modes button"),
 ];
 const photoGame = game !== "orderrot" && game !== "pricerot";
+// Photo games whose result keeps the guesses on screen and stamps the answer on.
+const photoResult = (["skyrot"] as VisualGame[]).includes(game);
 const isRush = rushRound !== null;
 const storageKey = (slot: string) => `dailyo:${game}:v1:${slot}`;
 const read = (slot: string) => readJson<JsonValue>(storageKey(slot));
@@ -186,11 +189,16 @@ function commit(answer: VisualAnswer) {
   quiz.style.minHeight = `${Math.ceil(quiz.getBoundingClientRect().height)}px`;
   s.answers[s.index] = answer;
   save();
+  // The view the player last saw, so the reveal can pull back from it.
+  const lens =
+    quiz.querySelector<HTMLImageElement>(".visual-viewport img")?.style
+      .transform ?? "";
   draw();
   quiz
     .querySelector<HTMLElement>("#visual-feedback")
     ?.focus({ preventScroll: true });
   if (game === "pricerot") playPriceReveal(quiz);
+  if (photoResult && answered(game, q, answer)) playPhotoReveal(quiz, lens);
   if (game === "orderrot") {
     const landed = playOrderReveal(quiz);
     if (landed !== undefined) playRoundVerdict(quiz, landed);
@@ -302,7 +310,8 @@ function media(q: VisualQuestion, a: VisualAnswer, complete: boolean) {
   };
   viewport.append(image);
   figure.append(viewport);
-  if (complete && photoGame) figure.append(el("figcaption", q.item.name));
+  if (complete && photoResult) viewport.append(photoAnswerTag(q.item.name));
+  else if (complete && photoGame) figure.append(el("figcaption", q.item.name));
   else if (
     photoGame &&
     !isRush &&
@@ -331,6 +340,7 @@ function reveal(q: VisualQuestion, a: VisualAnswer, review = false) {
   const points = answerPoints(game, q, a);
   if (game === "pricerot") return priceReveal(content, q, a, points, review);
   if (game === "orderrot") return orderResult(content, q, a, points, review);
+  if (photoResult && !review) return photoReveal(content, q, a, points);
   if (!review) {
     const feedback = el(
       "h3",
@@ -446,6 +456,66 @@ function priceReveal(
     }),
     source(q.item),
   );
+  return content;
+}
+// Photo games: the guesses stay on the tiles, and the answer is on the photo.
+function photoReveal(
+  content: HTMLElement,
+  q: VisualQuestion,
+  a: VisualAnswer,
+  points: number,
+) {
+  const correct = rushCorrect(game, q, a);
+  const found = a.guesses.indexOf(q.item.id);
+  const tone: RoundTone = isRush
+    ? correct
+      ? "hit"
+      : a.guesses.length
+        ? "miss"
+        : "plain"
+    : a.skipped && !a.guesses.length
+      ? "plain"
+      : points >= 65
+        ? "hit"
+        : points > 0
+          ? "near"
+          : "miss";
+  content.append(
+    roundVerdict(
+      isRush
+        ? rushFeedback(correct)
+        : a.skipped
+          ? "Answer revealed"
+          : `${points} / 100 points`,
+      found >= 0 ? `${["First", "Second", "Third"][found]} guess` : "",
+      tone,
+    ),
+  );
+  const choices = el("div", undefined, "choices visual-choices");
+  for (const option of q.options) {
+    const node = button(option.name, () => {}, "choice visual-choice");
+    node.disabled = true;
+    const answer = option.id === q.item.id,
+      picked = a.guesses.includes(option.id);
+    // A shown answer with no guess is not a win, so it never celebrates.
+    const state = answer
+      ? a.guesses.length
+        ? "correct"
+        : "is-answer"
+      : picked
+        ? "wrong"
+        : "";
+    if (state) {
+      node.classList.add(state);
+      const mark = el("span", answer ? "✓" : "×", "choice-mark");
+      mark.setAttribute("aria-hidden", "true");
+      if (state !== "is-answer") node.append(mark);
+    }
+    choices.append(node);
+  }
+  content.append(choices);
+  if (q.item.explanation) content.append(el("p", q.item.explanation));
+  content.append(source(q.item));
   return content;
 }
 // Ordering: the cards themselves, now in the right order, are the answer.
