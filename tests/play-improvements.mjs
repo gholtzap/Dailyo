@@ -310,6 +310,56 @@ try {
     );
     await fits();
     await screenshot(page, `train-tie-${width}`);
+    // A wrong first train: the score reads in the right number, and Check
+    // route keeps its own height beside the feedback.
+    await page.locator("#next").click();
+    await page.locator("[data-route]").first().waitFor();
+    const wrong = Object.keys(network.routes)
+      .map((route) => ({
+        route,
+        result: router.assess(tie.challenge.from, tie.challenge.to, [
+          { route },
+        ]),
+      }))
+      .find((x) => !x.result.valid && x.result.score > 0);
+    assert.ok(wrong, "demo deck has a scored wrong first train");
+    const pointText = (n) => `${n} ${n === 1 ? "point" : "points"}`;
+    await page
+      .getByRole("button", { name: `Add ${wrong.route} train`, exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Check route", exact: true })
+      .click();
+    assert.equal(
+      await page.locator(".partial-score").innerText(),
+      `${pointText(wrong.result.score)} so far`,
+    );
+    assert.equal(
+      await page.locator(".reward-gain").innerText(),
+      `+${pointText(wrong.result.score)}`,
+    );
+    assert.ok(
+      (await page.locator("#reveal").boundingBox()).height <= 64,
+      "Check route must not stretch with the feedback",
+    );
+    // A completed route's gain sits beside the score it adds to.
+    await page.getByRole("button", { name: "Undo last train" }).click();
+    for (const { route } of tie.draft)
+      await page
+        .getByRole("button", { name: `Add ${route} train`, exact: true })
+        .click();
+    await page
+      .getByRole("button", { name: "Check route", exact: true })
+      .click();
+    await page.locator(".result-score + .reward-gain").waitFor();
+    const [score, gain] = await Promise.all([
+      page.locator(".result-score").boundingBox(),
+      page.locator(".result-heading .reward-gain").boundingBox(),
+    ]);
+    assert.ok(
+      gain.x - (score.x + score.width) <= 32,
+      "Gain floats away from the score",
+    );
     assert.deepEqual(errors, []);
     await context.close();
     console.log(

@@ -909,6 +909,10 @@
   font: inherit;
   font-variant-numeric: tabular-nums;
 }
+/* A completed route's gain sits right beside the score it adds to. */
+.result-score + .reward-gain {
+  margin-right: auto;
+}
 .reward-gain {
   font-size: var(--font-size-12);
   line-height: var(--leading-1-5);
@@ -1370,8 +1374,9 @@ body[data-world-city]:not([data-world-city="nyc"]) .train-choice {
   }
 }
 @media (max-width: breakpoint(mobile)) {
+  /* Check route keeps its own height beside a long feedback message. */
   #app .route-editor {
-    align-items: stretch;
+    align-items: flex-start;
     flex-wrap: wrap;
   }
 }

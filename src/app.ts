@@ -55,6 +55,7 @@ import { watchDay } from "./daily/day-change.js";
 import { SHARE_ORIGIN, writeClipboard } from "./share.js";
 
 const $ = required;
+const pointCount = (n: number) => `${n} ${n === 1 ? "point" : "points"}`;
 const escape = (value: string | number | undefined) =>
   String(value).replace(
     /[&<>"']/g,
@@ -151,8 +152,7 @@ async function start() {
     "6X": { title: "6 express", symbol: "6" },
     "7X": { title: "7 express", symbol: "7" },
   };
-  const nycRoute = (id: string) =>
-    worldNetwork ? undefined : nycRoutes[id];
+  const nycRoute = (id: string) => (worldNetwork ? undefined : nycRoutes[id]);
   const routeTitle = (id: string) =>
     worldNetwork
       ? (network.routes[id].title ?? network.routes[id].name)
@@ -549,7 +549,7 @@ async function start() {
         : last
           ? `${routeSymbol(last.route)} to ${network.stations[last.to].label}. What next?`
           : "Add another train.";
-    return `<div class="route-feedback" id="guess-feedback-title" tabindex="-1" role="status"><p>${escape(message)}</p>${state.assisted ? "" : `<span class="partial-score">${result.score} points so far</span>`}</div>`;
+    return `<div class="route-feedback" id="guess-feedback-title" tabindex="-1" role="status"><p>${escape(message)}</p>${state.assisted ? "" : `<span class="partial-score">${pointCount(result.score)} so far</span>`}</div>`;
   }
   // The route toggle already names "Your route" and "Fastest route"; the map
   // caption only appears when it explains something the toggle does not.
@@ -610,7 +610,11 @@ async function start() {
       .forEach((button) => {
         button.onclick = () => {
           const route = button.dataset.route!;
-          state = trainTransition(state, { type: "add", leg: { route } }, router);
+          state = trainTransition(
+            state,
+            { type: "add", leg: { route } },
+            router,
+          );
           save();
           drawPlanning();
           const next = planner.querySelector<HTMLButtonElement>(
@@ -800,7 +804,7 @@ async function start() {
       ? r.valid
         ? "Completed with map"
         : "Map used · Unscored"
-      : `${r.score ?? 0}<small> points</small>`;
+      : `${r.score ?? 0}<small> ${(r.score ?? 0) === 1 ? "point" : "points"}</small>`;
     const status =
       displayed.guesses?.length === MAX_GUESSES
         ? "Out of guesses."
@@ -825,7 +829,7 @@ async function start() {
         ? "Answer shown"
         : displayed.assisted
           ? "Map used"
-          : `${r.score ?? 0} points`;
+          : pointCount(r.score ?? 0);
     const copyControl =
       mode === "daily"
         ? '<span class="copy-control"><button id="copy-results" class="copy-icon" type="button" aria-label="Copy results" >Copy results</button></span>'
@@ -845,7 +849,7 @@ async function start() {
           : `<details class="route-details"><summary>${tied ? "Another fastest route" : "Route details"}</summary>
         <div class="comparison"><div class="comparison-row"><span>Your route</span><span>${r.valid ? formatTime(r.seconds ?? 0) : "Incomplete"}</span></div><div class="comparison-row"><span>Fastest route</span><span>${r.optimal ? formatTime(r.optimal.seconds) : "Unavailable"}</span></div></div>
         <div class="result-route alternative-itinerary"><h3>${tied ? "Another fastest route" : "Fastest route"}${r.optimal ? ` · ${formatTime(r.optimal.seconds)}` : ""}</h3>${resultLegs(r.optimal?.legs ?? [])}</div>
-        ${!displayed.assisted && r.points?.length ? `<div class="ride-points"><h3>Points by train</h3><ol>${r.points.map((p) => `<li>${badge(p.route)}<span>${p.points} points</span></li>`).join("")}</ol></div>` : ""}
+        ${!displayed.assisted && r.points?.length ? `<div class="ride-points"><h3>Points by train</h3><ol>${r.points.map((p) => `<li>${badge(p.route)}<span>${pointCount(p.points)}</span></li>`).join("")}</ol></div>` : ""}
       </details>`
       }`;
     $("#view-route-map").onclick = () => {
@@ -979,7 +983,11 @@ async function start() {
       );
     if (chosen < 0) chosen = next;
     [deck[next], deck[chosen]] = [deck[chosen], deck[next]];
-    state = trainTransition(state, { type: "next", challenge: deck[next] }, router);
+    state = trainTransition(
+      state,
+      { type: "next", challenge: deck[next] },
+      router,
+    );
     position = next;
     recent = [...recent, pair(state.challenge)].slice(-4);
     save();
