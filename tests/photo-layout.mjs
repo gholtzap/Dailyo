@@ -60,7 +60,7 @@ try {
     { width: 390, height: 844 },
   ]) {
     for (const colorScheme of ["light", "dark"]) {
-      for (const game of ["zoomrot", "skyrot"]) {
+      for (const game of ["zoomrot", "skyrot", "skylinerot"]) {
         const p = await b.newPage({
           viewport,
           colorScheme,
@@ -78,11 +78,13 @@ try {
           choices.y + choices.height <= viewport.height,
           `Every photo answer fits the opening viewport: ${JSON.stringify({ viewport, choices })}`,
         );
-        const hint = await p.locator(".visual-hint").boundingBox();
-        assert.ok(
-          hint.y + hint.height <= viewport.height,
-          "The hint stays visible",
-        );
+        if (game !== "skylinerot") {
+          const hint = await p.locator(".visual-hint").boundingBox();
+          assert.ok(
+            hint.y + hint.height <= viewport.height,
+            "The hint stays visible",
+          );
+        }
         assert.ok(Math.abs(photo.width - choices.width) <= 2);
         assert.ok(
           Math.abs(
@@ -138,7 +140,7 @@ try {
         await p.unroute("**/games/media/**");
         await reload.press("Enter");
         await p.locator(".visual-choice:not(:disabled)").first().waitFor();
-        if (game === "skyrot") {
+        if (game === "skyrot" || game === "skylinerot") {
           await p
             .getByRole("button", { name: "Practice", exact: true })
             .click();
@@ -152,7 +154,7 @@ try {
             assert.ok(
               Math.abs(practicePhoto.width / practicePhoto.height - 16 / 10) <
                 0.01,
-              "From above Practice retains the desktop clue proportions at every difficulty",
+              "City-photo Practice retains the desktop clue proportions at every difficulty",
             );
             if (viewport.width === 390)
               assert.ok(
@@ -260,5 +262,5 @@ try {
   await b.close();
 }
 console.log(
-  "Rush photos fill their boards; Close-up and From above keep answers and Next visible, preserve clue proportions, and recover from readable photo errors under both system themes.",
+  "Rush photos fill their boards; Close-up, From above and Skylines keep answers and Next visible, preserve clue proportions, and recover from readable photo errors under both system themes.",
 );

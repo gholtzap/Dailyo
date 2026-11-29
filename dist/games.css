@@ -621,17 +621,20 @@ body[data-game=zoomrot] #quiz > .visual-reveal {
   margin: var(--space-2) 0;
   padding: var(--space-2) 0;
 }
-/* Aerial clues and their choices share one column at every puzzle view. */
-:root:not([data-daily-feed]) body[data-game=skyrot] > .main {
-  --board-aerial-max-width: 560px;
-  max-width: var(--board-aerial-max-width);
+/* City photos and their choices share one column at every puzzle view. */
+:root:not([data-daily-feed]) body:is([data-game=skyrot], [data-game=skylinerot]) > .main {
+  max-width: var(--layout-city-photo);
 }
-:root:not([data-rush]) body[data-game=skyrot] #quiz > .visual-reveal {
+:root:not([data-rush]) body:is([data-game=skyrot], [data-game=skylinerot]) #quiz > .visual-reveal {
   margin: var(--space-2) 0;
   padding: var(--space-2) 0;
 }
-:root:not([data-rush]) .visual-viewport[data-kind=skyrot] {
+:root:not([data-rush]) .visual-viewport:is([data-kind=skyrot], [data-kind=skylinerot]) {
   aspect-ratio: 16 / 10;
+}
+/* A result can resize its iframe, so its height must not change the clue's position. */
+:root[data-daily-feed]:not([data-rush]) body:is([data-game=skyrot], [data-game=skylinerot]) .heading {
+  margin-bottom: var(--space-4);
 }
 .visual-viewport {
   position: relative;
@@ -1421,7 +1424,7 @@ body[data-game=yearrot] .main {
     margin: var(--space-2) 0 var(--space-4);
     padding: var(--space-3);
   }
-  body:not([data-game=skyrot]):has(#practice[aria-pressed="true"]) .visual-viewport {
+  body:not([data-game=skyrot], [data-game=skylinerot]):has(#practice[aria-pressed="true"]) .visual-viewport {
     --visual-viewport-practice-height: 128px;
     height: var(--visual-viewport-practice-height);
     aspect-ratio: auto;

@@ -168,6 +168,7 @@ export type DesignToken =
   | "--control-size-compact"
   | "--control-size-large"
   | "--layout-board"
+  | "--layout-city-photo"
   | "--layout-playfield"
   | "--layout-map"
   | "--layout-dialog"
