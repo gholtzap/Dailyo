@@ -52,6 +52,8 @@ import { showRank } from "../daily/rank.js";
 import { playRoundVerdict, roundVerdict } from "./round-verdict.js";
 import { playTimelineReveal, timelineReveal } from "./timeline-reveal.js";
 import { playCityReveal } from "./city-reveal.js";
+import { playBorderReveal } from "./border-reveal.js";
+import type { RoutePainter } from "./border-reveal.js";
 import { RUSH_PIN_KM } from "./game-rules.js";
 import {
   searchCountries,
@@ -164,7 +166,19 @@ function playReveal(action: RotAction) {
     const landed = playCityReveal(quiz);
     if (landed !== undefined) playRoundVerdict(quiz, landed);
   }
+  if (
+    (action.type === "add" || action.type === "skip") &&
+    phase(sessions[mode].state) === "review"
+  ) {
+    const panel = quiz.querySelector<HTMLElement>(".border-map");
+    const paint = panel && routePainters.get(panel);
+    const landed = paint && playBorderReveal(panel, paint);
+    if (landed) playRoundVerdict(quiz, landed);
+  }
 }
+
+// Each answered route map can repaint itself part-way along the route.
+const routePainters = new WeakMap<HTMLElement, RoutePainter>();
 
 function svg<K extends keyof SVGElementTagNameMap>(
   tag: K,
@@ -1008,6 +1022,7 @@ function drawBorderMap(
   target: string,
   guesses: string[],
   choose?: (id: string) => void,
+  outcome?: "solved" | "shown",
 ) {
   if (!borderGeometry) return null;
   const { paths, anchors } = borderGeometry;
@@ -1033,25 +1048,42 @@ function drawBorderMap(
   map.height = 720;
   const context = map.getContext("2d")!;
   const scale = map.width / width;
-  context.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
   const paint = {
     border: designValue("--map-country-border"),
     selected: designValue("--map-country-selected"),
     target: designValue("--map-country-target"),
     country: designValue("--map-country"),
+    // A route the game showed is blue; only a route you found is green.
+    shown: designValue("--candy-blue"),
   };
-  context.strokeStyle = paint.border;
-  context.lineWidth =
-    Number.parseFloat(designValue("--stroke-country-border")) / scale;
-  for (const [id, path] of paths) {
-    context.fillStyle = selected.has(id)
-      ? paint.selected
-      : id === target
-        ? paint.target
-        : paint.country;
-    context.fill(path, "evenodd");
-  }
-  for (const [, path] of paths) context.stroke(path);
+  const route = [start, ...guesses];
+  // While an answer walks in, countries you had already picked stay lit.
+  const kept = new Set(outcome === "solved" ? route.slice(0, -1) : []);
+  const painter: RoutePainter = (count) => {
+    const lit = new Set([...kept, ...route.slice(0, count)]);
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, map.width, map.height);
+    context.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
+    context.strokeStyle = paint.border;
+    context.lineWidth =
+      Number.parseFloat(designValue("--stroke-country-border")) / scale;
+    for (const [id, path] of paths) {
+      context.fillStyle = lit.has(id)
+        ? outcome === "shown"
+          ? paint.shown
+          : paint.selected
+        : id === target
+          ? paint.target
+          : paint.country;
+      context.fill(path, "evenodd");
+    }
+    for (const [, path] of paths) context.stroke(path);
+  };
+  painter(route.length);
+  const at = (id: string) => {
+    const [x, y] = anchors[id];
+    return [((x - left) / width) * 100, ((y - top) / height) * 100];
+  };
   if (choose) {
     map.classList.add("border-selectable");
     map.setAttribute("role", "img");
@@ -1071,14 +1103,39 @@ function drawBorderMap(
     };
   }
   panel.append(map);
+  if (outcome) {
+    // The route as one line through each country, on the map's 2:1 grid.
+    const overlay = svg("svg", {
+      viewBox: "0 0 200 100",
+      preserveAspectRatio: "none",
+      class: "border-route-layer",
+      "aria-hidden": "true",
+    });
+    overlay.append(
+      svg("polyline", {
+        points: route
+          .map((id) => {
+            const [x, y] = at(id);
+            return `${x * 2},${y}`;
+          })
+          .join(" "),
+        class: "border-route",
+      }),
+    );
+    panel.append(overlay);
+    panel.dataset.route = outcome;
+    routePainters.set(panel, painter);
+  }
   for (const id of new Set([start, target, ...guesses])) {
-    const [x, y] = anchors[id];
+    const [x] = anchors[id];
     const guessed = guesses.includes(id);
     const name = guessed ? borderGraph(data).get(id)!.name : undefined;
     const marker = element("span", undefined, "border-marker");
     marker.setAttribute("aria-hidden", "true");
-    marker.style.left = `${((x - left) / width) * 100}%`;
-    marker.style.top = `${((y - top) / height) * 100}%`;
+    const [atX, atY] = at(id);
+    marker.style.left = `${atX}%`;
+    marker.style.top = `${atY}%`;
+    if (outcome) marker.dataset.step = String(route.indexOf(id));
     marker.classList.toggle("border-destination", !selected.has(id));
     if (name) marker.title = name;
     if (id === guesses.at(-1)) {
@@ -1095,45 +1152,67 @@ function drawBorders(
   question: string[],
   state: RotState,
   reviewing: boolean,
+  recap = false,
 ): Content {
   const start = question[0],
     target = question.at(-1)!;
   const name = (id: string) => borderGraph(data).get(id)!.name;
   const heading = element("h2", `${name(start)} to ${name(target)}`);
-  const chain = (countries: string[], title: string) => {
+  const chain = (countries: string[], title: string, route?: string) => {
     const list = element("ol", undefined, "rot-chain");
     list.setAttribute("aria-label", title);
+    if (route) list.dataset.route = route;
     for (const country of countries) list.append(element("li", name(country)));
     return list;
   };
   if (reviewing) {
     const path = state.answers[state.index] as string[] | null;
     const best = question.length - 1;
-    const correct = scoreAnswer(kind, question, path);
-    const feedback = element(
-      "p",
-      path === null
-        ? `One shortest route crosses ${best} borders.`
-        : correct
-          ? `Shortest route · ${best} borders`
-          : `Your route crossed ${path.length} borders. A shortest route crosses ${best}.`,
-      "rot-feedback",
+    const correct = scoreAnswer(kind, question, path) === 1;
+    const outcome = correct ? "solved" : "shown";
+    const map = drawBorderMap(
+      start,
+      target,
+      correct ? path! : question.slice(1),
+      undefined,
+      outcome,
     );
-    feedback.setAttribute("role", "status");
-    const map = drawBorderMap(start, target, path ?? question.slice(1));
-    if (correct || !path)
-      return [
-        heading,
-        map,
-        feedback,
-        chain(path ? [start, ...path] : question, "Shortest route"),
-      ];
+    const shortest = chain(
+      correct ? [start, ...path!] : question,
+      "Shortest route",
+      outcome,
+    );
+    const borders = (count: number) =>
+      `${count} border${count === 1 ? "" : "s"}`;
+    // Rush counts a shown route as a miss unless the clock ran out.
+    const said =
+      rushRound !== null
+        ? rushFeedback(correct)
+        : correct
+          ? "Correct"
+          : path
+            ? "Missed"
+            : "Answer shown";
+    const verdict = recap
+      ? null
+      : roundVerdict(
+          said,
+          path && !correct
+            ? `${borders(path.length)}, shortest ${best}`
+            : borders(best),
+          correct ? "hit" : said === "Missed" ? "miss" : "plain",
+          "rot-verdict",
+        );
+    if (!path || correct) return [heading, verdict, map, shortest];
+    // A longer route sits above the shortest one for comparison.
     return [
       heading,
+      verdict,
       map,
+      element("p", "Your route", "rot-chain-label"),
       chain([start, ...path], "Your route"),
-      feedback,
-      chain(question, "Shortest route"),
+      element("p", "Shortest route", "rot-chain-label"),
+      shortest,
     ];
   }
 
@@ -1264,7 +1343,7 @@ function questionReview(session: RotSession, scores: number[]) {
         ? drawMap(question as Place, state, true, true)
         : yearGame
           ? drawTimeline(question as YearQuestion, state, true, true)
-          : drawBorders(question as string[], state, true);
+          : drawBorders(question as string[], state, true, true);
       const panel = element("div", undefined, "rot-recap-detail");
       panel.append(
         ...content

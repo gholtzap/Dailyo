@@ -70,6 +70,36 @@ async function answerMap(page, [city, , lon, lat], index) {
   );
 }
 
+// Showing the route walks it across the map, then rests as drawn.
+async function checkBorderMotion(viewport) {
+  const page = await browser.newPage({ viewport });
+  const errors = collectErrors(page);
+  await page.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, "webdriver", {
+      get: () => false,
+    }),
+  );
+  await page.clock.install({ time: dayTime });
+  await page.goto(`${base}/borderrot/`);
+  await page.getByRole("button", { name: "Show shortest route" }).click();
+  const map = page.locator(".border-map[data-route]");
+  await map.waitFor();
+  assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
+  await page.waitForFunction(() => document.getAnimations().length === 0);
+  const rest = () =>
+    map.evaluate((panel) => [
+      panel.querySelector("canvas").toDataURL(),
+      panel.querySelector(".border-route").getAttribute("points"),
+    ]);
+  const settled = await rest();
+  await page.reload();
+  await map.waitFor();
+  assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+  assert.deepEqual(await rest(), settled, "The walk ends on the drawn route");
+  assert.deepEqual(errors, []);
+  await page.close();
+}
+
 // Right after Check pin the line draws to the city, then rests as drawn.
 async function checkCityMotion(viewport) {
   const page = await browser.newPage({ viewport });
@@ -247,6 +277,16 @@ async function answerBorder(page, route, index, graph, inspect) {
       route.length,
     );
     assert.equal(await map.locator("[title]").count(), route.length - 1);
+    // A shown route is told apart from a found one, in words and colour.
+    assert.equal(
+      await page.locator(".round-verdict").innerText(),
+      "Answer shown",
+    );
+    assert.equal(
+      await page.locator(".round-verdict-row").getAttribute("data-tone"),
+      "plain",
+    );
+    assert.equal(await map.getAttribute("data-route"), "shown");
     return;
   }
   const search = page.getByRole("searchbox", { name: "Add a country" });
@@ -307,9 +347,18 @@ async function answerBorder(page, route, index, graph, inspect) {
     );
   }
   for (const id of route.slice(1)) await add(id);
-  assert.match(
-    await page.locator(".rot-feedback").innerText(),
-    /Shortest route/,
+  assert.equal(await page.locator(".round-verdict").innerText(), "Correct");
+  assert.equal(
+    await page.locator(".round-verdict-detail").innerText(),
+    `${route.length - 1} border${route.length === 2 ? "" : "s"}`,
+  );
+  assert.equal(await map.getAttribute("data-route"), "solved");
+  // The line visits every country on the route, in order.
+  assert.equal(
+    (await map.locator(".border-route").getAttribute("points"))
+      .trim()
+      .split(/\s+/).length,
+    route.length,
   );
   assert.equal(await map.locator(".border-destination").count(), 0);
   assert.equal(await map.locator("[title]").count(), route.length - 1);
@@ -398,6 +447,7 @@ try {
   for (const viewport of policy.viewports) {
     await checkTimelineMotion(viewport);
     await checkCityMotion(viewport);
+    await checkBorderMotion(viewport);
   }
   for (const [kind, play] of Object.entries(answer)) {
     const data = preparePuzzles(

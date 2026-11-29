@@ -271,6 +271,46 @@
   background: var(--map-marker-fill);
   transform: translate(-50%, -50%);
 }
+/* An answered route: one line from country to country over the map. */
+.border-route-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.border-route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 0 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.round-verdict-row + .border-map {
+  margin-top: var(--space-3);
+}
+.border-map[data-route="shown"] .border-map-label {
+  background: var(--candy-blue);
+  border-color: var(--ink);
+}
+.rot-chain[data-route] li {
+  --rot-chain-face: var(--candy-blue);
+  background: var(--rot-chain-face);
+  border-color: var(--rot-chain-face);
+  color: var(--ink);
+  font-weight: var(--font-weight-bold);
+}
+.rot-chain[data-route="solved"] li {
+  --rot-chain-face: var(--candy-green);
+}
+.rot-chain-label {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+}
 .border-selectable {
   cursor: pointer;
 }
