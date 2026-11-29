@@ -343,6 +343,10 @@
   --feed-body-closeup-width: 520px;
   max-width: var(--feed-body-closeup-width);
 }
+.daily-feed:not(.rush-feed):has(iframe[title=skyrot]:not([hidden])) > :is(.feed-body, .feed-actions) {
+  --feed-body-aerial-width: 560px;
+  max-width: var(--feed-body-aerial-width);
+}
 .rush-feed .feed-actions {
   width: min(var(--layout-playfield), calc(100% - var(--control-size-large)));
   margin: var(--space-6) auto 0;
