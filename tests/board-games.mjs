@@ -182,6 +182,29 @@ try {
             check.y + check.height <= viewport.height,
             `Crossword checking must fit the ${viewport.width}px opening viewport`,
           );
+          if (viewport.width === 390) {
+            await page.setViewportSize({ width: 320, height: viewport.height });
+            const clippedLabels = await page
+              .locator(".crossword-layout .rot-actions button")
+              .evaluateAll((buttons) =>
+                buttons
+                  .filter((button) => {
+                    const text = document.createRange();
+                    text.selectNodeContents(button);
+                    return (
+                      text.getBoundingClientRect().right >
+                      button.getBoundingClientRect().right - 8
+                    );
+                  })
+                  .map((button) => button.textContent),
+              );
+            assert.deepEqual(
+              clippedLabels,
+              [],
+              "Crossword actions must fit on narrow phones",
+            );
+            await page.setViewportSize(viewport);
+          }
           await choose(down).click();
           await expectWord(down, 0);
           await page.keyboard.press(puzzle.solution[0]);
