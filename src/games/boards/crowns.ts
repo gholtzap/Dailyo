@@ -1,4 +1,4 @@
-import { hash } from "../../daily/puzzles.js";
+import { hash, lcg } from "../../daily/puzzles.js";
 export interface CrownPuzzle {
   kind: "crowns";
   size: number;
@@ -62,11 +62,8 @@ export function crownsSolved(p: CrownPuzzle, cells: number[]): boolean {
 }
 export function makeCrowns(seed: string): CrownPuzzle {
   const size = 6;
-  let state = hash(seed);
-  const random = (n: number) => {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    return (state >>> 8) % n;
-  };
+  const next = lcg(hash(seed));
+  const random = (n: number) => (next() >>> 8) % n;
   const permutations: number[][] = [];
   function place(cols: number[]) {
     if (cols.length === size) {

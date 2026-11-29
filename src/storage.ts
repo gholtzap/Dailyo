@@ -25,3 +25,21 @@ export function pruneDailySaves(today = dailyDate()) {
     // Storage restrictions must not stop the games from loading.
   }
 }
+
+// Storage can be full, blocked or hold another version's malformed data.
+export function readJson<T>(key: string): T | null {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? "null") as T | null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeJson(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}

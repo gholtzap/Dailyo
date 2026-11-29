@@ -1,4 +1,8 @@
-import { required, element as el } from "../dom.js";
+import { button, required, element as el } from "../dom.js";
+import { readJson, writeJson } from "../storage.js";
+import { copyResults as copyText, SHARE_ORIGIN } from "../share.js";
+import { watchDay } from "../daily/day-change.js";
+import { practiceSeed, showStartupFailure } from "./game-shell.js";
 import { boardGames, type BoardGame } from "./board-catalog.js";
 import {
   makeBoard,
@@ -39,13 +43,7 @@ let gesture: { state: "idle" } | { state: "drawing"; pointer: number } = {
 };
 const slot = (m = mode) =>
   `dailyo:${game}:v1:${m === "daily" ? `daily:${day}` : "practice"}`;
-const read = () => {
-  try {
-    return JSON.parse(localStorage.getItem(slot()) ?? "null");
-  } catch {
-    return null;
-  }
-};
+const read = () => readJson<{ seed?: unknown; state?: unknown }>(slot());
 let sudokuCell: number | null = null;
 function load() {
   sudokuCell = null;
@@ -56,19 +54,17 @@ function load() {
       : typeof raw?.seed === "string" &&
           /^practice:[\w-]{1,100}$/.test(raw.seed)
         ? raw.seed
-        : `practice:${crypto.randomUUID()}`;
+        : practiceSeed();
   puzzle = makeBoard(game, seed);
   state = restoreBoard(puzzle, raw?.state);
   save();
 }
 function save() {
-  try {
-    const saved =
-      state.phase === "playing" || puzzle.kind === "groups"
-        ? state
-        : { ...state, history: [] };
-    localStorage.setItem(slot(), JSON.stringify({ seed, state: saved }));
-  } catch {}
+  const saved =
+    state.phase === "playing" || puzzle.kind === "groups"
+      ? state
+      : { ...state, history: [] };
+  writeJson(slot(), { seed, state: saved });
 }
 function result() {
   return state.phase === "solved"
@@ -83,12 +79,6 @@ function act(action: BoardAction) {
   state = next;
   save();
   draw();
-}
-function button(label: string, action: () => void, kind = "secondary") {
-  const b = el("button", label, kind);
-  b.type = "button";
-  b.onclick = action;
-  return b;
 }
 function drawSudoku() {
   if (puzzle.kind !== "sudoku") throw new Error("Wrong board");
@@ -518,22 +508,18 @@ function newPuzzle() {
   save();
   draw();
 }
-async function copyResults() {
-  const text = `dailyo · ${info.name} · ${mode === "daily" ? day : "Practice"}\n${result()}\n\nhttps://trainrot.vercel.app/${game}/`;
-  try {
-    await navigator.clipboard.writeText(text);
-    const note = el("p", "Copied", "rot-feedback");
-    note.setAttribute("role", "status");
-    quiz.append(note);
-  } catch {
-    const field = el("textarea");
-    field.setAttribute("aria-label", "Results to copy");
-    field.readOnly = true;
-    field.value = text;
-    quiz.append(field);
-    field.focus();
-    field.select();
+function copyResults() {
+  let status = quiz.querySelector<HTMLElement>("[data-copy-status]");
+  if (!status) {
+    status = el("p", undefined, "rot-feedback");
+    status.dataset.copyStatus = "";
+    status.setAttribute("role", "status");
+    quiz.append(status);
   }
+  void copyText(
+    `dailyo · ${info.name} · ${mode === "daily" ? day : "Practice"}\n${result()}\n\n${SHARE_ORIGIN}/${game}/`,
+    status,
+  );
 }
 window.addEventListener("pointermove", (e) => {
   if (
@@ -618,12 +604,13 @@ function changeDay() {
     draw();
   }
 }
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) changeDay();
-});
-setInterval(changeDay, 30000);
-await waitForFeedActivation();
-load();
-draw();
+watchDay(changeDay);
+try {
+  await waitForFeedActivation();
+  load();
+  draw();
+} catch {
+  showStartupFailure(quiz);
+}
 required("#daily").onclick = () => selectMode("daily");
 required("#practice").onclick = () => selectMode("practice");

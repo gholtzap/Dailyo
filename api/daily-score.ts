@@ -40,8 +40,9 @@ import {
   scorePool,
   takeScoreRequest,
   recordScore,
-  logScoreError,
+  logScoreFailure,
 } from "../lib/score-store.js";
+import { jsonReply } from "../lib/json-reply.js";
 import { createRouter, MAX_GUESSES, transition } from "../src/router.js";
 import {
   dailyDate,
@@ -70,6 +71,7 @@ import {
   playerCookie,
   readScoreBody,
   requestNetworkKey,
+  secondsUntilPeriodEnd,
 } from "../lib/score-protection.js";
 import {
   extraGames,
@@ -335,11 +337,7 @@ export default async function handler(
   req: IncomingMessage,
   res: ServerResponse,
 ) {
-  const reply = (status: number, body: RankResponse | { error: string }) => {
-    res.statusCode = status;
-    res.setHeader("Content-Type", "application/json");
-    res.end(JSON.stringify(body));
-  };
+  const reply = jsonReply<RankResponse | { error: string }>(res);
   const throttle = (seconds: number) => {
     res.setHeader("Retry-After", String(seconds));
     return reply(429, { error: "Too many score submissions" });
@@ -390,7 +388,7 @@ export default async function handler(
 
   try {
     if (!(await takeScoreRequest(requestNetworkKey(secret, network))))
-      return throttle(60 - (Math.floor(now / 1000) % 60));
+      return throttle(secondsUntilPeriodEnd(now, 60));
     const score = grade(puzzle, game, day, answers);
     if (score === undefined || !Number.isInteger(score))
       return reply(400, { error: "Invalid daily result" });
@@ -410,7 +408,7 @@ export default async function handler(
       if (!player) {
         const hour = Math.floor(now / 3_600_000);
         if (!(await admitPlayer(secret, network, hour)))
-          return throttle(3600 - (Math.floor(now / 1000) % 3600));
+          return throttle(secondsUntilPeriodEnd(now, 3600));
         player = randomUUID();
       }
       res.setHeader("Set-Cookie", playerCookie(player, secret));
@@ -422,9 +420,7 @@ export default async function handler(
     );
     return reply(200, rank);
   } catch (error) {
-    logScoreError(
-      error instanceof Error ? error : new Error("Daily score failed"),
-    );
+    logScoreFailure(error, "Daily score failed");
     return reply(503, { error: "Daily ranking unavailable" });
   }
 }

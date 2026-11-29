@@ -1,17 +1,14 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { timingSafeEqual } from "node:crypto";
-import { cleanupScores, logScoreError } from "../lib/score-store.js";
+import { cleanupScores, logScoreFailure } from "../lib/score-store.js";
+import { jsonReply } from "../lib/json-reply.js";
 
 export default async function handler(
   req: IncomingMessage,
   res: ServerResponse,
 ) {
   res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Content-Type", "application/json");
-  const reply = (status: number, body: unknown) => {
-    res.statusCode = status;
-    res.end(JSON.stringify(body));
-  };
+  const reply = jsonReply<unknown>(res);
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return reply(405, { error: "Use GET" });
@@ -32,9 +29,7 @@ export default async function handler(
   try {
     return reply(200, { deleted: await cleanupScores() });
   } catch (error) {
-    logScoreError(
-      error instanceof Error ? error : new Error("Maintenance failed"),
-    );
+    logScoreFailure(error, "Maintenance failed");
     return reply(503, { error: "Maintenance unavailable" });
   }
 }

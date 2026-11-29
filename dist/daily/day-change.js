@@ -1,0 +1,1 @@
+export function watchDay(e){window.addEventListener("pageshow",e);document.addEventListener("visibilitychange",()=>{if(!document.hidden)e()});setInterval(e,30000)}

@@ -6,6 +6,8 @@ import {
   type DailyProgress,
 } from "./progress.js";
 import { sizeFeedFrame } from "./frame-size.js";
+import { watchDay } from "./day-change.js";
+import { SHARE_ORIGIN, writeClipboard } from "../share.js";
 import { gameName } from "../game-names.js";
 import { required } from "../dom.js";
 import type { DailyMessage } from "../types.js";
@@ -329,18 +331,14 @@ function recapText() {
     ...rows,
     "",
     "Play today’s Daily Games",
-    "https://trainrot.vercel.app/daily/",
+    `${SHARE_ORIGIN}/daily/`,
   ].join("\n");
 }
 
 $("#feed-copy").onclick = async () => {
   if (changeDay() || phase !== "recap") return;
   const text = recapText();
-  let copied = false;
-  try {
-    await navigator.clipboard.writeText(text);
-    copied = true;
-  } catch {}
+  const copied = await writeClipboard(text);
   if (changeDay() || phase !== "recap" || recapText() !== text) return;
   copyStatus.textContent = copied ? "Copied" : "Select and copy the recap.";
   copyText.hidden = copied;
@@ -366,9 +364,5 @@ continueArea.addEventListener("pointerup", (event) => {
 continueArea.addEventListener("pointercancel", () => {
   touchStart = null;
 });
-window.addEventListener("pageshow", changeDay);
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) changeDay();
-});
-setInterval(changeDay, 30000);
+watchDay(changeDay);
 showGame(0);

@@ -20,11 +20,27 @@ export function rushDate(value: string | null, today = dailyDate()) {
     : today;
 }
 
-export function hash(value: string) {
+// FNV-1a over UTF-16 code units; seeded puzzles depend on these exact bits.
+function fnv1a(value: string) {
   let h = 2166136261;
   for (const char of value)
     h = Math.imul(h ^ char.charCodeAt(0), 16777619) >>> 0;
-  return h || 1;
+  return h;
+}
+
+export function hash(value: string) {
+  return fnv1a(value) || 1;
+}
+
+// Numerical Recipes LCG; each call returns the next unsigned 32-bit state.
+export function lcg(state: number) {
+  return () => (state = (Math.imul(state, 1664525) + 1013904223) >>> 0);
+}
+
+// The deck entry for a YYYY-MM-DD date, cycling by days since 1970-01-01.
+function forDay<T>(deck: readonly T[], date: string) {
+  const day = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
+  return deck[((day % deck.length) + deck.length) % deck.length];
 }
 
 export function shuffle<T>(list: readonly T[], seed: string) {
@@ -41,13 +57,10 @@ export function shuffle<T>(list: readonly T[], seed: string) {
 }
 
 export function seededDeck<T>(seed: string, pool: readonly T[]) {
-  let hash = 2166136261;
-  for (const char of seed)
-    hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
+  const next = lcg(fnv1a(seed));
   const deck = [...pool];
   for (let i = deck.length - 1; i > 0; i--) {
-    hash = (Math.imul(hash, 1664525) + 1013904223) >>> 0;
-    const j = hash % (i + 1);
+    const j = next() % (i + 1);
     [deck[i], deck[j]] = [deck[j], deck[i]];
   }
   return deck;
@@ -64,8 +77,7 @@ export function dailyChallenge(challenges: Challenge[], date: string) {
     previous ? "trainrot-daily-v2" : "trainrot-daily-v3",
     previous ? pinned : easy.length ? easy : challenges,
   );
-  const day = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
-  return deck[((day % deck.length) + deck.length) % deck.length];
+  return forDay(deck, date);
 }
 
 export function quizOptions(
@@ -113,8 +125,7 @@ export function worldDailyChallenge(
   slug: string,
 ) {
   const deck = seededDeck(`trainrot-world-daily-v1:${slug}`, challenges);
-  const day = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
-  return deck[((day % deck.length) + deck.length) % deck.length];
+  return forDay(deck, date);
 }
 
 export function languageSample(samples: string[], seed: string) {

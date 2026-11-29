@@ -50,6 +50,8 @@ import {
   worldDailyChallenge,
 } from "./daily/puzzles.js";
 import { showRank } from "./daily/rank.js";
+import { watchDay } from "./daily/day-change.js";
+import { SHARE_ORIGIN, writeClipboard } from "./share.js";
 
 const $ = required;
 const escape = (value: string | number | undefined) =>
@@ -518,12 +520,6 @@ async function start() {
     save();
     draw();
   };
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && mode === "daily" && dailyDate !== dateToday()) {
-      openDaily();
-      draw();
-    }
-  });
   function ticket(c: Challenge, body = "") {
     return `<div class="journey-ticket"><div class="journey-endpoints"><div class="endpoint"><span class="endpoint-badge">A</span><div><strong>${escape(c.fromTitle)}</strong></div></div><div class="endpoint"><span class="endpoint-badge">B</span><div><strong>${escape(c.toTitle)}</strong></div></div></div>${body}</div>`;
   }
@@ -907,11 +903,10 @@ async function start() {
                 : "🟨";
           })
           .join("");
-        const text = `${world ? "Subway · " + world.city.name : "Subway"} ${dailyDate}\n${outcome} · ${displayed.guesses?.length ?? 0}/${MAX_GUESSES} checks${history ? `\n${history}` : ""}\n${world ? `https://trainrot.vercel.app/trainrot-world/${citySlug}/` : "https://trainrot.vercel.app/trainrot/"}`;
-        try {
-          await navigator.clipboard.writeText(text);
+        const text = `${world ? "Subway · " + world.city.name : "Subway"} ${dailyDate}\n${outcome} · ${displayed.guesses?.length ?? 0}/${MAX_GUESSES} checks${history ? `\n${history}` : ""}\n${SHARE_ORIGIN}${world ? `/trainrot-world/${citySlug}/` : "/trainrot/"}`;
+        if (await writeClipboard(text))
           $("#copy-status").textContent = "Copied";
-        } catch {
+        else {
           planner.querySelector(".share-fallback")?.remove();
           const status = $("#copy-status");
           status.textContent = "Select and copy your results:";
@@ -1064,12 +1059,12 @@ async function start() {
     save();
     draw();
   } else selectMode("daily");
-  setInterval(() => {
+  watchDay(() => {
     if (mode === "daily" && dailyDate !== dateToday()) {
       openDaily();
       draw();
     }
-  }, 30000);
+  });
 }
 start().catch((error) => {
   reportRush("error");
