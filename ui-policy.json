@@ -1,5 +1,6 @@
 {
   "fonts": [
+    "Nunito",
     "-apple-system",
     "BlinkMacSystemFont",
     "SF Pro Text",
@@ -7,20 +8,38 @@
     "Segoe UI",
     "sans-serif"
   ],
-  "fontSizes": [12, 13, 14, 16, 18, 24],
+  "fontSizes": [12, 13, 14, 15, 16, 18, 20, 24, 28, 32, 40, 56],
   "typeRules": [
-    { "selector": "h1", "sizes": [24] },
-    { "selector": "h2", "sizes": [16, 18, 24] },
-    { "selector": "h3", "sizes": [14] },
-    { "selector": "button, [role=button]", "sizes": [12, 13, 14] }
+    {
+      "selector": "h1",
+      "sizes": [24, 28, 32, 40, 56]
+    },
+    {
+      "selector": "h2",
+      "sizes": [16, 18, 20, 24, 28, 32, 40, 56]
+    },
+    {
+      "selector": "h3",
+      "sizes": [14, 15, 16, 18, 20]
+    },
+    {
+      "selector": "button, [role=button]",
+      "sizes": [12, 13, 14, 15, 16, 18, 20, 24]
+    }
   ],
   "minControlSize": 24,
   "minControlGap": 8,
   "minControlInset": 8,
   "minLayoutGap": 8,
   "viewports": [
-    { "width": 390, "height": 844 },
-    { "width": 1440, "height": 1000 }
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 1440,
+      "height": 1000
+    }
   ],
   "colorSchemes": ["dark"],
   "exceptions": []

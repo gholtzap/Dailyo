@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b1428">
+  <meta name="theme-color" content="#170f40">
   <meta name="description" content="Find rail routes in Auckland. Play the daily journey or practice, then explore 98 cities.">
   <title>Auckland · Subway | dailyo</title>
   <link rel="icon" type="image/png" href="/assets/train-logo.png">
   <link rel="stylesheet" href="/design-system.css">
   <link rel="stylesheet" href="/subway.css">
   <link rel="stylesheet" href="/components.css">
+  <link rel="preload" href="/assets/fonts/nunito-variable.woff2" as="font" type="font/woff2" crossorigin>
 <script type="module" src="/site.js"></script>
   <link rel="canonical" href="https://trainrot.vercel.app/trainrot-world/auckland/">
 <link data-puzzle-preload rel="preload" as="fetch" href="/world-data/cities.json" crossorigin>
@@ -19,7 +20,7 @@
 </head>
 <body data-world-city="auckland">
   <header class="site-masthead">
-    <a class="site-brand" href="/">dailyo</a>
+    <a class="site-brand" href="/" aria-label="dailyo"><span>d</span><span>a</span><span>i</span><span>l</span><span>y</span><span>o</span></a>
     <nav class="site-modes" aria-label="Play mode">
       <a href="/daily/" aria-label="Daily mix">Daily</a>
       <a href="/rush/">Rush</a>

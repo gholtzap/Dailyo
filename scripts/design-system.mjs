@@ -342,7 +342,7 @@ if (!/^#[\da-f]{6}$/i.test(themeColor))
   );
 output.set(
   "dist/design-system.css",
-  `/* Generated from design/tokens.json. */\n:root {\n${entries.map(([name, value]) => `  --${name}: ${value};`).join("\n")}\n  color-scheme: dark;\n  font-family: var(--font-sans);\n  font-size: var(--font-size-13);\n  font-weight: var(--font-weight-regular);\n  color: var(--ink);\n  background: var(--paper);\n}\n`,
+  `/* Generated from design/tokens.json. */\n@font-face {\n  font-family: "Nunito";\n  src: url("/assets/fonts/nunito-variable.woff2") format("woff2");\n  font-weight: 200 1000;\n  font-display: swap;\n}\n:root {\n${entries.map(([name, value]) => `  --${name}: ${value};`).join("\n")}\n  color-scheme: dark;\n  font-family: var(--font-sans);\n  font-size: var(--font-size-15);\n  font-weight: var(--font-weight-body);\n  color: var(--ink);\n  background: var(--paper);\n}\n`,
 );
 for (const [file, css] of sheets)
   output.set(
@@ -362,11 +362,15 @@ for (const file of await files("dist", ".html")) {
     : /class="[^"]*daily-feed/.test(html)
       ? "feed"
       : "subway";
-  const links = ["design-system", family, "components"]
-    .map((name) => `<link rel="stylesheet" href="/${name}.css">`)
-    .join("\n  ");
+  const links = [
+    ...["design-system", family, "components"].map(
+      (name) => `<link rel="stylesheet" href="/${name}.css">`,
+    ),
+    '<link rel="preload" href="/assets/fonts/nunito-variable.woff2" as="font" type="font/woff2" crossorigin>',
+  ].join("\n  ");
   let inserted = false;
   const linked = html
+    .replace(/<link rel="preload" href="\/assets\/fonts\/[^"]+"[^>]*>\s*/g, "")
     .replace(/<link\b(?=[^>]*rel=["']stylesheet["'])[^>]*>\s*/g, () => {
       if (inserted) return "";
       inserted = true;

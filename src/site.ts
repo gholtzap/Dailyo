@@ -1,3 +1,4 @@
+import "./juice.js";
 import { pruneDailySaves } from "./storage.js";
 import { dailyDate } from "./daily/puzzles.js";
 import { gameName } from "./game-names.js";

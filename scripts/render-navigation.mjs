@@ -115,7 +115,7 @@ async function visit(directory) {
         .join("\n          ");
       const cities = current?.[1] === "maprot";
       const header = `<header class="site-masthead${rush || daily ? " feed-header" : ""}${daily ? " daily-header" : ""}">
-    <a class="site-brand" href="/">dailyo</a>
+    <a class="site-brand" href="/" aria-label="dailyo"><span>d</span><span>a</span><span>i</span><span>l</span><span>y</span><span>o</span></a>
     ${
       cities
         ? '<p class="site-context">Cities</p>'

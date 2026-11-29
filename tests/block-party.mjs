@@ -88,7 +88,7 @@ try {
         );
       assert.equal(
         await page.locator("meta[name=theme-color]").getAttribute("content"),
-        "#0b1428",
+        "#170f40",
       );
       if (route === "flags") {
         const colours = await page

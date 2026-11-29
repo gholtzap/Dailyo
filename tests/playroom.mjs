@@ -67,7 +67,7 @@ try {
       await page
         .locator(".site-modes a[aria-current]")
         .evaluate((n) => getComputedStyle(n).backgroundColor),
-      "rgb(9, 105, 213)",
+      "rgb(255, 200, 61)",
     );
     await inspect(page, `${width}-opening`);
     await child()
