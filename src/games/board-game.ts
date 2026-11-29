@@ -52,8 +52,18 @@ const slot = (m = mode) =>
   `dailyo:${game}:v1:${m === "daily" ? `daily:${day}` : "practice"}`;
 const read = () => readJson<{ seed?: unknown; state?: unknown }>(slot());
 let sudokuCell: number | null = null;
+// Selection belongs to this view; puzzle values and completion stay in BoardState.
+let crosswordSelection = { clue: 0, cell: 0 };
+const crosswordModes =
+  game === "crossword" ? el("div", undefined, "crossword-modes") : null;
+if (crosswordModes) {
+  const modes = required(".modes");
+  modes.before(crosswordModes);
+  crosswordModes.append(modes);
+}
 function load() {
   sudokuCell = null;
+  crosswordSelection = { clue: 0, cell: 0 };
   flagged.clear();
   const raw = read();
   seed =
@@ -127,6 +137,7 @@ function act(action: BoardAction) {
   const prior = state.values;
   trackChecks(action, next);
   state = next;
+  if (action.type === "reset") crosswordSelection = { clue: 0, cell: 0 };
   save();
   draw();
   // The result is the focus target once the player's own move ends the game.
@@ -197,6 +208,7 @@ function groupsVerdict() {
 // the board stays where it was under the player's last move.
 function resultRows(): HTMLElement[] {
   if (puzzle.kind === "groups") return groupsVerdict();
+  if (puzzle.kind === "crossword") return [];
   const tone: RoundTone =
     state.phase === "solved"
       ? "hit"
@@ -366,7 +378,54 @@ function drawGroups() {
   section.append(grid);
   return section;
 }
-let entryDirection: "Across" | "Down" = "Across";
+function currentCrosswordClue() {
+  if (puzzle.kind !== "crossword") throw new Error("Wrong board");
+  return puzzle.clues[crosswordSelection.clue];
+}
+function selectCrosswordCell(
+  cell: number,
+  direction = currentCrosswordClue().direction,
+) {
+  if (puzzle.kind !== "crossword" || state.phase !== "playing") return;
+  const clue = puzzle.clues.findIndex(
+    (c) => c.direction === direction && c.cells.includes(cell),
+  );
+  const next =
+    clue < 0 ? puzzle.clues.findIndex((c) => c.cells.includes(cell)) : clue;
+  if (next < 0) return;
+  crosswordSelection = { clue: next, cell };
+  updateCrosswordSelection();
+}
+function updateCrosswordSelection() {
+  if (puzzle.kind !== "crossword" || state.phase !== "playing") return;
+  const clue = currentCrosswordClue();
+  quiz.querySelectorAll<HTMLElement>(".puzzle-input").forEach((input) => {
+    const cell = Number(input.dataset.cell);
+    input.classList.toggle("is-current-word", clue.cells.includes(cell));
+    input.classList.toggle("is-current-cell", cell === crosswordSelection.cell);
+  });
+  quiz.querySelectorAll<HTMLElement>("[data-clue]").forEach((button) => {
+    button.setAttribute(
+      "aria-pressed",
+      String(Number(button.dataset.clue) === crosswordSelection.clue),
+    );
+  });
+  const active = quiz.querySelector("#crossword-active-clue");
+  if (active) {
+    const heading = active.querySelector("strong")!;
+    const text = active.querySelector("span")!;
+    const label = `${clue.number} ${clue.direction}`;
+    if (heading.textContent !== label) heading.textContent = label;
+    if (text.textContent !== clue.text) text.textContent = clue.text;
+  }
+}
+function crosswordActiveClue() {
+  const active = el("div", undefined, "crossword-active-clue");
+  active.id = "crossword-active-clue";
+  active.setAttribute("aria-live", "polite");
+  active.append(el("strong"), el("span"));
+  return active;
+}
 function drawCrossword() {
   if (puzzle.kind !== "crossword") throw new Error("Wrong board");
   // Closures below cannot see narrowing of the module-level puzzle.
@@ -377,6 +436,7 @@ function drawCrossword() {
   shaken = false;
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", "Mini crossword board");
+  grid.id = "crossword-board";
   current.solution.forEach((target, i) => {
     if (target === "#") {
       grid.append(el("div", undefined, "puzzle-block"));
@@ -392,6 +452,10 @@ function drawCrossword() {
     input.dataset.cell = String(i);
     input.value = state.values[i];
     input.readOnly = state.phase !== "playing";
+    if (!input.readOnly) {
+      input.setAttribute("aria-describedby", "crossword-active-clue");
+      input.onfocus = () => selectCrosswordCell(i);
+    }
     if (flagged.has(i)) {
       input.classList.add("is-wrong", ...(shake ? ["is-fresh"] : []));
       input.setAttribute("aria-invalid", "true");
@@ -406,12 +470,10 @@ function drawCrossword() {
         input.value = state.values[i];
         return;
       }
+      const clue = currentCrosswordClue();
       act({ type: "input", index: i, value });
-      if (value) {
-        const clue = current.clues.find(
-          (c) => c.direction === entryDirection && c.cells.includes(i),
-        );
-        const next = clue?.cells[clue.cells.indexOf(i) + 1];
+      if (value && state.phase === "playing") {
+        const next = clue.cells[clue.cells.indexOf(i) + 1];
         if (next !== undefined)
           quiz.querySelector<HTMLElement>(`[data-cell="${next}"]`)?.focus();
       }
@@ -429,19 +491,27 @@ function crosswordClues() {
   for (const direction of ["Across", "Down"] as const) {
     const group = el("div");
     group.append(el("h3", direction));
-    for (const clue of puzzle.clues.filter((c) => c.direction === direction))
-      group.append(
-        button(
-          `${clue.number}. ${clue.text}`,
-          () => {
-            entryDirection = direction;
-            quiz
-              .querySelector<HTMLElement>(`[data-cell="${clue.cells[0]}"]`)
-              ?.focus();
-          },
-          "puzzle-clue",
-        ),
+    for (const [index, clue] of puzzle.clues.entries()) {
+      if (clue.direction !== direction) continue;
+      const label = `${clue.number}. ${clue.text}`;
+      if (state.phase !== "playing") {
+        group.append(el("p", label, "puzzle-clue"));
+        continue;
+      }
+      const control = button(
+        label,
+        () => {
+          selectCrosswordCell(clue.cells[0], direction);
+          quiz
+            .querySelector<HTMLElement>(`[data-cell="${clue.cells[0]}"]`)
+            ?.focus();
+        },
+        "puzzle-clue",
       );
+      control.dataset.clue = String(index);
+      control.setAttribute("aria-controls", "crossword-board");
+      group.append(control);
+    }
     section.append(group);
   }
   return section;
@@ -635,10 +705,13 @@ function draw() {
   );
   title.id = "puzzle-title";
   title.tabIndex = -1;
+  if (puzzle.kind === "crossword" && state.phase === "playing")
+    title.className = "screen-reader-only";
   const content: HTMLElement[] =
     state.phase === "playing" ? [title] : resultRows();
   const progress =
-    state.phase === "playing" &&
+    (state.phase === "playing" ||
+      (puzzle.kind === "crossword" && state.phase === "solved")) &&
     el(
       "p",
       puzzle.kind === "sudoku"
@@ -654,6 +727,8 @@ function draw() {
                 : `${state.selected.length} of ${puzzle.size * puzzle.size} squares`,
       "puzzle-progress",
     );
+  crosswordModes?.querySelector(".puzzle-progress")?.remove();
+  if (progress && crosswordModes) crosswordModes.append(progress);
   if (progress && puzzle.kind === "groups") {
     // The guess result shares the mistakes line so the board never moves.
     const status = el("div", undefined, "groups-status");
@@ -661,13 +736,34 @@ function draw() {
     feedback.setAttribute("role", "status");
     status.append(progress, feedback);
     content.push(status);
-  } else if (progress) content.push(progress);
-  content.push(drawBoard());
-  if (puzzle.kind === "crossword") content.push(crosswordClues());
+  } else if (progress && !crosswordModes) content.push(progress);
+  const crosswordLayout =
+    puzzle.kind === "crossword"
+      ? el("div", undefined, "crossword-layout")
+      : null;
+  const boardContent: HTMLElement[] = crosswordLayout ? [] : content;
+  if (crosswordLayout) content.push(crosswordLayout);
+  if (crosswordLayout) {
+    if (state.phase === "playing") boardContent.push(crosswordActiveClue());
+    else {
+      const outcome = el("div", undefined, "crossword-result");
+      outcome.append(
+        roundVerdict(
+          result(),
+          "",
+          state.phase === "solved" ? "hit" : "plain",
+          "puzzle-title",
+        ),
+      );
+      boardContent.push(outcome);
+    }
+  }
+  boardContent.push(drawBoard());
+  if (crosswordLayout) boardContent.push(crosswordClues());
   if (state.notice && puzzle.kind !== "groups") {
     const note = el("p", state.notice, "rot-feedback");
     note.setAttribute("role", "status");
-    content.push(note);
+    boardContent.push(note);
   }
   const actions = el("div", undefined, "rot-actions");
   if (state.phase === "playing") {
@@ -702,7 +798,8 @@ function draw() {
       el("summary", "Help with this puzzle"),
       button("Show answer", () => act({ type: "reveal" })),
     );
-    content.push(actions, answer);
+    boardContent.push(actions);
+    content.push(answer);
   } else {
     if (mode === "daily")
       actions.append(
@@ -713,9 +810,11 @@ function draw() {
     // A failed Groups board already lays out every group.
     if (state.phase === "failed" && puzzle.kind !== "groups")
       actions.append(button("Show answer", () => act({ type: "reveal" })));
-    content.push(actions);
+    boardContent.push(actions);
   }
+  crosswordLayout?.append(...boardContent);
   quiz.replaceChildren(...content);
+  updateCrosswordSelection();
   if (focus && state.phase === "playing")
     quiz
       .querySelector<HTMLElement>(`[data-cell="${focus}"]`)
@@ -819,8 +918,14 @@ quiz.addEventListener("keydown", (e) => {
       n < puzzle.size * puzzle.size &&
       (Math.abs(delta) !== 1 ||
         Math.floor(n / puzzle.size) === Math.floor(i / puzzle.size))
-    )
+    ) {
+      if (puzzle.kind === "crossword")
+        selectCrosswordCell(
+          n,
+          Math.abs(delta) === puzzle.size ? "Down" : "Across",
+        );
       quiz.querySelector<HTMLElement>(`[data-cell="${n}"]`)?.focus();
+    }
   }
   if (puzzle.kind === "sudoku") {
     if (/^[1-6]$/.test(e.key) || e.key === "Backspace" || e.key === "Delete") {
