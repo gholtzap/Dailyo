@@ -186,20 +186,26 @@ try {
     JSON.stringify(receipts, null, 2),
   );
 }
-assert.ok(
-  receipts.every((r) =>
-    r.findings.every(
-      (f) =>
-        r.state === "help" &&
-        r.helpContrast.length > 0 &&
-        f.rule === "text-contrast" &&
-        f.status === "unresolved" &&
-        f.selector.includes("dialog") &&
-        f.selector.includes("p:nth-of-type"),
-    ),
-  ),
-  "Cities UI policy findings; see report.json",
+const expected = (r, f) =>
+  r.state === "help" &&
+  r.helpContrast.length > 0 &&
+  f.rule === "text-contrast" &&
+  f.status === "unresolved" &&
+  f.selector.includes("dialog") &&
+  f.selector.includes("p:nth-of-type");
+const unexpected = receipts.flatMap((r) =>
+  r.findings
+    .filter((f) => !expected(r, f))
+    .map((f) => ({
+      state: r.state,
+      width: r.width ?? r.viewport?.width,
+      rule: f.rule,
+      actual: f.actual,
+      selector: f.selector,
+    })),
 );
+// Name each finding so a CI failure is diagnosable without the report file.
+assert.deepEqual(unexpected, [], "Cities UI policy findings; see report.json");
 const unmeasured = receipts.flatMap((r) => r.findings).length;
 if (unmeasured)
   console.warn(
