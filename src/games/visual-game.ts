@@ -7,7 +7,8 @@ import {
   priceDistance,
   priceRuler,
 } from "./price-ruler.js";
-import { roundVerdict } from "./round-verdict.js";
+import { playRoundVerdict, roundVerdict } from "./round-verdict.js";
+import { cardsInPlace, orderReveal, playOrderReveal } from "./order-reveal.js";
 import type { RoundTone } from "./round-verdict.js";
 import { RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 import { gameName } from "../game-names.js";
@@ -190,6 +191,10 @@ function commit(answer: VisualAnswer) {
     .querySelector<HTMLElement>("#visual-feedback")
     ?.focus({ preventScroll: true });
   if (game === "pricerot") playPriceReveal(quiz);
+  if (game === "orderrot") {
+    const landed = playOrderReveal(quiz);
+    if (landed !== undefined) playRoundVerdict(quiz, landed);
+  }
   if (answered(game, q, answer) && isRush)
     reportRush("answered", rushCorrect(game, q, answer));
 }
@@ -325,6 +330,7 @@ function reveal(q: VisualQuestion, a: VisualAnswer, review = false) {
   const content = el("div", undefined, "visual-reveal");
   const points = answerPoints(game, q, a);
   if (game === "pricerot") return priceReveal(content, q, a, points, review);
+  if (game === "orderrot") return orderResult(content, q, a, points, review);
   if (!review) {
     const feedback = el(
       "h3",
@@ -341,52 +347,24 @@ function reveal(q: VisualQuestion, a: VisualAnswer, review = false) {
     status.append(feedback);
     content.append(status);
   }
-  if (game === "orderrot") {
-    const comparison = el("div", undefined, "visual-order-comparison");
-    if (a.order.length) {
-      const submitted = el("div"),
-        list = el("ol", undefined, "visual-submitted");
-      list.setAttribute("aria-label", "Your order");
-      for (const id of a.order)
-        list.append(el("li", q.tiles.find((item) => item.id === id)!.name));
-      submitted.append(el("h3", "Your order"), list);
-      comparison.append(submitted);
-    }
-    const correct = el("div");
-    const list = el("ol", undefined, "visual-solution");
-    list.setAttribute("aria-label", "Correct order");
-    for (const item of [...q.tiles].sort((x, y) => x.value - y.value)) {
-      const value = `${formatOrderValue(item.value, q.item.unit)}${q.item.unit ? ` ${q.item.unit}` : ""}`;
-      const numeric = item.name.match(/^([\d.,]+)\s+(.+)$/);
-      const sameValue =
-        numeric &&
-        Number(numeric[1].replaceAll(",", "")) === item.value &&
-        numeric[2] === q.item.unit;
-      list.append(el("li", sameValue ? item.name : `${item.name} — ${value}`));
-    }
-    correct.append(el("h3", "Correct order"), list);
-    comparison.append(correct);
-    content.append(comparison);
-  } else {
-    if (review) {
-      const image = el("img", undefined, "review-photo");
-      image.src = q.item.image!;
-      image.alt = q.item.name;
-      image.loading = "lazy";
-      image.onerror = () =>
-        image.replaceWith(el("p", "The photograph could not load."));
-      const guesses = a.guesses
-        .map((id) => q.options.find((option) => option.id === id)?.name)
-        .filter(Boolean);
-      content.append(image);
-      if (guesses.length)
-        content.append(
-          el(
-            "p",
-            `Your ${guesses.length === 1 ? "guess" : "guesses"}: ${guesses.join(", ")}`,
-          ),
-        );
-    }
+  if (review) {
+    const image = el("img", undefined, "review-photo");
+    image.src = q.item.image!;
+    image.alt = q.item.name;
+    image.loading = "lazy";
+    image.onerror = () =>
+      image.replaceWith(el("p", "The photograph could not load."));
+    const guesses = a.guesses
+      .map((id) => q.options.find((option) => option.id === id)?.name)
+      .filter(Boolean);
+    content.append(image);
+    if (guesses.length)
+      content.append(
+        el(
+          "p",
+          `Your ${guesses.length === 1 ? "guess" : "guesses"}: ${guesses.join(", ")}`,
+        ),
+      );
   }
   if (q.item.explanation) content.append(el("p", q.item.explanation));
   content.append(source(q.item));
@@ -468,6 +446,46 @@ function priceReveal(
     }),
     source(q.item),
   );
+  return content;
+}
+// Ordering: the cards themselves, now in the right order, are the answer.
+function orderResult(
+  content: HTMLElement,
+  q: VisualQuestion,
+  a: VisualAnswer,
+  points: number,
+  review: boolean,
+) {
+  const correct = rushCorrect(game, q, a);
+  const submitted = a.order.length > 0 && !a.skipped;
+  if (!review)
+    content.append(
+      roundVerdict(
+        isRush
+          ? rushFeedback(correct)
+          : a.skipped
+            ? "Answer revealed"
+            : `${points} / 100 points`,
+        submitted
+          ? `${cardsInPlace(q.tiles, a.order)} of ${q.tiles.length} in place`
+          : "",
+        !submitted ? "plain" : (isRush ? correct : points > 0) ? "hit" : "miss",
+      ),
+    );
+  content.append(
+    orderReveal(q.tiles, submitted ? a.order : [], (item) => {
+      const numeric = item.name.match(/^([\d.,]+)\s+(.+)$/);
+      const sameValue =
+        numeric &&
+        Number(numeric[1]!.replaceAll(",", "")) === item.value &&
+        numeric[2] === q.item.unit;
+      return sameValue
+        ? ""
+        : `${formatOrderValue(item.value, q.item.unit)}${q.item.unit ? ` ${q.item.unit}` : ""}`;
+    }),
+  );
+  if (q.item.explanation) content.append(el("p", q.item.explanation));
+  content.append(source(q.item));
   return content;
 }
 function drawQuestion() {

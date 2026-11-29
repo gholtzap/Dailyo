@@ -182,11 +182,11 @@ try {
         await page
           .getByRole("button", { name: "Check order", exact: true })
           .click();
-        const text = await page.locator(".visual-solution").innerText();
+        const text = await page.locator(".order-reveal").innerText();
         if (q.item.unit === "CE") {
           assert.match(text, /1957 CE/);
           assert.doesNotMatch(text, /1,957/);
-        } else assert.match(text, /micro — 0\.000001 multiplier/);
+        } else assert.match(text, /micro\s+0\.000001 multiplier/);
         await inspect(page, `precise-values-${sizeName}-${index}`);
         await page
           .getByRole("button", {

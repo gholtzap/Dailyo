@@ -54,38 +54,78 @@ try {
     await page
       .getByRole("button", { name: "Check order", exact: true })
       .click();
-    await page
-      .getByRole("list", { name: "Your order", exact: true })
-      .waitFor({ timeout: 3000 });
+    const correct = page.getByRole("list", {
+      name: "Correct order",
+      exact: true,
+    });
+    await correct.waitFor({ timeout: 3000 });
+    // The cards come back in the right order, each saying where it was put.
+    const sorted = [...reverse].reverse();
     assert.deepEqual(
-      await page
-        .getByRole("list", { name: "Your order", exact: true })
-        .locator("li")
-        .allTextContents(),
-      submitted,
+      await correct.locator(".order-reveal-name").allTextContents(),
+      sorted.map((t) => t.name),
     );
+    const ordinal = (n) => `${n}${["th", "st", "nd", "rd"][n] ?? "th"}`;
     assert.deepEqual(
-      (
-        await page
-          .getByRole("list", { name: "Correct order", exact: true })
-          .locator("li")
-          .allTextContents()
-      ).map((t) => t.split(" — ")[0]),
-      [...reverse].reverse().map((t) => t.name),
+      await correct.locator(".order-reveal-chip").allTextContents(),
+      sorted.map((t) => `Was ${ordinal(submitted.indexOf(t.name) + 1)}`),
     );
     assert.match(
       await page.locator("#visual-feedback").innerText(),
       /^0 \/ 100/,
       "Scoring is unchanged",
     );
+    assert.equal(
+      await page.locator(".round-verdict-detail").innerText(),
+      `0 of ${sorted.length} in place`,
+    );
+    const bars = await correct
+      .locator(".order-reveal-fill")
+      .evaluateAll((fills) =>
+        fills.map((f) => f.getBoundingClientRect().width),
+      );
+    assert.ok(
+      bars.every((width, i) => !i || width > bars[i - 1]),
+      `Bars grow with the value: ${bars}`,
+    );
     await inspect("order-comparison");
     await page.getByRole("button", { name: "Next", exact: true }).click();
     await page.locator(".visual-order").waitFor();
 
+    // With motion on, the cards reshuffle and settle exactly where they rest.
+    const moving = await browser.newPage({ viewport });
+    await moving.addInitScript(() =>
+      Object.defineProperty(Navigator.prototype, "webdriver", {
+        get: () => false,
+      }),
+    );
+    await moving.goto(`${base}/orderrot/`);
+    await moving
+      .getByRole("button", { name: "Check order", exact: true })
+      .click();
+    await moving.locator(".order-reveal").waitFor();
+    assert.ok(await moving.evaluate(() => document.getAnimations().length > 0));
+    await moving.waitForFunction(() => document.getAnimations().length === 0);
+    const rest = () =>
+      moving
+        .locator(".order-reveal-card, .round-verdict")
+        .evaluateAll((nodes) =>
+          nodes.map((n) => {
+            const { x, y, width, height } = n.getBoundingClientRect();
+            return [x, y, width, height].map(Math.round);
+          }),
+        );
+    const settled = await rest();
+    await moving.evaluate(
+      () => (document.documentElement.dataset.quietMotion = ""),
+    );
+    assert.deepEqual(settled, await rest());
+    await moving.close();
+
     assert.deepEqual(errors, []);
     await page.close();
     console.log(
-      `${viewport.width}px: submitted/correct orders, unchanged scoring and consistent Next`,
+      `${viewport.width}px: reshuffled cards, placement chips, value bars, unchanged scoring, settled motion and consistent Next`,
     );
   }
 } finally {

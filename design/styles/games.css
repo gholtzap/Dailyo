@@ -627,39 +627,96 @@
   display: inline-block;
   padding: var(--space-2) 0;
 }
-.visual-solution {
-  padding-left: var(--space-6);
-}
-.visual-order-comparison {
+/* Ordering result: the cards in the right order, each with its real value. */
+.order-reveal {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: var(--space-4);
-  margin-top: var(--space-4);
+  gap: var(--space-2);
+  grid-auto-rows: 1fr;
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: order-reveal;
 }
-.visual-order-comparison > :only-child {
-  grid-column: 1 / -1;
+.order-reveal-card {
+  --order-reveal-card-tone: var(--accent);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  counter-increment: order-reveal;
+  background: var(--well);
+  border: var(--stroke-1) solid var(--line);
+  border-left: var(--space-1) solid var(--order-reveal-card-tone);
+  border-radius: var(--radius-action);
 }
-.visual-order-comparison ol {
-  margin: 0;
-  padding-left: var(--space-5);
+.order-reveal-card[data-placed="right"] { --order-reveal-card-tone: var(--success); }
+.order-reveal-card[data-placed="wrong"] { --order-reveal-card-tone: var(--error); }
+.order-reveal-card::before {
+  content: counter(order-reveal);
+  flex: none;
+  width: var(--space-5);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
-.visual-order-comparison li {
-  padding: var(--space-1) 0;
+.order-reveal-body {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: var(--space-1);
+}
+.order-reveal-name {
+  line-height: var(--leading-1-4);
   overflow-wrap: anywhere;
+}
+.order-reveal-value {
+  color: var(--muted);
+  font-size: var(--font-size-13);
+  font-variant-numeric: tabular-nums;
+}
+.order-reveal-bar {
+  display: block;
+  height: var(--space-2);
+  margin-top: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--line-quiet);
+  overflow: hidden;
+}
+.order-reveal-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--order-reveal-card-tone);
+  transform-origin: left center;
+}
+.order-reveal-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-20);
+  height: var(--space-7);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--candy-red);
+  color: var(--error-ink);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-black);
+  white-space: nowrap;
+}
+.order-reveal-card[data-placed="right"] .order-reveal-chip {
+  background: var(--candy-green);
+  color: var(--success-ink);
 }
 .visual-recap {
   margin: var(--space-6) 0;
   padding: 0;
   list-style: none;
 }
-.visual-recap li {
+.visual-recap > li {
   justify-content: space-between;
   gap: var(--space-4);
   border-bottom: var(--stroke-1) solid var(--line);
-}
-.visual-recap li span:last-child {
-  white-space: nowrap;
-  color: var(--muted);
 }
 .visual-image-error {
   padding: var(--space-6);
@@ -715,7 +772,7 @@
   margin-top: var(--space-6);
   justify-content: flex-start;
 }
-.visual-recap li {
+.visual-recap > li {
   display: block;
   padding: 0;
 }
@@ -736,8 +793,9 @@
   outline: var(--stroke-2) solid var(--ink);
   outline-offset: var(--stroke-2);
 }
-.visual-recap summary span:last-child {
+.visual-recap summary > span:last-child {
   flex: none;
+  white-space: nowrap;
   color: var(--muted);
 }
 .visual-recap .visual-reveal {
