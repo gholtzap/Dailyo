@@ -1703,7 +1703,8 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
 .sudoku-palette button { padding-inline: var(--space-1); }
 .sudoku-palette button:last-child { grid-column: 1 / -1; }
 .sudoku-palette button:disabled { color: var(--muted); }
-.sudoku-cell[aria-pressed=true] { border-color: var(--accent); background: var(--action); }
+.sudoku-cell[aria-pressed=true]:not(.is-wrong) { border-color: var(--accent); background: var(--action); color: var(--action-ink); box-shadow: 0 var(--lip-small) 0 var(--action-lip), var(--shadow-gloss); }
+.sudoku-cell[aria-pressed=true].is-wrong { outline: var(--stroke-2) solid var(--accent); outline-offset: var(--space-1); box-shadow: 0 var(--lip-small) 0 var(--candy-red-lip), var(--shadow-gloss); }
 .sudoku-cell { font-size: var(--font-size-14); }
 .sudoku-cell:disabled:not(.is-given) { background: var(--success-surface); }
 /* A tap leaves a sticky hover on touch screens, so only a mouse hover or

@@ -1441,9 +1441,9 @@ body:not(.daily-feed) > .main.puzzle-main { max-width: var(--layout-dialog); }
 .puzzle-grid:empty { display: none; }
 /* Crossword keeps the clue, word and checking in one working area. */
 body[data-game=crossword] > .main.puzzle-main { max-width: var(--layout-board); }
-.crossword-modes { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
-.crossword-modes .modes { margin: 0; }
-.crossword-modes .puzzle-progress { font-size: var(--font-size-13); }
+.puzzle-modes { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
+.puzzle-modes .modes { margin: 0; }
+.puzzle-modes .puzzle-progress { font-size: var(--font-size-13); }
 .crossword-layout {
   --crossword-layout-board-width: 352px;
   display: grid;
@@ -1466,6 +1466,19 @@ body[data-game=crossword] > .main.puzzle-main { max-width: var(--layout-board); 
   }
   .crossword-layout .crossword-grid { width: min(100%, var(--crossword-layout-mobile-board-width)); justify-self: center; }
   .crossword-layout .puzzle-clues { grid-column: 1; grid-row: auto; }
+}
+
+/* Sudoku keeps the board, number palette and checking in one working area. */
+body[data-game=sudoku] > .main.puzzle-main {
+  --puzzle-main-sudoku-width: 400px;
+  --puzzle-main-sudoku-board-width: 352px;
+  max-width: var(--puzzle-main-sudoku-width);
+}
+.sudoku-grid, .sudoku-palette { max-width: var(--puzzle-main-sudoku-board-width); margin-inline: auto; }
+.sudoku-grid { margin-top: 0; }
+.sudoku-result { margin-top: var(--space-4); }
+@media (max-width: breakpoint(mobile)) {
+  body[data-game=sudoku] > .main.puzzle-main { --puzzle-main-sudoku-board-width: 320px; }
 }
 
 

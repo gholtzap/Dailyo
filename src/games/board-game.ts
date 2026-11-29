@@ -54,12 +54,14 @@ const read = () => readJson<{ seed?: unknown; state?: unknown }>(slot());
 let sudokuCell: number | null = null;
 // Selection belongs to this view; puzzle values and completion stay in BoardState.
 let crosswordSelection = { clue: 0, cell: 0 };
-const crosswordModes =
-  game === "crossword" ? el("div", undefined, "crossword-modes") : null;
-if (crosswordModes) {
+const puzzleModes =
+  game === "crossword" || game === "sudoku"
+    ? el("div", undefined, "puzzle-modes")
+    : null;
+if (puzzleModes) {
   const modes = required(".modes");
-  modes.before(crosswordModes);
-  crosswordModes.append(modes);
+  modes.before(puzzleModes);
+  puzzleModes.append(modes);
 }
 function load() {
   sudokuCell = null;
@@ -705,10 +707,12 @@ function draw() {
   );
   title.id = "puzzle-title";
   title.tabIndex = -1;
-  if (puzzle.kind === "crossword" && state.phase === "playing")
+  if (puzzleModes && state.phase === "playing")
     title.className = "screen-reader-only";
+  const resultBelowBoard =
+    puzzle.kind === "sudoku" && state.phase !== "playing";
   const content: HTMLElement[] =
-    state.phase === "playing" ? [title] : resultRows();
+    state.phase === "playing" ? [title] : resultBelowBoard ? [] : resultRows();
   const progress =
     (state.phase === "playing" ||
       (puzzle.kind === "crossword" && state.phase === "solved")) &&
@@ -727,8 +731,8 @@ function draw() {
                 : `${state.selected.length} of ${puzzle.size * puzzle.size} squares`,
       "puzzle-progress",
     );
-  crosswordModes?.querySelector(".puzzle-progress")?.remove();
-  if (progress && crosswordModes) crosswordModes.append(progress);
+  puzzleModes?.querySelector(".puzzle-progress")?.remove();
+  if (progress && puzzleModes) puzzleModes.append(progress);
   if (progress && puzzle.kind === "groups") {
     // The guess result shares the mistakes line so the board never moves.
     const status = el("div", undefined, "groups-status");
@@ -736,7 +740,7 @@ function draw() {
     feedback.setAttribute("role", "status");
     status.append(progress, feedback);
     content.push(status);
-  } else if (progress && !crosswordModes) content.push(progress);
+  } else if (progress && !puzzleModes) content.push(progress);
   const crosswordLayout =
     puzzle.kind === "crossword"
       ? el("div", undefined, "crossword-layout")
@@ -759,6 +763,11 @@ function draw() {
     }
   }
   boardContent.push(drawBoard());
+  if (resultBelowBoard) {
+    const outcome = el("div", undefined, "sudoku-result");
+    outcome.append(...resultRows());
+    boardContent.push(outcome);
+  }
   if (crosswordLayout) boardContent.push(crosswordClues());
   if (state.notice && puzzle.kind !== "groups") {
     const note = el("p", state.notice, "rot-feedback");

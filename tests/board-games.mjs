@@ -247,6 +247,51 @@ try {
           await expectWord(across, 0);
         }
         if (puzzle.kind === "sudoku") {
+          await page.evaluate(() => scrollTo(0, 0));
+          const actions = await page.locator(".rot-actions").boundingBox();
+          assert.ok(
+            actions.y + actions.height <= Math.min(viewport.height, 900),
+            "Sudoku checking and Restart must fit the opening viewport",
+          );
+          const index = puzzle.initial.findIndex((v) => !v);
+          const cell = page.locator(`[data-cell="${index}"]`);
+          await cell.click();
+          await page
+            .getByRole("button", {
+              name: `Place ${puzzle.solution[index]}`,
+              exact: true,
+            })
+            .click();
+          const paint = () =>
+            cell.evaluate((n) => ({
+              background: getComputedStyle(n).backgroundColor,
+              foreground: getComputedStyle(n).color,
+            }));
+          assert.equal(await cell.getAttribute("aria-pressed"), "true");
+          assert.deepEqual(await paint(), {
+            background: tokenRgb("action"),
+            foreground: tokenRgb("action-ink"),
+          });
+          await inspect("sudoku-selected-digit");
+          await cell.press(String((Number(puzzle.solution[index]) % 6) + 1));
+          await page.getByRole("button", { name: "Check answers" }).click();
+          await cell.click();
+          await page.mouse.move(viewport.width - 4, 4);
+          await page.waitForTimeout(500);
+          assert.match(await cell.getAttribute("aria-label"), /, wrong$/);
+          assert.equal(await cell.getAttribute("aria-pressed"), "true");
+          assert.deepEqual(await paint(), {
+            background: tokenRgb("candy-red"),
+            foreground: tokenRgb("error-ink"),
+          });
+          assert.equal(
+            await cell.evaluate((n) => getComputedStyle(n).outlineColor),
+            tokenRgb("accent"),
+          );
+          await inspect("sudoku-selected-mistake");
+          await page
+            .getByRole("button", { name: "Restart", exact: true })
+            .click();
           const keptFocus = await page.evaluate(async () => {
             const dialog = document.querySelector("#help-dialog");
             const cell = document.querySelector(".sudoku-cell:not(:disabled)");
