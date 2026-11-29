@@ -51,6 +51,7 @@ import {
 import { showRank } from "../daily/rank.js";
 import { playRoundVerdict, roundVerdict } from "./round-verdict.js";
 import { playTimelineReveal, timelineReveal } from "./timeline-reveal.js";
+import { playCityReveal } from "./city-reveal.js";
 import { RUSH_PIN_KM } from "./game-rules.js";
 import {
   searchCountries,
@@ -155,9 +156,14 @@ function update(action: RotAction, paint = true) {
 
 // Result motion follows only the player's own answer, never a redraw.
 function playReveal(action: RotAction) {
-  if (action.type !== "place") return;
-  const landed = playTimelineReveal(quiz);
-  if (landed !== undefined) playRoundVerdict(quiz, landed - 150);
+  if (action.type === "place") {
+    const landed = playTimelineReveal(quiz);
+    if (landed !== undefined) playRoundVerdict(quiz, landed - 150);
+  }
+  if (action.type === "submit" && mapGame) {
+    const landed = playCityReveal(quiz);
+    if (landed !== undefined) playRoundVerdict(quiz, landed);
+  }
 }
 
 function svg<K extends keyof SVGElementTagNameMap>(
@@ -278,6 +284,7 @@ function drawMap(
   question: Place,
   state: RotState,
   reviewing: boolean,
+  recap = false,
 ): Content {
   const [city, country, lon, lat] = question;
   const heading = element(
@@ -338,17 +345,30 @@ function drawMap(
   const viewport = svg("rect", { class: "city-overview-viewport" });
   overviewMap.append(viewport);
   const feedback = element("div", undefined, "rot-feedback");
-  feedback.setAttribute("role", "status");
   const guess = reviewing
     ? (state.answers[state.index] as Coordinate | null)
     : null;
   if (reviewing) {
+    // Rush counts a pin within RUSH_PIN_KM; that is the only line the game draws.
+    const km = guess ? scoreAnswer(kind, question, guess) : 0;
+    const close = guess !== null && km <= RUSH_PIN_KM;
+    const distance = `${number.format(km)} km away`;
+    if (!recap)
+      feedback.append(
+        rushRound !== null
+          ? roundVerdict(
+              rushFeedback(close),
+              guess ? distance : "",
+              guess ? (close ? "hit" : "miss") : "plain",
+              "rot-verdict",
+            )
+          : roundVerdict(distance, "", close ? "hit" : "plain", "rot-verdict"),
+      );
     if (guess) {
       zoomToPins(map, guess, [lon, lat]);
-      const km = scoreAnswer(kind, question, guess);
+      map.querySelector<SVGElement>(".rot-connector")!.dataset.km = String(km);
       distanceRings(map, [lon, lat], km);
       feedback.append(
-        element("p", `${number.format(km)} km away`),
         element(
           "p",
           `Your pin: ${coordinates(guess)}. ${city}, ${country}.`,
@@ -357,7 +377,7 @@ function drawMap(
       );
     } else {
       map.append(marker([lon, lat], "answer"));
-      feedback.append(element("p", `${city}, ${country}`));
+      if (recap) feedback.append(element("p", `${city}, ${country}`));
     }
   }
 
@@ -439,12 +459,14 @@ function drawMap(
             map.querySelector(".rot-distance-rings, .rot-connector, .rot-pin"),
           );
       }
-    // The draft pin is one of these markers once it is on the map.
-    const pinRadius = String(
-      (5 * width) / (map.getBoundingClientRect().width || 360),
-    );
+    // The draft pin is one of these markers once it is on the map; the
+    // city it is measured against is drawn larger.
+    const unit = width / (map.getBoundingClientRect().width || 360);
     for (const marker of map.querySelectorAll(".rot-pin"))
-      marker.setAttribute("r", pinRadius);
+      marker.setAttribute(
+        "r",
+        String((marker.classList.contains("answer") ? 7 : 5) * unit),
+      );
     viewport.setAttribute("x", String(Math.max(0, center.x - width / 2)));
     viewport.setAttribute("y", String(Math.max(0, center.y - height / 2)));
     viewport.setAttribute(
@@ -492,6 +514,28 @@ function drawMap(
         pinLabel.style.left = `${point.x}px`;
         pinLabel.style.top = `${point.y}px`;
         labels.append(pinPiece, pinLabel);
+        // Near a map control, the name goes above the pin, or is left off.
+        const controls = [...surface.querySelectorAll("button")]
+          .filter((node) => node.getClientRects().length && !node.hidden)
+          .map((node) => node.getBoundingClientRect());
+        const covered = () => {
+          const box = pinLabel.getBoundingClientRect();
+          return (
+            box.top < surfaceBox.top ||
+            box.bottom > surfaceBox.bottom ||
+            controls.some(
+              (rect) =>
+                box.left < rect.right &&
+                box.right > rect.left &&
+                box.top < rect.bottom &&
+                box.bottom > rect.top,
+            )
+          );
+        };
+        pinLabel.classList.remove("is-above");
+        pinLabel.hidden = false;
+        if (covered()) pinLabel.classList.add("is-above");
+        if (covered()) pinLabel.hidden = true;
       }
     }
     clear.hidden = reviewing;
@@ -1172,7 +1216,7 @@ function questionReview(session: RotSession, scores: number[]) {
       if (!details.open || details.childElementCount > 1) return;
       const state = { ...session.state, index };
       const content = mapGame
-        ? drawMap(question as Place, state, true)
+        ? drawMap(question as Place, state, true, true)
         : yearGame
           ? drawTimeline(question as YearQuestion, state, true, true)
           : drawBorders(question as string[], state, true);

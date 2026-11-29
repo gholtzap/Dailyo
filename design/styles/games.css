@@ -141,9 +141,9 @@
   stroke-width: 2;
 }
 .rot-connector {
-  stroke: var(--map-connector);
-  stroke-width: 2;
-  stroke-dasharray: 1 5;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 0 7;
   stroke-linecap: round;
 }
 .rot-coordinate {
@@ -1072,6 +1072,24 @@
 }
 .rot-pin.answer {
   fill: var(--success);
+  stroke: var(--ink);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.city-distance-count {
+  position: absolute;
+  z-index: var(--layer-base);
+  translate: -50% calc(-100% - var(--space-3));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--action-ink);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-black);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
 }
 .rot-distance-ring {
   --rot-distance-ring-stroke-width: 1.5px;
