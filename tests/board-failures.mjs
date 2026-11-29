@@ -442,6 +442,51 @@ try {
     });
     await context.close();
   }
+  // Path: the last square traces the route green and settles to the
+  // reloaded page; a tap leaves no tooltip over the board.
+  {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    await context.addInitScript(() =>
+      Object.defineProperty(Navigator.prototype, "webdriver", {
+        get: () => false,
+      }),
+    );
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+    await page.goto(`${base}/path/`);
+    await page.locator(".puzzle-grid").waitFor();
+    const puzzle = makeBoard("path", day);
+    await page.locator(`[data-cell="${puzzle.solution[0]}"]`).tap();
+    assert.equal(await page.locator(".puzzle-tooltip:visible").count(), 0);
+    for (const i of puzzle.solution.slice(1))
+      await page.locator(`[data-cell="${i}"]`).tap();
+    assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
+    await page.evaluate(() =>
+      Promise.all(document.getAnimations().map((a) => a.finished)),
+    );
+    const layout = () =>
+      page.evaluate(() => ({
+        verdict: document.querySelector("#puzzle-title").textContent,
+        cells: [...document.querySelectorAll(".path-grid .puzzle-cell")].map(
+          (n) => [n.dataset.step, getComputedStyle(n).backgroundColor],
+        ),
+      }));
+    const settled = await layout();
+    assert.equal(settled.verdict, "Solved");
+    await page.reload();
+    await page.locator(".puzzle-grid").waitFor();
+    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+    assert.deepEqual(await layout(), settled);
+    receipts.push({
+      width: 390,
+      checks: ["path trace settles", "no tooltip after tap"],
+    });
+    await context.close();
+  }
   // With motion on, the player's own last move plays the Groups result;
   // once it settles the page matches the static result exactly.
   for (const ending of ["solved", "lost"]) {

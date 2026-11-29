@@ -1341,6 +1341,13 @@ select:not([multiple]) { height: var(--control-size); }
 }
 .puzzle-cell.connect-right::after { width: var(--space-2); height: var(--stroke-3); right: calc(-1 * var(--space-2)); top: 50%; }
 .puzzle-cell.connect-down::before { height: var(--space-2); width: var(--stroke-3); bottom: calc(-1 * var(--space-2)); left: 50%; }
+/* The board redraws on every step; only the square just added pops. */
+.path-grid .puzzle-cell.is-picked:not(.is-fresh) { animation: none; }
+/* A solved path turns green; a shown one is a quiet outline. */
+.path-grid.is-solved .puzzle-cell.is-picked { background: var(--candy-green); color: var(--success-ink); box-shadow: 0 var(--lip-small) 0 var(--candy-green-lip), var(--shadow-gloss); }
+.path-grid.is-solved .puzzle-cell.connect-right::after, .path-grid.is-solved .puzzle-cell.connect-down::before { background: var(--success); }
+.path-grid.is-revealed .puzzle-cell.is-picked { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
+.path-grid.is-revealed .puzzle-cell.connect-right::after, .path-grid.is-revealed .puzzle-cell.connect-down::before { background: var(--line-strong); }
 .puzzle-assistance { margin-top: var(--space-4); color: var(--muted); }
 .puzzle-assistance summary { cursor: pointer; display: inline-flex; align-items: center; min-height: var(--control-size-compact); padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font-weight: var(--font-weight-black); box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss); }
 .puzzle-assistance button { margin-top: var(--space-2); }
@@ -1362,7 +1369,12 @@ select:not([multiple]) { height: var(--control-size); }
   text-align: left;
   pointer-events: none;
 }
-.puzzle-cell:not(:disabled):is(:hover,:focus-visible) .puzzle-tooltip { display: block; }
+/* A tap leaves a sticky hover on touch screens, so only a mouse hover or
+   keyboard focus shows a square's tooltip. */
+.puzzle-cell:not(:disabled):focus-visible .puzzle-tooltip { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .puzzle-cell:not(:disabled):hover .puzzle-tooltip { display: block; }
+}
 .columns-5 .puzzle-cell:nth-child(5n) .puzzle-tooltip,
 .columns-6 .puzzle-cell:nth-child(6n) .puzzle-tooltip { left: auto; right: 0; }
 

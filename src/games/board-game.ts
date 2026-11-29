@@ -24,6 +24,7 @@ import { playGroupsMotion, snapshotTiles } from "./groups-motion.js";
 import { playCrosswordFinish } from "./crossword-motion.js";
 import { playSudokuFinish } from "./sudoku-motion.js";
 import { playCrownsFinish } from "./crowns-motion.js";
+import { playPathFinish } from "./path-motion.js";
 import "./help.js";
 const game = document.body.dataset.game as BoardGame;
 const info = boardGames.find((x) => x.id === game)!;
@@ -123,6 +124,8 @@ function act(action: BoardAction) {
       ?.focus({ preventScroll: true });
   if (ended && puzzle.kind === "crossword")
     playCrosswordFinish(quiz, prior, state.phase === "solved");
+  if (ended && puzzle.kind === "path")
+    playPathFinish(quiz, state.phase === "solved");
   if (ended && puzzle.kind === "crowns")
     playCrownsFinish(quiz, state.phase === "solved");
   if (ended && puzzle.kind === "sudoku")
@@ -422,6 +425,7 @@ function drawBoard() {
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", `${info.name} board`);
   grid.classList.toggle("is-revealed", state.phase === "revealed");
+  grid.classList.toggle("is-solved", state.phase === "solved");
   for (let i = 0; i < puzzle.size * puzzle.size; i++) {
     const checkpoint =
       puzzle.kind === "path" ? puzzle.checkpoints.indexOf(i) : -1;
@@ -450,11 +454,13 @@ function drawBoard() {
       position >= 0 &&
         !(puzzle.kind === "crowns" && state.phase === "revealed"),
     );
-    if (puzzle.kind === "crowns")
-      b.classList.toggle("is-fresh", picked.includes(i));
+    b.classList.toggle("is-fresh", picked.includes(i));
+    if (puzzle.kind === "path" && position >= 0)
+      b.dataset.step = String(position);
     b.classList.toggle(
       "is-tail",
       puzzle.kind === "path" &&
+        state.phase === "playing" &&
         position === state.selected.length - 1 &&
         position >= 0,
     );
@@ -564,7 +570,8 @@ function draw() {
         ? groupsVerdict()
         : puzzle.kind === "crossword" ||
             puzzle.kind === "sudoku" ||
-            puzzle.kind === "crowns"
+            puzzle.kind === "crowns" ||
+            puzzle.kind === "path"
           ? [
               roundVerdict(
                 result(),
@@ -581,7 +588,9 @@ function draw() {
                         ? "36 of 36 squares"
                         : puzzle.kind === "crowns"
                           ? "6 of 6 crowns"
-                          : "21 of 21 letters",
+                          : puzzle.kind === "path"
+                            ? `${puzzle.size ** 2} of ${puzzle.size ** 2} squares`
+                            : "21 of 21 letters",
                       "puzzle-progress",
                     ),
                   ]
