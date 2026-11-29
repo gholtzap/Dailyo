@@ -19,6 +19,8 @@ import {
   waitForFeedActivation,
   startPractice,
 } from "../daily/bridge.js";
+import { roundVerdict, type RoundTone } from "./round-verdict.js";
+import { playGroupsMotion, snapshotTiles } from "./groups-motion.js";
 import "./help.js";
 const game = document.body.dataset.game as BoardGame;
 const info = boardGames.find((x) => x.id === game)!;
@@ -75,13 +77,60 @@ function result() {
 }
 // Tiles of the latest wrong Groups guess; they nudge once on the next draw.
 let missed: number[] = [];
+// The Groups tile the player just picked; only it pops on the next draw.
+let picked: number[] = [];
 function act(action: BoardAction) {
   const next = stepBoard(puzzle, state, action);
   if (next === state) return;
   missed = next.mistakes > state.mistakes ? next.selected : [];
+  picked = next.selected.filter((i) => !state.selected.includes(i));
+  const ended = state.phase === "playing" && next.phase !== "playing";
+  const tiles = puzzle.kind === "groups" ? snapshotTiles(quiz) : null;
   state = next;
   save();
   draw();
+  // The result is the focus target once the player's own move ends the game.
+  if (ended)
+    quiz
+      .querySelector<HTMLElement>("#puzzle-title")
+      ?.focus({ preventScroll: true });
+  if (tiles)
+    playGroupsMotion(
+      quiz,
+      tiles,
+      !ended ? null : state.phase === "solved" ? "solved" : "ended",
+    );
+}
+// The groups the player found themselves, as opposed to ones shown to them.
+function groupsFound() {
+  if (puzzle.kind !== "groups") return [];
+  const current = puzzle;
+  return current.groups.flatMap((group, id) =>
+    state.history.some((guess) =>
+      guess.every((i) => group.words.includes(current.items[Number(i)])),
+    )
+      ? [id]
+      : [],
+  );
+}
+function groupsVerdict() {
+  const found = groupsFound().length;
+  const tone: RoundTone =
+    state.phase === "solved"
+      ? "hit"
+      : state.phase === "failed"
+        ? "miss"
+        : "plain";
+  const detail =
+    state.phase === "solved"
+      ? state.mistakes === 0
+        ? "No mistakes"
+        : `${state.mistakes} ${state.mistakes === 1 ? "mistake" : "mistakes"}`
+      : `${found} of 4 groups found`;
+  // The detail takes the mistakes line, so the board stays where it was.
+  const status = el("div", undefined, "groups-status");
+  status.append(el("p", detail, "puzzle-progress round-verdict-detail"));
+  return [roundVerdict(result(), "", tone, "puzzle-title"), status];
 }
 function drawSudoku() {
   if (puzzle.kind !== "sudoku") throw new Error("Wrong board");
@@ -150,23 +199,42 @@ function drawGroups() {
   const current = puzzle;
   const section = el("div");
   const label = (word: string) => word[0] + word.slice(1).toLowerCase();
-  const nudged = missed;
+  const nudged = missed,
+    fresh = picked;
   missed = [];
+  picked = [];
   const grid = el("div", undefined, "puzzle-grid columns-4 groups-grid");
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", "Groups board");
-  // Each solved group takes the board row its four tiles left.
-  for (const id of state.found) {
+  // Each solved group takes the board row its four tiles left. A finished
+  // game also lays out every group the player did not find.
+  const found = new Set(groupsFound());
+  const bars =
+    state.phase === "playing"
+      ? state.found
+      : [
+          ...state.found,
+          ...current.groups.flatMap((_, id) =>
+            state.found.includes(id) ? [] : [id],
+          ),
+        ];
+  for (const id of bars) {
     const group = current.groups[id];
     const solved = el("div", undefined, "puzzle-found");
-    solved.append(
-      el("h3", group.name),
-      el("p", group.words.map(label).join(" · ")),
-    );
+    solved.dataset.group = String(id);
+    solved.dataset.outcome = found.has(id) ? "found" : "missed";
+    const words = el("p");
+    group.words.forEach((word, n) => {
+      if (n) words.append(" · ");
+      const piece = el("span", label(word), "puzzle-found-word");
+      piece.dataset.tile = String(current.items.indexOf(word));
+      words.append(piece);
+    });
+    solved.append(el("h3", group.name), words);
     grid.append(solved);
   }
   current.items.forEach((word, i) => {
-    if (state.found.some((g) => current.groups[g].words.includes(word))) return;
+    if (bars.some((g) => current.groups[g].words.includes(word))) return;
     const b = button(
       label(word),
       () => act({ type: "cell", index: i }),
@@ -177,6 +245,7 @@ function drawGroups() {
     b.setAttribute("aria-pressed", String(state.selected.includes(i)));
     b.classList.toggle("is-picked", state.selected.includes(i));
     b.classList.toggle("is-missed", nudged.includes(i));
+    b.classList.toggle("is-fresh", fresh.includes(i));
     b.disabled = state.phase !== "playing";
     grid.append(b);
   });
@@ -416,7 +485,10 @@ function draw() {
   );
   title.id = "puzzle-title";
   title.tabIndex = -1;
-  const content: HTMLElement[] = [title];
+  const content: HTMLElement[] =
+    state.phase !== "playing" && puzzle.kind === "groups"
+      ? groupsVerdict()
+      : [title];
   const progress =
     state.phase === "playing" &&
     el(
@@ -490,7 +562,8 @@ function draw() {
       );
     else actions.append(button("New puzzle", newPuzzle, "primary"));
     actions.append(button("Copy results", copyResults));
-    if (state.phase === "failed")
+    // A failed Groups board already lays out every group.
+    if (state.phase === "failed" && puzzle.kind !== "groups")
       actions.append(button("Show answer", () => act({ type: "reveal" })));
     content.push(actions);
   }

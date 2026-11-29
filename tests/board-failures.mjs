@@ -132,22 +132,39 @@ try {
       assert.equal(await page.locator(".is-picked").count(), 0);
       assert.equal(await deselect.isDisabled(), true);
     }
-    await page
-      .locator("#puzzle-title")
-      .filter({ hasText: "Not solved" })
-      .waitFor();
+    // A lost board clears the last guess and lays out every group, with
+    // the one the player found apart from the three they did not.
+    const lostBoard = async () => {
+      await page
+        .locator("#puzzle-title")
+        .filter({ hasText: "Not solved" })
+        .waitFor();
+      assert.equal(
+        await page.locator("#quiz .round-verdict-detail").innerText(),
+        "1 of 4 groups found",
+      );
+      assert.deepEqual(
+        await page.$$eval(".puzzle-found", (bars) =>
+          bars.map((b) => [
+            b.querySelector("h3").textContent,
+            b.dataset.outcome,
+          ]),
+        ),
+        groups.groups.map((g, i) => [g.name, i ? "missed" : "found"]),
+      );
+      assert.equal(await page.locator(".group-word, .is-picked").count(), 0);
+      assert.equal(
+        await page.getByRole("button", { name: "Show answer" }).count(),
+        0,
+      );
+    };
+    await lostBoard();
+    assert.equal(
+      await page.evaluate(() => document.activeElement?.id),
+      "puzzle-title",
+    );
     await page.reload();
-    await page
-      .locator("#puzzle-title")
-      .filter({ hasText: "Not solved" })
-      .waitFor();
-    await page
-      .getByRole("button", { name: "Show answer", exact: true })
-      .click();
-    await page
-      .locator("#puzzle-title")
-      .filter({ hasText: "Answer shown" })
-      .waitFor();
+    await lostBoard();
     await page.goto(`${base}/wordgrid/`);
     await page.locator(".puzzle-grid").waitFor();
     const words = makeBoard("wordgrid", day);
@@ -235,6 +252,85 @@ try {
       ],
     });
     await page.close();
+  }
+  // With motion on, the player's own last move plays the Groups result;
+  // once it settles the page matches the static result exactly.
+  for (const ending of ["solved", "lost"]) {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+    });
+    await context.addInitScript(() =>
+      Object.defineProperty(Navigator.prototype, "webdriver", {
+        get: () => false,
+      }),
+    );
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+    await page.goto(`${base}/groups/`);
+    await page.locator(".puzzle-grid").waitFor();
+    const groups = makeBoard("groups", day);
+    const guess = async (words) => {
+      for (const word of words)
+        await page
+          .locator(`[data-cell="${groups.items.indexOf(word)}"]`)
+          .click();
+      await page.getByRole("button", { name: "Submit group" }).click();
+    };
+    await guess(groups.groups[0].words);
+    if (ending === "solved")
+      for (const group of groups.groups.slice(1)) await guess(group.words);
+    else
+      for (let n = 0; n < 4; n++) {
+        await guess([
+          ...groups.groups.slice(1).map((g) => g.words[n]),
+          groups.groups[1].words[(n + 1) % 4],
+        ]);
+        if (n < 3)
+          await page.getByRole("button", { name: "Deselect all" }).click();
+      }
+    assert.ok(
+      await page.evaluate(() => document.getAnimations().length > 0),
+      `The ${ending} Groups result must animate`,
+    );
+    await page.evaluate(() =>
+      Promise.all(document.getAnimations().map((a) => a.finished)),
+    );
+    const layout = () =>
+      page.evaluate(() => ({
+        verdict: document.querySelector("#puzzle-title").textContent,
+        flight: document.querySelectorAll(".groups-flight").length,
+        bars: [
+          ...document.querySelectorAll(
+            "#quiz :is(.round-verdict-row, .puzzle-found, .rot-actions)",
+          ),
+        ].map((n) => {
+          const r = n.getBoundingClientRect();
+          return [
+            n.className,
+            Math.round(r.x),
+            Math.round(r.y),
+            Math.round(r.width),
+            Math.round(r.height),
+            getComputedStyle(n).opacity,
+          ];
+        }),
+      }));
+    const settled = await layout();
+    assert.equal(
+      settled.verdict,
+      ending === "solved" ? "Solved" : "Not solved",
+    );
+    assert.equal(settled.flight, 0, "Flying tiles must remove themselves");
+    await page.reload();
+    await page.locator(".puzzle-found").first().waitFor();
+    assert.equal(
+      await page.evaluate(() => document.getAnimations().length),
+      0,
+      "A restored result must not replay",
+    );
+    assert.deepEqual(await layout(), settled);
+    receipts.push({ width: 390, checks: [`groups ${ending} motion settles`] });
+    await context.close();
   }
 } finally {
   await browser.close();
