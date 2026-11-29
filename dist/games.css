@@ -609,6 +609,11 @@
   transform-origin: left bottom;
   overflow-wrap: anywhere;
 }
+/* Close-up photos sit on white, so their tag is dark. */
+.visual-viewport[data-kind=zoomrot] .photo-answer-tag {
+  background: var(--paper);
+  color: var(--ink);
+}
 .visual-figure figcaption {
   color: var(--muted);
   margin-top: var(--space-2);
