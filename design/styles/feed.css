@@ -43,18 +43,32 @@
   padding: 0;
   margin: var(--space-4) 0 var(--space-6);
 }
+/* Recap rows are records, not buttons: flat, marked by how each game went. */
 #feed-results li {
+  --feed-results-tone: var(--line);
   display: flex;
   justify-content: space-between;
   gap: var(--space-4);
   margin-bottom: var(--space-2);
   padding: var(--space-3) var(--space-4);
+  border: var(--stroke-1) solid var(--line);
+  border-left: var(--space-1) solid var(--feed-results-tone);
   border-radius: var(--radius-control);
-  background: var(--surface-raised);
+  background: var(--well);
   font-weight: var(--font-weight-bold);
-  box-shadow: 0 var(--lip-small) 0 var(--plate-lip);
 }
-#feed-results span {
+#feed-results li[data-state="played"] { --feed-results-tone: var(--success); }
+#feed-results li[data-state="assisted"] { --feed-results-tone: var(--accent); }
+#feed-results li[data-state="skipped"] {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+#feed-results span:last-child {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#feed-results li:not([data-state="played"]) span:last-child {
   color: var(--muted);
 }
 #rush-score:has(+ #rush-personal-best:not(:empty)) {
@@ -186,17 +200,6 @@
   }
 }
 .feed-undo {
-  position: relative;
-}
-.feed-recap-heading {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-.feed-recap-heading h2 {
-  margin: 0;
-}
-.feed-recap-copy {
   position: relative;
 }
 .rush-progress {
@@ -434,7 +437,7 @@
   background: var(--rush-track-fill);
   box-shadow: inset 0 calc(var(--stroke-4) * -1) 0 var(--cast), var(--shadow-gloss);
 }
-.rush-feed #feed-recap {
+.daily-feed #feed-recap {
   max-width: var(--layout-dialog);
   text-align: center;
   padding: var(--space-8) var(--space-6);
@@ -443,10 +446,10 @@
   border: 0;
   box-shadow: none;
 }
-.rush-feed .feed-recap-heading {
+.daily-feed .feed-recap-heading {
   display: contents;
 }
-.rush-feed #feed-recap h2 {
+.daily-feed #feed-recap h2 {
   align-self: center;
   padding: var(--space-2) var(--space-6);
   border-radius: var(--radius-control);
@@ -476,11 +479,11 @@
   margin-top: var(--space-4);
   text-align: left;
 }
-.rush-feed #feed-recap {
+.daily-feed #feed-recap {
   display: flex;
   flex-direction: column;
 }
-.rush-feed .feed-recap-heading h2 {
+.daily-feed .feed-recap-heading h2 {
   order: 0;
 }
 .recap-streak {
@@ -682,7 +685,7 @@ body:has(.feed-actions[hidden]) .rush-controls {
 #rush-pause:not(.primary), #rush-review {
   background: var(--surface-raised);
 }
-#rush-score {
+:is(#rush-score, #feed-score) {
   font-size: var(--font-size-56);
   font-weight: var(--font-weight-black);
   line-height: var(--leading-1);
@@ -700,8 +703,32 @@ body:has(.feed-actions[hidden]) .rush-controls {
   width: 100%;
   margin-top: var(--space-3);
 }
-#rush-score {
+:is(#rush-score, #feed-score) {
   order: 1;
+}
+#feed-summary {
+  order: 2;
+  margin: calc(var(--space-4) * -1) 0 0;
+  color: var(--muted);
+}
+#feed-results {
+  order: 3;
+  text-align: left;
+}
+#feed-replay {
+  order: 4;
+  width: 100%;
+}
+#feed-copy {
+  order: 5;
+  width: 100%;
+  margin-top: var(--space-3);
+}
+#feed-copy-status {
+  order: 6;
+}
+#feed-copy-text {
+  order: 7;
 }
 #rush-replay {
   order: 3;
