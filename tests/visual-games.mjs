@@ -125,7 +125,7 @@ try {
           .locator("#visual-feedback")
           .filter({ hasText: "100 / 100 points" })
           .waitFor();
-        if (game === "skyrot") {
+        if (game === "skyrot" || game === "skylinerot") {
           // The answer is stamped on the photo and the guessed tile stays green.
           assert.equal(
             await page.locator(".photo-answer-tag").textContent(),
