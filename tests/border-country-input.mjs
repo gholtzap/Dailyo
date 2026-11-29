@@ -90,10 +90,7 @@ try {
       path: `test-results/border-country-input/${viewport.width}-route.png`,
     });
     await tapCountry("TR");
-    assert.match(
-      await page.locator(".rot-feedback").innerText(),
-      /Shortest route/,
-    );
+    assert.equal(await page.locator(".round-verdict").innerText(), "Correct");
     assert.deepEqual(
       await page
         .getByRole("list", { name: "Shortest route" })
