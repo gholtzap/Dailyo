@@ -22,6 +22,7 @@ import {
 import { roundVerdict, type RoundTone } from "./round-verdict.js";
 import { playGroupsMotion, snapshotTiles } from "./groups-motion.js";
 import { playCrosswordFinish } from "./crossword-motion.js";
+import { playSudokuFinish } from "./sudoku-motion.js";
 import "./help.js";
 const game = document.body.dataset.game as BoardGame;
 const info = boardGames.find((x) => x.id === game)!;
@@ -81,12 +82,12 @@ function result() {
 let missed: number[] = [];
 // The Groups tile the player just picked; only it pops on the next draw.
 let picked: number[] = [];
-// Crossword squares the last Check found wrong. Each mark stays until that
+// Crossword or Sudoku squares the last Check found wrong. Each mark stays until that
 // square changes; only a fresh Check shakes them.
 const flagged = new Set<number>();
 let shaken = false;
 function trackChecks(action: BoardAction, next: BoardState) {
-  if (puzzle.kind !== "crossword") return;
+  if (puzzle.kind !== "crossword" && puzzle.kind !== "sudoku") return;
   const solution = puzzle.solution;
   if (action.type === "check") {
     flagged.clear();
@@ -116,6 +117,8 @@ function act(action: BoardAction) {
       ?.focus({ preventScroll: true });
   if (ended && puzzle.kind === "crossword")
     playCrosswordFinish(quiz, prior, state.phase === "solved");
+  if (ended && puzzle.kind === "sudoku")
+    playSudokuFinish(quiz, prior, state.phase === "solved");
   if (tiles)
     playGroupsMotion(
       quiz,
@@ -158,6 +161,9 @@ function drawSudoku() {
   if (puzzle.kind !== "sudoku") throw new Error("Wrong board");
   const section = el("div");
   const grid = el("div", undefined, "puzzle-grid columns-6 sudoku-grid");
+  grid.classList.toggle("is-revealed", state.phase === "revealed");
+  const shake = shaken;
+  shaken = false;
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", "Mini Sudoku board");
   puzzle.initial.forEach((given, i) => {
@@ -172,7 +178,10 @@ function drawSudoku() {
       "aria-label",
       `Row ${Math.floor(i / 6) + 1}, column ${(i % 6) + 1}${given ? ", given" : ""}${state.values[i] ? `, ${state.values[i]}` : ", empty"}`,
     );
-    cell.setAttribute("aria-pressed", String(sudokuCell === i));
+    cell.setAttribute(
+      "aria-pressed",
+      String(state.phase === "playing" && sudokuCell === i),
+    );
     cell.classList.toggle("is-given", Boolean(given));
     cell.classList.toggle("box-right", i % 6 === 2);
     cell.classList.toggle("box-bottom", Math.floor(i / 6) % 2 === 1 && i < 30);
@@ -187,6 +196,13 @@ function drawSudoku() {
         .querySelectorAll<HTMLButtonElement>(".sudoku-palette button")
         .forEach((node) => (node.disabled = false));
     };
+    if (flagged.has(i)) {
+      cell.classList.add("is-wrong", ...(shake ? ["is-fresh"] : []));
+      cell.setAttribute(
+        "aria-label",
+        `${cell.getAttribute("aria-label")}, wrong`,
+      );
+    }
     const square = el("div", undefined, "puzzle-entry");
     const tip = el("span", cell.getAttribute("aria-label")!, "puzzle-tooltip");
     tip.id = `sudoku-tip-${i}`;
@@ -519,7 +535,7 @@ function draw() {
       ? [title]
       : puzzle.kind === "groups"
         ? groupsVerdict()
-        : puzzle.kind === "crossword"
+        : puzzle.kind === "crossword" || puzzle.kind === "sudoku"
           ? [
               roundVerdict(
                 result(),
@@ -529,7 +545,15 @@ function draw() {
               ),
               // A full count keeps the grid still under the last letter typed.
               ...(state.phase === "solved"
-                ? [el("p", "21 of 21 letters", "puzzle-progress")]
+                ? [
+                    el(
+                      "p",
+                      puzzle.kind === "sudoku"
+                        ? "36 of 36 squares"
+                        : "21 of 21 letters",
+                      "puzzle-progress",
+                    ),
+                  ]
                 : []),
             ]
           : [title];
