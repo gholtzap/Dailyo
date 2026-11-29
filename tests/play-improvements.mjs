@@ -327,9 +327,21 @@ try {
     await page
       .getByRole("button", { name: `Add ${wrong.route} train`, exact: true })
       .click();
-    await page
-      .getByRole("button", { name: "Check route", exact: true })
-      .click();
+    // Every frame of the count-up reads in the right number too.
+    const frames = await page.evaluate(async () => {
+      document.querySelector("#reveal").click();
+      const seen = [];
+      const end = performance.now() + 900;
+      while (performance.now() < end) {
+        seen.push(document.querySelector(".partial-score")?.textContent);
+        await new Promise(requestAnimationFrame);
+      }
+      return seen;
+    });
+    assert.deepEqual(
+      frames.filter((t) => /^(1 points|(?!1 )\d+ point) /.test(t ?? "")),
+      [],
+    );
     assert.equal(
       await page.locator(".partial-score").innerText(),
       `${pointText(wrong.result.score)} so far`,
