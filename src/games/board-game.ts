@@ -21,6 +21,7 @@ import {
 } from "../daily/bridge.js";
 import { roundVerdict, type RoundTone } from "./round-verdict.js";
 import { playGroupsMotion, snapshotTiles } from "./groups-motion.js";
+import { playCrosswordFinish } from "./crossword-motion.js";
 import "./help.js";
 const game = document.body.dataset.game as BoardGame;
 const info = boardGames.find((x) => x.id === game)!;
@@ -49,6 +50,7 @@ const read = () => readJson<{ seed?: unknown; state?: unknown }>(slot());
 let sudokuCell: number | null = null;
 function load() {
   sudokuCell = null;
+  flagged.clear();
   const raw = read();
   seed =
     mode === "daily"
@@ -79,6 +81,22 @@ function result() {
 let missed: number[] = [];
 // The Groups tile the player just picked; only it pops on the next draw.
 let picked: number[] = [];
+// Crossword squares the last Check found wrong. Each mark stays until that
+// square changes; only a fresh Check shakes them.
+const flagged = new Set<number>();
+let shaken = false;
+function trackChecks(action: BoardAction, next: BoardState) {
+  if (puzzle.kind !== "crossword") return;
+  const solution = puzzle.solution;
+  if (action.type === "check") {
+    flagged.clear();
+    next.values.forEach((v, i) => {
+      if (v && v !== solution[i]) flagged.add(i);
+    });
+    shaken = true;
+  } else if (action.type === "input") flagged.delete(action.index);
+  else flagged.clear();
+}
 function act(action: BoardAction) {
   const next = stepBoard(puzzle, state, action);
   if (next === state) return;
@@ -86,6 +104,8 @@ function act(action: BoardAction) {
   picked = next.selected.filter((i) => !state.selected.includes(i));
   const ended = state.phase === "playing" && next.phase !== "playing";
   const tiles = puzzle.kind === "groups" ? snapshotTiles(quiz) : null;
+  const prior = state.values;
+  trackChecks(action, next);
   state = next;
   save();
   draw();
@@ -94,6 +114,8 @@ function act(action: BoardAction) {
     quiz
       .querySelector<HTMLElement>("#puzzle-title")
       ?.focus({ preventScroll: true });
+  if (ended && puzzle.kind === "crossword")
+    playCrosswordFinish(quiz, prior, state.phase === "solved");
   if (tiles)
     playGroupsMotion(
       quiz,
@@ -258,6 +280,9 @@ function drawCrossword() {
   // Closures below cannot see narrowing of the module-level puzzle.
   const current = puzzle;
   const grid = el("div", undefined, "puzzle-grid columns-5 crossword-grid");
+  grid.classList.toggle("is-revealed", state.phase === "revealed");
+  const shake = shaken;
+  shaken = false;
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", "Mini crossword board");
   current.solution.forEach((target, i) => {
@@ -275,6 +300,10 @@ function drawCrossword() {
     input.dataset.cell = String(i);
     input.value = state.values[i];
     input.readOnly = state.phase !== "playing";
+    if (flagged.has(i)) {
+      input.classList.add("is-wrong", ...(shake ? ["is-fresh"] : []));
+      input.setAttribute("aria-invalid", "true");
+    }
     input.setAttribute(
       "aria-label",
       `Row ${Math.floor(i / 5) + 1}, column ${(i % 5) + 1}`,
@@ -486,9 +515,24 @@ function draw() {
   title.id = "puzzle-title";
   title.tabIndex = -1;
   const content: HTMLElement[] =
-    state.phase !== "playing" && puzzle.kind === "groups"
-      ? groupsVerdict()
-      : [title];
+    state.phase === "playing"
+      ? [title]
+      : puzzle.kind === "groups"
+        ? groupsVerdict()
+        : puzzle.kind === "crossword"
+          ? [
+              roundVerdict(
+                result(),
+                "",
+                state.phase === "solved" ? "hit" : "plain",
+                "puzzle-title",
+              ),
+              // A full count keeps the grid still under the last letter typed.
+              ...(state.phase === "solved"
+                ? [el("p", "21 of 21 letters", "puzzle-progress")]
+                : []),
+            ]
+          : [title];
   const progress =
     state.phase === "playing" &&
     el(

@@ -232,10 +232,37 @@ try {
       await page
         .getByRole("button", { name: "Check answers", exact: true })
         .click();
+      // Nothing is filled in, so nothing is wrong yet.
       assert.match(
         await page.locator(".rot-feedback").innerText(),
-        /another look/,
+        /^No mistakes so far\. \d+ squares to go\.$/,
       );
+      if (game === "crossword") {
+        const puzzle = makeBoard("crossword", day);
+        const squares = puzzle.solution.flatMap((v, i) =>
+          v === "#" ? [] : [i],
+        );
+        const square = (i) => page.locator(`[data-cell="${i}"]`);
+        const miss = (i) => (puzzle.solution[i] === "Q" ? "Z" : "Q");
+        await square(squares[0]).fill(puzzle.solution[squares[0]]);
+        await square(squares[1]).fill(miss(squares[1]));
+        await square(squares[2]).fill(miss(squares[2]));
+        await page.getByRole("button", { name: "Check answers" }).click();
+        assert.equal(
+          await page.locator(".rot-feedback").innerText(),
+          "2 squares are wrong. 18 still empty.",
+        );
+        const marked = () =>
+          page.$$eval("[aria-invalid=true].is-wrong", (ns) =>
+            ns.map((n) => Number(n.dataset.cell)),
+          );
+        assert.deepEqual(await marked(), squares.slice(1, 3));
+        // Fixing a square clears its mark; the other stays until changed.
+        await square(squares[1]).fill(puzzle.solution[squares[1]]);
+        assert.deepEqual(await marked(), [squares[2]]);
+        await page.getByRole("button", { name: "Undo", exact: true }).click();
+        assert.deepEqual(await marked(), []);
+      }
     }
     receipts.push({
       width,
@@ -255,6 +282,67 @@ try {
   }
   // With motion on, the player's own last move plays the Groups result;
   // once it settles the page matches the static result exactly.
+  // The crossword's last letter plays the solve wave, then settles to the
+  // same page a reload shows.
+  {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+    });
+    await context.addInitScript(() =>
+      Object.defineProperty(Navigator.prototype, "webdriver", {
+        get: () => false,
+      }),
+    );
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+    await page.goto(`${base}/crossword/`);
+    await page.locator(".puzzle-grid").waitFor();
+    const puzzle = makeBoard("crossword", day);
+    const top = () =>
+      page.evaluate(
+        () =>
+          document.querySelector(".puzzle-grid").getBoundingClientRect().top +
+          scrollY,
+      );
+    const start = await top();
+    for (let i = 0; i < 25; i++)
+      if (puzzle.solution[i] !== "#")
+        await page.locator(`[data-cell="${i}"]`).fill(puzzle.solution[i]);
+    assert.ok(
+      await page.evaluate(() => document.getAnimations().length > 0),
+      "The crossword solve must animate",
+    );
+    await page.evaluate(() =>
+      Promise.all(document.getAnimations().map((a) => a.finished)),
+    );
+    assert.ok(Math.abs((await top()) - start) <= 4, "Solving moved the grid");
+    const layout = () =>
+      page.evaluate(() => ({
+        verdict: document.querySelector("#puzzle-title").textContent,
+        squares: [
+          ...document.querySelectorAll(
+            "#quiz :is(.round-verdict-row, .puzzle-input, .rot-actions)",
+          ),
+        ].map((n) => {
+          const r = n.getBoundingClientRect();
+          return [
+            Math.round(r.x),
+            Math.round(r.y),
+            Math.round(r.width),
+            getComputedStyle(n).backgroundColor,
+            getComputedStyle(n).opacity,
+          ];
+        }),
+      }));
+    const settled = await layout();
+    assert.equal(settled.verdict, "Solved");
+    await page.reload();
+    await page.locator(".puzzle-grid").waitFor();
+    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+    assert.deepEqual(await layout(), settled);
+    receipts.push({ width: 390, checks: ["crossword solve motion settles"] });
+    await context.close();
+  }
   for (const ending of ["solved", "lost"]) {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },

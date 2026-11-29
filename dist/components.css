@@ -1384,6 +1384,13 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .puzzle-input[readonly] { background: var(--success-surface); }
 .puzzle-entry:has(.puzzle-input[readonly]) .puzzle-number { color: var(--success-ink); }
 .puzzle-number { position: absolute; top: var(--space-2); left: var(--space-2); font-size: var(--font-size-12); color: var(--muted); pointer-events: none; }
+/* Check marks a wrong letter until that square changes; a fresh Check shakes it. */
+.puzzle-input.is-wrong { background: var(--candy-red); border-color: var(--error); color: var(--error-ink); }
+.puzzle-input.is-wrong.is-fresh { animation: answer-shake var(--duration-feedback) var(--ease-out); }
+.puzzle-entry:has(.puzzle-input.is-wrong) .puzzle-number { color: var(--error-ink); }
+/* Shown answers are not a win: plain squares, quieter letters. */
+.crossword-grid.is-revealed .puzzle-input[readonly] { background: var(--well); color: var(--muted); }
+.crossword-grid.is-revealed .puzzle-number { color: var(--muted); }
 .puzzle-clue { display: block; width: 100%; min-height: var(--control-size); padding: var(--space-2); margin: 0 0 var(--space-2); font: inherit; font-size: var(--font-size-13); text-align: left; background: var(--surface-raised); border: var(--stroke-1) solid var(--line); border-radius: var(--radius-control); color: var(--ink); cursor: pointer; }
 .puzzle-clue:hover { background: var(--surface-hover); }
 /* Groups words stay whole; a word too long for its tile breaks at a syllable. */
