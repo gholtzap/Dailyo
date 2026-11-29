@@ -26,7 +26,7 @@ browser effects, timers, persistence, and Postgres remain integration boundaries
 | Any                       | Unsupported / repeated / stale event | Not permitted by state or round                                                   | Unchanged                                                                                 |
 
 The browser schedules Rush feedback completion after 180 ms for a correct
-answer and 2.4 seconds for a miss or timeout; Angles uses three seconds for both outcomes. Both automatic and manual
+answer and 2.4 seconds for a miss or timeout. Both automatic and manual
 continuation use the answered generation; an earlier timer cannot advance a
 new round. Daily mix uses the following host transitions:
 
@@ -56,11 +56,8 @@ that state; it does not create a second pause state or change the deadline.
 | Paused  | Resize / repeated Pause         | Same active frame          | Reposition surface only; no new timers or answer                                              |
 | Any     | Stale child / unsupported event | Rejected by Rush machine   | No change                                                                                     |
 
-Spatial drafts (maps, ordering, sorting, Track, Angles and Split) stay visible
-behind Resume. Track preserves its actual phase: a vanished ball is never
-revealed by pausing. Count's dots and timed knowledge questions remain concealed
-while the clock is stopped. Rhythm suspends audio and its playback position.
-Reload retains the existing checkpoint and draft recovery contracts.
+Spatial drafts (maps and ordering) stay visible behind Resume. Timed knowledge
+questions remain concealed while the clock is stopped. Reload retains the existing checkpoint and draft recovery contracts.
 
 ## Failure cases
 

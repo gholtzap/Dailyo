@@ -4,10 +4,7 @@ import { availableParallelism, totalmem } from "node:os";
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const planning = process.argv[2] === "--plan";
-const match = (planning ? "--shard=1/24" : process.argv[2])?.match(
-  /^--shard=(\d+)\/(\d+)$/,
-);
+const match = process.argv[2]?.match(/^--shard=(\d+)\/(\d+)$/);
 assert.ok(
   match && [3, 4].includes(process.argv.length),
   "Use --shard=index/count [--jobs=1|2|3|4]",
@@ -152,18 +149,6 @@ const shards = Array.from({ length: count }, (_, i) => {
     estimatedMs: Math.max(...workers.map((lane) => lane.estimatedMs)),
   };
 });
-if (planning) {
-  console.log(
-    JSON.stringify(
-      shards.map((shard, i) => ({
-        index: i + 1,
-        count,
-        estimatedMs: shard.estimatedMs,
-      })),
-    ),
-  );
-  process.exit(0);
-}
 mkdirSync("test-results", { recursive: true });
 const receipt = {
   index,

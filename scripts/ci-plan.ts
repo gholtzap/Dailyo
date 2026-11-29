@@ -103,38 +103,16 @@ export function planChecks(changed: string[], options: Options) {
   };
 }
 
-if (
-  process.argv[1] &&
-  resolve(process.argv[1]) === resolve(import.meta.filename)
-) {
-  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-  const unit = readdirSync("tests")
-    .filter(
-      (file) =>
-        /\.test\.(?:ts|mjs)$/.test(file) && file !== "nyc-router.test.mjs",
-    )
-    .map((file) => `tests/${file}`);
-  const browser = [
-    ...pkg.scripts["test:e2e"].split(" && "),
-    pkg.scripts["test:e2e:world"],
-  ];
-  const base = process.argv[2];
-  const changed = base
-    ? execFileSync(
-        "git",
-        [
-          "diff",
-          "--name-only",
-          "--diff-filter=ACDMRTUXB",
-          `${base}...HEAD`,
-          "-z",
-        ],
-        { encoding: "utf8" },
-      )
-        .split("\0")
-        .filter(Boolean)
-    : [];
-  console.log(
-    JSON.stringify(planChecks(changed, { unit, browser, full: !base })),
-  );
+export function changedFiles(base: string | undefined) {
+  if (!base) return [];
+  return execFileSync(
+    "git",
+    ["diff", "--name-only", "--diff-filter=ACDMRTUXB", `${base}...HEAD`, "-z"],
+    { encoding: "utf8" },
+  )
+    .split("\0")
+    .filter(Boolean);
+}
+export function browserCommands(scripts: Record<string, string>) {
+  return [...scripts["test:e2e"].split(" && "), scripts["test:e2e:world"]];
 }

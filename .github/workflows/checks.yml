@@ -13,7 +13,8 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    # ci-finish.mjs waits up to three minutes for the other jobs after the build.
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -43,6 +44,7 @@ jobs:
       - name: Require every check and enforce the full CI budget
         env:
           GH_TOKEN: ${{ github.token }}
+          # Must equal the browser matrix size; ci-finish.mjs fails on a mismatch.
           CI_BROWSER_SHARDS: 24
         run: node scripts/ci-finish.mjs
 
@@ -76,8 +78,9 @@ jobs:
           path: ~/.bend/bendtt
           key: bendtt-kernel-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('verification/toolchain.json') }}
       - if: steps.proof-inputs.outputs.reuse != 'true'
-        run: npm run verify
-      - run: node scripts/verify.mjs --check
+        run: node scripts/verify.mjs
+      - if: steps.proof-inputs.outputs.reuse == 'true'
+        run: node scripts/verify.mjs --check
 
   browser:
     runs-on: ubuntu-24.04
@@ -211,21 +214,21 @@ jobs:
       - name: Start subway fixtures after source verification
         run: |
           (
-            trap 'echo $? > /tmp/trainrot-data.exit' EXIT
-            node scripts/stage-data.mjs > /tmp/trainrot-data.log 2>&1
+            trap 'echo $? > "$RUNNER_TEMP/trainrot-data.exit"' EXIT
+            node scripts/stage-data.mjs > "$RUNNER_TEMP/trainrot-data.log" 2>&1
           ) > /dev/null 2>&1 &
       - if: steps.runtime.outputs.cache-hit != 'true' && steps.dependencies.outputs.cache-hit != 'true'
         run: bun install --frozen-lockfile
       - name: Require successful subway fixtures
         run: |
           for _attempt in {1..300}; do
-            if [[ -f /tmp/trainrot-data.exit ]]; then
-              cat /tmp/trainrot-data.log
-              exit "$(cat /tmp/trainrot-data.exit)"
+            if [[ -f "$RUNNER_TEMP/trainrot-data.exit" ]]; then
+              cat "$RUNNER_TEMP/trainrot-data.log"
+              exit "$(cat "$RUNNER_TEMP/trainrot-data.exit")"
             fi
             sleep 0.1
           done
-          cat /tmp/trainrot-data.log 2>/dev/null || true
+          cat "$RUNNER_TEMP/trainrot-data.log" 2>/dev/null || true
           echo 'Subway fixture generation did not finish.' >&2
           exit 1
       - uses: actions/cache@v4
@@ -240,14 +243,19 @@ jobs:
         env:
           TRAINROT_TEST_URL: http://127.0.0.1:4173
         run: |
-          python3 scripts/ci-static-server.py 4173 --directory dist > /tmp/trainrot-server.log 2>&1 &
+          python3 scripts/ci-static-server.py 4173 --directory dist > "$RUNNER_TEMP/trainrot-server.log" 2>&1 &
           trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
-          for _attempt in 1 2 3 4 5; do
+          for _attempt in {1..100}; do
             if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
+            if [[ $_attempt == 100 ]]; then
+              cat "$RUNNER_TEMP/trainrot-server.log"
+              echo 'Static server did not answer within 10 seconds.' >&2
+              exit 1
+            fi
             sleep 0.1
           done
-          head -n 2 /tmp/trainrot-server.log
-          node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/24 --jobs=3
+          head -n 2 "$RUNNER_TEMP/trainrot-server.log"
+          node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=3
       - uses: actions/cache/save@v4
         if: success() && steps.runtime.outputs.cache-hit != 'true'
         with:
