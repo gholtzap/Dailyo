@@ -36,17 +36,24 @@ async function checkRevealMotion(game, puzzle, viewport) {
   );
   await page.clock.install({ time: date });
   await page.goto(`${base}/${game}/`);
-  const input = page.getByLabel("Next word");
-  for (const word of puzzle.solution.slice(1)) {
-    await input.fill(word);
-    await input.press("Enter");
+  if (game === "ladderrot") {
+    const input = page.getByLabel("Next word");
+    for (const word of puzzle.solution.slice(1)) {
+      await input.fill(word);
+      await input.press("Enter");
+    }
+  } else {
+    await page.getByLabel("Your guess").fill(puzzle.answer);
+    await page.getByLabel("Your guess").press("Enter");
   }
   await page.locator(".round-verdict").waitFor();
   assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
   await page.waitForFunction(() => document.getAnimations().length === 0);
   const rest = () =>
     page
-      .locator(".ladder-rung, .ladder-tile, .round-verdict")
+      .locator(
+        ".ladder-rung, .ladder-tile, .clue-pip, .clue-answer, .round-verdict",
+      )
       .evaluateAll((nodes) =>
         nodes.map((n) => {
           const { x, y, width, height } = n.getBoundingClientRect();
@@ -79,9 +86,8 @@ try {
       );
     assert.equal(replayExtra(game, puzzle, [false]), undefined);
 
-    if (game === "ladderrot")
-      for (const viewport of policy.viewports)
-        await checkRevealMotion(game, puzzle, viewport);
+    for (const viewport of policy.viewports)
+      await checkRevealMotion(game, puzzle, viewport);
     for (const viewport of policy.viewports) {
       const context = await browser.newContext({
         viewport,
@@ -176,6 +182,22 @@ try {
         await input.fill(puzzle.answer);
         await input.press("Enter");
         answer = 2;
+        // The answer comes up on a card, with a pip for each clue read.
+        assert.equal(
+          await page.locator(".clue-answer").innerText(),
+          puzzle.answer,
+        );
+        assert.equal(
+          await page
+            .getByRole("img", { name: "Solved on clue 2 of 5" })
+            .count(),
+          1,
+        );
+        assert.equal(await page.locator(".clue-pip.is-read").count(), 2);
+        assert.equal(
+          await page.locator(".round-verdict-row").getAttribute("data-tone"),
+          "hit",
+        );
       }
       const expected = extraScoreLabel(game, answer);
       assert.equal(await heading.innerText(), expected);
