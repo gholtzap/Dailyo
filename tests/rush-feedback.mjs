@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const prices = JSON.parse(
   await fs.readFile("dist/games/data/pricerot.json", "utf8"),
@@ -23,8 +23,7 @@ try {
         viewport: { width, height: 1000 },
         colorScheme: "dark",
       });
-      const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
+      const errors = collectErrors(page);
       if (game === "pricerot")
         await page.route("**/games/data/pricerot.json", (route) =>
           route.fulfill({ json: prices }),

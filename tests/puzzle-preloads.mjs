@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
+import { base } from "./browser-helpers.mjs";
 
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const games = [
   "flags",
   "languages",

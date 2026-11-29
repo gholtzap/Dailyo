@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const b = await engine.launch();
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
@@ -16,8 +16,7 @@ try {
         viewport: { width, height: width === 390 ? 844 : 1000 },
         colorScheme,
       });
-      const errors = [];
-      p.on("pageerror", (e) => errors.push(e.message));
+      const errors = collectErrors(p);
       await p.goto(base + "/maprot/");
       const map = p.locator(".rot-picking");
       await map.waitFor();

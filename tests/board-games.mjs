@@ -5,7 +5,12 @@ import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { boardGames } from "../dist/games/board-catalog.js";
 import { makeBoard } from "../dist/games/board-state.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4186";
+import {
+  base,
+  tokenColor,
+  tokenRgb,
+  collectErrors,
+} from "./browser-helpers.mjs";
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const output = "test-results/board-games";
 await fs.mkdir(output, { recursive: true });
@@ -83,8 +88,7 @@ try {
           permissions: safari ? [] : ["clipboard-read", "clipboard-write"],
         });
         const page = await context.newPage();
-        const errors = [];
-        page.on("pageerror", (e) => errors.push(e.message));
+        const errors = collectErrors(page);
         page.setDefaultTimeout(10000);
         const day = "2026-11-26";
         await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
@@ -100,7 +104,7 @@ try {
           await page
             .locator('meta[name="theme-color"]')
             .getAttribute("content"),
-          "#170f40",
+          tokenColor("paper"),
         );
         const inspect = async (state) => {
           reports.push({
@@ -129,8 +133,8 @@ try {
           background: getComputedStyle(node).backgroundColor,
         }));
         assert.deepEqual(dialogPaint, {
-          foreground: "rgb(255, 255, 255)",
-          background: "rgb(37, 26, 99)",
+          foreground: tokenRgb("ink"),
+          background: tokenRgb("panel"),
         });
 
         await page.keyboard.press("Escape");

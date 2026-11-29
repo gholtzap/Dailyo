@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { setPrice } from "./input-helpers.mjs";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4189";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const browser = await engine.launch();
 const out = "test-results/price-touch";
@@ -18,8 +18,7 @@ try {
       hasTouch: true,
       isMobile: true,
     });
-    const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectErrors(page);
     await page.goto(`${base}/pricerot/`);
     const dollars = page.getByRole("spinbutton", {
       name: "Dollars",

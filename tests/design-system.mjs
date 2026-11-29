@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
+import { base } from "./browser-helpers.mjs";
 
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const tokens = JSON.parse(await fs.readFile("design/tokens.json", "utf8"));
 const output = "test-results/design-system";
 const reports = [];

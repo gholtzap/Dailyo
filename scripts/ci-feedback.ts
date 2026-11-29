@@ -31,7 +31,7 @@ const tasks: [string, string[]][] = [
     ? [["ci-contracts", ["bun", "run", "test:ci"]] as [string, string[]]]
     : []),
   ["lint", ["bun", "run", "lint"]],
-  ["typecheck", ["bun", "check", "--no-script"]],
+  ["typecheck", ["bun", "run", "typecheck"]],
   ...(formatted.length
     ? [
         ["format", ["bun", "fmt", "--no-script", "--check", ...formatted]] as [

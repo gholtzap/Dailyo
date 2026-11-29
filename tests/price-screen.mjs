@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { setPrice } from "./input-helpers.mjs";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4189";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const browser = await engine.launch();
@@ -23,8 +23,7 @@ try {
         hasTouch: viewport.width < 600,
         reducedMotion: "reduce",
       });
-      const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
+      const errors = collectErrors(page);
       await page.clock.install({ time: new Date("2026-11-28T17:00:00Z") });
       await page.clock.pauseAt(new Date("2026-11-28T17:00:01Z"));
       await page.addInitScript(() => {

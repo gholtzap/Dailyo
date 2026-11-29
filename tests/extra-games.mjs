@@ -10,10 +10,10 @@ import {
   prepareExtra,
   replayExtra,
 } from "../dist/games/extra-puzzles.js";
+import { base, collectErrors } from "./browser-helpers.mjs";
 
 const read = async (name) =>
   JSON.parse(await fs.readFile(new URL(name, import.meta.url), "utf8"));
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const ui = process.argv.includes("--ui");
 const policy = await read("../ui-policy.json");
 const day = "2026-11-28";
@@ -21,25 +21,11 @@ const browser = await chromium.launch();
 const reports = [];
 const date = new Date(`${day}T16:00:00Z`);
 
-function sortMoves(puzzle) {
-  const board = [...puzzle.board];
-  const moves = [];
-  for (let pass = 0; pass < board.length; pass++)
-    for (let i = 0; i < board.length - 1; i++) {
-      if (board[i] <= board[i + 1]) continue;
-      [board[i], board[i + 1]] = [board[i + 1], board[i]];
-      moves.push(i);
-    }
-  return moves;
-}
-
 try {
   for (const game of extraGames) {
     const data = prepareExtra(
       game,
-      game === "swaprot"
-        ? undefined
-        : await read(`../dist/games/data/${game}.json`),
+      await read(`../dist/games/data/${game}.json`),
       game === "ladderrot"
         ? await read("../dist/games/data/ladder-words.json")
         : undefined,
@@ -51,8 +37,6 @@ try {
         await read("./fixtures/issued-clue-puzzle.json"),
       );
     assert.equal(replayExtra(game, puzzle, [false]), undefined);
-    if (game === "swaprot")
-      assert.equal(sortMoves(puzzle).length, puzzle.minimum);
 
     for (const viewport of policy.viewports) {
       const context = await browser.newContext({
@@ -67,8 +51,7 @@ try {
         route.fulfill({ status: 404 }),
       );
       const page = await context.newPage();
-      const errors = [];
-      page.on("pageerror", (error) => errors.push(error.message));
+      const errors = collectErrors(page);
       await page.clock.install({ time: date });
       await page.goto(new URL("/trainrot/", base).href);
       await page
@@ -121,7 +104,7 @@ try {
           }
         }
         answer = puzzle.solution.length - 1;
-      } else if (game === "cluerot") {
+      } else {
         const input = page.getByLabel("Your guess");
         await page.getByRole("button", { name: "Next clue" }).click();
         await page.reload();
@@ -130,24 +113,6 @@ try {
         await input.fill(puzzle.answer);
         await input.press("Enter");
         answer = 2;
-      } else if (game === "scalerot") {
-        await page.getByRole("spinbutton").fill(String(puzzle.actual * 1.1));
-        await page.getByRole("button", { name: "Check estimate" }).click();
-        answer = 1000;
-      } else {
-        const tiles = page.locator(".swap-tile");
-        const moves = sortMoves(puzzle);
-        for (const [index, move] of moves.entries()) {
-          await tiles.nth(move).press("Enter");
-          await tiles.nth(move + 1).press("Enter");
-          if (!index && moves.length > 1) {
-            const board = await tiles.allTextContents();
-            await page.reload();
-            await tiles.first().waitFor();
-            assert.deepEqual(await tiles.allTextContents(), board);
-          }
-        }
-        answer = puzzle.minimum;
       }
       const expected = extraScoreLabel(game, answer);
       assert.equal(await heading.innerText(), expected);

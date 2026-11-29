@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
+import { base } from "./browser-helpers.mjs";
 const lint = process.argv.includes("--ui");
 const raw = JSON.parse(
   await fs.readFile("dist/games/data/maprot.json", "utf8"),
@@ -11,7 +12,6 @@ const borders = JSON.parse(
   await fs.readFile("dist/games/data/border-map.json", "utf8"),
 );
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const browser = await chromium.launch(),
   receipts = [];
 await fs.mkdir("test-results/map-answer-review", { recursive: true });

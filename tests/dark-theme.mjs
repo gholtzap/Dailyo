@@ -1,14 +1,7 @@
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-const tokens = JSON.parse(
-  await fs.readFile(new URL("../design/tokens.json", import.meta.url), "utf8"),
-);
-const rgb = (name) => {
-  const hex = tokens.color[name].slice(1);
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return `rgb(${r}, ${g}, ${b})`;
-};
+import { base, tokenColor, tokenRgb as rgb } from "./browser-helpers.mjs";
 const browser = await chromium.launch({ headless: true }),
   reports = [];
 try {
@@ -18,16 +11,11 @@ try {
         viewport: { width, height: 844 },
         colorScheme,
       });
-      await page.goto(
-        new URL(
-          "/trainrot/",
-          process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173",
-        ).href,
-      );
+      await page.goto(new URL("/trainrot/", base).href);
       await page.locator("#reveal").waitFor();
       assert.equal(
         await page.locator("meta[name=theme-color]").getAttribute("content"),
-        tokens.color.paper,
+        tokenColor("paper"),
       );
       const actual = await page.evaluate(() => ({
         scheme: getComputedStyle(document.documentElement).colorScheme,
@@ -78,12 +66,7 @@ try {
         "/daily/",
         "/rush/flagrot/",
       ]) {
-        await page.goto(
-          new URL(
-            route,
-            process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173",
-          ).href,
-        );
+        await page.goto(new URL(route, base).href);
         await page.locator(".site-masthead").waitFor();
         const theme = await page.evaluate(() => ({
           scheme: getComputedStyle(document.documentElement).colorScheme,

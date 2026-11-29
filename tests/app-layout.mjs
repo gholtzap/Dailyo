@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { individualRushGames } from "../dist/daily/rush-games.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const output = `test-results/app-layout/${engine.name()}`;
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
@@ -35,8 +35,7 @@ try {
         hasTouch: viewport.width < 600,
       });
       page.setDefaultTimeout(10000);
-      const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
+      const errors = collectErrors(page);
       await page.clock.setFixedTime(new Date("2026-11-26T17:00:00Z"));
       await page.addInitScript(
         () =>

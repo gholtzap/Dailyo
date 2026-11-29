@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { makeSet, preparePuzzles } from "../dist/games/rot-puzzles.js";
 import { rushSeed } from "./rush-helpers.mjs";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const policy = JSON.parse(
   await fs.readFile(new URL("../ui-policy.json", import.meta.url)),
 );
@@ -20,8 +20,7 @@ try {
       hasTouch: viewport.width === 390,
       isMobile: viewport.width === 390,
     });
-    const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectErrors(page);
     await page.clock.setFixedTime(new Date("2026-11-20T16:00:00Z"));
     const resources = [];
     page.on("request", (request) =>

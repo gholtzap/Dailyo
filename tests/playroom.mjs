@@ -5,8 +5,8 @@ import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { shuffle } from "../dist/daily/puzzles.js";
 import { rushSeed } from "./rush-helpers.mjs";
+import { base, tokenRgb, collectErrors } from "./browser-helpers.mjs";
 
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const output = "test-results/playroom";
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const flags = JSON.parse(
@@ -43,8 +43,7 @@ try {
       colorScheme: "light",
       reducedMotion: "reduce",
     });
-    const errors = [];
-    page.on("pageerror", (error) => errors.push(error.message));
+    const errors = collectErrors(page);
     await page.route("**/api/daily-score", (route) =>
       route.fulfill({ status: 404 }),
     );
@@ -67,7 +66,7 @@ try {
       await page
         .locator(".site-modes a[aria-current]")
         .evaluate((n) => getComputedStyle(n).backgroundColor),
-      "rgb(255, 200, 61)",
+      tokenRgb("action"),
     );
     await inspect(page, `${width}-opening`);
     await child()

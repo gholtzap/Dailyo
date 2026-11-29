@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { createRouter } from "../dist/router.js";
+import { base } from "./browser-helpers.mjs";
 
 const read = async (path) =>
   JSON.parse(await fs.readFile(new URL(path, import.meta.url), "utf8"));
@@ -13,7 +14,6 @@ const [network, challenges, policy] = await Promise.all([
   read("../ui-policy.json"),
 ]);
 const router = createRouter(network);
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const ui = process.argv.includes("--ui");
 const reports = [];
 const browser = await chromium.launch();

@@ -5,7 +5,7 @@ import { checkPage } from "lintapple";
 import { setPrice } from "./input-helpers.mjs";
 import { makeBoard } from "../dist/games/board-state.js";
 import { extraPuzzle, prepareExtra } from "../dist/games/extra-puzzles.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4189";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const out = "test-results/gesture-inputs";
 await fs.mkdir(out, { recursive: true });
@@ -24,8 +24,7 @@ try {
         hasTouch: viewport.width === 390,
       });
       const page = await context.newPage();
-      const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
+      const errors = collectErrors(page);
       await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
       await context.route("**/api/daily-score", (route) =>
         route.fulfill({ status: 404 }),

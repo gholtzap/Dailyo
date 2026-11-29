@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { makeSet, preparePuzzles } from "../dist/games/rot-puzzles.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base } from "./browser-helpers.mjs";
 const output = "test-results/timeline-layout";
 await fs.mkdir(output, { recursive: true });
 const data = preparePuzzles(

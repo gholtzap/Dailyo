@@ -3,7 +3,7 @@ import { ciWidths, ciShared } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const flags = JSON.parse(
   fs.readFileSync(new URL("../dist/games/data/flags.json", import.meta.url)),
 );
@@ -39,8 +39,7 @@ try {
         });
       const page = await ctx.newPage(),
         other = await otherCtx.newPage();
-      const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
+      const errors = collectErrors(page);
       const requests = [];
       page.on("request", (request) =>
         requests.push(new URL(request.url()).pathname),

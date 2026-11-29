@@ -5,8 +5,8 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { extraPuzzle, prepareExtra } from "../dist/games/extra-puzzles.js";
+import { base, collectErrors } from "./browser-helpers.mjs";
 
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const policy = JSON.parse(
   await fs.readFile(new URL("../ui-policy.json", import.meta.url)),
 );
@@ -42,8 +42,7 @@ try {
     if (engine === chromium)
       await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     const page = await context.newPage();
-    const errors = [];
-    page.on("pageerror", (error) => errors.push(error.message));
+    const errors = collectErrors(page);
     await page.clock.install({ time: date });
     await page.clock.setFixedTime(date);
     await context.route("**/api/daily-score", (route) =>

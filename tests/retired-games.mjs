@@ -5,8 +5,8 @@ import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { retiredGames } from "../dist/retired-games.js";
+import { base, collectErrors } from "./browser-helpers.mjs";
 
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const output = "test-results/retired-games";
 await fs.mkdir(output, { recursive: true });
@@ -29,8 +29,7 @@ try {
     for (const colorScheme of ["light", "dark"]) {
       const page = await browser.newPage({ viewport, colorScheme });
       page.setDefaultTimeout(10000);
-      const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
+      const errors = collectErrors(page);
       await page.route("**/api/daily-score", (route) =>
         route.fulfill({ status: 404 }),
       );

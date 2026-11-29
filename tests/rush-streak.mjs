@@ -5,7 +5,7 @@ import { checkPage } from "lintapple";
 import { shuffle, quizPool } from "../dist/daily/puzzles.js";
 import { rushSeed } from "./rush-helpers.mjs";
 import { makeSet, preparePuzzles } from "../dist/games/rot-puzzles.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const words = JSON.parse(
   await fs.readFile("dist/games/data/vocabulary.json", "utf8"),
@@ -20,8 +20,7 @@ try {
       colorScheme: "dark",
       reducedMotion: "reduce",
     });
-    const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectErrors(page);
     const time = new Date("2026-11-21T17:00:00Z");
     await page.clock.install({ time });
     await page.clock.pauseAt(new Date(+time + 1000));

@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { visualSet, prepareVisual } from "../dist/games/visual-puzzles.js";
 import { rushSeed } from "./rush-helpers.mjs";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const browser = await chromium.launch(),
   receipts = [],
   reports = [];
@@ -23,8 +23,7 @@ try {
         value: () => "00000000-0000-4000-8000-000000000054",
       });
     });
-    const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectErrors(page);
     const inspect = async (state) => {
       await page.clock.resume();
       reports.push({ width, state, ...(await checkPage(page, policy)) });

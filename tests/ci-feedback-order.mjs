@@ -28,7 +28,7 @@ try {
     `#!/usr/bin/env node
 const fs=require('node:fs');
 const args=process.argv.slice(2);
-const task=args[0]==='test'?'tests':args[0]==='check'?'typecheck':args[1]==='build:ci'?'build':args[1]==='lint'?'lint':'contracts';
+const task=args[0]==='test'?'tests':args[1]==='typecheck'?'typecheck':args[1]==='build:ci'?'build':args[1]==='lint'?'lint':'contracts';
 (async()=>{
  if(task==='lint'&&!fs.existsSync('build.done'))process.exit(19);
  if(task==='build'||task==='tests'){await new Promise(r=>setTimeout(r,100));fs.writeFileSync(task+'.done','done');}

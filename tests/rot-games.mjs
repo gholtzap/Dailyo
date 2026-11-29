@@ -9,11 +9,11 @@ import {
   makeSet,
   preparePuzzles,
 } from "../dist/games/rot-puzzles.js";
+import { base, collectErrors } from "./browser-helpers.mjs";
 
 const read = async (path) =>
   JSON.parse(await fs.readFile(new URL(path, import.meta.url), "utf8"));
 const policy = await read("../ui-policy.json");
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const ui = process.argv.includes("--ui");
 const day = "2026-11-28";
 const reports = [];
@@ -324,8 +324,7 @@ try {
         permissions: ["clipboard-read", "clipboard-write"],
       });
       const page = await context.newPage();
-      const errors = [];
-      page.on("pageerror", (error) => errors.push(error.message));
+      const errors = collectErrors(page);
       await page.clock.install({ time: dayTime });
       await page.goto(new URL("/trainrot/", base).href);
       await page

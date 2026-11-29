@@ -4,8 +4,8 @@ import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { shuffle } from "../dist/daily/puzzles.js";
 import { rushSeed, seedMixedRun } from "./rush-helpers.mjs";
+import { base, collectErrors } from "./browser-helpers.mjs";
 
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const browser = await chromium.launch(),
   receipts = [];
 await fs.mkdir("test-results", { recursive: true });
@@ -27,8 +27,7 @@ try {
           `00000000-0000-4000-8000-${String(visit * 100 + ++sequence).padStart(12, "0")}`,
       });
     });
-    const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectErrors(page);
     const ready = () =>
       page.locator("#rush-status").filter({ hasText: "Round 1" }).waitFor();
     await page.goto(`${base}/rush/flagrot/?date=2026-11-16`);

@@ -10,6 +10,7 @@ import {
   prepareExtra,
 } from "../dist/games/extra-puzzles.js";
 import { scoreTestTime } from "./score-clock.mjs";
+import { collectErrors } from "./browser-helpers.mjs";
 
 const base = process.env.TRAINROT_TEST_URL;
 assert.ok(
@@ -35,7 +36,7 @@ try {
   for (const game of extraGames) {
     const data = prepareExtra(
       game,
-      game === "swaprot" ? undefined : read(game),
+      read(game),
       game === "ladderrot" ? read("ladder-words") : undefined,
     );
     const puzzle = extraPuzzle(game, data, day);
@@ -46,8 +47,7 @@ try {
       });
       try {
         const page = await context.newPage();
-        const errors = [];
-        page.on("pageerror", (error) => errors.push(error.message));
+        const errors = collectErrors(page);
         await page.clock.setFixedTime(new Date(scoreTestTime));
         await page.goto(`${base}/${game}/`);
         await page.locator("#extra-title").waitFor();
@@ -63,7 +63,7 @@ try {
             await page.getByLabel("Next word").press("Enter");
           }
           expected = puzzle.solution.length - 1;
-        } else if (game === "cluerot") {
+        } else {
           if (worse)
             await page
               .getByRole("button", { name: "Next clue", exact: true })
@@ -71,33 +71,6 @@ try {
           await page.getByLabel("Your guess").fill(puzzle.answer);
           await page.getByLabel("Your guess").press("Enter");
           expected = worse ? 2 : 1;
-        } else if (game === "scalerot") {
-          await page
-            .getByRole("spinbutton")
-            .fill(String(puzzle.actual * (worse ? 1.1 : 1)));
-          await page
-            .getByRole("button", { name: "Check estimate", exact: true })
-            .click();
-          expected = worse ? 1000 : 0;
-        } else {
-          const tiles = page.locator(".swap-tile");
-          const swap = async (i) => {
-            await tiles.nth(i).click();
-            await tiles.nth(i + 1).click();
-          };
-          // Two cancelling swaps create a valid but worse completed result.
-          if (worse) {
-            await swap(0);
-            await swap(0);
-          }
-          const board = [...puzzle.board];
-          for (let pass = 0; pass < board.length; pass++)
-            for (let i = 0; i < board.length - 1; i++) {
-              if (board[i] <= board[i + 1]) continue;
-              [board[i], board[i + 1]] = [board[i + 1], board[i]];
-              await swap(i);
-            }
-          expected = puzzle.minimum + (worse ? 2 : 0);
         }
         const response = await responsePromise;
         assert.equal(response.status(), 200);
@@ -155,14 +128,8 @@ try {
         assert.equal(repeated.status(), 200);
         assert.deepEqual(await repeated.json(), rank);
         assert.deepEqual(await persisted(), [{ score: expected }]);
-        if (worse && game !== "ladderrot") {
-          const betterAnswers =
-            game === "cluerot"
-              ? [puzzle.answer]
-              : game === "scalerot"
-                ? [puzzle.actual]
-                : body.answers.slice(2);
-          const improved = await post({ ...body, answers: betterAnswers });
+        if (worse && game === "cluerot") {
+          const improved = await post({ ...body, answers: [puzzle.answer] });
           assert.equal(improved.status(), 200);
           assert.deepEqual(
             await improved.json(),
