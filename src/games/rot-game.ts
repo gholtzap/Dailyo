@@ -536,8 +536,17 @@ function drawMap(
         occupied.push({ ...point, width: labelWidth });
       }
       const bounds = candidates.map((label) => label.getBoundingClientRect());
+      // Widths above are estimates; drop any label whose real box leaves the map.
+      const outside = (rect: DOMRect) =>
+        rect.left < surfaceBox.left ||
+        rect.right > surfaceBox.right ||
+        rect.top < surfaceBox.top ||
+        rect.bottom > surfaceBox.bottom;
       candidates.forEach((label, index) => {
-        if (blocked.some((rect) => overlaps(bounds[index], rect)))
+        if (
+          outside(bounds[index]) ||
+          blocked.some((rect) => overlaps(bounds[index], rect))
+        )
           label.remove();
         else blocked.push(bounds[index]);
       });
@@ -964,9 +973,7 @@ function drawBorderMap(
   for (const id of new Set([start, target, ...guesses])) {
     const [x, y] = anchors[id];
     const guessed = guesses.includes(id);
-    const name = guessed
-      ? borderGraph(data).get(id)!.name
-      : undefined;
+    const name = guessed ? borderGraph(data).get(id)!.name : undefined;
     const marker = element("span", undefined, "border-marker");
     marker.setAttribute("aria-hidden", "true");
     marker.style.left = `${((x - left) / width) * 100}%`;
@@ -990,8 +997,7 @@ function drawBorders(
 ): Content {
   const start = question[0],
     target = question.at(-1)!;
-  const name = (id: string) =>
-    borderGraph(data).get(id)!.name;
+  const name = (id: string) => borderGraph(data).get(id)!.name;
   const heading = element("h2", `${name(start)} to ${name(target)}`);
   const chain = (countries: string[], title: string) => {
     const list = element("ol", undefined, "rot-chain");
@@ -1045,9 +1051,7 @@ function drawBorders(
   feedback.setAttribute("role", "status");
   feedback.id = "country-feedback";
   input.setAttribute("aria-describedby", feedback.id);
-  const atlas = [
-    ...borderGraph(data).values(),
-  ];
+  const atlas = [...borderGraph(data).values()];
   const countries = atlas
     .filter((country) => !selected.includes(country.id))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -1136,10 +1140,7 @@ function questionReview(session: RotSession, scores: number[]) {
         ? (question as YearQuestion).event[1]
         : (question as string[])
             .filter((_, i, array) => i === 0 || i === array.length - 1)
-            .map(
-              (id) =>
-                borderGraph(data).get(id)!.name,
-            )
+            .map((id) => borderGraph(data).get(id)!.name)
             .join(" to ");
     const score = mapGame
       ? `${number.format(scores[index])} km away`
