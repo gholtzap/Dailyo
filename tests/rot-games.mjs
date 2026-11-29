@@ -108,24 +108,86 @@ async function answerYear(page, { event, timeline }, index) {
     .getByRole("button");
   assert.equal(await slots.count(), timeline.length + 1);
   const slot = timeline.filter(([year]) => year < event[0]).length;
-  await slots
-    .nth(index === 0 ? (slot + 1) % (timeline.length + 1) : slot)
-    .press("Enter");
-  assert.match(
-    await page.locator(".rot-feedback").innerText(),
-    index === 0 ? /Missed/ : /Correct/,
+  const pick = index === 0 ? (slot + 1) % (timeline.length + 1) : slot;
+  await slots.nth(pick).press("Enter");
+  // The verdict keeps the scoring words, in the colour of the outcome.
+  const verdict = page.locator(".round-verdict-row");
+  assert.equal(
+    await verdict.locator(".round-verdict").innerText(),
+    index === 0 ? "Missed" : "Correct",
   );
-  const years = (await page.locator(".rot-event time").allTextContents()).map(
-    Number,
+  assert.equal(
+    await verdict.getAttribute("data-tone"),
+    index === 0 ? "miss" : "hit",
   );
-  assert.deepEqual(
-    years,
-    [...years].sort((a, b) => a - b),
-  );
+  const result = page.getByRole("list", { name: "Timeline" });
+  const rows = await result
+    .locator("li")
+    .evaluateAll((items) =>
+      items.map((item) =>
+        item.classList.contains("timeline-pick")
+          ? "pick"
+          : item.classList.contains("highlight")
+            ? "event"
+            : Number(item.querySelector("time").textContent),
+      ),
+    );
+  // The event sits in its true place; a miss also marks the slot chosen.
+  const expected = timeline.map(([year]) => year);
+  expected.splice(slot, 0, "event");
+  if (pick !== slot) expected.splice(pick + Number(pick > slot), 0, "pick");
+  assert.deepEqual(rows, expected);
   assert.equal(
     await page.locator(".highlight time").textContent(),
     String(event[0]),
   );
+  if (pick !== slot)
+    assert.equal(await page.locator(".timeline-pick").innerText(), "Your pick");
+}
+
+// Right after a placement the event lands, then rests where the static layout has it.
+async function checkTimelineMotion(viewport) {
+  const page = await browser.newPage({ viewport });
+  const errors = collectErrors(page);
+  await page.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, "webdriver", {
+      get: () => false,
+    }),
+  );
+  await page.clock.install({ time: dayTime });
+  await page.goto(`${base}/yearrot/`);
+  const [question] = makeSet(
+    "yearrot",
+    preparePuzzles("yearrot", await read("../dist/games/data/yearrot.json")),
+    day,
+  );
+  const slot = question.timeline.filter(([y]) => y < question.event[0]).length;
+  await page
+    .getByRole("group", { name: "Choose when it happened" })
+    .getByRole("button")
+    .nth((slot + 1) % (question.timeline.length + 1))
+    .click();
+  await page.locator(".timeline-pick").waitFor();
+  assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
+  await page.waitForFunction(() => document.getAnimations().length === 0);
+  const rest = () =>
+    page.locator(".timeline-result > li, .round-verdict").evaluateAll((nodes) =>
+      nodes.map((n) => {
+        const { x, y, width, height } = n.getBoundingClientRect();
+        return [x, y, width, height].map(Math.round);
+      }),
+    );
+  const settled = await rest();
+  await page.evaluate(
+    () => (document.documentElement.dataset.quietMotion = ""),
+  );
+  assert.deepEqual(settled, await rest());
+  // A reload shows the same result without replaying it.
+  await page.reload();
+  await page.locator(".timeline-pick").waitFor();
+  assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
 }
 
 async function answerBorder(page, route, index, graph, inspect) {
@@ -293,6 +355,7 @@ try {
   await suva.close();
 
   await checkMainTerritories();
+  for (const viewport of policy.viewports) await checkTimelineMotion(viewport);
   for (const [kind, play] of Object.entries(answer)) {
     const data = preparePuzzles(
       kind,

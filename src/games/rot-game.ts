@@ -41,6 +41,7 @@ import {
   waitForFeedActivation,
   rushRound,
   reportRush,
+  rushFeedback,
   onRushTimeout,
   rushSeed,
   startPractice,
@@ -48,6 +49,8 @@ import {
   saveRushDraft,
 } from "../daily/bridge.js";
 import { showRank } from "../daily/rank.js";
+import { playRoundVerdict, roundVerdict } from "./round-verdict.js";
+import { playTimelineReveal, timelineReveal } from "./timeline-reveal.js";
 import { RUSH_PIN_KM } from "./game-rules.js";
 import {
   searchCountries,
@@ -130,6 +133,7 @@ function update(action: RotAction, paint = true) {
   session.state = next;
   if (rushRound !== null) {
     if (paint) draw();
+    if (paint) playReveal(action);
     if (phase(next) === "review") {
       const score = scoreAnswer(kind, session.questions[0], next.answers[0]);
       reportRush("answered", mapGame ? score <= RUSH_PIN_KM : score === 1);
@@ -139,6 +143,7 @@ function update(action: RotAction, paint = true) {
   const saved = write(session.slot!, next);
   if (mode === "daily") dailySaved = saved;
   if (paint) draw();
+  if (paint) playReveal(action);
   if (paint && phase(next) === "review")
     document
       .querySelector<HTMLElement>(".rot-next")
@@ -146,6 +151,13 @@ function update(action: RotAction, paint = true) {
   if (action.type === "next")
     document.querySelector<HTMLElement>("#round-title")?.focus();
   return true;
+}
+
+// Result motion follows only the player's own answer, never a redraw.
+function playReveal(action: RotAction) {
+  if (action.type !== "place") return;
+  const landed = playTimelineReveal(quiz);
+  if (landed !== undefined) playRoundVerdict(quiz, landed - 150);
 }
 
 function svg<K extends keyof SVGElementTagNameMap>(
@@ -852,36 +864,36 @@ function drawTimeline(
   question: YearQuestion,
   state: RotState,
   reviewing: boolean,
+  recap = false,
 ): Content {
   const { event, timeline } = question;
   const heading = element("h2", event[1], "rot-year-event");
   const board = element("div", undefined, "timeline-playfield");
+  if (reviewing) {
+    const slot = state.answers[state.index] as number | null;
+    const correct = scoreAnswer(kind, question, slot) === 1;
+    board.append(timelineReveal(event, timeline, slot));
+    if (recap) return [heading, board];
+    return [
+      heading,
+      roundVerdict(
+        rushFeedback(correct),
+        "",
+        slot === null ? "plain" : correct ? "hit" : "miss",
+        "rot-verdict",
+      ),
+      board,
+    ];
+  }
   const list = element("ol", undefined, "rot-timeline");
   list.setAttribute("aria-label", "Timeline");
-  const addEvent = ([year, description]: YearEvent, highlight = false) => {
-    const row = element(
-      "li",
-      undefined,
-      `rot-event${highlight ? " highlight" : ""}`,
-    );
+  const addEvent = ([year, description]: YearEvent) => {
+    const row = element("li", undefined, "rot-event");
     const date = element("time", String(year));
     date.dateTime = String(year);
     row.append(date, element("span", description));
     list.append(row);
   };
-  if (reviewing) {
-    const correct = scoreAnswer(kind, question, state.answers[state.index]);
-    const feedback = element(
-      "p",
-      correct ? "Correct" : "Missed",
-      "rot-feedback",
-    );
-    feedback.setAttribute("role", "status");
-    for (const item of [...timeline, event].sort((a, b) => a[0] - b[0]))
-      addEvent(item, item === event);
-    board.append(list);
-    return [heading, feedback, board];
-  }
   for (const item of timeline) addEvent(item);
   const choices = element("div", undefined, "rot-year-choices");
   choices.setAttribute("role", "group");
@@ -1162,7 +1174,7 @@ function questionReview(session: RotSession, scores: number[]) {
       const content = mapGame
         ? drawMap(question as Place, state, true)
         : yearGame
-          ? drawTimeline(question as YearQuestion, state, true)
+          ? drawTimeline(question as YearQuestion, state, true, true)
           : drawBorders(question as string[], state, true);
       const panel = element("div", undefined, "rot-recap-detail");
       panel.append(
