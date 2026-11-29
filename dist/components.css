@@ -1294,6 +1294,11 @@ body:has(#app) .game-help-header h2 {
     max-height: var(--visual-viewport-mobile-price-height);
   }
 }
+@media (max-width: 700px) and (height > 700px) {
+  .visual-viewport[data-kind=zoomrot] {
+    --visual-viewport-mobile-height: none;
+  }
+}
 
 @media (max-width: 700px) {
   body:has(#practice[aria-pressed="true"]) .choice {

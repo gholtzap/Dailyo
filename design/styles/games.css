@@ -618,6 +618,14 @@
 .visual-figure {
   margin: 0 0 var(--space-4);
 }
+:root:not([data-daily-feed]) body[data-game=zoomrot] > .main {
+  --board-closeup-max-width: 448px;
+  max-width: var(--board-closeup-max-width);
+}
+body[data-game=zoomrot] #quiz > .visual-reveal {
+  margin: var(--space-2) 0;
+  padding: var(--space-2) 0;
+}
 .visual-viewport {
   position: relative;
   width: 100%;
@@ -910,6 +918,9 @@
 }
 .visual-viewport[data-kind=zoomrot] {
   background: var(--route-ink-light);
+}
+.visual-viewport:has(.visual-image-error) {
+  background: var(--well);
 }
 .visual-viewport[data-kind=zoomrot] img {
   object-fit: contain;
