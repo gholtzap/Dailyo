@@ -35,6 +35,7 @@ export type BoardAction =
   | { type: "cell"; index: number }
   | { type: "input"; index: number; value: string }
   | { type: "undo" }
+  | { type: "clear" }
   | { type: "reset" }
   | { type: "reveal" }
   | { type: "check" };
@@ -157,9 +158,12 @@ function restoreFill(
 ): BoardState {
   const rules = fillRules(p);
   const valid = (v: unknown): v is string[] =>
-    Array.isArray(v) && v.length === p.size * p.size && v.every(rules.savedCell);
+    Array.isArray(v) &&
+    v.length === p.size * p.size &&
+    v.every(rules.savedCell);
   if (!valid(saved.values)) return blank;
-  if (saved.phase === "revealed") return stepBoard(p, blank, { type: "reveal" });
+  if (saved.phase === "revealed")
+    return stepBoard(p, blank, { type: "reveal" });
   return {
     ...blank,
     values: saved.values,
@@ -190,6 +194,7 @@ export function stepBoard(
     if (s.phase !== "playing") return s;
     if (a.type === "undo")
       return { ...s, selected: s.selected.slice(0, -1), notice: "" };
+    if (a.type === "clear") return { ...s, selected: [], notice: "" };
     if (a.type === "cell") {
       if (
         !Number.isInteger(a.index) ||
@@ -211,7 +216,7 @@ export function stepBoard(
     if (a.type !== "check" || s.selected.length !== 4) return s;
     const guess = [...s.selected].sort((a, b) => a - b).map(String);
     if (s.history.some((prior) => prior.join(",") === guess.join(",")))
-      return { ...s, notice: "You already tried that group." };
+      return { ...s, notice: "Already tried" };
     const group = p.groups.findIndex((g) =>
       s.selected.every((i) => g.words.includes(p.items[i])),
     );
@@ -236,7 +241,7 @@ export function stepBoard(
       ...s,
       history,
       mistakes,
-      notice: near ? "One away." : "Those words do not form a group.",
+      notice: near ? "One away" : "Not a group",
       phase: mistakes >= 4 ? "failed" : "playing",
     };
   }

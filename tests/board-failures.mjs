@@ -58,25 +58,79 @@ try {
     await page.goto(`${base}/groups/`);
     await page.locator(".puzzle-grid").waitFor();
     const groups = makeBoard("groups", day);
+    const submit = page.getByRole("button", {
+      name: "Submit group",
+      exact: true,
+    });
+    const deselect = page.getByRole("button", {
+      name: "Deselect all",
+      exact: true,
+    });
+    const tile = (word) =>
+      page.locator(`[data-cell="${groups.items.indexOf(word)}"]`);
+    const actionsTop = async () =>
+      (await page.locator("#quiz .rot-actions").boundingBox()).y;
+    // Words stay on one line (this board includes Trombone and Scramble).
+    const wrapped = await page.$$eval(".group-word", (tiles) =>
+      tiles
+        .filter((t) => {
+          const range = document.createRange();
+          range.selectNodeContents(t);
+          const lines = new Set(
+            [...range.getClientRects()].map((r) => Math.round(r.top)),
+          );
+          return lines.size > 1 || t.scrollWidth > t.clientWidth;
+        })
+        .map((t) => t.textContent),
+    );
+    assert.deepEqual(wrapped, [], `Tiles wrap at ${width}px`);
+    assert.equal(await deselect.isDisabled(), true);
+    const top = await actionsTop();
+    // A solved group fills one board row, in the tiles' capitalisation.
+    const tileHeight = (await tile(groups.groups[1].words[0]).boundingBox())
+      .height;
+    for (const word of groups.groups[0].words) await tile(word).click();
+    await submit.click();
+    const found = page.locator(".groups-grid .puzzle-found");
+    assert.equal(
+      await found.locator("p").innerText(),
+      groups.groups[0].words
+        .map((w) => w[0] + w.slice(1).toLowerCase())
+        .join(" · "),
+    );
+    assert.equal((await found.boundingBox()).height, tileHeight);
+    assert.equal(await actionsTop(), top, "Solving a group moved the actions");
+    const remaining = groups.groups.slice(1);
     for (let guess = 0; guess < 4; guess++) {
-      while (await page.locator(".puzzle-cell.is-picked").count())
-        await page.locator(".puzzle-cell.is-picked").first().click();
-      for (const group of groups.groups)
-        await page
-          .locator(`[data-cell="${groups.items.indexOf(group.words[guess])}"]`)
-          .click();
-      await page
-        .getByRole("button", { name: "Submit group", exact: true })
-        .click();
+      for (const word of [
+        ...remaining.map((g) => g.words[guess]),
+        remaining[0].words[(guess + 1) % 4],
+      ])
+        await tile(word).click();
+      await submit.click();
+      if (guess === 3) break;
       if (guess === 0) {
-        await page
-          .getByRole("button", { name: "Submit group", exact: true })
-          .click();
+        const feedback = page.locator(".groups-status [role=status]");
+        assert.equal(await feedback.innerText(), "Not a group");
+        assert.equal(await actionsTop(), top, "Feedback moved the actions");
+        await submit.click();
+        assert.equal(await feedback.innerText(), "Already tried");
         assert.match(
           await page.locator(".puzzle-progress").innerText(),
           /^3 mistakes/,
         );
-      }
+        // Clearing from the keyboard leaves focus on the board.
+        await deselect.focus();
+        await page.keyboard.press("Enter");
+        assert.equal(
+          await page.evaluate(() =>
+            document.activeElement?.classList.contains("group-word"),
+          ),
+          true,
+        );
+      } else await deselect.click();
+      assert.equal(await page.locator(".is-picked").count(), 0);
+      assert.equal(await deselect.isDisabled(), true);
     }
     await page
       .locator("#puzzle-title")

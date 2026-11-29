@@ -564,8 +564,11 @@ input.country-search {
   box-shadow: 0 var(--lip-small) 0 var(--button-lip), var(--shadow-gloss);
   opacity: 1;
 }
+:is(.secondary,.secondary-button):disabled {
+  --button-ink: var(--muted);
+}
 /* Button variants belong with their base, rather than game-level overrides. */
-.rot-actions .primary:disabled {
+.rot-actions :is(.primary,.secondary):disabled {
   opacity: var(--opacity-muted);
 }
 .choice.rot-slot {
@@ -1351,10 +1354,16 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .puzzle-number { position: absolute; top: var(--space-2); left: var(--space-2); font-size: var(--font-size-12); color: var(--muted); pointer-events: none; }
 .puzzle-clue { display: block; width: 100%; min-height: var(--control-size); padding: var(--space-2); margin: 0 0 var(--space-2); font: inherit; font-size: var(--font-size-13); text-align: left; background: var(--surface-raised); border: var(--stroke-1) solid var(--line); border-radius: var(--radius-control); color: var(--ink); cursor: pointer; }
 .puzzle-clue:hover { background: var(--surface-hover); }
-.puzzle-cell.group-word { aspect-ratio: auto; min-height: var(--space-14); padding: var(--space-2); font-size: var(--font-size-14); overflow-wrap: anywhere; }
-.puzzle-found { margin-top: var(--space-2); padding: var(--space-3); background: var(--success-surface); border: var(--stroke-1) solid var(--success); border-radius: var(--radius-control); color: var(--success-ink); }
-.puzzle-found h3 { font-size: var(--font-size-14); font-weight: var(--font-weight-bold); margin: 0 0 var(--space-2); }
-.puzzle-found p { margin: 0; font-size: var(--font-size-12); line-height: var(--leading-1-5); }
+/* Groups words stay whole; a word too long for its tile breaks at a syllable. */
+.puzzle-cell.group-word { aspect-ratio: auto; min-height: var(--space-14); padding: var(--space-2); font-size: var(--font-size-14); line-height: var(--leading-1-2); hyphens: auto; overflow-wrap: anywhere; }
+.puzzle-cell.group-word.is-missed { animation: answer-shake var(--duration-feedback) var(--ease-out); }
+@media (max-width: 440px) {
+  .puzzle-cell.group-word { font-size: var(--font-size-13); letter-spacing: var(--tracking-label); }
+}
+/* A solved group fills the board row its tiles left, so the board keeps its height. */
+.puzzle-found { grid-column: 1 / -1; display: flex; flex-direction: column; justify-content: center; min-height: var(--space-14); padding: var(--space-2) var(--space-3); background: var(--success-surface); border: var(--stroke-1) solid var(--success); border-radius: var(--radius-control); color: var(--success-ink); }
+.puzzle-found h3 { font-size: var(--font-size-14); font-weight: var(--font-weight-bold); line-height: var(--leading-1-2); margin: 0; }
+.puzzle-found p { margin: 0; font-size: var(--font-size-12); line-height: var(--leading-1-2); }
 .puzzle-input.is-given { background: var(--well); color: var(--muted); }
 .puzzle-input.box-right { border-right: var(--stroke-3) solid var(--line-strong); }
 .puzzle-input.box-bottom { border-bottom: var(--stroke-3) solid var(--line-strong); }
