@@ -91,6 +91,18 @@ export function createRewards(planner: HTMLElement, svg: SVGSVGElement) {
       text.textContent!.replace(/^\d+/, ""),
     );
     text.replaceWith(number, remainder);
+    // The unit follows the counting number, so "1 point" never reads "1 points".
+    const unit = /^\s*points?\b/.test(remainder.textContent ?? "")
+      ? remainder
+      : target.querySelector("small");
+    const showCount = (n: number) => {
+      number.textContent = String(n);
+      if (unit)
+        unit.textContent = unit.textContent!.replace(
+          /points?/,
+          n === 1 ? "point" : "points",
+        );
+    };
     phase = "playing";
     planner.dataset.rewardPhase = phase;
     if (delta > 0) {
@@ -164,17 +176,13 @@ export function createRewards(planner: HTMLElement, svg: SVGSVGElement) {
       );
     }
     if (delta > 0 && !motion.matches) {
-      number.textContent = String(previous);
-      finishCount = () => {
-        number.textContent = String(score);
-      };
+      showCount(previous);
+      finishCount = () => showCount(score);
       const started = performance.now() + routeDelay;
       function count(now: number) {
         if (!number.isConnected) return;
         const progress = Math.max(0, Math.min(1, (now - started) / countMs));
-        number.textContent = String(
-          Math.round(previous + delta * (1 - (1 - progress) ** 3)),
-        );
+        showCount(Math.round(previous + delta * (1 - (1 - progress) ** 3)));
         if (progress < 1) frame = requestAnimationFrame(count);
         else finishCount = () => {};
       }
