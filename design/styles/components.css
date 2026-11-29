@@ -1301,6 +1301,9 @@ body:has(#app) .game-help-header h2 {
     --visual-viewport-mobile-height: none;
   }
 }
+:root[data-daily-feed]:not([data-rush]) .visual-viewport[data-kind=zoomrot] {
+  --visual-viewport-mobile-height: none;
+}
 
 @media (max-width: breakpoint(mobile)) {
   body:has(#practice[aria-pressed="true"]) .choice {
