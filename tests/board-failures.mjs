@@ -263,6 +263,36 @@ try {
         await page.getByRole("button", { name: "Undo", exact: true }).click();
         assert.deepEqual(await marked(), []);
       }
+      if (game === "sudoku") {
+        const puzzle = makeBoard("sudoku", day);
+        const open = puzzle.initial.flatMap((v, i) => (v ? [] : [i]));
+        const put = async (i, digit) => {
+          await page.locator(`[data-cell="${i}"]`).focus();
+          await page.keyboard.press(digit);
+        };
+        const miss = (i) => String((Number(puzzle.solution[i]) % 6) + 1);
+        await put(open[0], puzzle.solution[open[0]]);
+        await put(open[1], miss(open[1]));
+        await put(open[2], miss(open[2]));
+        await page.getByRole("button", { name: "Check answers" }).click();
+        assert.equal(
+          await page.locator(".rot-feedback").innerText(),
+          `2 squares are wrong. ${open.length - 3} still empty.`,
+        );
+        const marked = () =>
+          page.$$eval(".sudoku-cell.is-wrong", (ns) =>
+            ns.map((n) => [
+              Number(n.dataset.cell),
+              n.getAttribute("aria-label").endsWith(", wrong"),
+            ]),
+          );
+        assert.deepEqual(await marked(), [
+          [open[1], true],
+          [open[2], true],
+        ]);
+        await put(open[1], puzzle.solution[open[1]]);
+        assert.deepEqual(await marked(), [[open[2], true]]);
+      }
     }
     receipts.push({
       width,
@@ -280,11 +310,9 @@ try {
     });
     await page.close();
   }
-  // With motion on, the player's own last move plays the Groups result;
-  // once it settles the page matches the static result exactly.
-  // The crossword's last letter plays the solve wave, then settles to the
-  // same page a reload shows.
-  {
+  // The last letter or digit plays the solve wave, then settles to the
+  // same page a reload shows, with the grid where it was.
+  for (const game of ["crossword", "sudoku"]) {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
     });
@@ -295,9 +323,9 @@ try {
     );
     const page = await context.newPage();
     await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
-    await page.goto(`${base}/crossword/`);
+    await page.goto(`${base}/${game}/`);
     await page.locator(".puzzle-grid").waitFor();
-    const puzzle = makeBoard("crossword", day);
+    const puzzle = makeBoard(game, day);
     const top = () =>
       page.evaluate(
         () =>
@@ -305,12 +333,18 @@ try {
           scrollY,
       );
     const start = await top();
-    for (let i = 0; i < 25; i++)
-      if (puzzle.solution[i] !== "#")
-        await page.locator(`[data-cell="${i}"]`).fill(puzzle.solution[i]);
+    for (let i = 0; i < puzzle.solution.length; i++) {
+      const square = page.locator(`[data-cell="${i}"]`);
+      if (game === "crossword" && puzzle.solution[i] !== "#")
+        await square.fill(puzzle.solution[i]);
+      if (game === "sudoku" && !puzzle.initial[i]) {
+        await square.focus();
+        await square.press(puzzle.solution[i]);
+      }
+    }
     assert.ok(
       await page.evaluate(() => document.getAnimations().length > 0),
-      "The crossword solve must animate",
+      `The ${game} solve must animate`,
     );
     await page.evaluate(() =>
       Promise.all(document.getAnimations().map((a) => a.finished)),
@@ -340,9 +374,11 @@ try {
     await page.locator(".puzzle-grid").waitFor();
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
     assert.deepEqual(await layout(), settled);
-    receipts.push({ width: 390, checks: ["crossword solve motion settles"] });
+    receipts.push({ width: 390, checks: [`${game} solve motion settles`] });
     await context.close();
   }
+  // With motion on, the player's own last move plays the Groups result;
+  // once it settles the page matches the static result exactly.
   for (const ending of ["solved", "lost"]) {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },

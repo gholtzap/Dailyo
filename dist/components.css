@@ -1633,8 +1633,15 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
 .sudoku-cell[aria-pressed=true] { border-color: var(--accent); background: var(--action); }
 .sudoku-cell { font-size: var(--font-size-14); }
 .sudoku-cell:disabled:not(.is-given) { background: var(--success-surface); }
-.sudoku-cell:is(:hover,:focus-visible) + .puzzle-tooltip { display: block; }
+/* A tap leaves a sticky hover on touch screens, so only a mouse hover or
+   keyboard focus shows the square's tooltip. */
+.sudoku-cell:focus-visible + .puzzle-tooltip { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .sudoku-cell:hover + .puzzle-tooltip { display: block; }
+}
 .sudoku-grid .puzzle-entry:nth-child(6n) .puzzle-tooltip { left: auto; right: 0; }
+/* Shown answers are not a win: plain squares, quieter digits. */
+.sudoku-grid.is-revealed .sudoku-cell:not(.is-given) { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
 
 
 /* Secondary navigation actions share icon sizing and linked tooltips. */
