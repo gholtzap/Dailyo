@@ -619,8 +619,30 @@ function drawMap(
         labels.append(label);
         const size = label.getBoundingClientRect();
         const inset = Number.parseFloat(designValue("--space-2"));
-        label.style.left = `${Math.max(inset, Math.min(surfaceBox.width - size.width - inset, point.x + inset))}px`;
-        label.style.top = `${Math.max(inset, Math.min(surfaceBox.height - size.height - inset, point.y - size.height - inset))}px`;
+        const clampX = (x: number) =>
+          Math.max(inset, Math.min(surfaceBox.width - size.width - inset, x));
+        const clampY = (y: number) =>
+          Math.max(inset, Math.min(surfaceBox.height - size.height - inset, y));
+        // Above-right of the answer first; otherwise the first corner that
+        // leaves your pin, its label and the map controls readable.
+        const spots = [
+          [point.x + inset, point.y - size.height - inset],
+          [point.x + inset, point.y + inset],
+          [point.x - size.width - inset, point.y - size.height - inset],
+          [point.x - size.width - inset, point.y + inset],
+        ].map(([x, y]) => [clampX(x!), clampY(y!)] as const);
+        const clear = spots.find(([x, y]) => {
+          const rect = new DOMRect(
+            surfaceBox.left + x,
+            surfaceBox.top + y,
+            size.width,
+            size.height,
+          );
+          return !blocked.some((other) => overlaps(rect, other));
+        });
+        const [left, top] = clear ?? spots[0]!;
+        label.style.left = `${left}px`;
+        label.style.top = `${top}px`;
         // The answer's own name wins over any country name it would cover.
         const answer = label.getBoundingClientRect();
         for (const other of labels.querySelectorAll(".rot-country-label"))
