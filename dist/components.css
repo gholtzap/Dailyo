@@ -638,7 +638,7 @@ input.country-search {
   opacity: 1;
   cursor: default;
 }
-.choices:has(.correct, .wrong) .choice:not(.correct):not(.wrong) {
+.choices:has(.correct, .wrong, .is-answer) .choice:not(.correct, .wrong, .is-answer) {
   --answer-face: var(--surface-raised);
   --answer-lip: var(--plate-lip);
   color: var(--muted);
@@ -655,7 +655,13 @@ input.country-search {
   color: var(--error-ink);
   animation: answer-shake var(--duration-feedback) var(--ease-out) both;
 }
-.choice:is(.correct,.wrong) {
+/* The answer shown without a guess: green, but never celebrated. */
+.choice.is-answer {
+  --answer-face: var(--candy-green);
+  --answer-lip: var(--candy-green-lip);
+  color: var(--success-ink);
+}
+.choice:is(.correct,.wrong,.is-answer) {
   transform: none;
 }
 @keyframes answer-pop {
