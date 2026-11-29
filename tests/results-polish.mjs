@@ -3,8 +3,9 @@ import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { createRouter } from "../dist/router.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const output = "test-results/ui-polish/results";
+const ui = process.argv.includes("--ui");
 await fs.mkdir(output, { recursive: true });
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8")),
   reports = [];
@@ -15,8 +16,7 @@ try {
       viewport: { width, height: width === 390 ? 844 : 1000 },
       colorScheme: "dark",
     });
-    const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectErrors(page);
     await page.clock.setFixedTime(new Date("2026-11-18T16:00:00Z"));
     await page.route("**/api/daily-score", (r) => r.fulfill({ status: 404 }));
     const inspect = async (name) => {
@@ -29,10 +29,11 @@ try {
         path: `${output}/${name}-${width}.png`,
         fullPage: true,
       });
-      reports.push({
-        name: `${name}-${width}`,
-        ...(await checkPage(page, policy)),
-      });
+      if (ui)
+        reports.push({
+          name: `${name}-${width}`,
+          ...(await checkPage(page, policy)),
+        });
     };
     for (const game of ["flags", "languages", "vocabulary"]) {
       await page.goto(`${base}/${game}/`);
@@ -239,4 +240,4 @@ try {
 }
 const findings = reports.flatMap((r) => r.findings);
 console.log(`${findings.length} Lintapple findings; see ${output}/ui.json.`);
-if (process.argv.includes("--ui") && findings.length) process.exitCode = 1;
+if (ui && findings.length) process.exitCode = 1;

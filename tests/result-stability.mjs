@@ -8,7 +8,7 @@ import { rushSeed } from "./rush-helpers.mjs";
 import { individualRushGames } from "../dist/daily/rush-games.js";
 import { visualSet, prepareVisual } from "../dist/games/visual-puzzles.js";
 import { makeSet, preparePuzzles } from "../dist/games/rot-puzzles.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = `test-results/result-stability/${engine.name()}`;
 await fs.mkdir(out, { recursive: true });
@@ -72,8 +72,7 @@ try {
           reducedMotion: "reduce",
         });
         p.setDefaultTimeout(10000);
-        const errors = [];
-        p.on("pageerror", (e) => errors.push(e.message));
+        const errors = collectErrors(p);
         await p.clock.setFixedTime(new Date(day + "T17:00:00Z"));
         const seconds = individualRushGames.find((g) => g.label === game)
           .seconds[0];

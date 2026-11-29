@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import { createRouter } from "../dist/router.js";
+import { base } from "./browser-helpers.mjs";
 const network = JSON.parse(
   fs.readFileSync(new URL("../dist/data/network.json", import.meta.url)),
 );
@@ -9,7 +10,6 @@ const challenges = JSON.parse(
   fs.readFileSync(new URL("../dist/data/challenges.json", import.meta.url)),
 );
 const router = createRouter(network);
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const browser = await chromium.launch();
 try {
   for (const width of [390, 1440]) {

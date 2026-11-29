@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { prepareVisual, visualSet } from "../dist/games/visual-puzzles.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const widths = ciWidths([390, 1440]),
   motions = ciMotions();

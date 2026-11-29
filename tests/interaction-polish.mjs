@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { prepareVisual, visualSet } from "../dist/games/visual-puzzles.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base } from "./browser-helpers.mjs";
 const policy = JSON.parse(
   await fs.readFile(new URL("../ui-policy.json", import.meta.url)),
 );

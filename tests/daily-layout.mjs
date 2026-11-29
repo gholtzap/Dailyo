@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const b = await engine.launch();
 const receipts = [];

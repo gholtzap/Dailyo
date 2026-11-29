@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { boardGames } from "../dist/games/board-catalog.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4186";
+import { base } from "./browser-helpers.mjs";
 const browser = await chromium.launch();
 const receipts = [];
 try {

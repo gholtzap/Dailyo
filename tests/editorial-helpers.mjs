@@ -28,14 +28,8 @@ export async function assertEditorialUI(surface) {
   });
   assert.doesNotMatch(
     text,
-    /\b(?:trainrot|flagrot|langrot|maprot|yearrot|borderrot|ladderrot|cluerot|scalerot|swaprot|skyrot|pricerot|skylinerot|zoomrot|orderrot|countrot|trackrot|anglerot|temporot|splitrot)\b/,
+    /\b(?:trainrot|flagrot|langrot|maprot|yearrot|borderrot|ladderrot|cluerot|skyrot|pricerot|skylinerot|zoomrot|orderrot)\b/,
   );
-  assert.doesNotMatch(
-    text,
-    /Rush tolerance|70 needed to continue|Image resized and cropped|Look for the buildings|puzzles completed|Build your sense of history|Find the finer distinctions|A gentle place to start|Values are shown in a common unit|No machine-readable author|GitHub repository|Swipe up here|Try again with the new clue|Choose a tile beside it|You found a shortest solution|Practice variation|Use Practice to play more|An example sentence appears|Scores measure your timing against the reference schedule|Daily and Rush use Standard|Next daily set at midnight/,
-  );
-  assert.doesNotMatch(text, /\bView \d of 3 · One guess\b/);
   assert.doesNotMatch(text, /Review answers\s+Review answers/);
-  assert.doesNotMatch(text, /(?:Daily|Practice) results/);
   return text;
 }

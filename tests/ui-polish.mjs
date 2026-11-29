@@ -4,14 +4,15 @@ import { dailyDate } from "../dist/daily/puzzles.js";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base, collectErrors } from "./browser-helpers.mjs";
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
-const stage = process.argv[2] ?? "navigation";
-const output = `test-results/ui-polish/${stage}`;
+const ui = process.argv.includes("--ui");
+const output = "test-results/ui-polish/navigation";
 await fs.mkdir(output, { recursive: true });
 const browser = await chromium.launch(),
   reports = [];
 async function inspect(page, name) {
+  if (!ui) return;
   try {
     reports.push({ name, ...(await checkPage(page, policy)) });
   } catch (error) {
@@ -50,8 +51,7 @@ try {
     );
     // Keep the layout baseline stable with a saved run; fresh orders have their own browser coverage.
     await initialMixedRun(page, dailyDate());
-    const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectErrors(page);
     await page.route("**/api/daily-score", (r) => r.fulfill({ status: 404 }));
     for (const route of [
       "/",
@@ -92,7 +92,7 @@ try {
         }
       } else
         await page.locator("iframe:not(.feed-loading):not([hidden])").waitFor();
-      if (stage !== "navigation" && stage !== "hierarchy" && route === "/") {
+      if (route === "/") {
         const status = await page.locator(".feed-actions").boundingBox();
         const puzzle = await page.locator("#feed-game").boundingBox();
         assert.ok(
@@ -204,10 +204,10 @@ try {
 }
 const findings = reports.flatMap((r) => r.findings ?? []);
 console.log(
-  `${stage}: navigation behavior passed; ${reports.length} UI states inspected; ${findings.length} policy findings; ${reports.filter((r) => r.incomplete).length} incomplete checks (see ${output}/ui.json).`,
+  `Navigation behavior passed; ${reports.length} UI states inspected; ${findings.length} policy findings; ${reports.filter((r) => r.incomplete).length} incomplete checks (see ${output}/ui.json).`,
 );
 
-if (process.argv.includes("--ui"))
+if (ui)
   process.exitCode = reports.some((r) => r.incomplete)
     ? 2
     : findings.length

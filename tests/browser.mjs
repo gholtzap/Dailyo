@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { createRouter } from "../dist/router.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base } from "./browser-helpers.mjs";
 const ui = process.argv.includes("--ui");
 const policy = JSON.parse(
   await fs.readFile(new URL("../ui-policy.json", import.meta.url)),

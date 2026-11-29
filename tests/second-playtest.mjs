@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { prepareVisual, visualSet } from "../dist/games/visual-puzzles.js";
 import { preparePuzzles, makeSet } from "../dist/games/rot-puzzles.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base } from "./browser-helpers.mjs";
 const ui = process.argv.includes("--ui"),
   day = "2026-11-18";
 const read = async (name) =>
@@ -307,22 +307,14 @@ try {
           ? Object.keys(ladderPaths).map((name) =>
               name.toLowerCase().split(" to "),
             )
-          : game === "scalerot"
-            ? Array.from({ length: 5 }, (_, i) => [
-                `estimate-${i}`,
-                `How many items in test group ${i}?`,
-                "items",
-                i + 10,
-                "Fixture answer.",
-              ])
-            : Array.from({ length: 5 }, (_, i) => [
-                `Answer ${i}`,
-                [`answer ${i}`],
-                Array.from(
-                  { length: 5 },
-                  (_, j) => `Practice clue ${i}, detail ${j}.`,
-                ),
-              ]);
+          : Array.from({ length: 5 }, (_, i) => [
+              `Answer ${i}`,
+              [`answer ${i}`],
+              Array.from(
+                { length: 5 },
+                (_, j) => `Practice clue ${i}, detail ${j}.`,
+              ),
+            ]);
       await page.route(`**/games/data/${game}.json`, (r) =>
         r.fulfill({ json: rows }),
       );
@@ -381,12 +373,6 @@ try {
           await page.getByLabel("Your guess").fill(`Answer ${identity}`);
           await page
             .getByRole("button", { name: "Guess", exact: true })
-            .click();
-        } else if (game === "scalerot") {
-          const row = rows.find((row) => row[1] === identity);
-          await page.getByRole("spinbutton").fill(String(row[3]));
-          await page
-            .getByRole("button", { name: "Check estimate", exact: true })
             .click();
         } else
           for (const word of ladderPaths[identity]) {

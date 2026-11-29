@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { visualSet } from "../dist/games/visual-puzzles.js";
 import { extraPuzzle, prepareExtra } from "../dist/games/extra-puzzles.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base } from "./browser-helpers.mjs";
 const read = async (name) =>
   JSON.parse(
     await fs.readFile(

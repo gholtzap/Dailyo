@@ -4,8 +4,8 @@ import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { shuffle } from "../dist/daily/puzzles.js";
 import { rushSeed, seedMixedRun } from "./rush-helpers.mjs";
+import { base, collectErrors } from "./browser-helpers.mjs";
 
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const policy = JSON.parse(
   await fs.readFile(new URL("../ui-policy.json", import.meta.url)),
 );
@@ -21,8 +21,7 @@ try {
       isMobile: viewport.width === 390,
       hasTouch: viewport.width === 390,
     });
-    const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    const errors = collectErrors(page);
     await page.clock.install({ time: new Date("2026-11-20T16:00:00Z") });
     await page.clock.pauseAt(new Date("2026-11-20T16:00:01Z"));
     const status = page.locator("#rush-status"),

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4175";
+import { base } from "./browser-helpers.mjs";
 const cities = JSON.parse(
   fs.readFileSync(new URL("../scripts/world-cities.json", import.meta.url)),
 );

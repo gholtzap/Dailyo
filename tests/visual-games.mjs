@@ -11,7 +11,7 @@ import {
   visualSet,
   prepareVisual,
 } from "../dist/games/visual-puzzles.js";
-const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
+import { base } from "./browser-helpers.mjs";
 const day = "2026-11-28";
 const browser = await chromium.launch();
 const data = Object.fromEntries(
