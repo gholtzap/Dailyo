@@ -1,10 +1,10 @@
 import { element as el } from "../dom.js";
-import { designDuration, designValue, reducedMotion } from "../design.js";
+import { designDuration, designValue } from "../design.js";
+import { playRoundVerdict, revealMotionAllowed } from "./round-verdict.js";
+import type { RoundTone } from "./round-verdict.js";
 
 /** A missed guess within this error is called close ("Just over"). */
 export const NEAR_PRICE_ERROR = 0.3;
-
-export type PriceTone = "hit" | "near" | "miss" | "plain";
 
 /**
  * A price line for a revealed price: the real price hangs as a tag above it,
@@ -20,7 +20,7 @@ export function priceRuler({
   actual: number;
   guess: number | null;
   tolerance?: number;
-  tone: PriceTone;
+  tone: RoundTone;
 }) {
   // The real price sits mid-line unless the guess needs more room to the right.
   const max = Math.max(actual * 2, (guess ?? 0) / 0.88, 1);
@@ -98,12 +98,7 @@ const STEPS = {
  */
 export function playPriceReveal(root: ParentNode) {
   const ruler = root.querySelector<HTMLElement>(".price-ruler");
-  if (
-    !ruler ||
-    reducedMotion().matches ||
-    document.documentElement.hasAttribute("data-quiet-motion")
-  )
-    return;
+  if (!ruler || !revealMotionAllowed()) return;
   const standard = designValue("--ease-standard");
   const snap = designValue("--ease-snap");
   const spring = designValue("--ease-spring");
@@ -224,23 +219,7 @@ export function playPriceReveal(root: ParentNode) {
       designDuration("--duration-feedback"),
       designValue("--ease-out"),
     );
-  play(
-    root.querySelector(".price-verdict"),
-    [
-      { opacity: 0, scale: "1.6", rotate: "-4deg" },
-      { opacity: 1, offset: 0.4 },
-      { opacity: 1, scale: "1", rotate: "0deg" },
-    ],
-    STEPS.verdict,
-    designDuration("--duration-reveal"),
-    spring,
-  );
-  play(
-    root.querySelector(".price-distance"),
-    [{ opacity: 0 }, { opacity: 1 }],
-    STEPS.verdict + 220,
-    designDuration("--duration-reward"),
-  );
+  playRoundVerdict(root, STEPS.verdict);
 }
 
 /** Show the price the tag is passing, so the number and its position agree. */

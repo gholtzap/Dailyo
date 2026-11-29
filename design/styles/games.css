@@ -773,37 +773,6 @@
 .visual-recap .visual-reveal {
   padding: 0 var(--space-2) var(--space-4);
 }
-.price-verdict-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: var(--space-3);
-  row-gap: var(--space-1);
-}
-.visual-reveal .price-verdict {
-  margin: 0;
-  font-size: var(--font-size-32);
-  font-weight: var(--font-weight-black);
-  letter-spacing: var(--tracking-heading);
-  line-height: var(--leading-1-2);
-  text-shadow: 0 var(--lip-small) 0 var(--plate-lip);
-  transform-origin: left center;
-}
-.price-verdict-row[data-tone="hit"] .price-verdict {
-  color: var(--success);
-}
-.price-verdict-row[data-tone="near"] .price-verdict {
-  color: var(--accent);
-}
-.price-verdict-row[data-tone="miss"] .price-verdict {
-  color: var(--error);
-}
-.price-distance {
-  color: var(--muted);
-  font-size: var(--font-size-16);
-  font-weight: var(--font-weight-bold);
-  font-variant-numeric: tabular-nums;
-}
 /* The real price hangs above the line; the guess points up from below. */
 .price-ruler {
   --price-ruler-tag-height: 44px;

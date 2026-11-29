@@ -972,6 +972,32 @@ body:has(#app) .game-help-header h2 {
   text-shadow: 0 var(--stroke-3) 0 var(--plate-lip);
   animation: answer-pop var(--duration-pop) var(--ease-spring) var(--duration-reward) both;
 }
+/* The big verdict that opens a round's result: a word or score, then its detail. */
+.round-verdict-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+}
+.round-verdict-row .round-verdict {
+  margin: 0;
+  font-size: var(--font-size-32);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-1-2);
+  text-shadow: 0 var(--lip-small) 0 var(--plate-lip);
+  transform-origin: left center;
+}
+.round-verdict-row[data-tone="hit"] .round-verdict { color: var(--success); }
+.round-verdict-row[data-tone="near"] .round-verdict { color: var(--accent); }
+.round-verdict-row[data-tone="miss"] .round-verdict { color: var(--error); }
+.round-verdict-detail {
+  color: var(--muted);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
 .answer-review {
   margin: var(--space-6) 0;
 }
