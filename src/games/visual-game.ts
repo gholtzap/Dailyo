@@ -300,7 +300,7 @@ function media(q: VisualQuestion, a: VisualAnswer, complete: boolean) {
     }
     viewport.replaceChildren(el("div", undefined, "visual-image-error"));
     viewport.firstElementChild!.append(
-      el("p", "The image could not load. Reload this puzzle to try again."),
+      el("p", "The image could not load."),
       button("Reload puzzle", () => location.reload()),
     );
     for (const node of quiz.querySelectorAll<HTMLButtonElement>(

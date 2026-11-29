@@ -1294,6 +1294,9 @@ body:has(#app) .game-help-header h2 {
   }
 }
 @media (max-width: breakpoint(mobile)) and (height > breakpoint(mobile)) {
+  body[data-game=zoomrot] .heading {
+    margin-bottom: var(--space-2);
+  }
   .visual-viewport[data-kind=zoomrot] {
     --visual-viewport-mobile-height: none;
   }
