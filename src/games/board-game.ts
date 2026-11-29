@@ -73,9 +73,12 @@ function result() {
       ? "Not solved"
       : "Answer shown";
 }
+// Tiles of the latest wrong Groups guess; they nudge once on the next draw.
+let missed: number[] = [];
 function act(action: BoardAction) {
   const next = stepBoard(puzzle, state, action);
   if (next === state) return;
+  missed = next.mistakes > state.mistakes ? next.selected : [];
   state = next;
   save();
   draw();
@@ -146,26 +149,34 @@ function drawGroups() {
   // Closures below cannot see narrowing of the module-level puzzle.
   const current = puzzle;
   const section = el("div");
-  for (const id of state.found) {
-    const group = current.groups[id];
-    const solved = el("div", undefined, "puzzle-found");
-    solved.append(el("h3", group.name), el("p", group.words.join(" · ")));
-    section.append(solved);
-  }
+  const label = (word: string) => word[0] + word.slice(1).toLowerCase();
+  const nudged = missed;
+  missed = [];
   const grid = el("div", undefined, "puzzle-grid columns-4 groups-grid");
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", "Groups board");
+  // Each solved group takes the board row its four tiles left.
+  for (const id of state.found) {
+    const group = current.groups[id];
+    const solved = el("div", undefined, "puzzle-found");
+    solved.append(
+      el("h3", group.name),
+      el("p", group.words.map(label).join(" · ")),
+    );
+    grid.append(solved);
+  }
   current.items.forEach((word, i) => {
-    if (state.found.some((g) => current.groups[g].words.includes(word)))
-      return;
+    if (state.found.some((g) => current.groups[g].words.includes(word))) return;
     const b = button(
-      word[0] + word.slice(1).toLowerCase(),
+      label(word),
       () => act({ type: "cell", index: i }),
       "puzzle-cell group-word",
     );
+    b.lang = "en";
     b.dataset.cell = String(i);
     b.setAttribute("aria-pressed", String(state.selected.includes(i)));
     b.classList.toggle("is-picked", state.selected.includes(i));
+    b.classList.toggle("is-missed", nudged.includes(i));
     b.disabled = state.phase !== "playing";
     grid.append(b);
   });
@@ -378,8 +389,12 @@ function drawBoard() {
   return grid;
 }
 function draw() {
-  const focus = (document.activeElement as HTMLElement)?.dataset.cell;
-  const digitFocus = (document.activeElement as HTMLElement)?.dataset.digit;
+  const active = document.activeElement as HTMLElement | null;
+  const focus = active?.dataset.cell;
+  const digitFocus = active?.dataset.digit;
+  const actionFocus = active?.closest(".rot-actions")
+    ? active.textContent
+    : null;
   document
     .querySelectorAll<HTMLButtonElement>(".modes button")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.id === mode)));
@@ -402,27 +417,34 @@ function draw() {
   title.id = "puzzle-title";
   title.tabIndex = -1;
   const content: HTMLElement[] = [title];
-  if (state.phase === "playing")
-    content.push(
-      el(
-        "p",
-        puzzle.kind === "sudoku"
-          ? `${state.values.filter(Boolean).length} of 36 squares`
-          : puzzle.kind === "groups"
-            ? `${4 - state.mistakes} mistakes left`
-            : puzzle.kind === "crossword"
-              ? `${state.values.filter((v) => v && v !== "#").length} of 21 letters`
-              : puzzle.kind === "wordgrid"
-                ? `${puzzle.maxMoves - state.moves} swaps left`
-                : puzzle.kind === "crowns"
-                  ? `${state.values.filter((v) => v === "C").length} of 6 crowns`
-                  : `${state.selected.length} of ${puzzle.size * puzzle.size} squares`,
-        "puzzle-progress",
-      ),
+  const progress =
+    state.phase === "playing" &&
+    el(
+      "p",
+      puzzle.kind === "sudoku"
+        ? `${state.values.filter(Boolean).length} of 36 squares`
+        : puzzle.kind === "groups"
+          ? `${4 - state.mistakes} mistakes left`
+          : puzzle.kind === "crossword"
+            ? `${state.values.filter((v) => v && v !== "#").length} of 21 letters`
+            : puzzle.kind === "wordgrid"
+              ? `${puzzle.maxMoves - state.moves} swaps left`
+              : puzzle.kind === "crowns"
+                ? `${state.values.filter((v) => v === "C").length} of 6 crowns`
+                : `${state.selected.length} of ${puzzle.size * puzzle.size} squares`,
+      "puzzle-progress",
     );
+  if (progress && puzzle.kind === "groups") {
+    // The guess result shares the mistakes line so the board never moves.
+    const status = el("div", undefined, "groups-status");
+    const feedback = el("p", state.notice, "groups-feedback");
+    feedback.setAttribute("role", "status");
+    status.append(progress, feedback);
+    content.push(status);
+  } else if (progress) content.push(progress);
   content.push(drawBoard());
   if (puzzle.kind === "crossword") content.push(crosswordClues());
-  if (state.notice) {
+  if (state.notice && puzzle.kind !== "groups") {
     const note = el("p", state.notice, "rot-feedback");
     note.setAttribute("role", "status");
     content.push(note);
@@ -438,7 +460,10 @@ function draw() {
       submit.disabled = state.selected.length !== 4;
       actions.append(submit);
     }
-    const undo = button("Undo", () => act({ type: "undo" }));
+    const undo =
+      puzzle.kind === "groups"
+        ? button("Deselect all", () => act({ type: "clear" }))
+        : button("Undo", () => act({ type: "undo" }));
     undo.disabled =
       puzzle.kind === "path" || puzzle.kind === "groups"
         ? state.selected.length === 0
@@ -478,6 +503,15 @@ function draw() {
     quiz
       .querySelector<HTMLElement>(`[data-digit="${digitFocus}"]`)
       ?.focus({ preventScroll: true });
+  // Keep keyboard focus on the action used, or on the board once it is unavailable.
+  if (actionFocus && state.phase === "playing") {
+    const same = [
+      ...quiz.querySelectorAll<HTMLButtonElement>(".rot-actions button"),
+    ].find((b) => b.textContent === actionFocus && !b.disabled);
+    (
+      same ?? quiz.querySelector<HTMLElement>(".puzzle-cell:not(:disabled)")
+    )?.focus({ preventScroll: true });
+  }
   reportDaily(
     state.phase === "playing" ? "playing" : "complete",
     state.phase === "playing" ? undefined : result(),
