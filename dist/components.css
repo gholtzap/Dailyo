@@ -1389,6 +1389,8 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 /* Groups words stay whole; a word too long for its tile breaks at a syllable. */
 .puzzle-cell.group-word { aspect-ratio: auto; min-height: var(--space-14); padding: var(--space-2); font-size: var(--font-size-14); line-height: var(--leading-1-2); hyphens: auto; overflow-wrap: anywhere; }
 .puzzle-cell.group-word.is-missed { animation: answer-shake var(--duration-feedback) var(--ease-out); }
+/* The board redraws on every pick; only the tile just picked pops. */
+.puzzle-cell.group-word.is-picked:not(.is-fresh, .is-missed) { animation: none; }
 @media (max-width: 440px) {
   .puzzle-cell.group-word { font-size: var(--font-size-13); letter-spacing: var(--tracking-label); }
 }
@@ -1396,6 +1398,13 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .puzzle-found { grid-column: 1 / -1; display: flex; flex-direction: column; justify-content: center; min-height: var(--space-14); padding: var(--space-2) var(--space-3); background: var(--success-surface); border: var(--stroke-1) solid var(--success); border-radius: var(--radius-control); color: var(--success-ink); }
 .puzzle-found h3 { font-size: var(--font-size-14); font-weight: var(--font-weight-bold); line-height: var(--leading-1-2); margin: 0; }
 .puzzle-found p { margin: 0; font-size: var(--font-size-12); line-height: var(--leading-1-2); }
+/* A group the player did not find: laid out, but not earned. */
+.puzzle-found[data-outcome="missed"] { background: var(--well); border-color: var(--line-strong); color: var(--ink); }
+.puzzle-found[data-outcome="missed"] p { color: var(--muted); }
+/* Decorative copies of tiles flying into a group's bar; they remove themselves. */
+.groups-grid { position: relative; }
+.groups-flight { position: absolute; inset: 0; pointer-events: none; }
+.puzzle-cell.groups-flight-tile { position: absolute; opacity: 0; animation: none; }
 .puzzle-input.is-given { background: var(--well); color: var(--muted); }
 .puzzle-input.box-right { border-right: var(--stroke-3) solid var(--line-strong); }
 .puzzle-input.box-bottom { border-bottom: var(--stroke-3) solid var(--line-strong); }

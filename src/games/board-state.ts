@@ -183,11 +183,15 @@ export function stepBoard(
   if (a.type === "reset") return initialBoard(p);
   if (p.kind === "sudoku" || p.kind === "crossword") return stepFill(p, s, a);
   if (p.kind === "groups") {
+    // Shown groups follow the ones the player found, in the order found.
     if (a.type === "reveal" && s.phase !== "solved")
       return {
         ...s,
         phase: "revealed",
-        found: [0, 1, 2, 3],
+        found: [
+          ...s.found,
+          ...p.groups.flatMap((_, id) => (s.found.includes(id) ? [] : [id])),
+        ],
         selected: [],
         notice: "",
       };
@@ -242,6 +246,8 @@ export function stepBoard(
       history,
       mistakes,
       notice: near ? "One away" : "Not a group",
+      // A lost board drops the last guess so the answer reads cleanly.
+      selected: mistakes >= 4 ? [] : s.selected,
       phase: mistakes >= 4 ? "failed" : "playing",
     };
   }
