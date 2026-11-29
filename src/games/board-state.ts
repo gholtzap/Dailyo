@@ -124,10 +124,15 @@ function stepFill(p: FillPuzzle, s: BoardState, a: BoardAction): BoardState {
   if (s.phase !== "playing") return s;
   if (a.type === "undo") return undo(s);
   if (a.type === "check") {
-    const wrong = s.values.filter((v, i) => v !== p.solution[i]).length;
+    // Wrong letters and empty squares are different news.
+    const wrong = s.values.filter((v, i) => v && v !== p.solution[i]).length;
+    const empty = s.values.filter((v) => !v).length;
+    const squares = (n: number) => `${n} ${n === 1 ? "square" : "squares"}`;
     return {
       ...s,
-      notice: `${wrong} ${wrong === 1 ? "square needs" : "squares need"} another look.`,
+      notice: wrong
+        ? `${squares(wrong)} ${wrong === 1 ? "is" : "are"} wrong.${empty ? ` ${empty} still empty.` : ""}`
+        : `No mistakes so far. ${squares(empty)} to go.`,
     };
   }
   if (
