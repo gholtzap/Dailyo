@@ -50,9 +50,9 @@ The Daily journey resets at midnight in New York. In Practice, choose Easy, Medi
 
 All browser application source lives in `src/`. The scores API is `api/daily-score.ts`, with request protection in `lib/score-protection.ts`. `dist/` contains the static site and JavaScript emitted by TypeScript; edit the TypeScript sources rather than generated modules. Existing JavaScript test and data tooling runs against the compiled output.
 
-`npm run dev` watches the TypeScript browser source and serves the compiled site on port 4173 (`PORT` can override it). Reload the browser after a change.
+`bun run dev` watches the TypeScript browser source and serves the compiled site on port 4173 (`PORT` can override it). Reload the browser after a change.
 
-`npm run typecheck` checks the browser and API together with strict TypeScript settings. `npm run build` typechecks, emits minified browser modules with Bun, stages the transit data, and verifies the release. Module URLs and exports stay stable; linked source maps remain available locally. The Vercel function compiles the API TypeScript independently.
+`bun run typecheck` checks the browser and API together with strict TypeScript settings. `bun run build` typechecks, emits minified browser modules with Bun, stages the transit data, and verifies the release. Module URLs and exports stay stable; linked source maps remain available locally. The Vercel function compiles the API TypeScript independently.
 
 ## Verified lifecycle rules
 
@@ -61,13 +61,13 @@ rules are implemented in `verification/*.bend`. The browser and scores API use
 JavaScript compiled from those files; TypeScript handles routing assessments,
 browser effects, input validation, storage, and database access.
 
-Run `npm run verify` to check `LAWS.bend` and `PROOF.bend` with Bend's independent
+Run `bun run verify` to check `LAWS.bend` and `PROOF.bend` with Bend's independent
 `--verdict` kernel, reproduce the generated JavaScript, and confirm the proof gate
 rejects deliberate regressions. The first run downloads checksum-pinned Bend
 2.0.40 and Lean 4.34.0 into `.cache/`; later runs reuse them. Verification supports
 Linux x64/arm64 and macOS arm64 and needs `tar` with Zstandard support.
 
-After changing Bend code or proofs, run `npm run verify:generate` and commit the
+After changing Bend code or proofs, run `bun run verify:generate` and commit the
 updated `src/verified/*.mjs` files and `verification/generated.json`. Regular
 builds check their hashes and stage those modules for the browser; CI reruns the
 proof checker and compiler independently. Hosted builds use the checked-in
@@ -77,7 +77,7 @@ The laws prove the stated lifecycle properties under Bend's semantics. They do
 not prove routing/scoring calculations, the JS compiler, browser events, or the
 database. Existing browser, HTTP, scoring, and database checks cover those
 boundaries. See [the transition table and proof scope](verification/README.md). CI also runs score-protection and train-score replay checks against a disposable Postgres service.
-For local API checks, compile with `npm test`, then run
+For local API checks, compile with `bun run build:api`, then run
 `DATABASE_URL=postgres://... node scripts/test-score-api.mjs` with an empty,
 disposable loopback database. The runner applies the schema, starts a fresh
 score API for each scenario, and cleans up its test rows.
@@ -85,14 +85,14 @@ score API for each scenario, and cleans up its test rows.
 ## Build and test
 
 ```sh
-npm test
-npm run build
-npx playwright install chromium
+bun test
+bun run build
+bunx playwright install chromium
 ```
 
-With the local server running in another terminal, run `npm run test:e2e` for desktop and mobile browser checks. Use `npm run lint:ui` for trainrot and `npm run lint:ui:games` for the other three games. Use `npm run lint:ui:feed` for the Daily Feed. Reports go in `test-results/`. Daily Feed and Rush browser suites cover game loading, progression, restoration, and recaps.
+With the local server running in another terminal, run `bun run test:e2e` for desktop and mobile browser checks. Use `bun run lint:ui` for trainrot and `bun run lint:ui:games` for the other three games. Use `bun run lint:ui:feed` for the Daily Feed. Reports go in `test-results/`. Daily Feed and Rush browser suites cover game loading, progression, restoration, and recaps.
 
-`npm run data:demo` creates the fictional stations, line geometry, and puzzles in `dist/data/`. Local builds, local dev, and GitHub CI generate this dataset. The build independently checks all shortest routes before adding the license and notices to the static site output.
+`bun run data:demo` creates the fictional stations, line geometry, and puzzles in `dist/data/`. Local builds, local dev, and GitHub CI generate this dataset. The build independently checks all shortest routes before adding the license and notices to the static site output.
 
 ## Geography data tools
 
@@ -106,7 +106,7 @@ To optimize newly fetched photo decks, run `uv run --with pillow==13.0.0 python 
 
 `scripts/build-data.py` converts a local GTFS archive, borough GeoJSON, and optional station CSV to trainrot's JSON format. `scripts/build-challenges.mjs` builds the NYC puzzle deck from that network and a locally supplied `scripts/original-challenges.json` seed file. For these scripts, supply your own source files and check their terms. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-A compatible NYC data bundle can be checked locally with `node scripts/validate-release.mjs`, `npm run test:nyc`, and `npm run test:e2e:nyc`. Serve the prepared `dist/` directory directly for those browser tests. The normal dev and build commands generate the demo data instead.
+A compatible NYC data bundle can be checked locally with `node scripts/validate-release.mjs`, `bun run test:nyc`, and `bun run test:e2e:nyc`. Serve the prepared `dist/` directory directly for those browser tests. The normal dev and build commands generate the demo data instead.
 
 ## Production deployment
 
@@ -198,7 +198,7 @@ The 97 additional frozen networks and their puzzle decks are bundled in `dist/wo
 
 GTFS imports use daytime service patterns and scheduled running times. Published topology snapshots use an explicit distance-based timing model. The source and timing model are available in How to play, `/trainrot-world/sources/`, and the network JSON. Maps are schematic. No transit source is contacted while someone plays.
 
-Run `npm run build`, `npm run test:world`, `node tests/world-ranking.mjs`, `npm run test:e2e:world`, and `npm run lint:ui:world` to validate the expansion. The browser test defaults to `http://127.0.0.1:4175`; serve `dist/` on that port or set `TRAINROT_TEST_URL`. Browser QA intercepts ranking submissions; server replay tests do not write to the database.
+Run `bun run build`, `bun run test:world`, `node tests/world-ranking.mjs`, `bun run test:e2e:world`, and `bun run lint:ui:world` to validate the expansion. The browser test defaults to `http://127.0.0.1:4175`; serve `dist/` on that port or set `TRAINROT_TEST_URL`. Browser QA intercepts ranking submissions; server replay tests do not write to the database.
 
 To rebuild source data, run `node scripts/rebuild-world.mjs` with Python 3, Node and network access. `scripts/world-source-plan.json` records each selected source; `scripts/world-snapshot-version.json` pins the published snapshot revision. Raw downloads stay in ignored `.cache/world/`. Rebuilding from current agency feeds can change data versions. Normal builds validate the frozen bundles and do not download worldwide feeds. The hosted NYC input follows the existing private-Blob production build process.
 
@@ -225,7 +225,7 @@ completed question; opening a review does not change the saved score.
 ### CI performance
 
 `bun test` runs source tests without compiling them first. `bun check` owns type
-checking; TypeScript is still used to emit browser and API JavaScript. `bun fmt --check`
+checking; Bun emits the browser modules and TypeScript emits the API JavaScript. `bun fmt --check`
 checks changed source/configuration files, leaving existing unformatted files and
 generated output alone. Bun 1.4.5 does not expose the documented native linter, so
 `bun lint` currently runs the pinned Oxlint dependency.
@@ -236,16 +236,16 @@ output exactly. Database tests use the one backend build. Shards use timings rec
 runs. Successful shard receipts remain in GitHub logs; failures also upload them
 as artifacts. Expanded photo pools split by game and viewport; the other large suites
 split by viewport. Every original browser case and all 98 cities remain covered.
-Two independent browser processes run per shard. Unchanged proofs reuse a
+Three independent browser processes run per shard. Unchanged proofs reuse a
 successful job from the exact base commit only when every proof input and verifier
 file is identical. Missing evidence or changed inputs run the full prover.
 The final `verify` check requires source, browser, database, and proof checks and
 fails when total CI wall time exceeds 60 seconds, including runner waiting.
 Two measured warm-cache runs completed in [59 seconds](https://github.com/gholtzap/Dailyo/actions/runs/44968559653)
 and [56 seconds](https://github.com/gholtzap/Dailyo/actions/runs/44968823813), compared
-with 5:38–8:59 for the five preceding Rush PRs. These measurements do not establish cold-cache or p95 latency below one minute. Measurement details are in `scripts/ci-benchmarks.json`.
+with 5:38–8:59 for the five preceding Rush PRs. These measurements do not establish cold-cache or p95 latency below one minute.
 
-This uses 18 standard browser runners, with two worker queues per runner. It uses
+This uses 24 standard browser runners, with three worker queues per runner. It uses
 more aggregate compute to reduce waiting. Standard runners are
 [free for this public repository](https://docs.github.com/en/actions/reference/runners/github-hosted-runners);
 no paid capacity was added.
