@@ -1879,3 +1879,23 @@ body[data-game=pricerot] .game-help-dialog {
   }
 }
 [data-rush] .price-submit { min-height: var(--control-size); padding-block: var(--space-2); }
+
+/* Short phones keep the opening answers above the fold. */
+@media (max-width: 700px) and (max-height: 700px) {
+  .site-masthead {
+    --nav-height: 56px;
+    padding-block: var(--space-1);
+  }
+  .heading {
+    margin-bottom: var(--space-2);
+  }
+  .main > .modes, .modes {
+    margin-bottom: var(--space-3);
+  }
+  .choice {
+    min-height: var(--space-14);
+  }
+  .choices {
+    gap: var(--space-2);
+  }
+}
