@@ -621,6 +621,10 @@ function drawMap(
         const inset = Number.parseFloat(designValue("--space-2"));
         label.style.left = `${Math.max(inset, Math.min(surfaceBox.width - size.width - inset, point.x + inset))}px`;
         label.style.top = `${Math.max(inset, Math.min(surfaceBox.height - size.height - inset, point.y - size.height - inset))}px`;
+        // The answer's own name wins over any country name it would cover.
+        const answer = label.getBoundingClientRect();
+        for (const other of labels.querySelectorAll(".rot-country-label"))
+          if (overlaps(other.getBoundingClientRect(), answer)) other.remove();
       }
     }
     zoomIn.disabled = zoom >= maxZoom;
