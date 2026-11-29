@@ -7,20 +7,14 @@ import type {
   ClueRow,
 } from "./extra-types.js";
 import { releasedPool } from "./pool-version.js";
-import { shuffle } from "./rot-puzzles.js";
+import { seededDeck } from "../daily/puzzles.js";
+import { normalizeName } from "./country-search.js";
 
 export { extraGames, extraScoreLabel, lowerIsBetter } from "./extra-score.js";
 const letters = /^[a-z]{4}$/;
 const nonempty = (value: JsonValue): value is string =>
   typeof value === "string" && Boolean(value.trim());
-const normalized = (value: string) =>
-  value
-    .normalize("NFKD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim()
-    .replace(/^the /, "");
+const normalized = (value: string) => normalizeName(value).replace(/^the /, "");
 const oneLetter = (from: string, to: string) =>
   [...from].filter((letter, index) => letter !== to[index]).length === 1;
 export const moveLimit = 100;
@@ -108,11 +102,7 @@ export function extraPuzzle(
   data: ExtraData,
   seed: string,
 ): ExtraPuzzle {
-  const rows = releasedPool<LadderRow | ClueRow>(
-    game,
-    data.rows,
-    seed,
-  );
+  const rows = releasedPool<LadderRow | ClueRow>(game, data.rows, seed);
   const day = /^\d{4}-\d{2}-\d{2}$/.test(seed)
     ? Date.parse(seed) / 86400000
     : null;
@@ -122,14 +112,14 @@ export function extraPuzzle(
   const rush = /^(rush:[^:]+:\d{4}-\d{2}-\d{2}:[^:]+):(\d+)$/.exec(seed);
   const index = indexed ? Number(indexed[1]) : -1;
   const row = rush
-    ? shuffle<LadderRow | ClueRow>(rows, rush[1])[
+    ? seededDeck<LadderRow | ClueRow>(rush[1], rows)[
         Number(rush[2]) % rows.length
       ]
     : indexed && Number.isSafeInteger(index) && index < rows.length
       ? rows[index]
       : Number.isInteger(day)
         ? rows[((day! % rows.length) + rows.length) % rows.length]
-        : shuffle<LadderRow | ClueRow>(rows, seed)[0];
+        : seededDeck<LadderRow | ClueRow>(seed, rows)[0];
   if (data.game === "ladderrot") {
     const [start, goal] = row as LadderRow;
     const solution = shortest(data.buckets, start, goal);
@@ -277,7 +267,7 @@ export function nextPracticePuzzle(
       .filter(({ id }) => id !== currentId);
     if (!remaining.length) remaining = ids.map((id, index) => ({ id, index }));
   }
-  const next = shuffle(remaining, nonce)[0];
+  const next = seededDeck(nonce, remaining)[0];
   seen.add(next.id);
   return {
     token: `practice:deck:${next.index}:${nonce}`,

@@ -12,6 +12,7 @@ interface Round {
   ready: boolean;
 }
 import { rushDate, shuffle } from "./puzzles.js";
+import { SHARE_ORIGIN, writeClipboard } from "../share.js";
 import { gameName } from "../game-names.js";
 
 import { rushGames as rotation, individualRushGames } from "./rush-games.js";
@@ -852,18 +853,14 @@ function shareText() {
     score,
     ...rows,
     "",
-    `https://trainrot.vercel.app${path}?date=${date}`,
+    `${SHARE_ORIGIN}${path}?date=${date}`,
   ].join("\n");
 }
 
 $("#rush-copy").onclick = async () => {
   if (run.phase !== "recap") return;
   const text = shareText();
-  let copied = false;
-  try {
-    await navigator.clipboard.writeText(text);
-    copied = true;
-  } catch {}
+  const copied = await writeClipboard(text);
   if (run.phase !== "recap" || shareText() !== text) return;
   copyStatus.textContent = copied ? "Copied" : "Select and copy your results.";
   copyText.hidden = copied;

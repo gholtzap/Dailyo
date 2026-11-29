@@ -3,6 +3,11 @@ import { MAX_PRICE_CENTS, priceControl } from "./price-control.js";
 import { gameName } from "../game-names.js";
 import type { JsonValue, Mode } from "../types.js";
 import { showGameProgress } from "./help.js";
+import { button, element as el, required } from "../dom.js";
+import { readJson, writeJson } from "../storage.js";
+import { copyResults, SHARE_ORIGIN } from "../share.js";
+import { watchDay } from "../daily/day-change.js";
+import { practiceSeed, showStartupFailure } from "./game-shell.js";
 import {
   dailyDate,
   inFeed,
@@ -48,34 +53,18 @@ import type {
 const gameId = document.body.dataset.game ?? "";
 if (!isVisualGame(gameId)) throw new Error("Unknown game");
 const game: VisualGame = gameId;
-const quiz = document.querySelector<HTMLElement>("#quiz")!;
+const quiz = required("#quiz");
 const controls = [
   ...document.querySelectorAll<HTMLButtonElement>(".modes button"),
 ];
 const photoGame = game !== "orderrot" && game !== "pricerot";
 const isRush = rushRound !== null;
 const storageKey = (slot: string) => `dailyo:${game}:v1:${slot}`;
-function read(slot: string): JsonValue {
-  try {
-    return JSON.parse(
-      localStorage.getItem(storageKey(slot)) ?? "null",
-    ) as JsonValue;
-  } catch {
-    return null;
-  }
-}
-function write(
+const read = (slot: string) => readJson<JsonValue>(storageKey(slot));
+const write = (
   slot: string,
   value: { seed: string; answers: VisualAnswer[] } | Mode | PracticeDifficulty,
-) {
-  try {
-    localStorage.setItem(storageKey(slot), JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
-}
-const freshSeed = () => `practice:${crypto.randomUUID()}`;
+) => writeJson(storageKey(slot), value);
 interface Session {
   seed: string;
   questions: VisualQuestion[];
@@ -98,22 +87,6 @@ let focusNext = false;
 let renderedQuestion: VisualQuestion | undefined;
 let difficulty = parseDifficulty(read("difficulty"));
 let settings: ReturnType<typeof practiceSettings> | undefined;
-const el = <K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  text?: string,
-  className?: string,
-) => {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-};
-function button(text: string, callback: () => void, className = "secondary") {
-  const node = el("button", text, className);
-  node.type = "button";
-  node.onclick = callback;
-  return node;
-}
 function mount(
   seed: string,
   saved?: JsonValue,
@@ -679,30 +652,21 @@ function drawResults() {
     status.setAttribute("role", "status");
     if (mode === "daily")
       actions.append(
-        button("Copy results", () => {
-          void (async () => {
-            const text = `${gameName(game)} ${day}\n${score} / 500 points\n${dots}\nhttps://trainrot.vercel.app/${game}/`;
-            try {
-              await navigator.clipboard.writeText(text);
-              status.textContent = "Copied results.";
-            } catch {
-              const area = el("textarea", undefined, "rot-copy");
-              area.value = text;
-              area.readOnly = true;
-              area.setAttribute("aria-label", "Results to copy");
-              status.replaceChildren(area);
-              area.focus();
-              area.select();
-            }
-          })();
-        }),
+        button(
+          "Copy results",
+          () =>
+            void copyResults(
+              `${gameName(game)} ${day}\n${score} / 500 points\n${dots}\n${SHARE_ORIGIN}/${game}/`,
+              status,
+            ),
+        ),
       );
     actions.append(
       button(
         mode === "daily" ? "Play practice" : "New set",
         () => {
           if (mode === "practice") {
-            sessions.practice = mount(freshSeed(), undefined, difficulty);
+            sessions.practice = mount(practiceSeed(), undefined, difficulty);
             save();
             draft = [];
             priceDraft = undefined;
@@ -811,7 +775,7 @@ async function start() {
       saved.seed.startsWith("practice:") &&
       saved.seed.length < 100
         ? saved.seed
-        : freshSeed();
+        : practiceSeed();
     return mount(seed, saved, difficulty);
   };
   sessions.daily = mount(day, read(`daily:${day}`));
@@ -841,22 +805,9 @@ async function start() {
   for (const control of controls)
     control.onclick = () =>
       selectMode(control.id === "practice" ? "practice" : "daily");
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && resetDay() && mode === "daily") draw();
-  });
-  window.addEventListener("pageshow", () => {
+  watchDay(() => {
     if (resetDay() && mode === "daily") draw();
   });
-  setInterval(() => {
-    if (resetDay() && mode === "daily") draw();
-  }, 30000);
   draw();
 }
-void start().catch(() => {
-  reportRush("error");
-  reportDaily("error");
-  quiz.replaceChildren(
-    el("p", "The game could not load. Please try again.", "rot-feedback"),
-    button("Reload game", () => location.reload(), "primary"),
-  );
-});
+void start().catch(() => showStartupFailure(quiz));

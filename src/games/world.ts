@@ -22,41 +22,21 @@ import {
   languageSample,
 } from "../daily/puzzles.js";
 import { showRank } from "../daily/rank.js";
+import { button, element as make, required } from "../dom.js";
+import { readJson as read, writeJson } from "../storage.js";
+import { copyResults, SHARE_ORIGIN } from "../share.js";
+import { watchDay } from "../daily/day-change.js";
+import { practiceSeed, showStartupFailure } from "./game-shell.js";
 
 const kind = document.body.dataset.game as QuizGame;
 const vocabulary = kind === "vocabulary";
-const quiz = document.querySelector<HTMLElement>("#quiz")!;
+const quiz = required("#quiz");
 const controls = {
   daily: document.querySelector<HTMLButtonElement>("#daily")!,
   practice: document.querySelector<HTMLButtonElement>("#practice")!,
 };
 const key = (part: string) => `trainrot:${kind}:v1:${part}`;
-const read = <T = WorldState>(key: string): T | null => {
-  try {
-    return JSON.parse(localStorage.getItem(key) ?? "null") as T | null;
-  } catch {
-    return null;
-  }
-};
-const write = (key: string, value: WorldState | Mode) => {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
-};
-const randomSeed = () => `${Date.now()}:${Math.random()}`;
-const make = <K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  text?: string,
-  className?: string,
-) => {
-  const el = document.createElement(tag);
-  if (text !== undefined) el.textContent = text;
-  if (className) el.className = className;
-  return el;
-};
+const write = (key: string, value: WorldState | Mode) => writeJson(key, value);
 interface WorldState {
   index: number;
   answers: string[];
@@ -122,7 +102,7 @@ function practiceState() {
     (s.selected === null || knownAnswer(s.selected))
   )
     return s;
-  return { ...blank(), seed: randomSeed() };
+  return { ...blank(), seed: practiceSeed() };
 }
 function save() {
   const saved = write(
@@ -238,7 +218,7 @@ function advance() {
     if (s.index >= items.length) {
       s.index = 0;
       do {
-        s.seed = randomSeed();
+        s.seed = practiceSeed();
       } while (shuffle(items, s.seed)[0].id === previous && items.length > 1);
     }
   }
@@ -333,33 +313,22 @@ function result() {
     const actions = make("div", undefined, "result-actions"),
       status = make("p");
     status.setAttribute("role", "status");
-    const copy = make("button", "Copy results", "secondary");
-    copy.type = "button";
-    copy.onclick = async () => {
+    const copy = button("Copy results", () => {
       const text = [
         `${gameName(kind)} ${day}`,
         `${score} out of 5`,
         s.answers
           .map((answer, i) => (answer === deck[i].id ? "🟩" : "⬛"))
           .join(""),
-        `https://trainrot.vercel.app${location.pathname}`,
+        `${SHARE_ORIGIN}${location.pathname}`,
       ].join("\n");
-      try {
-        await navigator.clipboard.writeText(text);
-        status.textContent = "Copied results.";
-      } catch {
-        const area = make("textarea", undefined, "rot-copy");
-        area.value = text;
-        area.readOnly = true;
-        area.setAttribute("aria-label", "Results to copy");
-        status.replaceChildren(area);
-        area.focus();
-        area.select();
-      }
-    };
-    const practice = make("button", "Play practice", "primary");
-    practice.type = "button";
-    practice.onclick = () => selectMode("practice");
+      void copyResults(text, status);
+    });
+    const practice = button(
+      "Play practice",
+      () => selectMode("practice"),
+      "primary",
+    );
     actions.append(copy, practice);
     box.append(actions, status);
   }
@@ -430,32 +399,32 @@ function draw() {
   );
   const options = quizOptions(items, kind, item, seed);
   for (const option of options) {
-    const button = make("button", option.name, "choice");
-    button.type = "button";
-    button.disabled = selected !== null;
+    const choice = button(
+      option.name,
+      () =>
+        rushRound === null
+          ? withCurrentProgress(() => choose(option.id, item))
+          : choose(option.id, item),
+      "choice",
+    );
+    choice.disabled = selected !== null;
     const correct = selected !== null && option.id === item.id;
     const wrong = selected === option.id && !correct;
     if (correct || wrong) {
-      button.classList.add(correct ? "correct" : "wrong");
+      choice.classList.add(correct ? "correct" : "wrong");
       const mark = make("span", correct ? "✓" : "×", "choice-mark");
       mark.setAttribute("aria-hidden", "true");
-      button.append(mark);
+      choice.append(mark);
     }
-    button.onclick = () =>
-      rushRound === null
-        ? withCurrentProgress(() => choose(option.id, item))
-        : choose(option.id, item);
-    choices.append(button);
+    choices.append(choice);
   }
-  const next = make(
-    "button",
+  const next = button(
     mode === "daily" && s.index === 4 ? "See results" : "Next",
+    () => withCurrentProgress(advance),
     "primary",
   );
   next.id = "next";
-  next.type = "button";
   next.hidden = selected === null;
-  next.onclick = () => withCurrentProgress(advance);
   const content = [prompt, choices];
   if (selected !== null) {
     const wrong = options.find(
@@ -534,18 +503,7 @@ async function start() {
     startPractice || (!inFeed && saved === "practice") ? "practice" : "daily";
   controls.daily.onclick = () => selectMode("daily");
   controls.practice.onclick = () => selectMode("practice");
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) resetDay();
-  });
-  setInterval(resetDay, 30000);
+  watchDay(resetDay);
   draw();
 }
-start().catch(() => {
-  reportRush("error");
-  reportDaily("error");
-  const message = make("p", "The game could not load.");
-  const button = make("button", "Reload game", "primary");
-  button.type = "button";
-  button.onclick = () => location.reload();
-  quiz.replaceChildren(message, button);
-});
+start().catch(() => showStartupFailure(quiz));

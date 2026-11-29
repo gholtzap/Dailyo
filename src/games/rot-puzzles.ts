@@ -1,4 +1,5 @@
 import { releasedPool } from "./pool-version.js";
+import { seededDeck } from "../daily/puzzles.js";
 import type { Coordinate, JsonValue } from "../types.js";
 import type {
   RotData,
@@ -14,19 +15,6 @@ import type {
 } from "./rot-types.js";
 import type { PracticeDifficulty } from "./difficulty.js";
 export const roundCount = 5;
-
-export function shuffle<T>(items: readonly T[], seed: string) {
-  let hash = 2166136261;
-  for (const character of seed)
-    hash = Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0;
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    hash = (Math.imul(hash, 1664525) + 1013904223) >>> 0;
-    const j = hash % (i + 1);
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
 
 const isCoordinate = (
   point: JsonValue | RotAnswer | undefined,
@@ -153,9 +141,9 @@ export function makeSet(
   offset = 0,
   difficulty: PracticeDifficulty = "standard",
 ): RotQuestion[] {
-  const deck = shuffle<Place | YearEvent | string[]>(
-    releasedPool<Place | YearEvent | string[]>(kind, data.items, seed),
+  const deck = seededDeck<Place | YearEvent | string[]>(
     seed,
+    releasedPool<Place | YearEvent | string[]>(kind, data.items, seed),
   );
   const questions = deck.slice(offset, offset + roundCount);
   if (kind === "yearrot") {

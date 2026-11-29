@@ -86,6 +86,11 @@ export function clientNetwork(req: ScoreRequest) {
   return groups.slice(0, 4).join(":") + "::/64";
 }
 
+// Seconds until the next whole period boundary, as a Retry-After value.
+export function secondsUntilPeriodEnd(now: number, periodSeconds: number) {
+  return periodSeconds - (Math.floor(now / 1000) % periodSeconds);
+}
+
 export function burstRetryAfter(network: string, now: number) {
   const minute = Math.floor(now / 60_000);
   if (minute !== currentMinute) {
@@ -94,10 +99,10 @@ export function burstRetryAfter(network: string, now: number) {
   }
   const count = bursts.get(network);
   if (count !== undefined && count >= 120)
-    return 60 - (Math.floor(now / 1000) % 60);
+    return secondsUntilPeriodEnd(now, 60);
   // Bound memory without allowing untracked networks to bypass the limit.
   if (count === undefined && bursts.size >= 4096)
-    return 60 - (Math.floor(now / 1000) % 60);
+    return secondsUntilPeriodEnd(now, 60);
   bursts.set(network, (count ?? 0) + 1);
   return 0;
 }

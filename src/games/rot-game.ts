@@ -14,7 +14,11 @@ import type {
   Country,
   BorderGeometry,
 } from "./rot-types.js";
-import { element, required } from "../dom.js";
+import { button, element, required } from "../dom.js";
+import { readJson, writeJson } from "../storage.js";
+import { copyResults, SHARE_ORIGIN } from "../share.js";
+import { watchDay } from "../daily/day-change.js";
+import { practiceSeed, showStartupFailure } from "./game-shell.js";
 type Content = (HTMLElement | SVGElement | null)[];
 import { showGameProgress } from "./help.js";
 import {
@@ -61,33 +65,9 @@ const modes = [
 ];
 const key = (part: string) =>
   `dailyo:${kind}:${kind === "borderrot" && part !== "mode" ? "v2" : "v1"}:${part}`;
-const read = (part: string): RotState | null => {
-  try {
-    return JSON.parse(
-      localStorage.getItem(key(part)) ?? "null",
-    ) as RotState | null;
-  } catch {
-    return null;
-  }
-};
-const write = (part: string, value: RotState | Mode | PracticeDifficulty) => {
-  try {
-    localStorage.setItem(key(part), JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
-};
-function readMode(): Mode | null {
-  try {
-    return JSON.parse(
-      localStorage.getItem(key("mode")) ?? "null",
-    ) as Mode | null;
-  } catch {
-    return null;
-  }
-}
-const randomSeed = () => String(crypto.randomUUID?.() ?? Math.random());
+const read = (part: string) => readJson<RotState>(key(part));
+const write = (part: string, value: RotState | Mode | PracticeDifficulty) =>
+  writeJson(key(part), value);
 const number = new Intl.NumberFormat("en");
 const mapGame = kind === "maprot";
 const yearGame = kind === "yearrot";
@@ -95,7 +75,7 @@ const sessions = {} as Record<Mode, RotSession>;
 let loadPractice: () => RotSession;
 let dailySaved = true;
 let mode: Mode =
-  startPractice || (!inFeed && readMode() === "practice")
+  startPractice || (!inFeed && readJson<Mode>(key("mode")) === "practice")
     ? "practice"
     : "daily";
 let difficulty = parseDifficulty(read("difficulty"));
@@ -110,13 +90,6 @@ const mapObservers = new Set<ResizeObserver>();
 let mapSequence = 0;
 let mapGeometry: BorderGeometry | null = null;
 let countryNames = new Map<string, string>();
-
-function button(text: string, callback: () => void, className = "secondary") {
-  const node = element("button", text, className);
-  node.type = "button";
-  node.onclick = callback;
-  return node;
-}
 
 function mountSession(
   slot: string,
@@ -191,6 +164,18 @@ function marker(point: number[], type: string, radius = 3.1) {
   });
 }
 
+// A view past either edge of the 0-360 world shows a copy of the land there.
+const wrapShifts = [-360, 360] as const;
+const wrapNeeded = (shift: number, left: number, width: number) =>
+  shift < 0 ? left < 0 : left + width > 360;
+function wrappedCopy(land: SVGElement, shift: number) {
+  const copy = land.cloneNode(true) as SVGElement;
+  copy.removeAttribute("id");
+  copy.setAttribute("transform", `translate(${shift} 0)`);
+  copy.setAttribute("data-map-wrap", String(shift));
+  return copy;
+}
+
 function zoomToPins(
   map: SVGSVGElement,
   guess: Coordinate,
@@ -212,14 +197,9 @@ function zoomToPins(
   const top = (y1 + y2 - height) / 2;
   map.setAttribute("viewBox", `${left} ${top} ${width} ${height}`);
   map.classList.add("rot-zoomed");
-  for (const shift of [-360, 360]) {
-    if (shift < 0 ? left >= 0 : left + width <= 360) continue;
-    const wrappedLand = map.firstElementChild!.cloneNode(true) as SVGElement;
-    wrappedLand.removeAttribute("id");
-    wrappedLand.setAttribute("transform", `translate(${shift} 0)`);
-    wrappedLand.setAttribute("data-map-wrap", String(shift));
-    map.append(wrappedLand);
-  }
+  for (const shift of wrapShifts)
+    if (wrapNeeded(shift, left, width))
+      map.append(wrappedCopy(map.firstElementChild as SVGElement, shift));
   map.append(
     svg("line", { x1, y1, x2, y2, class: "rot-connector" }),
     marker([lon, lat], "answer", width / 115),
@@ -437,24 +417,14 @@ function drawMap(
       `${center.x - width / 2} ${center.y - height / 2} ${width} ${height}`,
     );
     if (reviewing)
-      for (const shift of [-360, 360]) {
-        const needed =
-          shift < 0 ? center.x - width / 2 < 0 : center.x + width / 2 > 360;
+      for (const shift of wrapShifts) {
         const existing = map.querySelector(`[data-map-wrap="${shift}"]`);
-        if (!needed) {
-          existing?.remove();
-          continue;
-        }
-        if (!existing) {
-          const copy = geography.cloneNode(true) as SVGElement;
-          copy.removeAttribute("id");
-          copy.setAttribute("transform", `translate(${shift} 0)`);
-          copy.setAttribute("data-map-wrap", String(shift));
+        if (!wrapNeeded(shift, center.x - width / 2, width)) existing?.remove();
+        else if (!existing)
           map.insertBefore(
-            copy,
+            wrappedCopy(geography, shift),
             map.querySelector(".rot-distance-rings, .rot-connector, .rot-pin"),
           );
-        }
       }
     if (pin)
       pin.setAttribute(
@@ -1257,27 +1227,12 @@ function summary(session: RotSession): Content {
       mapGame
         ? scores.map((score) => `${number.format(score)} km`).join(" · ")
         : scores.map((score) => (score ? "🟩" : "⬛")).join(""),
-      new URL(location.pathname, "https://trainrot.vercel.app").href,
+      new URL(location.pathname, SHARE_ORIGIN).href,
     ].join("\n");
     const status = element("p", undefined, "rot-feedback");
     status.setAttribute("role", "status");
     actions.append(
-      button("Copy results", async () => {
-        try {
-          await navigator.clipboard.writeText(text);
-          status.textContent = "Copied results.";
-        } catch {
-          const label = element("label", "Results to copy");
-          label.htmlFor = "results-to-copy";
-          const copy = element("textarea", undefined, "rot-copy");
-          copy.id = "results-to-copy";
-          copy.value = text;
-          copy.readOnly = true;
-          status.replaceChildren(label, copy);
-          copy.focus();
-          copy.select();
-        }
-      }),
+      button("Copy results", () => void copyResults(text, status)),
     );
     if (!mapGame)
       actions.append(
@@ -1298,7 +1253,7 @@ function summary(session: RotSession): Content {
         () => {
           sessions.practice = mountSession(
             practiceSlot(difficulty),
-            randomSeed(),
+            practiceSeed(),
             difficulty,
           );
           write(practiceSlot(difficulty), sessions.practice.state);
@@ -1431,7 +1386,7 @@ async function start() {
     const seed =
       typeof saved?.seed === "string" && saved.seed.length < 100
         ? saved.seed
-        : randomSeed();
+        : practiceSeed();
     const session = mountSession(practiceSlot(difficulty), seed, difficulty);
     write(practiceSlot(difficulty), session.state);
     return session;
@@ -1457,20 +1412,8 @@ async function start() {
   resetDay();
   for (const control of modes)
     control.onclick = () => selectMode(control.id as Mode);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) resetDay();
-  });
-  setInterval(resetDay, 30_000);
+  watchDay(resetDay);
   draw();
 }
 
-start().catch(() => {
-  reportRush("error");
-  reportDaily("error");
-  const error = element("p", "The game could not load.", "rot-feedback");
-  error.setAttribute("role", "alert");
-  quiz.replaceChildren(
-    error,
-    button("Reload game", () => location.reload(), "primary"),
-  );
-});
+start().catch(() => showStartupFailure(quiz));

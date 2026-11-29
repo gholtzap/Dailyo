@@ -34,16 +34,16 @@ const aliases: Record<string, readonly string[]> = {
   TW: ["Taiwan"],
 };
 
-const normalize = (value: string) =>
+// Fold accents, case and punctuation so typed answers match display names.
+export const normalizeName = (value: string) =>
   value
     .normalize("NFKD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
-    .trim()
-    .replace(/\s+/g, " ");
+    .trim();
 const names = (country: Country) =>
-  [country.name, country.id, ...(aliases[country.id] ?? [])].map(normalize);
+  [country.name, country.id, ...(aliases[country.id] ?? [])].map(normalizeName);
 
 // A complete name can commit immediately unless it is part of another country's
 // name (Guinea / Equatorial Guinea). Check the whole atlas, including selections.
@@ -51,10 +51,10 @@ export function automaticCountryMatch(
   countries: readonly Country[],
   query: string,
 ): Country | undefined {
-  const normalized = normalize(query);
+  const normalized = normalizeName(query);
   if (!normalized) return;
   const labels = (country: Country) =>
-    [country.name, ...(aliases[country.id] ?? [])].map(normalize);
+    [country.name, ...(aliases[country.id] ?? [])].map(normalizeName);
   const exact = countries.filter((country) =>
     labels(country).includes(normalized),
   );
@@ -71,7 +71,7 @@ export function automaticCountryMatch(
 }
 
 export function exactCountryMatch(country: Country, query: string) {
-  const normalized = normalize(query);
+  const normalized = normalizeName(query);
   return Boolean(normalized) && names(country).includes(normalized);
 }
 
@@ -80,7 +80,7 @@ export function searchCountries(
   query: string,
   limit = 6,
 ): Country[] {
-  const normalized = normalize(query);
+  const normalized = normalizeName(query);
   if (!normalized) return [];
   const tokens = normalized.split(" ");
   const rank = (country: Country) => {

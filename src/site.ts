@@ -1,6 +1,7 @@
 import "./juice.js";
 import { pruneDailySaves } from "./storage.js";
 import { dailyDate } from "./daily/puzzles.js";
+import { watchDay } from "./daily/day-change.js";
 import { gameName } from "./game-names.js";
 
 for (const title of document.querySelectorAll<HTMLElement>(".game-title")) {
@@ -42,11 +43,10 @@ for (const moreGames of document.querySelectorAll<HTMLDetailsElement>(
 if (window.parent === window) {
   let retainedDay = dailyDate();
   pruneDailySaves(retainedDay);
-  document.addEventListener("visibilitychange", () => {
+  watchDay(() => {
     const today = dailyDate();
-    if (!document.hidden && today !== retainedDay) {
-      retainedDay = today;
-      pruneDailySaves(today);
-    }
+    if (today === retainedDay) return;
+    retainedDay = today;
+    pruneDailySaves(today);
   });
 }

@@ -23,6 +23,10 @@ export function logScoreError(error: Error & { code?: string }) {
   );
 }
 
+export function logScoreFailure(error: unknown, fallback: string) {
+  logScoreError(error instanceof Error ? error : new Error(fallback));
+}
+
 // Database time and an atomic UPSERT make this limit shared across all workers.
 export async function takeScoreRequest(network: string) {
   const { rowCount } = await scorePool().query(

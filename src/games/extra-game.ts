@@ -1,7 +1,15 @@
 import { loadDataset } from "../data.js";
 import { gameName } from "../game-names.js";
 import type { Mode, ExtraGame, JsonValue } from "../types.js";
-import { element as el, required } from "../dom.js";
+import { button, element as el, required } from "../dom.js";
+import { readJson, writeJson } from "../storage.js";
+import { copyResults, SHARE_ORIGIN } from "../share.js";
+import { watchDay } from "../daily/day-change.js";
+import {
+  practiceNonce,
+  practiceSeed,
+  showStartupFailure,
+} from "./game-shell.js";
 import type {
   ExtraData,
   ExtraSession,
@@ -39,22 +47,9 @@ const controls = [
   ...document.querySelectorAll<HTMLButtonElement>(".modes button"),
 ];
 const key = (slot: string) => `dailyo:${game}:v1:${slot}`;
-const read = <T>(slot: string): T | null => {
-  try {
-    return JSON.parse(localStorage.getItem(key(slot)) ?? "null") as T | null;
-  } catch {
-    return null;
-  }
-};
-const write = (slot: string, value: object | Mode) => {
-  try {
-    localStorage.setItem(key(slot), JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
-};
-const seed = () => `practice:${crypto.randomUUID?.() ?? Math.random()}`;
+const read = <T>(slot: string) => readJson<T>(key(slot));
+const write = (slot: string, value: object | Mode) =>
+  writeJson(key(slot), value);
 const ladder = game === "ladderrot";
 const clue = game === "cluerot";
 const sessions = {} as Record<Mode, ExtraSession>;
@@ -64,13 +59,6 @@ let mode: Mode =
     ? "practice"
     : "daily";
 let day: string, data: ExtraData;
-
-function button(text: string, callback: () => void, className = "secondary") {
-  const node = el("button", text, className);
-  node.type = "button";
-  node.onclick = callback;
-  return node;
-}
 
 function list(items: string[], label: string, className: string) {
   const node = el("ol", undefined, className);
@@ -120,7 +108,7 @@ function loadPractice() {
     saved.token.startsWith("practice:") &&
     saved.token.length < 100
       ? saved.token
-      : seed();
+      : practiceSeed();
   const session = mount("practice", token);
   save(session);
   return session;
@@ -254,10 +242,7 @@ function drawPlaying({ puzzle, state }: ExtraSession): HTMLElement[] {
       actions,
     ];
   }
-  const heading = el(
-    "h2",
-    `Clue ${state.clue + 1} of ${puzzle.clues.length}`,
-  );
+  const heading = el("h2", `Clue ${state.clue + 1} of ${puzzle.clues.length}`);
   const clues = list(
     puzzle.clues.slice(0, state.clue + 1),
     "Revealed clues",
@@ -347,7 +332,7 @@ function result({ puzzle, state }: ExtraSession): HTMLElement[] {
             return;
           const next = nextPracticePuzzle(
             data,
-            seed().slice("practice:".length),
+            practiceNonce(),
             sessions.practice.puzzle.id,
             sessions.practice.cycle ?? null,
           );
@@ -366,21 +351,14 @@ function result({ puzzle, state }: ExtraSession): HTMLElement[] {
     const status = el("p", undefined, "rot-feedback");
     status.setAttribute("role", "status");
     actions.append(
-      button("Copy results", async () => {
-        const text = `${gameName(game)} ${day}\n${heading.textContent}\nhttps://trainrot.vercel.app/${game}/`;
-        try {
-          await navigator.clipboard.writeText(text);
-          status.textContent = "Copied results.";
-        } catch {
-          const copy = el("textarea", undefined, "rot-copy");
-          copy.setAttribute("aria-label", "Results to copy");
-          copy.value = text;
-          copy.readOnly = true;
-          status.replaceChildren(copy);
-          copy.focus();
-          copy.select();
-        }
-      }),
+      button(
+        "Copy results",
+        () =>
+          void copyResults(
+            `${gameName(game)} ${day}\n${heading.textContent}\n${SHARE_ORIGIN}/${game}/`,
+            status,
+          ),
+      ),
       button("Play practice", () => selectMode("practice"), "primary"),
     );
     content.push(actions, status);
@@ -448,20 +426,10 @@ async function start() {
   resetDay();
   for (const control of controls)
     control.onclick = () => selectMode(control.id as Mode);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && resetDay() && mode === "daily") draw();
-  });
-  setInterval(() => {
+  watchDay(() => {
     if (resetDay() && mode === "daily") draw();
-  }, 30000);
+  });
   draw();
 }
 
-start().catch(() => {
-  reportRush("error");
-  reportDaily("error");
-  quiz.replaceChildren(
-    el("p", "The game could not load.", "rot-feedback"),
-    button("Reload game", () => location.reload(), "primary"),
-  );
-});
+start().catch(() => showStartupFailure(quiz));
