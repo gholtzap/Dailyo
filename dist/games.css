@@ -522,7 +522,6 @@
 :root:not([data-daily-feed]) .price-product .visual-figure { grid-area: photo; }
 :root:not([data-daily-feed]) .price-product .visual-viewport { height: var(--price-product-standalone-height); }
 :root:not([data-daily-feed]) body[data-game=pricerot] .visual-reveal-actions { margin: 0; }
-:root:not([data-daily-feed]) body[data-game=pricerot] .price-comparison { margin: 0; }
 @media (max-width: 700px) {
   :root:not([data-daily-feed]) body[data-game=pricerot] #quiz { gap: var(--space-4); }
   :root:not([data-daily-feed]) .price-product {
@@ -775,29 +774,195 @@
 .visual-recap .visual-reveal {
   padding: 0 var(--space-2) var(--space-4);
 }
-.price-comparison {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: var(--space-4) 0;
+.price-verdict-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+}
+.visual-reveal .price-verdict {
+  margin: 0;
+  font-size: var(--font-size-32);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-1-2);
+  text-shadow: 0 var(--lip-small) 0 var(--plate-lip);
+  transform-origin: left center;
+}
+.price-verdict-row[data-tone="hit"] .price-verdict {
+  color: var(--success);
+}
+.price-verdict-row[data-tone="near"] .price-verdict {
+  color: var(--accent);
+}
+.price-verdict-row[data-tone="miss"] .price-verdict {
+  color: var(--error);
+}
+.price-distance {
+  color: var(--muted);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
 }
-.price-comparison dt {
-  color: var(--muted);
-  font-size: var(--font-size-12);
+/* The real price hangs above the line; the guess points up from below. */
+.price-ruler {
+  --price-ruler-tag-height: 44px;
+  --price-ruler-rail-height: 14px;
+  --price-ruler-notch: 7px;
+  --price-ruler-inset: var(--space-5);
+  --price-ruler-rail-top: calc(var(--price-ruler-tag-height) + var(--space-5));
+  --price-ruler-pin-height: var(--space-9);
+  --price-ruler-tone: var(--candy-red);
+  --price-ruler-tone-ink: var(--error-ink);
+  position: relative;
+  height: calc(
+    var(--price-ruler-rail-top) + var(--price-ruler-rail-height) +
+      var(--space-3) + var(--price-ruler-pin-height)
+  );
+  margin: var(--space-6) 0 var(--space-4);
 }
-.price-comparison dd {
-  margin: var(--space-1) 0 0;
-  font-size: var(--font-size-18);
+.price-ruler[data-tone="hit"] {
+  --price-ruler-tone: var(--candy-green);
+  --price-ruler-tone-ink: var(--success-ink);
 }
-.price-comparison .price-actual {
+.price-ruler[data-tone="near"] {
+  --price-ruler-tone: var(--accent);
+  --price-ruler-tone-ink: var(--action-ink);
+}
+.price-ruler[data-tone="plain"] {
+  height: calc(var(--price-ruler-rail-top) + var(--price-ruler-rail-height));
+}
+.price-ruler-rail {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--price-ruler-rail-top);
+  height: var(--price-ruler-rail-height);
+  border-radius: var(--radius-pill);
+  background: var(--well);
+  box-shadow:
+    inset 0 var(--stroke-3) 0 var(--plate-lip),
+    0 0 0 var(--stroke-1) var(--line-quiet);
+}
+.price-ruler-scale {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--price-ruler-inset);
+}
+.price-ruler-trail {
+  position: absolute;
+  top: calc(
+    var(--price-ruler-rail-top) +
+      (var(--price-ruler-rail-height) - var(--stroke-4)) / 2
+  );
+  height: var(--stroke-4);
+  border-radius: var(--radius-pill);
+  background: var(--price-ruler-tone);
+  transform-origin: left center;
+}
+.price-ruler-trail[data-toward="start"] {
+  transform-origin: right center;
+}
+.price-ruler-zone {
+  position: absolute;
+  top: var(--price-ruler-rail-top);
+  height: var(--price-ruler-rail-height);
+  border-radius: var(--radius-pill);
+  background: var(--candy-green);
+  box-shadow:
+    var(--shadow-gloss),
+    0 0 0 var(--stroke-2) var(--success);
+}
+.price-ruler-tick {
+  position: absolute;
+  top: calc(var(--price-ruler-rail-top) - var(--space-1));
+  width: var(--stroke-3);
+  height: calc(var(--price-ruler-rail-height) + var(--space-2));
+  translate: -50% 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+}
+.price-ruler-tag,
+.price-ruler-pin {
+  position: absolute;
+  top: 0;
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+.price-ruler-pin {
+  top: calc(
+    var(--price-ruler-rail-top) + var(--price-ruler-rail-height) +
+      var(--space-3)
+  );
+}
+:is(.price-ruler-tag, .price-ruler-pin)[data-anchor="start"] {
+  justify-content: flex-start;
+}
+:is(.price-ruler-tag, .price-ruler-pin)[data-anchor="end"] {
+  justify-content: flex-end;
+}
+.price-ruler :is(.price-ruler-tag-face, .price-ruler-pin-face) {
+  --price-ruler-notch-left: 50%;
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-weight: var(--font-weight-black);
+  font-variant-numeric: tabular-nums;
+}
+.price-ruler
+  [data-anchor="start"]
+  > :is(.price-ruler-tag-face, .price-ruler-pin-face) {
+  --price-ruler-notch-left: var(--price-ruler-inset);
+  margin-left: calc(var(--price-ruler-inset) * -1);
+}
+.price-ruler
+  [data-anchor="end"]
+  > :is(.price-ruler-tag-face, .price-ruler-pin-face) {
+  --price-ruler-notch-left: calc(100% - var(--price-ruler-inset));
+  margin-right: calc(var(--price-ruler-inset) * -1);
+}
+.price-ruler-tag-face {
+  height: var(--price-ruler-tag-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control-compact);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-drop);
   font-size: var(--font-size-24);
-  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-brand);
+  transform-origin: var(--price-ruler-notch-left) 0;
 }
-.price-comparison .price-error {
-  color: var(--muted);
-  font-size: var(--font-size-12);
+.price-ruler-tag-face::after,
+.price-ruler-pin-face::before {
+  content: "";
+  position: absolute;
+  left: var(--price-ruler-notch-left);
+  translate: -50% 0;
+  border: var(--price-ruler-notch) solid transparent;
 }
+.price-ruler-tag-face::after {
+  top: 100%;
+  border-bottom: 0;
+  border-top-color: var(--ink);
+}
+.price-ruler-pin-face {
+  gap: var(--space-1);
+  height: var(--price-ruler-pin-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--price-ruler-tone);
+  color: var(--price-ruler-tone-ink);
+  font-size: var(--font-size-16);
+}
+.price-ruler-pin-face::before {
+  bottom: 100%;
+  border-top: 0;
+  border-bottom-color: var(--price-ruler-tone);
+}
+.price-ruler-pin-label { font-weight: var(--font-weight-body); }
 #quiz .result>.primary {
   margin-top: var(--space-2);
 }
