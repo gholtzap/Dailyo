@@ -1455,7 +1455,7 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .puzzle-clue[aria-pressed=true] { background: var(--well); border-color: var(--action); }
 .puzzle-clue:not(button) { cursor: default; }
 
-.crossword-layout .rot-actions button { flex: 1 1 0; min-width: 0; padding-inline: var(--space-2); white-space: nowrap; font-size: var(--font-size-13); }
+.crossword-layout .rot-actions button { flex: 1 1 auto; min-width: 0; padding-inline: var(--space-2); white-space: nowrap; font-size: var(--font-size-13); }
 
 /* Groups words stay whole; a word too long for its tile breaks at a syllable. */
 .puzzle-cell.group-word { aspect-ratio: auto; min-height: var(--space-14); padding: var(--space-2); font-size: var(--font-size-14); line-height: var(--leading-1-2); hyphens: auto; overflow-wrap: anywhere; }
