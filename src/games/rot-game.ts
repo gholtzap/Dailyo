@@ -627,6 +627,25 @@ function drawMap(
           if (overlaps(other.getBoundingClientRect(), answer)) other.remove();
       }
     }
+    // A country name that anything else sits on top of can't be read; drop it.
+    // A map behind an open dialog is covered as a whole, so it keeps its names.
+    const modal = document.querySelector("dialog[open]");
+    for (const label of modal && !modal.contains(surface)
+      ? []
+      : labels.querySelectorAll(".rot-country-label")) {
+      const box = label.getBoundingClientRect();
+      if (!box.width) continue;
+      const covered = [
+        [box.left + 1, box.top + 1],
+        [box.right - 1, box.top + 1],
+        [box.left + 1, box.bottom - 1],
+        [box.right - 1, box.bottom - 1],
+      ].some(([x, y]) => {
+        const top = document.elementFromPoint(x!, y!);
+        return top !== null && top !== label && !label.contains(top);
+      });
+      if (covered) label.remove();
+    }
     zoomIn.disabled = zoom >= maxZoom;
     zoomOut.disabled = zoom <= 1;
   }
