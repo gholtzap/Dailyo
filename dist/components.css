@@ -1375,9 +1375,37 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .puzzle-cell.region-3 { background: var(--candy-pink); box-shadow: 0 var(--lip-small) 0 var(--candy-pink-lip), var(--shadow-gloss); }
 .puzzle-cell.region-4 { background: var(--candy-teal-lip); box-shadow: 0 var(--lip-small) 0 var(--panel-lip), var(--shadow-gloss); }
 .puzzle-cell.region-5 { background: var(--surface-hover); box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss); }
+/* Hovering keeps a square in its region's colour. */
+.puzzle-cell.region-0:hover:not(:disabled) { background: var(--candy-blue); }
+.puzzle-cell.region-1:hover:not(:disabled) { background: var(--candy-red); }
+.puzzle-cell.region-2:hover:not(:disabled) { background: var(--candy-purple); }
+.puzzle-cell.region-3:hover:not(:disabled) { background: var(--candy-pink); }
+.puzzle-cell.region-4:hover:not(:disabled) { background: var(--candy-teal-lip); }
+.puzzle-cell.region-5:hover:not(:disabled) { background: var(--surface-hover); }
 .puzzle-cell[class*=region-].is-picked { border-color: var(--focus); box-shadow: inset 0 0 0 var(--stroke-2) var(--focus); }
 
 .puzzle-cell[class*=region-] { font-size: var(--font-size-12); align-items: flex-end; padding-bottom: var(--space-2); }
+/* The board redraws on every tap; only the crown just placed pops. */
+.crowns-grid .puzzle-cell.is-picked:not(.is-fresh) { animation: none; }
+/* The crown is the game's own icon, painted gold on its region. */
+.crowns-crown {
+  --crowns-crown-size: 50%;
+  width: var(--crowns-crown-size);
+  aspect-ratio: 1;
+  margin: auto auto 0;
+  background: var(--candy-gold);
+  mask: url('/assets/game-icons/crown.svg') center / contain no-repeat;
+}
+.crowns-ruled-out {
+  width: var(--space-2);
+  height: var(--space-2);
+  margin: auto;
+  border-radius: var(--radius-round);
+  background: var(--ink);
+  opacity: var(--opacity-secondary);
+}
+/* Shown crowns are not a win: plain white, no gold. */
+.crowns-grid.is-revealed .crowns-crown { background: var(--ink); opacity: var(--opacity-secondary); }
 .puzzle-cell.letter-right { background: var(--candy-green); color: var(--success-ink); box-shadow: 0 var(--lip-small) 0 var(--candy-green-lip), var(--shadow-gloss); animation: answer-pop var(--duration-pop) var(--ease-spring); }
 .puzzle-entry { position: relative; }
 .puzzle-input { display: block; width: 100%; min-width: 0; aspect-ratio: 1; padding: var(--space-2); text-align: center; font: inherit; font-size: var(--font-size-20); font-weight: var(--font-weight-black); color: var(--ink); background: var(--surface-raised); border: 0; border-radius: var(--radius-control); box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss); }

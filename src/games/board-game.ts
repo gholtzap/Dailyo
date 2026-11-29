@@ -23,6 +23,7 @@ import { roundVerdict, type RoundTone } from "./round-verdict.js";
 import { playGroupsMotion, snapshotTiles } from "./groups-motion.js";
 import { playCrosswordFinish } from "./crossword-motion.js";
 import { playSudokuFinish } from "./sudoku-motion.js";
+import { playCrownsFinish } from "./crowns-motion.js";
 import "./help.js";
 const game = document.body.dataset.game as BoardGame;
 const info = boardGames.find((x) => x.id === game)!;
@@ -80,7 +81,7 @@ function result() {
 }
 // Tiles of the latest wrong Groups guess; they nudge once on the next draw.
 let missed: number[] = [];
-// The Groups tile the player just picked; only it pops on the next draw.
+// The Groups tile or crown the player just placed; only it pops on the next draw.
 let picked: number[] = [];
 // Crossword or Sudoku squares the last Check found wrong. Each mark stays until that
 // square changes; only a fresh Check shakes them.
@@ -102,7 +103,12 @@ function act(action: BoardAction) {
   const next = stepBoard(puzzle, state, action);
   if (next === state) return;
   missed = next.mistakes > state.mistakes ? next.selected : [];
-  picked = next.selected.filter((i) => !state.selected.includes(i));
+  picked =
+    puzzle.kind === "crowns"
+      ? next.values.flatMap((v, i) =>
+          v === "C" && state.values[i] !== "C" ? [i] : [],
+        )
+      : next.selected.filter((i) => !state.selected.includes(i));
   const ended = state.phase === "playing" && next.phase !== "playing";
   const tiles = puzzle.kind === "groups" ? snapshotTiles(quiz) : null;
   const prior = state.values;
@@ -117,6 +123,8 @@ function act(action: BoardAction) {
       ?.focus({ preventScroll: true });
   if (ended && puzzle.kind === "crossword")
     playCrosswordFinish(quiz, prior, state.phase === "solved");
+  if (ended && puzzle.kind === "crowns")
+    playCrownsFinish(quiz, state.phase === "solved");
   if (ended && puzzle.kind === "sudoku")
     playSudokuFinish(quiz, prior, state.phase === "solved");
   if (tiles)
@@ -413,6 +421,7 @@ function drawBoard() {
   );
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", `${info.name} board`);
+  grid.classList.toggle("is-revealed", state.phase === "revealed");
   for (let i = 0; i < puzzle.size * puzzle.size; i++) {
     const checkpoint =
       puzzle.kind === "path" ? puzzle.checkpoints.indexOf(i) : -1;
@@ -424,11 +433,7 @@ function drawBoard() {
           : -1;
     const b = button(
       puzzle.kind === "crowns"
-        ? state.values[i] === "C"
-          ? "C"
-          : state.values[i] === "x"
-            ? "No"
-            : ""
+        ? ""
         : checkpoint >= 0
           ? String(checkpoint + 1)
           : "",
@@ -439,7 +444,14 @@ function drawBoard() {
       "puzzle-cell",
     );
     b.dataset.cell = String(i);
-    b.classList.toggle("is-picked", position >= 0);
+    // Shown crowns sit on plain squares: no gold ring, nothing earned.
+    b.classList.toggle(
+      "is-picked",
+      position >= 0 &&
+        !(puzzle.kind === "crowns" && state.phase === "revealed"),
+    );
+    if (puzzle.kind === "crowns")
+      b.classList.toggle("is-fresh", picked.includes(i));
     b.classList.toggle(
       "is-tail",
       puzzle.kind === "path" &&
@@ -475,18 +487,32 @@ function drawBoard() {
     if (puzzle.kind === "crowns") {
       const region = String.fromCharCode(65 + puzzle.regions[i]);
       b.classList.add(`region-${puzzle.regions[i]}`);
-      b.append(" ", el("span", region, "puzzle-region"));
+      b.append(el("span", region, "puzzle-region"));
+      // A crown, or the small dot a player uses to rule a square out.
+      if (state.values[i]) {
+        const mark = el(
+          "span",
+          undefined,
+          state.values[i] === "C" ? "crowns-crown" : "crowns-ruled-out",
+        );
+        mark.setAttribute("aria-hidden", "true");
+        b.append(mark);
+      }
       b.setAttribute(
         "aria-label",
         `${state.values[i] === "C" ? "C " : state.values[i] === "x" ? "No " : ""}${region}, row ${Math.floor(i / puzzle.size) + 1}, column ${(i % puzzle.size) + 1}, region ${region}, ${state.values[i] === "C" ? "Crown" : state.values[i] === "x" ? "No crown" : "empty"}`,
       );
     }
-    const tip = el("span", b.getAttribute("aria-label")!, "puzzle-tooltip");
-    tip.id = `cell-tip-${i}`;
-    tip.setAttribute("role", "tooltip");
-    tip.setAttribute("aria-hidden", "true");
-    b.setAttribute("aria-describedby", tip.id);
-    b.append(tip);
+    // A Crowns square shows its region letter, and its name carries the
+    // rest; it needs no tooltip over the board.
+    if (puzzle.kind !== "crowns") {
+      const tip = el("span", b.getAttribute("aria-label")!, "puzzle-tooltip");
+      tip.id = `cell-tip-${i}`;
+      tip.setAttribute("role", "tooltip");
+      tip.setAttribute("aria-hidden", "true");
+      b.setAttribute("aria-describedby", tip.id);
+      b.append(tip);
+    }
     b.setAttribute("aria-pressed", String(position >= 0));
     b.disabled = state.phase !== "playing";
     b.onpointerdown = (e) => {
@@ -500,6 +526,7 @@ function drawBoard() {
     };
     grid.append(b);
   }
+  picked = [];
   return grid;
 }
 function draw() {
@@ -535,7 +562,9 @@ function draw() {
       ? [title]
       : puzzle.kind === "groups"
         ? groupsVerdict()
-        : puzzle.kind === "crossword" || puzzle.kind === "sudoku"
+        : puzzle.kind === "crossword" ||
+            puzzle.kind === "sudoku" ||
+            puzzle.kind === "crowns"
           ? [
               roundVerdict(
                 result(),
@@ -550,7 +579,9 @@ function draw() {
                       "p",
                       puzzle.kind === "sudoku"
                         ? "36 of 36 squares"
-                        : "21 of 21 letters",
+                        : puzzle.kind === "crowns"
+                          ? "6 of 6 crowns"
+                          : "21 of 21 letters",
                       "puzzle-progress",
                     ),
                   ]

@@ -377,6 +377,71 @@ try {
     receipts.push({ width: 390, checks: [`${game} solve motion settles`] });
     await context.close();
   }
+  // Crowns: the last crown crowns each region in turn and settles to the
+  // reloaded page. The board carries no tooltip, and shown crowns are plain.
+  {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    await context.addInitScript(() =>
+      Object.defineProperty(Navigator.prototype, "webdriver", {
+        get: () => false,
+      }),
+    );
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+    await page.goto(`${base}/crowns/`);
+    await page.locator(".puzzle-grid").waitFor();
+    const puzzle = makeBoard("crowns", day);
+    for (const i of puzzle.solution)
+      await page.locator(`[data-cell="${i}"]`).tap();
+    assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
+    await page.evaluate(() =>
+      Promise.all(document.getAnimations().map((a) => a.finished)),
+    );
+    const layout = () =>
+      page.evaluate(() => ({
+        verdict: document.querySelector("#puzzle-title").textContent,
+        crowns: [...document.querySelectorAll(".crowns-crown")].map((n) => {
+          const r = n.getBoundingClientRect();
+          return [
+            Math.round(r.x),
+            Math.round(r.y),
+            Math.round(r.width),
+            getComputedStyle(n).opacity,
+          ];
+        }),
+      }));
+    const settled = await layout();
+    assert.equal(settled.verdict, "Solved");
+    assert.equal(settled.crowns.length, 6);
+    await page.reload();
+    await page.locator(".puzzle-grid").waitFor();
+    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+    assert.deepEqual(await layout(), settled);
+    assert.equal(await page.locator(".puzzle-tooltip").count(), 0);
+    await page.getByRole("button", { name: "Practice", exact: true }).click();
+    await page.locator(".puzzle-cell").first().tap();
+    await page.locator(".puzzle-assistance summary").click();
+    await page.getByRole("button", { name: "Show answer" }).click();
+    await page
+      .locator("#puzzle-title")
+      .filter({ hasText: "Answer shown" })
+      .waitFor();
+    assert.equal(await page.locator(".crowns-crown").count(), 6);
+    assert.equal(await page.locator(".is-picked").count(), 0);
+    receipts.push({
+      width: 390,
+      checks: [
+        "crowns solve motion settles",
+        "no tooltip",
+        "plain shown crowns",
+      ],
+    });
+    await context.close();
+  }
   // With motion on, the player's own last move plays the Groups result;
   // once it settles the page matches the static result exactly.
   for (const ending of ["solved", "lost"]) {
