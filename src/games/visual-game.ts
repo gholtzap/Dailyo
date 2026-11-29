@@ -72,7 +72,7 @@ const controls = [
 ];
 const photoGame = game !== "orderrot" && game !== "pricerot";
 // Photo games whose result keeps the guesses on screen and stamps the answer on.
-const photoResult = (["skyrot"] as VisualGame[]).includes(game);
+const photoResult = (["skyrot", "skylinerot"] as VisualGame[]).includes(game);
 const isRush = rushRound !== null;
 const storageKey = (slot: string) => `dailyo:${game}:v1:${slot}`;
 const read = (slot: string) => readJson<JsonValue>(storageKey(slot));
