@@ -75,32 +75,3 @@ test("the Rush host adapter preserves fractional time and rejects stale callback
   assert.equal(run.load(old).$, "NoChange");
   assert.equal(run.phase, "loading");
 });
-
-test("deadline snapshots respect the clock, pause, generation and one-result boundary", async () => {
-  const { RushMachine } = await import("../src/verified/rush-state.js");
-  const run = new RushMachine();
-  run.load();
-  run.ready(10, 100);
-  assert.equal(run.deadlineAnswer(true, 109.999).$, "NoChange");
-  assert.equal(run.deadlineAnswer(true, 110, run.generation - 1).$, "NoChange");
-  assert.deepEqual(run.deadlineAnswer(true, 110), {
-    $: "Finished",
-    correct: true,
-    expired: false,
-  });
-  assert.equal(run.deadlineAnswer(false, 111).$, "NoChange");
-  run.load();
-  run.ready(200, 100);
-  run.pause(250);
-  assert.equal(run.deadlineAnswer(true, 400).$, "NoChange");
-  run.resume(500, true);
-  assert.equal(run.deadlineAnswer(false, 549).$, "NoChange");
-  assert.deepEqual(run.deadlineAnswer(false, 550), {
-    $: "Finished",
-    correct: false,
-    expired: false,
-  });
-  run.load();
-  run.ready(600, undefined);
-  assert.equal(run.deadlineAnswer(true, 1000).$, "NoChange");
-});

@@ -263,10 +263,6 @@
   border-radius: var(--radius-control-compact);
   line-height: var(--leading-1-5);
 }
-.swap-board {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-}
 .border-map {
   position: relative;
   contain: paint;
@@ -486,26 +482,6 @@
   font-weight: var(--font-weight-bold);
   max-width: calc(100% - var(--space-4));
   white-space: normal;
-}
-.estimate-comparison {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: var(--space-4) 0;
-  font-variant-numeric: tabular-nums;
-}
-.estimate-comparison dt {
-  color: var(--muted);
-  font-size: var(--font-size-12);
-}
-.estimate-comparison dd {
-  margin: var(--space-1) 0 0;
-  font-size: var(--font-size-18);
-  overflow-wrap: anywhere;
-}
-.estimate-comparison .estimate-actual {
-  font-size: var(--font-size-24);
-  font-weight: var(--font-weight-bold);
 }
 .visual-figure {
   margin: 0 0 var(--space-4);
@@ -852,130 +828,6 @@
   color: var(--muted);
   font-size: var(--font-size-12);
 }
-.perception-field {
-  --perception-field-max-width: 480px;
-  display: block;
-  width: min(100%, var(--perception-field-max-width));
-  height: auto;
-  aspect-ratio: 12 / 7;
-  border: var(--stroke-1) solid var(--line);
-  margin: var(--space-4) auto;
-}
-.perception-control {
-  display: grid;
-  gap: var(--space-4);
-  margin: var(--space-4) 0;
-}
-.perception-control label {
-  line-height: var(--leading-1-5);
-}
-.perception-settings label {
-  line-height: var(--leading-1-5);
-}
-.perception-control input[type=number] {
-  min-height: var(--control-size);
-  padding: var(--space-2) var(--space-3);
-  width: 100%;
-}
-.perception-settings select {
-  min-height: var(--control-size);
-  padding: var(--space-2) var(--space-3);
-  width: 100%;
-}
-.perception-control input[type=range] {
-  width: 100%;
-  min-height: var(--control-size);
-  margin: 0;
-  cursor: pointer;
-}
-.perception-settings {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-6);
-}
-.perception-note {
-  color: var(--muted);
-  line-height: var(--leading-1-6);
-  margin: var(--space-4) 0;
-}
-.perception-skip {
-  margin-top: var(--space-6);
-  background: transparent;
-  color: var(--muted);
-}
-.perception-feedback {
-  padding: var(--space-4);
-  border: var(--stroke-1) solid var(--line);
-  margin: var(--space-4) 0;
-  line-height: var(--leading-1-5);
-}
-.perception-feedback h3 {
-  font-size: var(--font-size-14);
-  font-weight: var(--font-weight-bold);
-  margin: 0 0 var(--space-2);
-}
-.perception-feedback p {
-  margin: 0;
-}
-.perception-recap {
-  padding-left: var(--space-6);
-  margin: var(--space-6) 0;
-  line-height: var(--leading-1-6);
-}
-.perception-recap li {
-  padding: var(--space-2) 0;
-}
-.tempo-status {
-  text-align: center;
-  padding: var(--space-6) 0;
-  line-height: var(--leading-1-5);
-  font-size: var(--font-size-18);
-}
-.tempo-tap {
-  --tempo-tap-min-height: 160px;
-  min-height: var(--tempo-tap-min-height);
-}
-.split-field {
-  --split-field-height: 112px;
-  position: relative;
-  height: var(--split-field-height);
-  margin: var(--space-4) 0;
-}
-.split-rail {
-  position: absolute;
-  inset: 0 var(--space-6);
-}
-.split-line {
-  --split-line-height: 2px;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: var(--split-line-height);
-}
-.split-line::before, .split-line::after {
-  content: "";
-  position: absolute;
-  top: calc(var(--space-2) * -1);
-  width: var(--stroke-2);
-  height: var(--space-4);
-}
-.split-line::after { right: 0; }
-.split-marker {
-  position: absolute;
-  top: calc(50% - var(--space-5));
-  height: var(--control-size-compact);
-  width: var(--space-1);
-  transform: translateX(-50%);
-}
-.split-answer {
-  height: var(--space-14);
-  top: calc(50% - var(--space-7));
-}
-.split-field[data-extended=true] .split-line {
-  left: 33.3333%;
-  right: 33.3333%;
-}
 #quiz .result>.primary {
   margin-top: var(--space-2);
 }
@@ -983,9 +835,6 @@
   font-size: var(--font-size-24);
   font-weight: var(--font-weight-bold);
   margin: 0;
-  overflow-wrap: anywhere;
-}
-.swap-board .swap-tile {
   overflow-wrap: anywhere;
 }
 .rot-counter {
@@ -998,41 +847,6 @@
   background: var(--well);
   border-color: var(--line);
   border-radius: var(--radius-panel);
-}
-.perception-field {
-  background: var(--well);
-  border-color: var(--line);
-  border-radius: var(--radius-panel);
-}
-.split-field {
-  background: var(--well);
-  border-color: var(--line);
-  border-radius: var(--radius-panel);
-}
-.perception-control input[type=range] {
-  accent-color: var(--accent);
-}
-.split-marker {
-  --split-marker-shadow-ink: #55c5ff22;
-  background: var(--accent);
-  box-shadow: 0 0 0 var(--space-1) var(--split-marker-shadow-ink);
-}
-.split-answer {
-  background: var(--success);
-}
-.split-line {
-  background: var(--track-line);
-}
-.split-line::before {
-  background: var(--track-line);
-}
-.split-line::after {
-  background: var(--track-line);
-}
-.perception-feedback {
-  background: var(--well);
-  border-color: var(--line);
-  border-radius: var(--radius-piece-large);
 }
 .visual-order li {
   border-color: var(--line);
@@ -1107,108 +921,8 @@
 [data-rush] .visual-viewport {
   width: 100%;
 }
-.main:has(.angle-playfield) {
-  max-width: var(--layout-playfield);
-}
 body[data-game=yearrot] .main {
   max-width: var(--layout-playfield);
-}
-.angle-target {
-  margin: 0;
-  text-align: center;
-  font-size: var(--font-size-24);
-}
-.angle-board {
-  --angle-board-width: 320px;
-  display: block;
-  width: min(100%, var(--angle-board-width), var(--layout-dialog));
-  height: auto;
-  aspect-ratio: 1;
-  margin: var(--space-4) auto;
-  touch-action: none;
-  cursor: crosshair;
-  background: var(--well);
-  border-radius: var(--radius-panel);
-}
-.angle-actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-.angle-actions button {
-  --angle-actions-min-width: 88px;
-  width: auto;
-  min-width: var(--angle-actions-min-width);
-  padding: var(--space-3) var(--space-4);
-}
-.angle-actions .primary {
-  --primary-min-width: 200px;
-  min-width: var(--primary-min-width);
-}
-.angle-turn-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  flex-basis: 100%;
-}
-.angle-feedback {
-  text-align: center;
-  background: transparent;
-  border: 0;
-  margin: var(--space-2) 0;
-  padding: 0;
-}
-.angle-feedback p {
-  margin: var(--space-2) 0;
-  font-size: var(--font-size-18);
-}
-.angle-playfield > .perception-skip {
-  display: block;
-  margin: var(--space-4) auto 0;
-}
-.swap-board {
-  gap: var(--space-3);
-  padding: var(--space-6) 0;
-}
-.swap-board .swap-tile {
-  padding: var(--space-2) var(--space-1) var(--space-3);
-  min-height: var(--space-20);
-  text-align: center;
-}
-.swap-board .swap-tile[aria-pressed=true] {
-  --swap-tile-transform: 3px;
-  transform: translateY(calc(var(--swap-tile-transform) * -1));
-}
-.track-cue {
-  position: relative;
-}
-.track-countdown {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: var(--font-size-24);
-  font-weight: var(--font-weight-bold);
-  pointer-events: none;
-}
-@media (max-width: 700px) {
-  .swap-board {
-    gap: var(--space-2);
-  }
-}
-@media (max-width: 700px) {
-  .swap-board .swap-tile {
-    min-height: var(--space-14);
-  }
-}
-@media (max-width: 700px) {
-  .angle-actions .primary {
-    --primary-min-width: 144px;
-    min-width: var(--primary-min-width);
-  }
 }
 /* Text-led puzzle fields use the shared type scale. */
 .price-input input.country-search {
@@ -1272,22 +986,6 @@ body[data-game=yearrot] .rot-year-choices {
     height: var(--visual-viewport-practice-height);
     aspect-ratio: auto;
   }
-  body:has(#practice[aria-pressed="true"]) .angle-board {
-    --angle-board-practice-width: 200px;
-    width: min(100%, var(--angle-board-practice-width));
-    margin: var(--space-2) auto;
-  }
-}
-
-body:has(#practice[aria-pressed="true"]) .perception-settings {
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-4);
-  margin-bottom: var(--space-4);
-}
-
-@media (max-width: 700px) {
-  .angle-board { --angle-board-width: 280px; }
 }
 
 body:not(.daily-feed) > .main.puzzle-main { max-width: var(--layout-dialog); }

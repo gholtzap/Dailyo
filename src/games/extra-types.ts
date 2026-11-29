@@ -1,19 +1,15 @@
-import type { ExtraGame, JsonValue } from "../types.js";
+import type { JsonValue } from "../types.js";
 export type LadderRow = [string, string];
 export type ClueRow = [string, string[], string[]];
-export type ScaleRow = [string, string, string, number, string];
 export type ExtraData =
-  | { game: "swaprot" }
   | {
       game: "ladderrot";
       rows: LadderRow[];
       words: Set<string>;
       buckets: Map<string, string[]>;
     }
-  | { game: "cluerot"; rows: ClueRow[] }
-  | { game: "scalerot"; rows: ScaleRow[] };
+  | { game: "cluerot"; rows: ClueRow[] };
 export type ExtraPuzzle =
-  | { game: "swaprot"; id: string; board: number[]; minimum: number }
   | {
       game: "ladderrot";
       id: string;
@@ -28,21 +24,12 @@ export type ExtraPuzzle =
       answer: string;
       aliases: string[];
       clues: string[];
-    }
-  | {
-      game: "scalerot";
-      id: string;
-      prompt: string;
-      unit: string;
-      actual: number;
-      explanation: string;
     };
-export type ExtraMove = string | number | null;
+export type ExtraMove = string | null;
 export interface ExtraState {
   phase: "playing" | "complete";
   moves: ExtraMove[];
   score: number | null;
-  board: number[];
   path: string[];
   clue: number;
 }
@@ -58,7 +45,4 @@ export interface ExtraSave {
   puzzle: string;
   moves: JsonValue[];
   cycle?: JsonValue;
-}
-export function isExtraGame(value: string): value is ExtraGame {
-  return ["ladderrot", "cluerot"].includes(value);
 }

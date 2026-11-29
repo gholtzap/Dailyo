@@ -28,7 +28,6 @@ import {
   extraScoreLabel,
   initialExtra,
   moveLimit,
-  prepareExtra,
   replayExtra,
   stepExtra,
   nextPracticePuzzle,
@@ -58,14 +57,13 @@ const write = (slot: string, value: object | Mode) => {
 const seed = () => `practice:${crypto.randomUUID?.() ?? Math.random()}`;
 const ladder = game === "ladderrot";
 const clue = game === "cluerot";
-const scale = game === "scalerot";
 const sessions = {} as Record<Mode, ExtraSession>;
 let dailySaved = true;
 let mode: Mode =
   startPractice || (!inFeed && read("mode") === "practice")
     ? "practice"
     : "daily";
-let day: string, data: ExtraData, selected: number | undefined;
+let day: string, data: ExtraData;
 
 function button(text: string, callback: () => void, className = "secondary") {
   const node = el("button", text, className);
@@ -74,10 +72,10 @@ function button(text: string, callback: () => void, className = "secondary") {
   return node;
 }
 
-function list(items: (string | number)[], label: string, className: string) {
+function list(items: string[], label: string, className: string) {
   const node = el("ol", undefined, className);
   node.setAttribute("aria-label", label);
-  for (const item of items) node.append(el("li", String(item)));
+  for (const item of items) node.append(el("li", item));
   return node;
 }
 
@@ -112,7 +110,6 @@ function resetDay() {
   if (next === day) return false;
   day = next;
   sessions.daily = mount(`daily:${day}`, day);
-  if (mode === "daily") selected = undefined;
   return true;
 }
 
@@ -132,7 +129,6 @@ function loadPractice() {
 function selectMode(next: Mode) {
   if (next === "practice") sessions.practice ??= loadPractice();
   mode = next;
-  selected = undefined;
   resetDay();
   write("mode", mode);
   draw();
@@ -152,26 +148,17 @@ function move(value: ExtraMove) {
   session.state = next;
   if (rushRound === null) save(session);
   else if (next.phase === "complete") {
-    reportRush(
-      "answered",
-      next.score !== null && (!scale || next.score <= 1000),
-    );
+    reportRush("answered", next.score !== null);
   }
-  selected = undefined;
   draw();
   if (next.phase === "complete")
     quiz.querySelector("h2")!.focus({ preventScroll: inFeed });
-  else if (ladder || clue) quiz.querySelector("input")?.focus();
-  else
-    quiz
-      .querySelectorAll<HTMLElement>(".swap-tile")
-      [typeof value === "number" ? value : 0]?.focus();
+  else quiz.querySelector("input")?.focus();
   return true;
 }
 
 function form(
   labelText: string,
-  type: string,
   submit: string,
   parse: (input: HTMLInputElement) => ExtraMove,
   feedback: HTMLElement,
@@ -182,16 +169,12 @@ function form(
   const label = el("label", labelText);
   const input = el("input", undefined, "country-search");
   input.id = "extra-input";
-  input.type = type;
+  input.type = "text";
   input.required = true;
   input.autocomplete = "off";
   label.htmlFor = input.id;
   input.spellcheck = false;
-  if (type === "number") {
-    input.step = "any";
-    input.min = "-1000000000";
-    input.max = "1000000000";
-  } else input.maxLength = ladder ? 4 : 80;
+  input.maxLength = ladder ? 4 : 80;
   if (currentWord) {
     input.value = currentWord.toUpperCase();
     input.autocapitalize = "characters";
@@ -261,7 +244,6 @@ function drawPlaying({ puzzle, state }: ExtraSession): HTMLElement[] {
       chain,
       form(
         "Next word",
-        "text",
         "Add word",
         (input) => input.value.trim().toLowerCase(),
         feedback,
@@ -272,118 +254,40 @@ function drawPlaying({ puzzle, state }: ExtraSession): HTMLElement[] {
       actions,
     ];
   }
-  if (puzzle.game === "cluerot") {
-    const heading = el(
-      "h2",
-      `Clue ${state.clue + 1} of ${puzzle.clues.length}`,
-    );
-    const clues = list(
-      puzzle.clues.slice(0, state.clue + 1),
-      "Revealed clues",
-      "clue-list",
-    );
-    if (state.moves.at(-1)) feedback.textContent = "Missed";
-    if (state.clue < puzzle.clues.length - 1)
-      actions.append(button("Next clue", () => move("")));
-    actions.append(
-      button("Show answer", () => move(null), "secondary reveal-answer"),
-    );
-    return [
-      heading,
-      clues,
-      form(
-        "Your guess",
-        "text",
-        "Guess",
-        (input) => input.value.trim(),
-        feedback,
-        "Enter a guess.",
-      ),
-      feedback,
-      actions,
-    ];
-  }
-  if (puzzle.game === "scalerot") {
-    return [
-      el("h2", puzzle.prompt),
-      form(
-        `Estimate in ${puzzle.unit}`,
-        "number",
-        "Check estimate",
-        (input) => input.valueAsNumber,
-        feedback,
-        "Enter a number between −1 billion and 1 billion.",
-      ),
-      feedback,
-    ];
-  }
-
-  if (puzzle.game !== "swaprot") throw new Error("Unexpected puzzle");
-  const board = el("div", undefined, "swap-board");
-  board.setAttribute("role", "group");
-  board.setAttribute("aria-label", "Tiles in order");
-  for (const [index, tile] of state.board.entries()) {
-    const tileButton = button(
-      String(tile),
-      () => {
-        if (selected !== undefined && Math.abs(selected - index) === 1) {
-          move(Math.min(selected, index));
-          return;
-        }
-        selected = selected === index ? undefined : index;
-        for (const [i, node] of [...board.children].entries())
-          node.setAttribute("aria-pressed", String(i === selected));
-        feedback.textContent = "";
-        feedback.classList.add("screen-reader-only");
-        feedback.textContent =
-          selected === undefined ? "Selection cleared" : `Selected ${tile}`;
-      },
-      "swap-tile secondary",
-    );
-    tileButton.setAttribute(
-      "aria-label",
-      `Tile ${tile}, position ${index + 1}`,
-    );
-    tileButton.setAttribute("aria-pressed", String(index === selected));
-    board.append(tileButton);
-  }
+  const heading = el(
+    "h2",
+    `Clue ${state.clue + 1} of ${puzzle.clues.length}`,
+  );
+  const clues = list(
+    puzzle.clues.slice(0, state.clue + 1),
+    "Revealed clues",
+    "clue-list",
+  );
+  if (state.moves.at(-1)) feedback.textContent = "Missed";
+  if (state.clue < puzzle.clues.length - 1)
+    actions.append(button("Next clue", () => move("")));
+  actions.append(
+    button("Show answer", () => move(null), "secondary reveal-answer"),
+  );
   return [
-    el("h2", "Put 1–7 in order"),
-    el(
-      "p",
-      `${state.moves.length} moves · ${puzzle.minimum} minimum`,
-      "extra-metric",
+    heading,
+    clues,
+    form(
+      "Your guess",
+      "Guess",
+      (input) => input.value.trim(),
+      feedback,
+      "Enter a guess.",
     ),
-    board,
     feedback,
+    actions,
   ];
 }
 
 function result({ puzzle, state }: ExtraSession): HTMLElement[] {
   const heading = el("h2", extraScoreLabel(game, state.score));
   const content: HTMLElement[] = [heading];
-  if (puzzle.game === "scalerot") {
-    const number = (value: number) =>
-      value.toLocaleString("en", { maximumFractionDigits: 3 });
-    const comparison = el("dl", undefined, "estimate-comparison");
-    const actual = el("div");
-    actual.append(
-      el("dt", "Answer"),
-      el("dd", `${number(puzzle.actual)} ${puzzle.unit}`, "estimate-actual"),
-    );
-    comparison.append(actual);
-    if (state.score !== null) {
-      const guess = el("div");
-      guess.append(
-        el("dt", "Your guess"),
-        el("dd", `${number(state.moves[0] as number)} ${puzzle.unit}`),
-      );
-      comparison.append(guess);
-    }
-    content.push(comparison);
-    if (puzzle.explanation)
-      content.push(el("p", puzzle.explanation, "rot-feedback"));
-  } else if (puzzle.game === "ladderrot") {
+  if (puzzle.game === "ladderrot") {
     const minimum = puzzle.solution.length - 1;
     content.push(el("p", `Fewest possible moves: ${minimum}`, "rot-feedback"));
     if (state.score !== null) {
@@ -413,21 +317,7 @@ function result({ puzzle, state }: ExtraSession): HTMLElement[] {
           "rot-chain ladder-chain",
         ),
       );
-  } else if (puzzle.game === "cluerot")
-    content.push(el("p", puzzle.answer, "rot-feedback"));
-  else if (puzzle.game === "swaprot") {
-    content.push(
-      el("p", `Fewest possible moves: ${puzzle.minimum}`, "rot-feedback"),
-    );
-    if (state.score === null)
-      content.push(
-        list(
-          [...puzzle.board].sort((a, b) => a - b),
-          "Sorted tiles",
-          "rot-chain",
-        ),
-      );
-  }
+  } else content.push(el("p", puzzle.answer, "rot-feedback"));
 
   if (
     rushRound === null &&
@@ -508,16 +398,11 @@ function draw() {
   const content = complete ? result(session) : drawPlaying(session);
   content[0].id = "extra-title";
   content[0].tabIndex = -1;
-  if (
-    !complete &&
-    (ladder || game === "swaprot") &&
-    session.state.moves.length
-  ) {
+  if (!complete && ladder && session.state.moves.length) {
     const actions = el("div", undefined, "rot-actions");
     actions.append(
       button("Restart puzzle", () => {
         session.state = initialExtra(game, session.puzzle);
-        selected = undefined;
         if (rushRound === null) save(session);
         draw();
         quiz.querySelector("h2")!.focus();
@@ -538,10 +423,7 @@ function draw() {
 }
 
 async function start() {
-  data =
-    game === "swaprot"
-      ? prepareExtra(game)
-      : await loadDataset<ExtraData>(`/games/data/${game}.json`, "extra");
+  data = await loadDataset<ExtraData>(`/games/data/${game}.json`, "extra");
   if (rushRound !== null) {
     const puzzle = extraPuzzle(game, data, `${rushSeed(game)}:${rushRound}`);
     const session = {

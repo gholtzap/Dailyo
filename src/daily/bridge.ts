@@ -113,18 +113,6 @@ export function rushFeedback(correct: boolean) {
   return rushExpired ? "Time’s up" : correct ? "Correct" : "Missed";
 }
 
-export function onRushActivation(activate: () => void) {
-  window.addEventListener("message", (event) => {
-    if (
-      rushRound !== null &&
-      event.origin === location.origin &&
-      event.source === parent &&
-      event.data === "rush-activate"
-    )
-      activate();
-  });
-}
-
 export function onRushTimeout(reveal: () => void) {
   window.addEventListener("message", (event) => {
     if (
@@ -135,15 +123,5 @@ export function onRushTimeout(reveal: () => void) {
       rushExpired = true;
       reveal();
     }
-  });
-}
-
-// The same-origin host synchronously captures the current draft at its deadline.
-// Inactive frames never receive this event; the host still enforces phase/generation.
-export function onRushDeadlineSubmit(submit: () => boolean | undefined) {
-  if (rushRound === null) return;
-  window.addEventListener("rush-submit-draft", (event) => {
-    const result = (event as CustomEvent<{ correct?: boolean }>).detail;
-    if (result && typeof result === "object") result.correct = submit();
   });
 }

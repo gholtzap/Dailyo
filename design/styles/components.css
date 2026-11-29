@@ -17,33 +17,6 @@
 .visual-order button:disabled {
   opacity: var(--opacity-subtle);
 }
-.perception-control input[type=number] {
-  --perception-control-edge-ink: #62666d;
-  font: inherit;
-  color: var(--ink);
-  background: var(--panel);
-  border: var(--stroke-1) solid var(--perception-control-edge-ink);
-  border-radius: var(--radius-control-compact);
-}
-.perception-settings select {
-  --perception-settings-edge-ink: #62666d;
-  font: inherit;
-  color: var(--ink);
-  background: var(--panel);
-  border: var(--stroke-1) solid var(--perception-settings-edge-ink);
-  border-radius: var(--radius-control-compact);
-}
-.perception-control input:focus-visible {
-  outline: var(--stroke-2) solid var(--ink);
-  outline-offset: var(--stroke-3);
-}
-.perception-settings select:focus-visible {
-  outline: var(--stroke-2) solid var(--ink);
-  outline-offset: var(--stroke-3);
-}
-.perception-control input[type=range] {
-  font: inherit;
-}
 .compare-controls button {
   font-size: var(--font-size-12);
 }
@@ -360,13 +333,6 @@ input::placeholder {
 .site-more-links a[href*="crossword"] { --nav-tile-icon: url('/assets/game-icons/crossword.svg'); }
 .site-more-links a[href*="groups"] { --nav-tile-icon: url('/assets/game-icons/groups.svg'); }
 .site-more-links a[href*="sudoku"] { --nav-tile-icon: url('/assets/game-icons/sudoku.svg'); }
-.site-more-links a[href*="anglerot"] { --nav-tile-icon: url('/assets/game-icons/angle.svg'); }
-.site-more-links a[href*="countrot"] { --nav-tile-icon: url('/assets/game-icons/dots.svg'); }
-.site-more-links a[href*="scalerot"] { --nav-tile-icon: url('/assets/game-icons/scale.svg'); }
-.site-more-links a[href*="splitrot"] { --nav-tile-icon: url('/assets/game-icons/split.svg'); }
-.site-more-links a[href*="swaprot"] { --nav-tile-icon: url('/assets/game-icons/swap.svg'); }
-.site-more-links a[href*="temporot"] { --nav-tile-icon: url('/assets/game-icons/metronome.svg'); }
-.site-more-links a[href*="trackrot"] { --nav-tile-icon: url('/assets/game-icons/target.svg'); }
 .site-more:not([open]) .site-more-links {
   display: none;
 }
@@ -618,7 +584,7 @@ input.country-search {
   transform: translateY(var(--lip-small));
   box-shadow: 0 0 0 var(--button-lip), var(--shadow-gloss);
 }
-:is(.choice,.swap-tile):active:not(:disabled) {
+.choice:active:not(:disabled) {
   transform: translateY(var(--lip));
   box-shadow: 0 0 0 var(--answer-lip), var(--shadow-gloss);
 }
@@ -660,7 +626,7 @@ input.country-search {
   white-space: nowrap;
 }
 /* Answer pieces: candy faces with a lip; feedback pops and shakes. */
-.choice, .swap-tile {
+.choice {
   --answer-face: var(--candy-blue);
   --answer-lip: var(--candy-blue-lip);
   --answer-height: 80px;
@@ -680,19 +646,19 @@ input.country-search {
   box-shadow: 0 var(--lip) 0 var(--answer-lip), var(--shadow-drop), var(--shadow-gloss);
   transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), filter var(--duration-enter) var(--ease-out);
 }
-:is(.choice,.swap-tile):nth-child(4n+2) {
+.choice:nth-child(4n+2) {
   --answer-face: var(--candy-orange);
   --answer-lip: var(--candy-orange-lip);
 }
-:is(.choice,.swap-tile):nth-child(4n+3) {
+.choice:nth-child(4n+3) {
   --answer-face: var(--candy-purple);
   --answer-lip: var(--candy-purple-lip);
 }
-:is(.choice,.swap-tile):nth-child(4n+4) {
+.choice:nth-child(4n+4) {
   --answer-face: var(--candy-pink);
   --answer-lip: var(--candy-pink-lip);
 }
-.choice:not(.correct):not(.wrong):hover:not(:disabled), .swap-tile:hover:not(:disabled) {
+.choice:not(.correct):not(.wrong):hover:not(:disabled) {
   background: var(--answer-face);
   filter: brightness(1.1);
 }
@@ -762,18 +728,6 @@ input.country-search {
 [data-game=vocabulary] .choice {
   font-size: var(--font-size-16);
   text-align: left;
-}
-.swap-board .swap-tile {
-  min-height: var(--space-20);
-  padding: var(--space-2) var(--space-1) var(--space-3);
-  text-align: center;
-}
-.swap-board .swap-tile[aria-pressed=true] {
-  background: var(--answer-face);
-  color: var(--ink);
-  outline: var(--stroke-3) solid var(--focus);
-  outline-offset: var(--stroke-3);
-  transform: translateY(calc(var(--lip-small) * -1));
 }
 .daily-progress {
   display: flex;
@@ -1153,17 +1107,14 @@ body:has(#app) .game-help-header h2 {
 :root[data-rush-paused]:not([data-rush-preview]) #quiz {
   visibility: hidden;
 }
-:root[data-rush-paused] body[data-game=countrot] canvas {
-  visibility: hidden;
-}
 :root[data-rush-paused] dialog:not(#help-dialog) {
   visibility: hidden;
 }
-:root[data-rush-paused] :is(.perception-control,.angle-actions,#quiz > .primary,#quiz > .secondary) {
+:root[data-rush-paused] :is(#quiz > .primary,#quiz > .secondary) {
   opacity: var(--opacity-disabled);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .choice, .primary, .primary-button, .swap-tile {
+  .choice, .primary, .primary-button {
     transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast), filter var(--duration-fast);
   }
 }
@@ -1266,10 +1217,6 @@ body:has(#app) .game-help-header h2 {
   [data-game=vocabulary] .choices {
     grid-template-columns: 1fr;
   }
-  .swap-board .swap-tile {
-    min-height: var(--space-14);
-    border-radius: var(--radius-control);
-  }
   :root[data-daily-feed] body > .main {
     padding: var(--space-2) var(--space-4) var(--space-6);
   }
@@ -1331,15 +1278,6 @@ body:has(#app) .game-help-header h2 {
 [data-rush] .rot-actions:empty {
   display: none;
 }
-[data-rush] .split-field {
-  --split-field-compact-height: 96px;
-  height: var(--split-field-compact-height);
-  margin-block: var(--space-2);
-}
-[data-rush] .perception-control {
-  gap: var(--space-2);
-  margin-block: var(--space-2);
-}
 
 @media (max-width: breakpoint(mobile)) {
   :root[data-daily-feed]:not([data-rush]) .choice { --choice-feed-min-height: 64px; min-height: var(--choice-feed-min-height); padding: var(--space-3) var(--space-2); font-size: var(--font-size-16); }
@@ -1376,47 +1314,7 @@ body:has(#app) .game-help-header h2 {
 
 select:not([multiple]) { height: var(--control-size); }
 
-/* One tactile control on the reference line, with a native keyboard interface. */
-.split-control {
-  position: absolute;
-  inset-block: 0;
-  left: calc(var(--space-3) * -1);
-  width: calc(100% + var(--space-6));
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  background: transparent;
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-.split-control::-webkit-slider-runnable-track { height: var(--control-size-large); background: transparent; }
-.split-control::-moz-range-track { height: var(--control-size-large); background: transparent; }
-.split-control::-webkit-slider-thumb {
-  appearance: none;
-  -webkit-appearance: none;
-  width: var(--space-6);
-  height: var(--control-size-large);
-  border: var(--stroke-3) solid var(--well);
-  border-radius: var(--radius-control-compact);
-  background: var(--accent);
-  box-shadow: 0 0 0 var(--stroke-2) var(--accent);
-}
-.split-control::-moz-range-thumb {
-  box-sizing: border-box;
-  width: var(--space-6);
-  height: var(--control-size-large);
-  border: var(--stroke-3) solid var(--well);
-  border-radius: var(--radius-control-compact);
-  background: var(--accent);
-  box-shadow: 0 0 0 var(--stroke-2) var(--accent);
-}
 [data-rush] :is(.heading,.game-help) { display: none; }
-
-.split-control:focus-visible { outline: none; }
-.split-control:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 var(--stroke-2) var(--focus); }
-.split-control:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 var(--stroke-2) var(--focus); }
 
 /* Shared cells for daily board puzzles. */
 .puzzle-cell {
@@ -1833,12 +1731,12 @@ body[data-game=pricerot] .game-help-dialog {
 
 /* Reduced motion and automated audits keep every state change but drop the new travel. */
 @media (prefers-reduced-motion: reduce) {
-  :is(.choice, .choice-mark, .swap-tile, .puzzle-cell, .progress-dot, .result-score, .result > h2, .result-verdict, .site-modes a, .site-more-links, .site-more-links a, .streak-block, .primary, .primary-button, .secondary, .secondary-button, #rush-score, #feed-recap h2) {
+  :is(.choice, .choice-mark, .puzzle-cell, .progress-dot, .result-score, .result > h2, .result-verdict, .site-modes a, .site-more-links, .site-more-links a, .streak-block, .primary, .primary-button, .secondary, .secondary-button, #rush-score, #feed-recap h2) {
     animation: none !important;
     transition: none !important;
   }
 }
-:root[data-quiet-motion] :is(.choice, .choice-mark, .swap-tile, .puzzle-cell, .progress-dot, .result-score, .result > h2, .result-verdict, .site-modes a, .site-more-links, .site-more-links a, .streak-block, .primary, .primary-button, .secondary, .secondary-button, #rush-score, #feed-recap h2) {
+:root[data-quiet-motion] :is(.choice, .choice-mark, .puzzle-cell, .progress-dot, .result-score, .result > h2, .result-verdict, .site-modes a, .site-more-links, .site-more-links a, .streak-block, .primary, .primary-button, .secondary, .secondary-button, #rush-score, #feed-recap h2) {
   animation: none !important;
   transition: none !important;
 }
