@@ -7,7 +7,8 @@ import {
   priceDistance,
   priceRuler,
 } from "./price-ruler.js";
-import type { PriceTone } from "./price-ruler.js";
+import { roundVerdict } from "./round-verdict.js";
+import type { RoundTone } from "./round-verdict.js";
 import { RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 import { gameName } from "../game-names.js";
 import type { JsonValue, Mode } from "../types.js";
@@ -403,7 +404,7 @@ function priceReveal(
     guess = a.price;
   const error = guess === null ? 0 : priceError(guess, actual);
   const correct = rushCorrect(game, q, a);
-  const tone: PriceTone =
+  const tone: RoundTone =
     guess === null
       ? "plain"
       : isRush
@@ -430,16 +431,13 @@ function priceReveal(
             : `Too ${high ? "high" : "low"}`;
       else if (verdict === "Correct" && guess === actual) verdict = "Exact";
     }
-    const status = el("div", undefined, "price-verdict-row");
-    status.setAttribute("role", "status");
-    status.dataset.tone = tone;
-    const feedback = el("p", verdict, "price-verdict");
-    feedback.id = "visual-feedback";
-    feedback.tabIndex = -1;
-    status.append(feedback);
-    if (guess !== null && guess !== actual)
-      status.append(el("span", priceDistance(actual, guess), "price-distance"));
-    content.append(status);
+    content.append(
+      roundVerdict(
+        verdict,
+        guess !== null && guess !== actual ? priceDistance(actual, guess) : "",
+        tone,
+      ),
+    );
   }
   const comparison = el("dl", undefined, "price-comparison screen-reader-only");
   const real = el("div");

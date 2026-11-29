@@ -55,7 +55,7 @@ try {
           correct ? "Correct" : "Too high",
         );
         assert.equal(
-          await child().locator(".price-distance").textContent(),
+          await child().locator(".round-verdict-detail").textContent(),
           correct ? "$2.00 over" : "$3.10 over",
         );
         assert.equal(
@@ -181,7 +181,7 @@ try {
       return {
         tag: box(".price-ruler-tag"),
         pin: box(".price-ruler-pin-face"),
-        verdict: box(".price-verdict"),
+        verdict: box(".round-verdict"),
       };
     });
   const moving = await frame.evaluate(() => document.getAnimations().length);
