@@ -1,8 +1,7 @@
 /* Generated from design/styles/components.css. */
 
 .practice-settings select {
-  --practice-settings-edge-ink: #62666d;
-  border: var(--stroke-1) solid var(--practice-settings-edge-ink);
+  border: var(--stroke-1) solid var(--control-edge);
   border-radius: var(--radius-control-compact);
   background: var(--panel);
   color: var(--ink);
@@ -23,21 +22,7 @@
 }
 .map-caption button {
   font-size: var(--font-size-12);
-}
-@media (max-width:700px) {
-  .map-caption button {
-    font-size: var(--font-size-12);
-  }
-}
-.map-caption button {
-  line-height: var(--space-4);
-}
-.map-caption button {
-  color: var(--ink);
-}
-.compare-controls button.active {
-  --compare-controls-active-paint: #383b40;
-  background: var(--compare-controls-active-paint);
+  line-height: var(--leading-16px);
   color: var(--ink);
 }
 .world-dialog-heading button {
@@ -337,19 +322,7 @@ input::placeholder {
 .site-more:not([open]) .site-more-links {
   display: none;
 }
-.site-more-links .repository-link {
-  --nav-tile-height: var(--control-size);
-  grid-column: 1 / -1;
-  flex-direction: row;
-  justify-content: center;
-  background: transparent;
-  box-shadow: none;
-  color: var(--muted);
-}
-.site-more-links .repository-link::before {
-  display: none;
-}
-.site-more-links small, .game-picker-context {
+.site-more-links small {
   display: none;
 }
 .site-masthead:has(.site-more[open]) {
@@ -425,7 +398,7 @@ input::placeholder {
   font-size: var(--font-size-15);
   font-weight: var(--font-weight-black);
   letter-spacing: var(--tracking-caps);
-  line-height: var(--space-6);
+  line-height: var(--leading-24px);
   text-transform: uppercase;
   box-shadow: 0 var(--lip-small) 0 var(--action-lip), var(--shadow-gloss);
 }
@@ -437,7 +410,7 @@ input::placeholder {
   color: var(--ink);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-black);
-  line-height: var(--space-5);
+  line-height: var(--leading-20px);
 }
 .round-head {
   display: flex;
@@ -502,12 +475,11 @@ input::placeholder {
 .flag {
   --flag-width: 360px;
   --flag-height: 224px;
-  --flag-shadow: #02081640;
   display: block;
   width: min(100%,var(--flag-width));
   height: var(--flag-height);
   object-fit: contain;
-  filter: drop-shadow(0 var(--space-2) var(--space-2) var(--flag-shadow));
+  filter: drop-shadow(0 var(--space-2) var(--space-2) var(--shadow-soft));
 }
 .sample {
   --sample-width: 560px;
@@ -851,7 +823,6 @@ button:is(:hover,:focus-visible) + .game-tooltip, .game-tooltip:hover {
   right: 0;
 }
 .game-help-dialog, .rot-map-dialog {
-  --dialog-shadow: #02081699;
   width: min(var(--layout-dialog),calc(100% - var(--space-8)));
   max-height: calc(100dvh - var(--space-8));
   padding: var(--space-6);
@@ -867,7 +838,6 @@ button:is(:hover,:focus-visible) + .game-tooltip, .game-tooltip:hover {
   padding: var(--space-4);
 }
 .game-help-dialog::backdrop, .rot-map-dialog::backdrop {
-  --dialog-backdrop: #020816bb;
   background: var(--dialog-backdrop);
 }
 .game-help-header {
@@ -1058,7 +1028,7 @@ body:has(#app) .game-help-header h2 {
   cursor: pointer;
   min-height: var(--control-size-large);
   padding: var(--space-3) var(--space-2);
-  line-height: var(--space-6);
+  line-height: var(--leading-24px);
   color: var(--muted);
 }
 .result-review .answer-review {
@@ -1261,17 +1231,6 @@ body:has(#app) .game-help-header h2 {
 [data-rush] #quiz > h2 {
   font-size: var(--font-size-18);
 }
-[data-rush] .visual-price-label + .extra-form {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto;
-  align-items: center;
-}
-[data-rush] .visual-price-label + .extra-form label {
-  grid-column: 1 / -1;
-}
-[data-rush] .visual-price-label + .extra-form input {
-  min-width: 0;
-}
 [data-rush] .rot-actions:empty {
   display: none;
 }
@@ -1460,7 +1419,7 @@ body[data-game=maprot] > .main.city-main {
   aspect-ratio: 2;
 }
 .city-overview-viewport {
-  fill: var(--angle-preview);
+  fill: var(--map-viewport-fill);
   stroke: var(--accent);
   stroke-width: var(--stroke-2);
   vector-effect: non-scaling-stroke;
@@ -1606,7 +1565,6 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
 .price-wheel:last-child .price-option { justify-content: flex-start; }
 .price-decimal { background: var(--surface-raised); display: flex; align-items: center; justify-content: center; margin-top: var(--space-12); height: var(--space-12); font-size: var(--font-size-24); line-height: var(--leading-1); z-index: var(--layer-base); }
 .price-submit { width: 100%; margin-top: var(--space-2); }
-.range-control { width: 100%; min-width: 0; min-height: var(--control-size); margin: 0; accent-color: var(--accent); }
 .sudoku-palette { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-4); }
 .sudoku-palette button { padding-inline: var(--space-1); }
 .sudoku-palette button:last-child { grid-column: 1 / -1; }
@@ -1698,7 +1656,7 @@ body[data-game=pricerot] .game-help-dialog {
   left: 0;
   width: var(--space-2);
   height: var(--space-3);
-  border-radius: var(--stroke-2);
+  border-radius: var(--radius-hairline);
   background: var(--candy-gold);
 }
 .juice-confetti.is-1 { background: var(--success); }
@@ -1727,15 +1685,15 @@ body[data-game=pricerot] .game-help-dialog {
 }
 
 /* Reduced motion and automated audits keep every state change but drop the new travel. */
-@media (prefers-reduced-motion: reduce) {
-  :is(.choice, .choice-mark, .puzzle-cell, .progress-dot, .result-score, .result > h2, .result-verdict, .site-modes a, .site-more-links, .site-more-links a, .streak-block, .primary, .primary-button, .secondary, .secondary-button, #rush-score, #feed-recap h2) {
+:is(.choice, .choice-mark, .puzzle-cell, .progress-dot, .result-score, .result > h2, .result-verdict, .site-modes a, .site-more-links, .site-more-links a, .streak-block, .primary, .primary-button, .secondary, .secondary-button, #rush-score, #feed-recap h2) {
+  @media (prefers-reduced-motion: reduce) {
     animation: none !important;
     transition: none !important;
   }
-}
-:root[data-quiet-motion] :is(.choice, .choice-mark, .puzzle-cell, .progress-dot, .result-score, .result > h2, .result-verdict, .site-modes a, .site-more-links, .site-more-links a, .streak-block, .primary, .primary-button, .secondary, .secondary-button, #rush-score, #feed-recap h2) {
-  animation: none !important;
-  transition: none !important;
+  :root[data-quiet-motion] & {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 .feed-actions :is(.primary, .secondary) {
