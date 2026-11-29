@@ -34,9 +34,9 @@ try {
           ?.getAttribute("href");
         const root = document.documentElement;
         const normal = designValue("--action");
-        root.style.setProperty("--action", "#ff00ff");
+        root.style.setProperty("--candy-blue", "#ff00ff");
         const override = getComputedStyle(choices[0]).backgroundColor;
-        root.style.removeProperty("--action");
+        root.style.removeProperty("--candy-blue");
         return {
           tokenSheet,
           styles,

@@ -100,7 +100,7 @@ try {
           await page
             .locator('meta[name="theme-color"]')
             .getAttribute("content"),
-          "#0b1428",
+          "#170f40",
         );
         const inspect = async (state) => {
           reports.push({
@@ -129,8 +129,8 @@ try {
           background: getComputedStyle(node).backgroundColor,
         }));
         assert.deepEqual(dialogPaint, {
-          foreground: "rgb(243, 247, 255)",
-          background: "rgb(20, 36, 66)",
+          foreground: "rgb(255, 255, 255)",
+          background: "rgb(37, 26, 99)",
         });
 
         await page.keyboard.press("Escape");

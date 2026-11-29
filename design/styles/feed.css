@@ -474,7 +474,6 @@
   letter-spacing: var(--tracking-caps);
   margin-bottom: var(--space-6);
   box-shadow: 0 var(--lip) 0 var(--action-lip), var(--shadow-drop), var(--shadow-gloss);
-  transform: rotate(-2deg);
   animation: recap-banner var(--duration-reveal) var(--ease-spring) both;
 }
 @keyframes recap-banner {
@@ -622,8 +621,8 @@ body:has(.feed-actions[hidden]) .rush-controls {
   box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss);
 }
 .rush-pause-control {
-  min-height: var(--control-size-compact);
-  min-width: var(--control-size-compact);
+  min-height: var(--control-size);
+  min-width: var(--control-size);
   padding: var(--space-2);
   border: 0;
   background: var(--surface-raised);
@@ -697,7 +696,7 @@ body:has(.feed-actions[hidden]) .rush-controls {
 #rush-next.rush-skip:hover {
   color: var(--ink);
 }
-#rush-pause, #rush-review {
+#rush-pause:not(.primary), #rush-review {
   background: var(--surface-raised);
 }
 #rush-score {
@@ -855,3 +854,25 @@ body:has(iframe.feed-map-expanded[title]:not([hidden])) { overflow: hidden; }
 .feed-actions #rush-pause { background: transparent; min-width: var(--control-size); min-height: var(--control-size); }
 
 .rush-feed:has(iframe[title=pricerot]:not([hidden])) .feed-actions > .action-control:has(#rush-review) { grid-column: 2; grid-row: 1; }
+@media (max-width: breakpoint(compact)) {
+  .rush-game-name {
+    min-height: var(--space-5);
+    padding: 0 var(--space-2);
+    font-size: var(--font-size-12);
+    letter-spacing: normal;
+  }
+  .rush-feed .rush-progress {
+    row-gap: var(--space-1);
+  }
+  .streak-block {
+    height: var(--space-4);
+  }
+}
+@media (max-width: breakpoint(narrow)) {
+  .rush-track {
+    --rush-track-height: 12px;
+  }
+  .rush-feed .feed-actions {
+    padding-block: var(--space-1) var(--space-2);
+  }
+}

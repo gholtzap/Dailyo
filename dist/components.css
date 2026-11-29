@@ -163,13 +163,18 @@ p {
 input:not([type=range]), select, textarea, .country-search {
   --field-padding-block: 10px;
   min-width: 0;
-  min-height: var(--control-size-compact);
+  min-height: var(--control-size);
   width: 100%;
-  padding: var(--field-padding-block) var(--space-3);
-  border: var(--stroke-1) solid var(--line-strong);
-  border-radius: var(--radius-control-compact);
+  padding: var(--field-padding-block) var(--space-4);
+  border: var(--stroke-2) solid var(--line);
+  border-radius: var(--radius-control);
   background: var(--well);
   color: var(--ink);
+  font-weight: var(--font-weight-bold);
+  box-shadow: inset 0 var(--stroke-3) 0 var(--plate-lip);
+}
+input:not([type=range]):focus, select:focus, textarea:focus, .country-search:focus-within {
+  border-color: var(--accent);
 }
 input::placeholder {
   color: var(--muted);
@@ -207,7 +212,7 @@ input::placeholder {
 .site-modes {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   padding: var(--space-1);
   border-radius: var(--radius-pill);
   background: var(--well);
@@ -342,14 +347,14 @@ input::placeholder {
 .site-more-links a[href*="vocabulary"] { --nav-tile-icon: url('/assets/game-icons/book.svg'); }
 .site-more-links a[href*="maprot"] { --nav-tile-icon: url('/assets/game-icons/pin.svg'); }
 .site-more-links a[href*="yearrot"] { --nav-tile-icon: url('/assets/game-icons/hourglass.svg'); }
-.site-more-links a[href*="borderrot"] { --nav-tile-icon: url('/assets/game-icons/globe.svg'); }
+.site-more-links a[href*="/borderrot"] { --nav-tile-icon: url('/assets/game-icons/globe.svg'); }
 .site-more-links a[href*="ladderrot"] { --nav-tile-icon: url('/assets/game-icons/ladder.svg'); }
 .site-more-links a[href*="cluerot"] { --nav-tile-icon: url('/assets/game-icons/bulb.svg'); }
 .site-more-links a[href*="skyrot"] { --nav-tile-icon: url('/assets/game-icons/satellite.svg'); }
 .site-more-links a[href*="pricerot"] { --nav-tile-icon: url('/assets/game-icons/tag.svg'); }
 .site-more-links a[href*="skylinerot"] { --nav-tile-icon: url('/assets/game-icons/skyline.svg'); }
 .site-more-links a[href*="zoomrot"] { --nav-tile-icon: url('/assets/game-icons/magnifier.svg'); }
-.site-more-links a[href*="orderrot"] { --nav-tile-icon: url('/assets/game-icons/stack.svg'); }
+.site-more-links a[href*="/orderrot"] { --nav-tile-icon: url('/assets/game-icons/stack.svg'); }
 .site-more-links a[href*="/path"] { --nav-tile-icon: url('/assets/game-icons/path.svg'); }
 .site-more-links a[href*="crowns"] { --nav-tile-icon: url('/assets/game-icons/crown.svg'); }
 .site-more-links a[href*="wordgrid"] { --nav-tile-icon: url('/assets/game-icons/letters.svg'); }
@@ -363,6 +368,9 @@ input::placeholder {
 .site-more-links a[href*="swaprot"] { --nav-tile-icon: url('/assets/game-icons/swap.svg'); }
 .site-more-links a[href*="temporot"] { --nav-tile-icon: url('/assets/game-icons/metronome.svg'); }
 .site-more-links a[href*="trackrot"] { --nav-tile-icon: url('/assets/game-icons/target.svg'); }
+.site-more:not([open]) .site-more-links {
+  display: none;
+}
 .site-more-links .repository-link {
   --nav-tile-height: var(--control-size);
   grid-column: 1 / -1;
@@ -385,6 +393,9 @@ input::placeholder {
 }
 .site-masthead:has(.site-more[open]) .site-modes {
   margin-right: var(--space-16);
+}
+.site-masthead:has(.site-more[open]) #feed-progress {
+  display: none;
 }
 .site-more[open] {
   position: static;
@@ -409,9 +420,6 @@ input::placeholder {
 }
 .site-masthead #feed-progress {
   margin: 0;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--surface-raised);
   color: var(--ink);
   font-weight: var(--font-weight-black);
   white-space: nowrap;
@@ -489,7 +497,7 @@ input::placeholder {
   display: flex;
   width: fit-content;
   max-width: 100%;
-  gap: var(--space-1);
+  gap: var(--space-2);
   padding: var(--space-1);
   margin-bottom: var(--space-6);
   border-bottom: 0;
@@ -725,19 +733,19 @@ input.country-search {
 }
 .choice-mark {
   position: absolute;
-  top: calc(var(--space-3) * -1);
-  right: calc(var(--space-2) * -1);
+  top: var(--space-2);
+  right: var(--space-2);
   display: grid;
   place-items: center;
-  width: var(--space-8);
-  height: var(--space-8);
+  width: var(--space-6);
+  height: var(--space-6);
   border-radius: var(--radius-round);
   background: var(--ink);
   color: var(--candy-green-lip);
-  font-size: var(--font-size-16);
+  font-size: var(--font-size-14);
   line-height: var(--leading-1);
   font-weight: var(--font-weight-black);
-  box-shadow: 0 var(--stroke-3) 0 var(--answer-lip);
+  box-shadow: 0 var(--stroke-2) 0 var(--answer-lip);
   animation: answer-pop var(--duration-pop) var(--ease-spring) both;
 }
 .wrong .choice-mark {
@@ -810,8 +818,35 @@ input.country-search {
 @keyframes progress-pulse {
   to { transform: scale(1.08); }
 }
+.result {
+  text-align: center;
+}
+.result > h2:first-child {
+  margin: var(--space-4) 0 var(--space-4);
+  font-size: var(--font-size-40);
+  line-height: var(--leading-1-2);
+  text-shadow: 0 var(--lip) 0 var(--plate-lip);
+  animation: result-slam var(--duration-reveal) var(--ease-spring) both;
+}
 .result .daily-progress {
+  justify-content: center;
   margin: var(--space-4) 0 var(--space-6);
+}
+.result .progress-dot {
+  width: var(--space-10);
+  height: var(--space-10);
+  font-size: var(--font-size-16);
+  animation: streak-pop var(--duration-pop) var(--ease-spring) both;
+}
+.result .progress-dot:nth-child(2) { animation-delay: var(--duration-fast); }
+.result .progress-dot:nth-child(3) { animation-delay: calc(var(--duration-fast) * 2); }
+.result .progress-dot:nth-child(4) { animation-delay: calc(var(--duration-fast) * 3); }
+.result .progress-dot:nth-child(5) { animation-delay: calc(var(--duration-fast) * 4); }
+@keyframes streak-pop {
+  from { transform: scale(0) rotate(-30deg); }
+}
+.result :is(.answer-review, .result-actions) {
+  text-align: left;
 }
 /* Help and dialogs */
 .game-tooltip {
@@ -1141,20 +1176,38 @@ body:has(#app) .game-help-header h2 {
 @media (max-width: 700px) {
   .site-masthead {
     --nav-height: 64px;
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-2) var(--space-3);
     gap: var(--space-2);
   }
   .site-brand {
     font-size: var(--font-size-24);
+    letter-spacing: var(--tracking-heading);
+  }
+  :root[data-daily-feed] body[data-game=maprot] > .main.city-main {
+    padding-inline: var(--space-4);
+  }
+  .rot-map-dialog {
+    width: 100%;
+    max-width: none;
+    max-height: 100dvh;
+    margin: 0;
+    padding: var(--space-2);
+    border-radius: 0;
+  }
+  .result-score, #rush-score {
+    font-size: var(--font-size-40);
+    white-space: normal;
   }
   .site-more summary {
-    padding: var(--space-2) var(--space-3);
+    gap: var(--space-1);
+    padding: var(--space-2);
+    font-size: var(--font-size-14);
   }
-  .site-more summary span, .daily-header .site-more summary {
-    font-size: var(--font-size-13);
+  .site-more summary::before {
+    width: var(--space-4);
+    height: var(--space-4);
   }
   .site-masthead #feed-progress {
-    padding: var(--space-1) var(--space-2);
     font-size: var(--font-size-13);
   }
   .world-bar .secondary-button {
@@ -1162,7 +1215,7 @@ body:has(#app) .game-help-header h2 {
     padding: var(--space-2);
   }
   .site-modes a {
-    padding-inline: var(--space-3);
+    padding-inline: var(--space-2);
     font-size: var(--font-size-14);
   }
   .site-more-links {
@@ -1441,10 +1494,11 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .puzzle-entry { position: relative; }
 .puzzle-input { display: block; width: 100%; min-width: 0; aspect-ratio: 1; padding: var(--space-2); text-align: center; font: inherit; font-size: var(--font-size-20); font-weight: var(--font-weight-black); color: var(--ink); background: var(--surface-raised); border: 0; border-radius: var(--radius-control); box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss); }
 .puzzle-input[readonly] { background: var(--success-surface); }
+.puzzle-entry:has(.puzzle-input[readonly]) .puzzle-number { color: var(--success-ink); }
 .puzzle-number { position: absolute; top: var(--space-2); left: var(--space-2); font-size: var(--font-size-12); color: var(--muted); pointer-events: none; }
 .puzzle-clue { display: block; width: 100%; min-height: var(--control-size); padding: var(--space-2); margin: 0 0 var(--space-2); font: inherit; font-size: var(--font-size-13); text-align: left; background: var(--surface-raised); border: var(--stroke-1) solid var(--line); border-radius: var(--radius-control); color: var(--ink); cursor: pointer; }
 .puzzle-clue:hover { background: var(--surface-hover); }
-.puzzle-cell.group-word { aspect-ratio: auto; min-height: var(--control-size-large); padding: var(--space-2); font-size: var(--font-size-12); overflow-wrap: anywhere; }
+.puzzle-cell.group-word { aspect-ratio: auto; min-height: var(--space-14); padding: var(--space-2); font-size: var(--font-size-14); overflow-wrap: anywhere; }
 .puzzle-found { margin-top: var(--space-2); padding: var(--space-3); background: var(--success-surface); border: var(--stroke-1) solid var(--success); border-radius: var(--radius-control); color: var(--success-ink); }
 .puzzle-found h3 { font-size: var(--font-size-14); font-weight: var(--font-weight-bold); margin: 0 0 var(--space-2); }
 .puzzle-found p { margin: 0; font-size: var(--font-size-12); line-height: var(--leading-1-5); }
@@ -1455,8 +1509,14 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 /* Cities uses the same navigation and controls around a full atlas. */
 .site-context {
   margin: 0 auto;
-  color: var(--ink);
-  background: var(--surface-nav);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-control-compact);
+  color: var(--action-ink);
+  background: var(--action);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  box-shadow: 0 var(--lip-small) 0 var(--action-lip), var(--shadow-gloss);
 }
 body[data-game=maprot] > .main.city-main {
   display: flow-root;
@@ -1569,6 +1629,9 @@ body[data-game=maprot] > .main.city-main {
 .city-main :is(.game-progress p, #quiz > h2, .rot-feedback p) {
   background: var(--paper);
 }
+.city-main #quiz > h2 {
+  line-height: var(--leading-1-4);
+}
 .city-main .city-instruction {
   background: var(--well);
 }
@@ -1674,7 +1737,7 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
 
 /* Prices keeps the package and estimate above mobile browser controls. */
 :root[data-daily-feed] body[data-game=pricerot] > .main { padding: var(--space-3) var(--space-4); }
-body:has(iframe[title=pricerot]:not([hidden])) > .site-masthead { min-height: var(--control-size); padding: 0 var(--space-4); gap: var(--space-4); background: var(--paper); }
+body:has(iframe[title=pricerot]:not([hidden])) > .site-masthead { min-height: var(--control-size); padding: 0 var(--space-3); gap: var(--space-2); background: var(--paper); }
 body:has(iframe[title=pricerot]:not([hidden])):has(.rush-time[data-timed]) > .site-masthead .site-modes a:not([aria-current]) { display: none; }
 body:has(iframe[title=pricerot]:not([hidden])) > .site-masthead .site-modes a[aria-current] { min-height: var(--control-size); padding: var(--space-2); background: transparent; border: 0; box-shadow: none; color: var(--muted); }
 body:has(iframe[title=pricerot]:not([hidden])):has(.rush-time[data-timed]) > .site-masthead .site-more { display: none; }
@@ -1768,3 +1831,51 @@ body[data-game=pricerot] .game-help-dialog {
   -webkit-text-stroke-color: var(--candy-red-lip);
   text-shadow: 0 var(--lip-small) 0 var(--candy-red-lip);
 }
+
+/* Reduced motion and automated audits keep every state change but drop the new travel. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.choice, .choice-mark, .swap-tile, .puzzle-cell, .progress-dot, .result-score, .result > h2, .result-verdict, .site-modes a, .site-more-links, .site-more-links a, .streak-block, .primary, .primary-button, .secondary, .secondary-button, #rush-score, #feed-recap h2) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+:root[data-quiet-motion] :is(.choice, .choice-mark, .swap-tile, .puzzle-cell, .progress-dot, .result-score, .result > h2, .result-verdict, .site-modes a, .site-more-links, .site-more-links a, .streak-block, .primary, .primary-button, .secondary, .secondary-button, #rush-score, #feed-recap h2) {
+  animation: none !important;
+  transition: none !important;
+}
+
+.feed-actions :is(.primary, .secondary) {
+  min-height: var(--control-size);
+  margin-bottom: 0;
+  padding-block: var(--space-2);
+}
+@media (max-width: 440px) {
+  .feed-actions :is(.primary, .secondary) {
+    padding-inline: var(--space-3);
+    font-size: var(--font-size-15);
+  }
+}
+/* The narrowest phones keep every control: the wordmark becomes its first letter. */
+@media (max-width: 360px) {
+  .site-brand span:not(:first-child) {
+    display: none;
+  }
+  .site-brand {
+    justify-content: center;
+    min-width: var(--control-size-compact);
+  }
+  .site-modes a {
+    padding-inline: var(--space-2);
+    font-size: var(--font-size-13);
+  }
+  .site-more summary::before {
+    display: none;
+  }
+  .site-more summary {
+    font-size: var(--font-size-13);
+  }
+  .game-icon {
+    padding-inline: var(--space-2);
+  }
+}
+[data-rush] .price-submit { min-height: var(--control-size); padding-block: var(--space-2); }

@@ -362,11 +362,15 @@ for (const file of await files("dist", ".html")) {
     : /class="[^"]*daily-feed/.test(html)
       ? "feed"
       : "subway";
-  const links = ["design-system", family, "components"]
-    .map((name) => `<link rel="stylesheet" href="/${name}.css">`)
-    .join("\n  ");
+  const links = [
+    ...["design-system", family, "components"].map(
+      (name) => `<link rel="stylesheet" href="/${name}.css">`,
+    ),
+    '<link rel="preload" href="/assets/fonts/nunito-variable.woff2" as="font" type="font/woff2" crossorigin>',
+  ].join("\n  ");
   let inserted = false;
   const linked = html
+    .replace(/<link rel="preload" href="\/assets\/fonts\/[^"]+"[^>]*>\s*/g, "")
     .replace(/<link\b(?=[^>]*rel=["']stylesheet["'])[^>]*>\s*/g, () => {
       if (inserted) return "";
       inserted = true;

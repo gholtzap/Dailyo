@@ -1,6 +1,14 @@
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+const tokens = JSON.parse(
+  await fs.readFile(new URL("../design/tokens.json", import.meta.url), "utf8"),
+);
+const rgb = (name) => {
+  const hex = tokens.color[name].slice(1);
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return `rgb(${r}, ${g}, ${b})`;
+};
 const browser = await chromium.launch({ headless: true }),
   reports = [];
 try {
@@ -19,7 +27,7 @@ try {
       await page.locator("#reveal").waitFor();
       assert.equal(
         await page.locator("meta[name=theme-color]").getAttribute("content"),
-        "#0b1428",
+        tokens.color.paper,
       );
       const actual = await page.evaluate(() => ({
         scheme: getComputedStyle(document.documentElement).colorScheme,
@@ -31,9 +39,9 @@ try {
       }));
       assert.deepEqual(actual, {
         scheme: "dark",
-        background: "rgb(11, 20, 40)",
-        land: "rgb(35, 60, 97)",
-        water: "rgb(13, 27, 52)",
+        background: rgb("paper"),
+        land: rgb("map-land"),
+        water: rgb("well"),
       });
       const helpButton = page.getByRole("button", {
         name: "How to play",
@@ -44,7 +52,7 @@ try {
       await helpDialog.waitFor();
       assert.equal(
         await helpDialog.evaluate((n) => getComputedStyle(n).backgroundColor),
-        "rgb(20, 36, 66)",
+        rgb("panel"),
       );
       await helpDialog
         .getByRole("button", { name: "Close", exact: true })
@@ -83,7 +91,7 @@ try {
         }));
         assert.deepEqual(
           theme,
-          { scheme: "dark", background: "rgb(11, 20, 40)" },
+          { scheme: "dark", background: rgb("paper") },
           `${route} stays dark with ${colorScheme} system preference`,
         );
         reports.push({ width, systemPreference: colorScheme, route, ...theme });
@@ -101,7 +109,10 @@ try {
               scheme: getComputedStyle(document.documentElement).colorScheme,
               background: getComputedStyle(body).backgroundColor,
             })),
-            { scheme: "dark", background: "rgb(20, 36, 66)" },
+            {
+              scheme: "dark",
+              background: rgb(width < 700 ? "paper" : "panel"),
+            },
             `${route} embedded game stays dark with ${colorScheme} system preference`,
           );
         }

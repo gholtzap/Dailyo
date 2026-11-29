@@ -95,15 +95,16 @@
   color: var(--muted);
 }
 .hint-button {
-  --hint-button-text-underline-offset: 3px;
   display: block;
   margin: var(--space-2) auto 0;
-  min-height: var(--space-8);
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--font-size-12);
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: var(--hint-button-text-underline-offset);
+  min-height: var(--control-size-compact);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-black);
+  color: var(--ink);
+  box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss);
 }
 .map-panel {
   --map-panel-height: 100dvh;
@@ -404,8 +405,8 @@
 }
 .help-actions .hint-button {
   margin: 0;
-  padding: var(--space-2) 0;
-  text-align: left;
+  padding: var(--space-2) var(--space-4);
+  text-align: center;
 }
 .ready-note {
   color: var(--muted);
@@ -530,12 +531,12 @@
   padding-right: var(--space-3);
 }
 .help-actions .hint-button {
-  padding-left: var(--space-2);
-  padding-right: var(--space-2);
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
 }
 .route-actions+.help-actions .hint-button {
-  padding-left: var(--space-2);
-  padding-right: var(--space-2);
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
 }
 .guess-feedback {
   margin-bottom: var(--space-6);
@@ -820,13 +821,20 @@
 }
 .map-hint summary {
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
   min-height: var(--control-size-compact);
-  padding: var(--space-3) var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-black);
   line-height: var(--space-4);
+  box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss);
 }
 .map-hint summary:focus-visible {
-  --map-hint-paint: #e4e5e7;
-  outline: var(--stroke-2) solid var(--map-hint-paint);
+  outline: var(--stroke-2) solid var(--focus);
   outline-offset: var(--stroke-3);
 }
 .map-hint p {

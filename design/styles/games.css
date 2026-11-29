@@ -1331,7 +1331,10 @@ body[data-game=maprot] > .city-main {
 }
 [data-daily-feed] .city-main .rot-map {
   --rot-map-embedded-height: 400px;
-  height: clamp(var(--rot-map-stage-min-height), 100vw, var(--rot-map-embedded-height));
+  height: auto;
+  min-height: var(--rot-map-stage-min-height);
+  max-height: var(--rot-map-embedded-height);
+  aspect-ratio: 1;
 }
 .city-main .rot-map-dialog .rot-map {
   --rot-map-expanded-clearance: 156px;

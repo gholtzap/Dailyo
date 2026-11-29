@@ -1,6 +1,20 @@
 # Dailyo design system
 
-The approved Block Party UI stays dark under both system colour preferences.
+The game UI stays dark under both system colour preferences. It should feel like
+a mobile game, not a website: a deep indigo stage, candy-coloured pieces with a
+visible lip (`--lip*`, `--shadow-drop`, `--shadow-gloss`), heavy rounded type,
+and spring motion (`--ease-spring`, `--ease-snap`).
+
+## Game feel
+
+- Everything tappable is a raised 3D piece that sinks by its lip when pressed.
+  Use the shared button, answer, cell and pill recipes in `components.css`.
+- Candy faces (`--candy-*`) carry white text and pair with their `-lip` colour.
+  Yellow (`--action`) is the one primary action and carries `--action-ink`.
+- Feedback is physical: right answers pop, wrong ones shake, results slam in.
+- `src/juice.ts` adds decorative confetti, short praise and haptics after the
+  player's own input. It never changes game text, focus or state, and it is
+  silent under reduced motion. Its styles live with `.juice-layer`.
 
 ## Owners
 
@@ -23,8 +37,8 @@ There is no second compatibility palette or separate scope configuration.
 1. Reuse an existing component or variant. Primary/secondary actions retain the
    existing `.primary`/`.primary-button` and `.secondary`/`.secondary-button` aliases.
 2. Use `--space-2` (8px) between related items, `--space-4` (16px) between groups
-   and `--space-6` (24px) between sections. Type uses SF Pro, regular/medium, and
-   the 12/13/14/16/18/24px scale.
+   and `--space-6` (24px) between sections. Type uses Nunito (self-hosted, OFL)
+   at body/bold/black weights on the 12–56px scale; scores and titles go big.
 3. Add a shared token only for a decision that belongs across components. For a
    component-specific decision, declare a descriptive private property at its
    owner and reference it from the rule. Its name must identify that component:
