@@ -96,7 +96,7 @@ for (const engine of process.argv.includes("--webkit")
       await child.getByRole("button", { name: "Close", exact: true }).click();
       await child.locator(".rot-slot").last().scrollIntoViewIfNeeded();
       await child.locator(".rot-slot").last().click();
-      await child.locator(".rot-feedback").waitFor();
+      await child.locator(".round-verdict").waitFor();
       await page.close();
     }
     // Every game eligible to appear first in mixed Rush must expose its controls.

@@ -171,7 +171,7 @@ try {
           )
           .click();
         assert.match(
-          await frame.locator(".rot-feedback").innerText(),
+          await frame.locator(".round-verdict").innerText(),
           /Correct/,
         );
       }

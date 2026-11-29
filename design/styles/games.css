@@ -173,9 +173,6 @@
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.rot-event.highlight {
-  border: var(--stroke-1) solid var(--success);
-}
 .rot-year-event {
   margin: 0 0 var(--space-4);
   font-size: var(--font-size-18);
@@ -1084,11 +1081,6 @@
   stroke-width: var(--rot-distance-ring-stroke-width);
   vector-effect: non-scaling-stroke;
 }
-.rot-event.highlight {
-  background: var(--success-surface);
-  border-color: var(--success);
-  color: var(--success-ink);
-}
 .border-map-label {
   background: var(--success-surface);
   border-color: var(--success);
@@ -1130,6 +1122,91 @@ body[data-game=yearrot] .main {
 .timeline-playfield .rot-event time {
   font-size: var(--font-size-18);
   color: var(--focus);
+}
+/* The answer is one line through time with the event in its true place. */
+.timeline-playfield .timeline-result {
+  --timeline-result-gutter: var(--space-6);
+  --timeline-result-node: var(--space-3);
+  --timeline-result-edge: var(--stroke-1);
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  padding-left: var(--timeline-result-gutter);
+}
+/* Each stop draws its stretch of the line, so it runs from dot to dot. */
+/* Offsets start inside each stop's border, so they step back over it. */
+.timeline-result > li::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--timeline-result-edge));
+  bottom: calc(-1 * (var(--space-2) + var(--timeline-result-edge)));
+  left: calc(
+    (var(--timeline-result-node) - var(--stroke-2)) / 2 -
+      var(--timeline-result-gutter) - var(--timeline-result-edge)
+  );
+  width: var(--stroke-2);
+  background: var(--line-strong);
+}
+.timeline-result > li:first-child::before {
+  top: 50%;
+}
+.timeline-result > li:last-child::before {
+  bottom: 50%;
+}
+.timeline-result > li::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * (var(--timeline-result-gutter) + var(--timeline-result-edge)));
+  width: var(--timeline-result-node);
+  height: var(--timeline-result-node);
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+  translate: 0 -50%;
+}
+.timeline-playfield .timeline-result .rot-event {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+.timeline-result .rot-event time {
+  flex: none;
+  min-width: var(--space-14);
+}
+.timeline-playfield .timeline-result .highlight {
+  --timeline-result-card: var(--candy-blue);
+  background: var(--timeline-result-card);
+  border-color: var(--timeline-result-card);
+  color: var(--ink);
+  font-weight: var(--font-weight-bold);
+}
+.timeline-playfield .timeline-result .highlight[data-result="right"] {
+  --timeline-result-card: var(--candy-green);
+}
+.timeline-playfield .timeline-result .highlight time {
+  color: var(--ink);
+  font-weight: var(--font-weight-black);
+}
+.timeline-result .highlight::after {
+  background: var(--timeline-result-card);
+}
+.timeline-pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--space-10);
+  padding: 0 var(--space-4);
+  border: var(--stroke-2) dashed var(--error);
+  border-radius: var(--radius-piece-large);
+  color: var(--error);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-black);
+}
+.timeline-result > .timeline-pick {
+  --timeline-result-edge: var(--stroke-2);
+}
+.timeline-result > .timeline-pick::after {
+  background: var(--error);
 }
 body[data-game=yearrot] .rot-year-choices {
   display: grid;
