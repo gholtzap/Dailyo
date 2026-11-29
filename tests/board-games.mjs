@@ -140,6 +140,89 @@ try {
         await page.keyboard.press("Escape");
         await page.waitForFunction(() => document.activeElement?.id === "help");
         const puzzle = makeBoard(game.id, day);
+        if (puzzle.kind === "crossword") {
+          const activeClue = page.locator("#crossword-active-clue");
+          const down = puzzle.clues.find((c) => c.direction === "Down");
+          const across = puzzle.clues.find((c) => c.direction === "Across");
+          const choose = (clue) =>
+            page.getByRole("button", {
+              name: `${clue.number}. ${clue.text}`,
+              exact: true,
+            });
+          const expectWord = async (clue, cell) => {
+            assert.equal(
+              await activeClue.innerText(),
+              `${clue.number} ${clue.direction}\n${clue.text}`,
+            );
+            assert.deepEqual(
+              await page
+                .locator(".puzzle-input.is-current-word")
+                .evaluateAll((nodes) =>
+                  nodes.map((n) => Number(n.dataset.cell)),
+                ),
+              clue.cells,
+            );
+            assert.equal(
+              await page
+                .locator(".puzzle-input.is-current-cell")
+                .getAttribute("data-cell"),
+              String(cell),
+            );
+            assert.equal(
+              await choose(clue).getAttribute("aria-pressed"),
+              "true",
+            );
+          };
+          await expectWord(across, 0);
+          await page.evaluate(() => scrollTo(0, 0));
+          const check = await page
+            .getByRole("button", { name: "Check answers" })
+            .boundingBox();
+          assert.ok(
+            check.y + check.height <= viewport.height,
+            `Crossword checking must fit the ${viewport.width}px opening viewport`,
+          );
+          await choose(down).click();
+          await expectWord(down, 0);
+          await page.keyboard.press(puzzle.solution[0]);
+          await expectWord(down, 5);
+          assert.equal(
+            await page.evaluate(() => document.activeElement.dataset.cell),
+            "5",
+          );
+          await choose(across).click();
+          await expectWord(across, 0);
+          await page.keyboard.press("ArrowRight");
+          await expectWord(across, 1);
+          await page.locator('[data-cell="0"]').focus();
+          await page.keyboard.press("ArrowDown");
+          await expectWord(down, 5);
+          await page.getByRole("button", { name: "Undo", exact: true }).click();
+          assert.equal(await page.locator('[data-cell="0"]').inputValue(), "");
+          await expectWord(down, 5);
+          const wrong = puzzle.solution[0] === "X" ? "Z" : "X";
+          await page.locator('[data-cell="0"]').fill(wrong);
+          await page.getByRole("button", { name: "Check answers" }).click();
+          const marked = page.locator('[data-cell="0"]');
+          assert.equal(await marked.getAttribute("aria-invalid"), "true");
+          assert.equal(
+            await marked.evaluate((n) => getComputedStyle(n).backgroundColor),
+            tokenRgb("candy-red"),
+          );
+          await inspect("crossword-wrong-selected-word");
+          await page
+            .getByRole("button", { name: "Restart", exact: true })
+            .click();
+          await expectWord(across, 0);
+          await page
+            .getByRole("button", { name: "Practice", exact: true })
+            .click();
+          assert.match(await activeClue.innerText(), /^1 Across/);
+          await page
+            .getByRole("button", { name: "Daily", exact: true })
+            .click();
+          await expectWord(across, 0);
+        }
         if (puzzle.kind === "sudoku") {
           const keptFocus = await page.evaluate(async () => {
             const dialog = document.querySelector("#help-dialog");
@@ -221,6 +304,10 @@ try {
             [],
             "Finished saves must omit unusable undo snapshots",
           );
+        if (puzzle.kind === "crossword") {
+          assert.equal(await page.locator("#crossword-active-clue").count(), 0);
+          assert.equal(await page.locator(".is-current-word").count(), 0);
+        }
         await inspect("solved");
         await page.reload();
         await page

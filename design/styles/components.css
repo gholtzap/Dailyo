@@ -1445,6 +1445,17 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .crossword-grid.is-revealed .puzzle-number { color: var(--muted); }
 .puzzle-clue { display: block; width: 100%; min-height: var(--control-size); padding: var(--space-2); margin: 0 0 var(--space-2); font: inherit; font-size: var(--font-size-13); text-align: left; background: var(--surface-raised); border: var(--stroke-1) solid var(--line); border-radius: var(--radius-control); color: var(--ink); cursor: pointer; }
 .puzzle-clue:hover { background: var(--surface-hover); }
+/* The selected word remains visible when focus moves to a clue or action. */
+.crossword-active-clue { display: flex; flex-direction: column; justify-content: center; min-height: var(--space-14); padding: var(--space-2) var(--space-3); font-size: var(--font-size-13); background: var(--well); border: var(--stroke-1) solid var(--line-strong); border-radius: var(--radius-control); }
+.crossword-active-clue strong { color: var(--action); font-size: var(--font-size-12); }
+.puzzle-input.is-current-word:not(.is-wrong) { background: var(--surface-hover); box-shadow: inset 0 0 0 var(--stroke-2) var(--action); }
+.puzzle-input.is-current-cell:not(.is-wrong) { background: var(--action); color: var(--action-ink); }
+.puzzle-entry:has(.puzzle-input.is-current-cell:not(.is-wrong)) .puzzle-number { color: var(--action-ink); }
+.puzzle-clue[aria-pressed=true] { background: var(--well); border-color: var(--action); }
+.puzzle-clue:not(button) { cursor: default; }
+
+.crossword-layout .rot-actions button { flex: 1 1 0; min-width: 0; padding-inline: var(--space-2); white-space: nowrap; font-size: var(--font-size-13); }
+
 /* Groups words stay whole; a word too long for its tile breaks at a syllable. */
 .puzzle-cell.group-word { aspect-ratio: auto; min-height: var(--space-14); padding: var(--space-2); font-size: var(--font-size-14); line-height: var(--leading-1-2); hyphens: auto; overflow-wrap: anywhere; }
 .puzzle-cell.group-word.is-missed { animation: answer-shake var(--duration-feedback) var(--ease-out); }
