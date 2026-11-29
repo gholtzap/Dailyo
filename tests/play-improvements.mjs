@@ -100,9 +100,9 @@ try {
       await page.getByRole("button", { name: "Add word", exact: true }).click();
     }
     assert.match(await page.locator("#extra-title").innerText(), /12 moves/);
-    assert.match(
-      await page.locator("#quiz").innerText(),
-      /Fewest possible moves: 5/,
+    assert.equal(
+      await page.locator(".round-verdict-detail").innerText(),
+      "Fewest possible: 5",
     );
     await page.locator(".solution-review summary").press("Enter");
     assert.deepEqual(

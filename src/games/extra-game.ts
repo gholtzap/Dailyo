@@ -24,6 +24,7 @@ import {
   waitForFeedActivation,
   rushRound,
   reportRush,
+  rushFeedback,
   onRushTimeout,
   rushSeed,
   startPractice,
@@ -31,6 +32,8 @@ import {
   saveRushDraft,
 } from "../daily/bridge.js";
 import { showRank } from "../daily/rank.js";
+import { playRoundVerdict, roundVerdict } from "./round-verdict.js";
+import { ladderClimb, playLadderClimb } from "./ladder-reveal.js";
 import {
   extraPuzzle,
   extraScoreLabel,
@@ -139,9 +142,14 @@ function move(value: ExtraMove) {
     reportRush("answered", next.score !== null);
   }
   draw();
-  if (next.phase === "complete")
-    quiz.querySelector("h2")!.focus({ preventScroll: inFeed });
-  else quiz.querySelector("input")?.focus();
+  if (next.phase === "complete") {
+    quiz
+      .querySelector<HTMLElement>("#extra-title")!
+      .focus({ preventScroll: inFeed });
+    // The result plays out once, right after the move that ended the puzzle.
+    const landed = playLadderClimb(quiz);
+    if (landed !== undefined) playRoundVerdict(quiz, landed);
+  } else quiz.querySelector("input")?.focus();
   return true;
 }
 
@@ -270,20 +278,26 @@ function drawPlaying({ puzzle, state }: ExtraSession): HTMLElement[] {
 }
 
 function result({ puzzle, state }: ExtraSession): HTMLElement[] {
-  const heading = el("h2", extraScoreLabel(game, state.score));
-  const content: HTMLElement[] = [heading];
+  const label = extraScoreLabel(game, state.score);
+  const content: HTMLElement[] = [];
   if (puzzle.game === "ladderrot") {
     const minimum = puzzle.solution.length - 1;
-    content.push(el("p", `Fewest possible moves: ${minimum}`, "rot-feedback"));
-    if (state.score !== null) {
-      content.push(
-        el("h3", "Your ladder", "solution-label"),
-        list(
-          state.path.map((word) => word.toUpperCase()),
-          "Your word ladder",
-          "rot-chain ladder-chain",
-        ),
-      );
+    const solved = state.score !== null;
+    content.push(
+      el("h2", `${puzzle.start.toUpperCase()} to ${puzzle.goal.toUpperCase()}`),
+      roundVerdict(
+        rushRound !== null ? rushFeedback(solved) : label,
+        !solved
+          ? `${minimum} moves`
+          : state.score === minimum
+            ? "Fewest possible"
+            : `Fewest possible: ${minimum}`,
+        solved ? "hit" : "plain",
+        "extra-title",
+      ),
+    );
+    if (solved) {
+      content.push(ladderClimb(state.path, "Your word ladder", "solved"));
       const review = el("details", undefined, "solution-review");
       review.append(
         el("summary", "See a shortest solution"),
@@ -295,14 +309,8 @@ function result({ puzzle, state }: ExtraSession): HTMLElement[] {
       );
       content.push(review);
     } else
-      content.push(
-        list(
-          puzzle.solution.map((word) => word.toUpperCase()),
-          "Shortest solution",
-          "rot-chain ladder-chain",
-        ),
-      );
-  } else content.push(el("p", puzzle.answer, "rot-feedback"));
+      content.push(ladderClimb(puzzle.solution, "Shortest solution", "shown"));
+  } else content.push(el("h2", label), el("p", puzzle.answer, "rot-feedback"));
 
   if (
     rushRound === null &&
@@ -350,7 +358,7 @@ function result({ puzzle, state }: ExtraSession): HTMLElement[] {
         "Copy results",
         () =>
           void copyResults(
-            `${gameName(game)} ${day}\n${heading.textContent}\n${SHARE_ORIGIN}/${game}/`,
+            `${gameName(game)} ${day}\n${label}\n${SHARE_ORIGIN}/${game}/`,
             status,
           ),
       ),
@@ -369,8 +377,17 @@ function draw() {
   const session = sessions[mode];
   const complete = session.state.phase === "complete";
   const content = complete ? result(session) : drawPlaying(session);
-  content[0].id = "extra-title";
-  content[0].tabIndex = -1;
+  // The title is the puzzle's heading, or the verdict once it has one.
+  const title =
+    content
+      .map((node) =>
+        node.id === "extra-title"
+          ? node
+          : node.querySelector<HTMLElement>("#extra-title"),
+      )
+      .find((node) => node !== null) ?? content[0];
+  title.id = "extra-title";
+  title.tabIndex = -1;
   if (!complete && ladder && session.state.moves.length) {
     const actions = el("div", undefined, "rot-actions");
     actions.append(
@@ -388,7 +405,7 @@ function draw() {
   quiz.replaceChildren(...content);
   reportDaily(
     complete ? "complete" : "playing",
-    complete ? content[0].textContent : undefined,
+    complete ? extraScoreLabel(game, session.state.score) : undefined,
     day,
     key(`daily:${day}`),
     dailySaved,

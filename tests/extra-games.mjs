@@ -21,6 +21,47 @@ const browser = await chromium.launch();
 const reports = [];
 const date = new Date(`${day}T16:00:00Z`);
 
+// Right after the last move the result plays out, then rests where the
+// static result has it; reloading shows it without replaying.
+async function checkRevealMotion(game, puzzle, viewport) {
+  const page = await browser.newPage({ viewport });
+  const errors = collectErrors(page);
+  await page.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, "webdriver", {
+      get: () => false,
+    }),
+  );
+  await page.route("**/api/daily-score", (route) =>
+    route.fulfill({ status: 404 }),
+  );
+  await page.clock.install({ time: date });
+  await page.goto(`${base}/${game}/`);
+  const input = page.getByLabel("Next word");
+  for (const word of puzzle.solution.slice(1)) {
+    await input.fill(word);
+    await input.press("Enter");
+  }
+  await page.locator(".round-verdict").waitFor();
+  assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
+  await page.waitForFunction(() => document.getAnimations().length === 0);
+  const rest = () =>
+    page
+      .locator(".ladder-rung, .ladder-tile, .round-verdict")
+      .evaluateAll((nodes) =>
+        nodes.map((n) => {
+          const { x, y, width, height } = n.getBoundingClientRect();
+          return [x, y, width, height].map(Math.round);
+        }),
+      );
+  const settled = await rest();
+  await page.reload();
+  await page.locator(".round-verdict").waitFor();
+  assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+  assert.deepEqual(await rest(), settled);
+  assert.deepEqual(errors, []);
+  await page.close();
+}
+
 try {
   for (const game of extraGames) {
     const data = prepareExtra(
@@ -38,6 +79,9 @@ try {
       );
     assert.equal(replayExtra(game, puzzle, [false]), undefined);
 
+    if (game === "ladderrot")
+      for (const viewport of policy.viewports)
+        await checkRevealMotion(game, puzzle, viewport);
     for (const viewport of policy.viewports) {
       const context = await browser.newContext({
         viewport,
@@ -104,6 +148,25 @@ try {
           }
         }
         answer = puzzle.solution.length - 1;
+        // The ladder you climbed is green, one rung per word, and each rung
+        // marks the one letter that changed.
+        const climb = page.getByRole("list", { name: "Your word ladder" });
+        assert.equal(await climb.getAttribute("data-route"), "solved");
+        assert.deepEqual(
+          await climb
+            .locator("li")
+            .evaluateAll((rungs) =>
+              rungs.map((rung) => [
+                rung.getAttribute("aria-label"),
+                rung.querySelectorAll(".is-changed").length,
+              ]),
+            ),
+          puzzle.solution.map((word, i) => [word.toUpperCase(), i ? 1 : 0]),
+        );
+        assert.equal(
+          await page.locator(".round-verdict-row").getAttribute("data-tone"),
+          "hit",
+        );
       } else {
         const input = page.getByLabel("Your guess");
         await page.getByRole("button", { name: "Next clue" }).click();
