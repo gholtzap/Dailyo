@@ -1503,10 +1503,14 @@ body[data-game=maprot] > .main.city-main {
   border-radius: var(--radius-round);
   background: var(--paper);
 }
+.city-pin-label.is-above {
+  transform: translate(-50%, var(--city-pin-label-lift));
+}
 .city-pin.is-locked {
   background: var(--focus);
 }
 .city-pin-label {
+  --city-pin-label-lift: -68px;
   position: absolute;
   transform: translate(-50%, var(--space-2));
   padding: var(--space-1) var(--space-2);
@@ -1536,7 +1540,7 @@ body[data-game=maprot] > .main.city-main {
 .city-clear:disabled {
   visibility: hidden;
 }
-.city-main :is(.game-progress p, #quiz > h2, .rot-feedback p) {
+.city-main :is(.game-progress p, #quiz > h2, .rot-feedback > p) {
   background: var(--paper);
 }
 .city-main #quiz > h2 {

@@ -66,7 +66,6 @@ export type DesignToken =
   | "--map-marker-edge"
   | "--map-marker-fill"
   | "--map-marker-halo"
-  | "--map-connector"
   | "--ticket-perforation"
   | "--ticket-great-edge"
   | "--ticket-perfect-edge"

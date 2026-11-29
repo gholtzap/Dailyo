@@ -61,6 +61,46 @@ async function answerMap(page, [city, , lon, lat], index) {
   const feedback = await page.locator(".rot-feedback").innerText();
   assert.ok(parseInt(feedback, 10) < 250, feedback);
   assert.ok(feedback.includes(city));
+  // The distance is the verdict; Rush's 500 km rule is the only close call.
+  const verdict = page.locator(".round-verdict-row");
+  assert.match(await verdict.innerText(), /^[\d,]+ km away$/);
+  assert.equal(
+    await verdict.getAttribute("data-tone"),
+    parseInt(feedback.replace(",", ""), 10) <= 500 ? "hit" : "plain",
+  );
+}
+
+// Right after Check pin the line draws to the city, then rests as drawn.
+async function checkCityMotion(viewport) {
+  const page = await browser.newPage({ viewport });
+  const errors = collectErrors(page);
+  await page.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, "webdriver", {
+      get: () => false,
+    }),
+  );
+  await page.clock.install({ time: dayTime });
+  await page.goto(`${base}/maprot/`);
+  const map = page.locator(".rot-picking");
+  await map.click({ position: { x: 80, y: 60 } });
+  await page.getByRole("button", { name: "Check pin", exact: true }).click();
+  await page.locator(".rot-reviewing").waitFor();
+  const line = page.locator(".rot-connector");
+  const end = () =>
+    line.evaluate((node) => [node.x2.baseVal.value, node.y2.baseVal.value]);
+  assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
+  await page.locator(".city-distance-count").waitFor({ state: "attached" });
+  await page.waitForFunction(() => document.getAnimations().length === 0);
+  await page.waitForFunction(
+    () => !document.querySelector(".city-distance-count"),
+  );
+  const drawn = await end();
+  await page.reload();
+  await page.locator(".rot-reviewing").waitFor();
+  assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+  assert.deepEqual(await end(), drawn, "The drawn line ends at the city");
+  assert.deepEqual(errors, []);
+  await page.close();
 }
 
 async function checkMapResult(map, maxWidth) {
@@ -355,7 +395,10 @@ try {
   await suva.close();
 
   await checkMainTerritories();
-  for (const viewport of policy.viewports) await checkTimelineMotion(viewport);
+  for (const viewport of policy.viewports) {
+    await checkTimelineMotion(viewport);
+    await checkCityMotion(viewport);
+  }
   for (const [kind, play] of Object.entries(answer)) {
     const data = preparePuzzles(
       kind,
