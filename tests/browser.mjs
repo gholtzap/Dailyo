@@ -420,10 +420,8 @@ try {
     await page
       .getByRole("button", { name: "Fastest route", exact: true })
       .click();
-    assert.equal(
-      await page.locator("#map-caption").textContent(),
-      "Fastest route",
-    );
+    // The pressed toggle already names the view; the caption stays hidden.
+    assert.equal(await page.locator(".map-caption").isHidden(), true);
     assert.match(
       await page.locator("#city-map").getAttribute("aria-label"),
       /Directions are in the result/,

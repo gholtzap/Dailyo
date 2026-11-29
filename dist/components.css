@@ -439,10 +439,6 @@ input::placeholder {
   font-weight: var(--font-weight-black);
   line-height: var(--space-5);
 }
-.heading .rush-rule {
-  margin: 0 0 0 var(--space-4);
-  font-size: var(--font-size-13);
-}
 .round-head {
   display: flex;
   align-items: center;

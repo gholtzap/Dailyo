@@ -22,6 +22,8 @@ import { practiceSeed, showStartupFailure } from "./game-shell.js";
 type Content = (HTMLElement | SVGElement | null)[];
 import { showGameProgress } from "./help.js";
 import {
+  borderGraph,
+  EARTH_RADIUS_KM,
   makeSet,
   newSession,
   phase,
@@ -46,6 +48,7 @@ import {
   saveRushDraft,
 } from "../daily/bridge.js";
 import { showRank } from "../daily/rank.js";
+import { RUSH_PIN_KM } from "./game-rules.js";
 import {
   searchCountries,
   exactCountryMatch,
@@ -129,7 +132,7 @@ function update(action: RotAction, paint = true) {
     if (paint) draw();
     if (phase(next) === "review") {
       const score = scoreAnswer(kind, session.questions[0], next.answers[0]);
-      reportRush("answered", mapGame ? score <= 500 : score === 1);
+      reportRush("answered", mapGame ? score <= RUSH_PIN_KM : score === 1);
     }
     return true;
   }
@@ -223,7 +226,7 @@ function distanceRings(
   });
   for (const fraction of [0.25, 0.5, 1]) {
     const km = distance * fraction,
-      angular = km / 6371;
+      angular = km / EARTH_RADIUS_KM;
     let path = "",
       previous: number | undefined;
     for (let i = 0; i <= 360; i++) {
@@ -330,12 +333,10 @@ function drawMap(
   if (reviewing) {
     if (guess) {
       zoomToPins(map, guess, [lon, lat]);
-      distanceRings(map, [lon, lat], scoreAnswer(kind, question, guess));
+      const km = scoreAnswer(kind, question, guess);
+      distanceRings(map, [lon, lat], km);
       feedback.append(
-        element(
-          "p",
-          `${number.format(scoreAnswer(kind, question, guess))} km away`,
-        ),
+        element("p", `${number.format(km)} km away`),
         element(
           "p",
           `Your pin: ${coordinates(guess)}. ${city}, ${country}.`,
@@ -426,16 +427,12 @@ function drawMap(
             map.querySelector(".rot-distance-rings, .rot-connector, .rot-pin"),
           );
       }
-    if (pin)
-      pin.setAttribute(
-        "r",
-        String((5 * width) / (map.getBoundingClientRect().width || 360)),
-      );
+    // The draft pin is one of these markers once it is on the map.
+    const pinRadius = String(
+      (5 * width) / (map.getBoundingClientRect().width || 360),
+    );
     for (const marker of map.querySelectorAll(".rot-pin"))
-      marker.setAttribute(
-        "r",
-        String((5 * width) / (map.getBoundingClientRect().width || 360)),
-      );
+      marker.setAttribute("r", pinRadius);
     viewport.setAttribute("x", String(Math.max(0, center.x - width / 2)));
     viewport.setAttribute("y", String(Math.max(0, center.y - height / 2)));
     viewport.setAttribute(
@@ -501,7 +498,7 @@ function drawMap(
       a.top < b.bottom + labelGap &&
       a.bottom + labelGap > b.top;
     const scale = width / (map.getBoundingClientRect().width || 360),
-      font = 12 * scale;
+      font = Number.parseFloat(designValue("--font-size-12")) * scale;
     if (zoom >= (reviewing ? 2 : 4) && mapGeometry) {
       const occupied: { x: number; y: number; width: number }[] = [];
       const candidates: HTMLElement[] = [];
@@ -934,7 +931,8 @@ function drawBorderMap(
     country: designValue("--map-country"),
   };
   context.strokeStyle = paint.border;
-  context.lineWidth = 2.4 / scale;
+  context.lineWidth =
+    Number.parseFloat(designValue("--stroke-country-border")) / scale;
   for (const [id, path] of paths) {
     context.fillStyle = selected.has(id)
       ? paint.selected
@@ -967,7 +965,7 @@ function drawBorderMap(
     const [x, y] = anchors[id];
     const guessed = guesses.includes(id);
     const name = guessed
-      ? (data as Extract<RotData, { kind: "borderrot" }>).graph.get(id)!.name
+      ? borderGraph(data).get(id)!.name
       : undefined;
     const marker = element("span", undefined, "border-marker");
     marker.setAttribute("aria-hidden", "true");
@@ -993,7 +991,7 @@ function drawBorders(
   const start = question[0],
     target = question.at(-1)!;
   const name = (id: string) =>
-    (data as Extract<RotData, { kind: "borderrot" }>).graph.get(id)!.name;
+    borderGraph(data).get(id)!.name;
   const heading = element("h2", `${name(start)} to ${name(target)}`);
   const chain = (countries: string[], title: string) => {
     const list = element("ol", undefined, "rot-chain");
@@ -1048,7 +1046,7 @@ function drawBorders(
   feedback.id = "country-feedback";
   input.setAttribute("aria-describedby", feedback.id);
   const atlas = [
-    ...(data as Extract<RotData, { kind: "borderrot" }>).graph.values(),
+    ...borderGraph(data).values(),
   ];
   const countries = atlas
     .filter((country) => !selected.includes(country.id))
@@ -1140,8 +1138,7 @@ function questionReview(session: RotSession, scores: number[]) {
             .filter((_, i, array) => i === 0 || i === array.length - 1)
             .map(
               (id) =>
-                (data as Extract<RotData, { kind: "borderrot" }>).graph.get(id)!
-                  .name,
+                borderGraph(data).get(id)!.name,
             )
             .join(" to ");
     const score = mapGame
@@ -1334,9 +1331,7 @@ async function start() {
   const rawGeometry = await geometry;
   if (mapGame && rawGeometry) {
     mapGeometry = rawGeometry;
-    countryNames = new Map(
-      (rawGeometry as BorderGeometry & { names: [string, string][] }).names,
-    );
+    countryNames = new Map(rawGeometry.names);
   }
   borderGeometry =
     kind === "borderrot" && rawGeometry
@@ -1366,10 +1361,6 @@ async function start() {
           : newSession(seed),
     };
     saveRushDraft(() => sessions.daily.state);
-    if (mapGame) {
-      const rule = element("p", "Place your pin within 500 km.", "rush-rule");
-      quiz.closest("main")!.querySelector(".heading")!.append(rule);
-    }
     onRushTimeout(() => {
       const session = sessions.daily;
       if (phase(session.state) !== "guess") return;

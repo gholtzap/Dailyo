@@ -7,8 +7,16 @@ import type {
   Challenge,
   Ride,
   Assessment,
+  City,
 } from "./types.js";
 const NS = "http://www.w3.org/2000/svg";
+// NYC keeps its original subway data and borough map inside the world edition.
+export const isWorldCity = (city: City | undefined): city is City =>
+  city !== undefined && city.slug !== "nyc";
+// The original NYC subway map would reveal the answer, so only fictional and
+// world networks can show their lines as a hint.
+export const networkMapAllowed = (network: Network) =>
+  Boolean(network.metadata.mapName) || isWorldCity(network.metadata.city);
 function el<K extends keyof SVGElementTagNameMap>(
   tag: K,
   attributes: Record<string, string | number> = {},
@@ -34,9 +42,10 @@ export function createMap(
   const labelMinimum = Number.parseFloat(designValue("--map-label-min-width"));
   const labelMaximum = Number.parseFloat(designValue("--map-label-max-width"));
   const city = network.metadata.city;
+  const worldCity = isWorldCity(city);
   const mapName = city?.name ?? network.metadata.mapName ?? "New York City";
   const project = ([lon, lat]: Coordinate): Coordinate =>
-    city && city.slug !== "nyc"
+    worldCity
       ? [
           (lon - city.lon) * 6000 * Math.cos((city.lat * Math.PI) / 180),
           (city.lat - lat) * 6000,
@@ -64,7 +73,7 @@ export function createMap(
     labels.push({ node, point: project(coordinates) });
   }
   const land = el("g");
-  if (city && city.slug !== "nyc")
+  if (worldCity)
     land.append(
       el("rect", {
         x: -100000,
@@ -74,7 +83,7 @@ export function createMap(
         fill: "var(--map-land)",
       }),
     );
-  for (const feature of city && city.slug !== "nyc" ? [] : boroughs.features) {
+  for (const feature of worldCity ? [] : boroughs.features) {
     land.append(
       el("path", {
         d: feature.geometry.coordinates
@@ -93,7 +102,7 @@ export function createMap(
       }),
     );
   }
-  if (city && city.slug !== "nyc") {
+  if (worldCity) {
     // Frozen rail geometry gives every city continuous context without revealing
     // line identities. Partial source polygons otherwise end in rectangular gaps.
     const alignments = el("g", {
@@ -118,7 +127,7 @@ export function createMap(
     land.append(alignments);
   }
   svg.append(land);
-  if (!network.metadata.mapName && (!city || city.slug === "nyc")) {
+  if (!networkMapAllowed(network)) {
     const parks: [string, Coordinate[], Coordinate][] = [
       [
         "Central Park",
@@ -294,9 +303,13 @@ export function createMap(
       by = Math.max(...points.map((p) => p[1]));
     const rect = svg.getBoundingClientRect();
     // Keep endpoint badges clear of the top control and bottom attribution.
-    const top = 88,
-      bottom = city ? 112 : 72,
-      side = 28;
+    const top = Number.parseFloat(designValue("--map-control-clearance")),
+      bottom = Number.parseFloat(
+        designValue(
+          city ? "--map-credit-clearance-world" : "--map-credit-clearance",
+        ),
+      ),
+      side = Number.parseFloat(designValue("--space-7"));
     const scale = Math.min(
       rect.width / 420,
       rect.height / 440,
@@ -412,7 +425,7 @@ export function createMap(
     }
   }
   function showNetwork() {
-    if (!network.metadata.mapName && (!city || city.slug === "nyc")) return;
+    if (!networkMapAllowed(network)) return;
     if (shownNetwork) return;
     shownNetwork = true;
     if (currentChallenge)
@@ -449,10 +462,6 @@ export function createMap(
       },
     );
     if (currentChallenge) fit(currentChallenge, points);
-    svg.setAttribute(
-      "aria-label",
-      `Route comparison on the ${mapName} map. Your route is solid; the fastest route is dashed. Train colors identify each line. Text directions appear beside the map.`,
-    );
   }
   function filter(value: string) {
     userLayer.style.display = value === "best" ? "none" : "";

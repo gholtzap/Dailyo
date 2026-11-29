@@ -4,6 +4,8 @@ import { sizeFeedFrame } from "./frame-size.js";
 import { RushMachine } from "../verified/rush-state.js";
 import type { RushEffect } from "../verified/rush.mjs";
 import { required } from "../dom.js";
+import { designValue } from "../design.js";
+import type { DesignToken } from "../design-token-names.js";
 import type { RushMessage, RushHelpMessage } from "../types.js";
 enableDatasetCache();
 
@@ -75,19 +77,27 @@ function positionPauseSurface() {
   const bounds = area.getBoundingClientRect();
   const preview = pauseSurface.hasAttribute("data-preview");
   // A short tile rack stays unobstructed; larger boards carry Resume in place.
-  const below = preview && rect.height < 160;
+  const px = (name: DesignToken) => Number.parseFloat(designValue(name));
+  const minimum = px("--rush-pause-min-height"),
+    edge = px("--space-2");
+  const below = preview && rect.height < minimum;
   const height = Math.min(
-    below ? 136 : Math.max(preview ? 160 : 240, rect.height),
-    480,
-    Math.max(160, area.clientHeight - 32),
+    below
+      ? px("--rush-pause-rack-height")
+      : Math.max(
+          preview ? minimum : px("--rush-pause-board-height"),
+          rect.height,
+        ),
+    px("--rush-pause-max-height"),
+    Math.max(minimum, area.clientHeight - px("--space-8")),
   );
   const top =
     frame.top -
     bounds.top +
     area.scrollTop +
-    (below ? rect.bottom + 16 : rect.top);
+    (below ? rect.bottom + px("--space-4") : rect.top);
   pauseSurface.style.left = `${frame.left - bounds.left + rect.left}px`;
-  pauseSurface.style.top = `${Math.max(area.scrollTop + 8, Math.min(top, area.scrollTop + area.clientHeight - height - 8))}px`;
+  pauseSurface.style.top = `${Math.max(area.scrollTop + edge, Math.min(top, area.scrollTop + area.clientHeight - height - edge))}px`;
   pauseSurface.style.width = `${rect.width}px`;
   pauseSurface.style.height = `${height}px`;
 }

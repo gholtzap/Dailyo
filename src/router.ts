@@ -1,11 +1,23 @@
-import type {Network, Pattern, Walk, Ride, RoutePath, DraftLeg, Assessment, TrainState, TrainEvent} from './types.js';
+import type {Network, Pattern, Walk, Ride, RoutePath, DraftLeg, Assessment} from './types.js';
 interface QueueEntry {station: string; cost: number; order: number}
 interface Evaluation {valid: boolean; legs: Ride[]; optimal: RoutePath | null; seconds?: number; score?: number; brokenLeg?: number; error?: string}
 
 // Ride edges are whole, directed train trips. Each leg must fit one published
 // daytime pattern: an express cannot silently stop at a local station.
-import {trainTransition} from './verified/train-state.js';
 export {MAX_GUESSES} from './verified/train-state.js';
+
+// Full credit only for a fastest route; slower routes scale with the time ratio.
+function timeScore(optimalSeconds: number, seconds: number) {
+  return seconds===optimalSeconds?100:Math.min(99,Math.round(100*optimalSeconds/seconds));
+}
+
+// Round the last ride's points so the rides add up to the clamped total.
+function balancePoints(points: {points: number}[]) {
+  const subtotal=points.reduce((sum,p)=>sum+p.points,0),score=Math.max(1,Math.min(99,subtotal));
+  if(points.length)points.at(-1)!.points+=score-subtotal;
+  return score;
+}
+const sequenceDraft=(draft: DraftLeg[])=>draft.length>0&&draft.every(entry=>entry.to===undefined);
 
 export function createRouter(data: Network) {
   const outgoing = new Map<string, {p: Pattern; patternIndex: number; index: number}[]>();
@@ -112,7 +124,7 @@ export function createRouter(data: Network) {
     return result;
   }
   function evaluate(from: string, to: string, draft: DraftLeg[]): Evaluation {
-    if(draft.length&&draft.every(entry=>entry.to===undefined))return assessSequence(from,to,draft);
+    if(sequenceDraft(draft))return assessSequence(from,to,draft);
     const optimal = best(from,to);
     const legs: Ride[] = [];
     let current = from, seconds = 0;
@@ -126,7 +138,7 @@ export function createRouter(data: Network) {
       current = ride.to;
     }
     if (current !== to) return {valid:false, legs, error:'The route does not reach the destination.', optimal};
-    return {valid:true, legs, seconds, score:seconds===optimal.seconds?100:Math.min(99,Math.round(100*optimal.seconds/seconds)), optimal};
+    return {valid:true, legs, seconds, score:timeScore(optimal.seconds,seconds), optimal};
   }
   function ridePoints(legs: Ride[],ceiling: number,total: number){
     let elapsed=0,awarded=0;
@@ -151,7 +163,7 @@ export function createRouter(data: Network) {
     }
     const complete=brokenLeg===undefined?frontier.get(to):null;
     if(complete){
-      const score=complete.seconds===optimal.seconds?100:Math.min(99,Math.round(100*optimal.seconds/complete.seconds));
+      const score=timeScore(optimal.seconds,complete.seconds);
       return {valid:true,draft,...complete,optimal,score,ceiling:score,points:ridePoints(complete.legs,score,complete.seconds)};
     }
     let completion: (RoutePath & {total: number}) | undefined;
@@ -162,15 +174,13 @@ export function createRouter(data: Network) {
       if(!completion||seconds<completion.total)completion={...path,total:seconds};
     }
     if(!completion)return {...empty,score:1,ceiling:1,brokenLeg,error:'These trains do not connect.'};
-    const ceiling=completion.total===optimal.seconds?100:Math.min(99,Math.round(100*optimal.seconds/completion.total));
-    const points=ridePoints(completion.legs,ceiling,completion.total);
-    const subtotal=points.reduce((sum,p)=>sum+p.points,0),score=Math.max(1,Math.min(99,subtotal));
-    if(points.length)points.at(-1)!.points+=score-subtotal;
+    const ceiling=timeScore(optimal.seconds,completion.total);
+    const points=ridePoints(completion.legs,ceiling,completion.total),score=balancePoints(points);
     return {valid:false,draft,legs:completion.legs,optimal,score,ceiling,points,estimatedSeconds:completion.total,brokenLeg,
       error:brokenLeg===undefined?'Add another train to reach the destination.':brokenLeg===0?'This train does not run from the start.':'These trains do not connect in this order.'};
   }
   function assess(from: string,to: string,draft: DraftLeg[]): Assessment{
-    if(draft.length&&draft.every(entry=>entry.to===undefined))return assessSequence(from,to,draft);
+    if(sequenceDraft(draft))return assessSequence(from,to,draft);
     const result=evaluate(from,to,draft);
     if(result.valid && result.seconds !== undefined && result.score !== undefined)return {...result,draft,score:result.score,ceiling:result.score,points:ridePoints(result.legs,result.score,result.seconds)};
     if(!draft.length||!result.optimal)return {...result,score:0,ceiling:0,points:[],draft};
@@ -183,16 +193,14 @@ export function createRouter(data: Network) {
     });
     if(!estimates.length&&prefix.length){const remaining=best(current,to)?.seconds;if(remaining!==undefined)estimates.push({seconds:spent+data.metadata.transferSeconds+remaining});}
     const estimate=estimates.sort((a,b)=>a.seconds-b.seconds)[0],estimatedSeconds=estimate?.seconds??null;
-    const ceiling=estimatedSeconds?Math.max(1,Math.min(result.optimal.seconds===estimatedSeconds?100:99,Math.round(100*result.optimal.seconds/estimatedSeconds))):1;
+    const ceiling=estimatedSeconds?Math.max(1,timeScore(result.optimal.seconds,estimatedSeconds)):1;
     const credited=[...prefix,...(estimate?.ride?[estimate.ride]:[])];
-    const points=estimatedSeconds?ridePoints(credited,ceiling,estimatedSeconds):[];
-    const subtotal=points.reduce((sum,p)=>sum+p.points,0),score=Math.max(1,Math.min(99,subtotal));
-    if(points.length)points.at(-1)!.points+=score-subtotal;
+    const points=estimatedSeconds?ridePoints(credited,ceiling,estimatedSeconds):[],score=balancePoints(points);
     const continuation=entry?.to===to&&estimate?.ride&&estimate.ride.to!==to?{route:estimate.ride.route,to:estimate.ride.to}:null;
     return {...result,draft,estimatedSeconds,score,ceiling,points,continuation};
   }
   function grade(from: string,to: string,guesses: DraftLeg[][],fallback: DraftLeg[]=[]){
-    return assess(from,to,guesses?.at(-1)??fallback);
+    return assess(from,to,guesses.at(-1)??fallback);
   }
   function feedback(from: string, to: string, draft: DraftLeg[]) {
     const optimal=best(from,to);
@@ -218,11 +226,6 @@ export function createRouter(data: Network) {
     return {legs};
   }
   return {best, evaluate, rides, feedback, assess, grade};
-}
-
-// Routing assessments are facts supplied to the shared, verified lifecycle.
-export function transition(state: TrainState, event: TrainEvent, router: ReturnType<typeof createRouter>): TrainState {
-  return trainTransition(state, event, router);
 }
 
 export function formatTime(seconds: number) {

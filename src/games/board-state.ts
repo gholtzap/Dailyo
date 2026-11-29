@@ -71,6 +71,104 @@ export function initialBoard(p: BoardPuzzle): BoardState {
     notice: "",
   };
 }
+// Undo restores the previous grid; history only holds grids, never selections.
+function undo(s: BoardState, extra: Partial<BoardState> = {}): BoardState {
+  const prior = s.history.at(-1);
+  return prior
+    ? {
+        ...s,
+        values: prior,
+        history: s.history.slice(0, -1),
+        notice: "",
+        ...extra,
+      }
+    : s;
+}
+// Sudoku and the crossword are both fill-in grids: each square takes one
+// typed entry, fixed squares never change, and Check counts wrong squares.
+type FillPuzzle = SudokuPuzzle | CrosswordPuzzle;
+function fillRules(p: FillPuzzle) {
+  return p.kind === "sudoku"
+    ? {
+        entry: /^([1-6]?)$/,
+        normalize: (value: string) => value,
+        locked: (index: number) => Boolean(p.initial[index]),
+        savedCell: (c: unknown, i: number) =>
+          typeof c === "string" &&
+          /^[1-6]?$/.test(c) &&
+          (!p.initial[i] || c === p.initial[i]),
+        solved: sudokuSolved,
+      }
+    : {
+        entry: /^([a-zA-Z]?)$/,
+        normalize: (value: string) => value.toUpperCase(),
+        locked: (index: number) => p.solution[index] === "#",
+        savedCell: (c: unknown, i: number) =>
+          p.solution[i] === "#"
+            ? c === "#"
+            : typeof c === "string" && /^[A-Z]?$/.test(c),
+        solved: (values: string[]) =>
+          values.every((v, i) => v === p.solution[i]),
+      };
+}
+function stepFill(p: FillPuzzle, s: BoardState, a: BoardAction): BoardState {
+  const rules = fillRules(p);
+  if (a.type === "reveal")
+    return {
+      ...s,
+      phase: s.phase === "solved" ? "solved" : "revealed",
+      values: [...p.solution],
+      notice: "",
+    };
+  if (s.phase !== "playing") return s;
+  if (a.type === "undo") return undo(s);
+  if (a.type === "check") {
+    const wrong = s.values.filter((v, i) => v !== p.solution[i]).length;
+    return {
+      ...s,
+      notice: `${wrong} ${wrong === 1 ? "square needs" : "squares need"} another look.`,
+    };
+  }
+  if (
+    a.type !== "input" ||
+    !Number.isInteger(a.index) ||
+    a.index < 0 ||
+    a.index >= p.size * p.size ||
+    rules.locked(a.index) ||
+    !rules.entry.test(a.value)
+  )
+    return s;
+  const values = [...s.values];
+  values[a.index] = rules.normalize(a.value);
+  if (values[a.index] === s.values[a.index]) return s;
+  return {
+    ...s,
+    values,
+    history: [...s.history, s.values].slice(-200),
+    moves: s.moves + 1,
+    notice: "",
+    phase: rules.solved(values) ? "solved" : "playing",
+  };
+}
+function restoreFill(
+  p: FillPuzzle,
+  saved: Partial<BoardState>,
+  blank: BoardState,
+): BoardState {
+  const rules = fillRules(p);
+  const valid = (v: unknown): v is string[] =>
+    Array.isArray(v) && v.length === p.size * p.size && v.every(rules.savedCell);
+  if (!valid(saved.values)) return blank;
+  if (saved.phase === "revealed") return stepBoard(p, blank, { type: "reveal" });
+  return {
+    ...blank,
+    values: saved.values,
+    phase: rules.solved(saved.values) ? "solved" : "playing",
+    history: Array.isArray(saved.history)
+      ? saved.history.filter(valid).slice(-200)
+      : [],
+  };
+}
 // Playing + legal edit -> Playing/Solved. Terminal puzzles reject edits; Reset
 // starts the same puzzle again. Reveal is terminal and never counts as solved.
 export function stepBoard(
@@ -79,49 +177,7 @@ export function stepBoard(
   a: BoardAction,
 ): BoardState {
   if (a.type === "reset") return initialBoard(p);
-  if (p.kind === "sudoku") {
-    if (a.type === "reveal")
-      return {
-        ...s,
-        phase: s.phase === "solved" ? "solved" : "revealed",
-        values: [...p.solution],
-        notice: "",
-      };
-    if (s.phase !== "playing") return s;
-    if (a.type === "undo") {
-      const prior = s.history.at(-1);
-      return prior
-        ? { ...s, values: prior, history: s.history.slice(0, -1), notice: "" }
-        : s;
-    }
-    if (a.type === "check") {
-      const wrong = s.values.filter((v, i) => v !== p.solution[i]).length;
-      return {
-        ...s,
-        notice: `${wrong} ${wrong === 1 ? "square needs" : "squares need"} another look.`,
-      };
-    }
-    if (
-      a.type !== "input" ||
-      !Number.isInteger(a.index) ||
-      a.index < 0 ||
-      a.index >= 36 ||
-      p.initial[a.index] ||
-      !/^([1-6]?)$/.test(a.value)
-    )
-      return s;
-    const values = [...s.values];
-    values[a.index] = a.value;
-    if (values[a.index] === s.values[a.index]) return s;
-    return {
-      ...s,
-      values,
-      history: [...s.history, s.values].slice(-200),
-      moves: s.moves + 1,
-      notice: "",
-      phase: sudokuSolved(values) ? "solved" : "playing",
-    };
-  }
+  if (p.kind === "sudoku" || p.kind === "crossword") return stepFill(p, s, a);
   if (p.kind === "groups") {
     if (a.type === "reveal" && s.phase !== "solved")
       return {
@@ -184,49 +240,6 @@ export function stepBoard(
       phase: mistakes >= 4 ? "failed" : "playing",
     };
   }
-  if (p.kind === "crossword") {
-    if (a.type === "reveal")
-      return {
-        ...s,
-        phase: s.phase === "solved" ? "solved" : "revealed",
-        values: [...p.solution],
-        notice: "",
-      };
-    if (s.phase !== "playing") return s;
-    if (a.type === "undo") {
-      const prior = s.history.at(-1);
-      return prior
-        ? { ...s, values: prior, history: s.history.slice(0, -1), notice: "" }
-        : s;
-    }
-    if (a.type === "check") {
-      const wrong = s.values.filter((v, i) => v !== p.solution[i]).length;
-      return {
-        ...s,
-        notice: `${wrong} ${wrong === 1 ? "square needs" : "squares need"} another look.`,
-      };
-    }
-    if (
-      a.type !== "input" ||
-      !Number.isInteger(a.index) ||
-      a.index < 0 ||
-      a.index >= 25 ||
-      p.solution[a.index] === "#" ||
-      !/^([a-zA-Z]?)$/.test(a.value)
-    )
-      return s;
-    const values = [...s.values];
-    values[a.index] = a.value.toUpperCase();
-    if (values[a.index] === s.values[a.index]) return s;
-    return {
-      ...s,
-      values,
-      history: [...s.history, s.values].slice(-200),
-      moves: s.moves + 1,
-      notice: "",
-      phase: values.every((v, i) => v === p.solution[i]) ? "solved" : "playing",
-    };
-  }
   if (p.kind === "wordgrid") {
     if (a.type === "reveal" && s.phase !== "solved")
       return {
@@ -237,19 +250,8 @@ export function stepBoard(
         notice: "",
       };
     if (s.phase !== "playing") return s;
-    if (a.type === "undo") {
-      const prior = s.history.at(-1);
-      return prior
-        ? {
-            ...s,
-            values: prior,
-            history: s.history.slice(0, -1),
-            moves: Math.max(0, s.moves - 1),
-            selected: [],
-            notice: "",
-          }
-        : s;
-    }
+    if (a.type === "undo")
+      return undo(s, { moves: Math.max(0, s.moves - 1), selected: [] });
     if (
       a.type !== "cell" ||
       !Number.isInteger(a.index) ||
@@ -287,12 +289,7 @@ export function stepBoard(
         values: s.values.map((_, i) => (p.solution.includes(i) ? "C" : "")),
         notice: "",
       };
-    if (a.type === "undo") {
-      const prior = s.history.at(-1);
-      return prior
-        ? { ...s, values: prior, history: s.history.slice(0, -1), notice: "" }
-        : s;
-    }
+    if (a.type === "undo") return undo(s);
     if (a.type === "check")
       return {
         ...s,
@@ -344,28 +341,8 @@ export function restoreBoard(p: BoardPuzzle, raw: unknown): BoardState {
   const blank = initialBoard(p);
   if (!raw || typeof raw !== "object") return blank;
   const saved = raw as Partial<BoardState>;
-  if (p.kind === "sudoku") {
-    const valid = (v: unknown): v is string[] =>
-      Array.isArray(v) &&
-      v.length === 36 &&
-      v.every(
-        (c, i) =>
-          typeof c === "string" &&
-          /^[1-6]?$/.test(c) &&
-          (!p.initial[i] || c === p.initial[i]),
-      );
-    if (!valid(saved.values)) return blank;
-    if (saved.phase === "revealed")
-      return stepBoard(p, blank, { type: "reveal" });
-    return {
-      ...blank,
-      values: saved.values,
-      phase: sudokuSolved(saved.values) ? "solved" : "playing",
-      history: Array.isArray(saved.history)
-        ? saved.history.filter(valid).slice(-200)
-        : [],
-    };
-  }
+  if (p.kind === "sudoku" || p.kind === "crossword")
+    return restoreFill(p, saved, blank);
 
   if (p.kind === "groups") {
     if (!Array.isArray(saved.history) || saved.history.length > 8) return blank;
@@ -396,30 +373,6 @@ export function restoreBoard(p: BoardPuzzle, raw: unknown): BoardState {
         if (typeof i === "number")
           restored = stepBoard(p, restored, { type: "cell", index: i });
     return restored;
-  }
-
-  if (p.kind === "crossword") {
-    const valid = (v: unknown): v is string[] =>
-      Array.isArray(v) &&
-      v.length === 25 &&
-      v.every((c, i) =>
-        p.solution[i] === "#"
-          ? c === "#"
-          : typeof c === "string" && /^[A-Z]?$/.test(c),
-      );
-    if (!valid(saved.values)) return blank;
-    if (saved.phase === "revealed")
-      return stepBoard(p, blank, { type: "reveal" });
-    return {
-      ...blank,
-      values: saved.values,
-      phase: saved.values.every((v, i) => v === p.solution[i])
-        ? "solved"
-        : "playing",
-      history: Array.isArray(saved.history)
-        ? saved.history.filter(valid).slice(-200)
-        : [],
-    };
   }
 
   if (p.kind === "wordgrid") {

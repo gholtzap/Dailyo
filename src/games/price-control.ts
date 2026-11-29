@@ -1,7 +1,6 @@
 import { element as el } from "../dom.js";
-import { designValue } from "../design.js";
-
-export const MAX_PRICE_CENTS = 10000;
+import { designValue, reducedMotion } from "../design.js";
+import { MAX_PRICE_CENTS } from "./visual-puzzles.js";
 
 // Touch scrolling belongs to the browser. The $0–$100 range fits in one fixed
 // list of real snap targets; rows never need to be recycled during a gesture.
@@ -174,7 +173,7 @@ export function priceControl(
       scrolling();
       node.scrollTo({
         top: n * height,
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        behavior: reducedMotion().matches
           ? "instant"
           : "smooth",
       });

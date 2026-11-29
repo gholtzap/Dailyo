@@ -43,7 +43,8 @@ import {
   logScoreFailure,
 } from "../lib/score-store.js";
 import { jsonReply } from "../lib/json-reply.js";
-import { createRouter, MAX_GUESSES, transition } from "../src/router.js";
+import { createRouter, MAX_GUESSES } from "../src/router.js";
+import { trainTransition } from "../src/verified/train-state.js";
 import {
   dailyDate,
   dailyChallenge,
@@ -241,7 +242,7 @@ export function grade(
           draft.push({ route: leg.route, to: leg.to });
         }
       }
-      const next = transition(state, { type: "submit", draft }, router);
+      const next = trainTransition(state, { type: "submit", draft }, router);
       if (next === state) return;
       state = next;
     }
