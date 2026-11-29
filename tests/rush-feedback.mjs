@@ -48,13 +48,16 @@ try {
       await page
         .getByRole("button", { name: "Keep answer", exact: true })
         .click();
-      await child()
-        .getByRole("heading", {
-          name: correct ? "Correct" : "Missed",
-          exact: true,
-        })
-        .waitFor();
       if (game === "pricerot") {
+        // 31% high is past the 30% "Just over" band, so it reads as a clear miss.
+        assert.equal(
+          await child().locator("#visual-feedback").textContent(),
+          correct ? "Correct" : "Too high",
+        );
+        assert.equal(
+          await child().locator(".price-distance").textContent(),
+          correct ? "$2.00 over" : "$3.10 over",
+        );
         assert.equal(
           await child().locator(".price-actual").textContent(),
           "$10.00",
@@ -66,6 +69,24 @@ try {
         assert.doesNotMatch(
           await child().locator(".visual-reveal").innerText(),
           /\/ 100 points/,
+        );
+        // The green band is the graded range: the guess pin lands inside it
+        // exactly when Rush counts the guess, including at the 20% boundary.
+        const zone = await child().locator(".price-ruler-zone").boundingBox();
+        const pin = await child().locator(".price-ruler-pin").boundingBox();
+        const tag = await child().locator(".price-ruler-tag").boundingBox();
+        assert.ok(
+          Math.abs(tag.x - (zone.x + zone.width / 2)) < 1,
+          "The real price sits at the middle of the band",
+        );
+        assert.equal(
+          pin.x >= zone.x - 1 && pin.x <= zone.x + zone.width + 1,
+          correct,
+          JSON.stringify({ zone, pin }),
+        );
+        assert.equal(
+          await child().locator(".price-ruler-tag-face").textContent(),
+          "$10.00",
         );
       }
       await page.clock.resume();
@@ -106,7 +127,8 @@ try {
           .filter({ hasText: "Time’s up" })
           .waitFor();
         await child()
-          .getByRole("heading", { name: "Time’s up", exact: true })
+          .locator("#visual-feedback")
+          .filter({ hasText: "Time’s up" })
           .waitFor();
         await page
           .getByRole("button", { name: "See recap", exact: true })
@@ -120,6 +142,63 @@ try {
       assert.deepEqual(errors, []);
       await page.close();
     }
+  // With motion on, the tag slides from the guess to the real price and every
+  // effect ends on the same settled reveal that reduced motion shows at once.
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    colorScheme: "dark",
+  });
+  const errors = collectErrors(page);
+  await page.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, "webdriver", {
+      get: () => false,
+    }),
+  );
+  await page.route("**/games/data/pricerot.json", (route) =>
+    route.fulfill({ json: prices }),
+  );
+  await page.goto(`${base}/rush/pricerot/`);
+  const child = page.frameLocator('iframe[title="pricerot"]');
+  await setPrice(child, 13.1);
+  await child.getByRole("button", { name: "Lock in" }).click();
+  const frame = await (
+    await page.locator('iframe[title="pricerot"]').elementHandle()
+  ).contentFrame();
+  assert.equal(
+    await frame.evaluate(() =>
+      document.documentElement.hasAttribute("data-quiet-motion"),
+    ),
+    false,
+  );
+  const settled = () =>
+    frame.evaluate(() => {
+      const box = (selector) => {
+        const { x, y, width, height } = document
+          .querySelector(selector)
+          .getBoundingClientRect();
+        return [x, y, width, height].map(Math.round);
+      };
+      return {
+        tag: box(".price-ruler-tag"),
+        pin: box(".price-ruler-pin-face"),
+        verdict: box(".price-verdict"),
+      };
+    });
+  const moving = await frame.evaluate(() => document.getAnimations().length);
+  assert.ok(moving > 0, "A fresh guess plays the reveal");
+  await frame.waitForFunction(() => document.getAnimations().length === 0);
+  assert.equal(
+    await child.locator(".price-ruler-tag-face").textContent(),
+    "$10.00",
+  );
+  const after = await settled();
+  await page.evaluate(() => {
+    const frame = document.querySelector('iframe[title="pricerot"]');
+    frame.contentDocument.documentElement.dataset.quietMotion = "";
+  });
+  assert.deepEqual(after, await settled());
+  assert.deepEqual(errors, []);
+  await page.close();
 } finally {
   await browser.close();
   await fs.writeFile(
@@ -132,5 +211,5 @@ assert.deepEqual(
   [],
 );
 console.log(
-  "Rush feedback: price boundary, 31% miss, timeout and UI policy at 390px and 1440px",
+  "Rush feedback: price boundary, 31% miss, price line, reveal motion, timeout and UI policy at 390px and 1440px",
 );

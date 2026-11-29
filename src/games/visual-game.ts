@@ -1,5 +1,14 @@
 import { loadDataset } from "../data.js";
 import { priceControl } from "./price-control.js";
+import {
+  money,
+  NEAR_PRICE_ERROR,
+  playPriceReveal,
+  priceDistance,
+  priceRuler,
+} from "./price-ruler.js";
+import type { PriceTone } from "./price-ruler.js";
+import { RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 import { gameName } from "../game-names.js";
 import type { JsonValue, Mode } from "../types.js";
 import { showGameProgress } from "./help.js";
@@ -179,13 +188,10 @@ function commit(answer: VisualAnswer) {
   quiz
     .querySelector<HTMLElement>("#visual-feedback")
     ?.focus({ preventScroll: true });
+  if (game === "pricerot") playPriceReveal(quiz);
   if (answered(game, q, answer) && isRush)
     reportRush("answered", rushCorrect(game, q, answer));
 }
-const money = (cents: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
-    cents / 100,
-  );
 function source(item: VisualItem) {
   if (game === "pricerot") {
     const details = el("details", undefined, "visual-source");
@@ -317,6 +323,7 @@ function formatOrderValue(value: number, unit?: string) {
 function reveal(q: VisualQuestion, a: VisualAnswer, review = false) {
   const content = el("div", undefined, "visual-reveal");
   const points = answerPoints(game, q, a);
+  if (game === "pricerot") return priceReveal(content, q, a, points, review);
   if (!review) {
     const feedback = el(
       "h3",
@@ -333,32 +340,7 @@ function reveal(q: VisualQuestion, a: VisualAnswer, review = false) {
     status.append(feedback);
     content.append(status);
   }
-  if (game === "pricerot") {
-    const comparison = el("dl", undefined, "price-comparison");
-    const actual = el("div");
-    actual.append(
-      el("dt", "Price"),
-      el("dd", money(q.item.cents!), "price-actual"),
-    );
-    comparison.append(actual);
-    if (a.price !== null) {
-      const guess = el("div");
-      const error = Math.round(priceError(a.price, q.item.cents!) * 100);
-      guess.append(
-        el("dt", "Your guess"),
-        el("dd", money(a.price)),
-        el(
-          "dd",
-          a.price === q.item.cents
-            ? "Exact"
-            : `${error}% ${a.price < q.item.cents! ? "low" : "high"}`,
-          "price-error",
-        ),
-      );
-      comparison.append(guess);
-    }
-    content.append(comparison);
-  } else if (game === "orderrot") {
+  if (game === "orderrot") {
     const comparison = el("div", undefined, "visual-order-comparison");
     if (a.order.length) {
       const submitted = el("div"),
@@ -405,9 +387,89 @@ function reveal(q: VisualQuestion, a: VisualAnswer, review = false) {
         );
     }
   }
-  if (game !== "pricerot" && q.item.explanation)
-    content.append(el("p", q.item.explanation));
+  if (q.item.explanation) content.append(el("p", q.item.explanation));
   content.append(source(q.item));
+  return content;
+}
+// The verdict and distance are the result; the ruler shows the same thing.
+function priceReveal(
+  content: HTMLElement,
+  q: VisualQuestion,
+  a: VisualAnswer,
+  points: number,
+  review: boolean,
+) {
+  const actual = q.item.cents!,
+    guess = a.price;
+  const error = guess === null ? 0 : priceError(guess, actual);
+  const correct = rushCorrect(game, q, a);
+  const tone: PriceTone =
+    guess === null
+      ? "plain"
+      : isRush
+        ? correct
+          ? "hit"
+          : "miss"
+        : points >= 65
+          ? "hit"
+          : points > 0
+            ? "near"
+            : "miss";
+  if (!review) {
+    let verdict = isRush
+      ? rushFeedback(correct)
+      : a.skipped
+        ? "Answer revealed"
+        : `${points} / 100 points`;
+    if (isRush && guess !== null) {
+      const high = guess > actual;
+      if (verdict === "Missed")
+        verdict =
+          error <= NEAR_PRICE_ERROR
+            ? `Just ${high ? "over" : "under"}`
+            : `Too ${high ? "high" : "low"}`;
+      else if (verdict === "Correct" && guess === actual) verdict = "Exact";
+    }
+    const status = el("div", undefined, "price-verdict-row");
+    status.setAttribute("role", "status");
+    status.dataset.tone = tone;
+    const feedback = el("p", verdict, "price-verdict");
+    feedback.id = "visual-feedback";
+    feedback.tabIndex = -1;
+    status.append(feedback);
+    if (guess !== null && guess !== actual)
+      status.append(el("span", priceDistance(actual, guess), "price-distance"));
+    content.append(status);
+  }
+  const comparison = el("dl", undefined, "price-comparison screen-reader-only");
+  const real = el("div");
+  real.append(el("dt", "Price"), el("dd", money(actual), "price-actual"));
+  comparison.append(real);
+  if (guess !== null) {
+    const mine = el("div");
+    mine.append(
+      el("dt", "Your guess"),
+      el("dd", money(guess)),
+      el(
+        "dd",
+        guess === actual
+          ? "Exact"
+          : `${Math.round(error * 100)}% ${guess < actual ? "low" : "high"}`,
+        "price-error",
+      ),
+    );
+    comparison.append(mine);
+  }
+  content.append(
+    comparison,
+    priceRuler({
+      actual,
+      guess,
+      tolerance: isRush ? RUSH_PRICE_TOLERANCE : undefined,
+      tone,
+    }),
+    source(q.item),
+  );
   return content;
 }
 function drawQuestion() {
@@ -418,8 +480,8 @@ function drawQuestion() {
     game === "pricerot" || game === "orderrot"
       ? q.item.name
       : game === "zoomrot"
-          ? "What is this object?"
-          : "Which city is this?",
+        ? "What is this object?"
+        : "Which city is this?",
   );
   heading.id = "question-title";
   heading.tabIndex = -1;
@@ -675,13 +737,7 @@ function drawResults() {
     quiz.insertBefore(actions, reviewTitle);
     quiz.insertBefore(status, reviewTitle);
   }
-  reportDaily(
-    "complete",
-    total,
-    day,
-    storageKey(`daily:${day}`),
-    dailySaved,
-  );
+  reportDaily("complete", total, day, storageKey(`daily:${day}`), dailySaved);
 }
 function draw() {
   const question = sessions[mode].questions[sessions[mode].index];
@@ -733,10 +789,7 @@ async function start() {
       saved.draft.every((id) => tiles.some((t) => t.id === id))
     )
       draft = saved.draft;
-    if (
-      Number.isSafeInteger(saved?.priceDraft) &&
-      saved!.priceDraft! >= 0
-    )
+    if (Number.isSafeInteger(saved?.priceDraft) && saved!.priceDraft! >= 0)
       // An out-of-range draft resumes at the top of the picker.
       priceDraft = Math.min(saved!.priceDraft!, MAX_PRICE_CENTS);
     saveRushDraft(() => ({
