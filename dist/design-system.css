@@ -133,6 +133,7 @@
   --stroke-2: 2px;
   --stroke-3: 3px;
   --stroke-4: 4px;
+  --stroke-country-border: 2.4px;
   --duration-fast: 100ms;
   --duration-enter: 160ms;
   --duration-feedback: 420ms;
@@ -147,6 +148,11 @@
   --duration-celebrate: 900ms;
   --ease-spring: cubic-bezier(.34,1.56,.64,1);
   --ease-snap: cubic-bezier(.2,.9,.25,1.15);
+  --ease-burst: cubic-bezier(.2,.7,.4,1);
+  --duration-reward-badge: 380ms;
+  --duration-reward-route: 360ms;
+  --duration-reward-count: 460ms;
+  --duration-reward-ripple: 520ms;
   --control-size: 44px;
   --control-size-compact: 40px;
   --control-size-large: 48px;
@@ -156,6 +162,13 @@
   --layout-dialog: 480px;
   --map-label-min-width: 72px;
   --map-label-max-width: 240px;
+  --map-control-clearance: 88px;
+  --map-credit-clearance: 72px;
+  --map-credit-clearance-world: 112px;
+  --rush-pause-min-height: 160px;
+  --rush-pause-rack-height: 136px;
+  --rush-pause-board-height: 240px;
+  --rush-pause-max-height: 480px;
   --opacity-disabled: .45;
   --opacity-map-ring: .45;
   --opacity-secondary: .65;

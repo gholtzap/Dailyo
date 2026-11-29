@@ -1,6 +1,6 @@
 import { loadDataset } from "./data.js";
 import { configureWorld, describeWorldNetwork } from "./world.js";
-import { required, recordValue } from "./dom.js";
+import { required } from "./dom.js";
 import type {
   Network,
   Boroughs,
@@ -28,8 +28,9 @@ interface LegacyTrainSave {
   state: TrainState;
 }
 import "./games/help.js";
-import { createRouter, transition, formatTime, MAX_GUESSES } from "./router.js";
-import { createMap } from "./map.js";
+import { createRouter, formatTime, MAX_GUESSES } from "./router.js";
+import { trainTransition } from "./verified/train-state.js";
+import { createMap, isWorldCity, networkMapAllowed } from "./map.js";
 import { createRewards } from "./rewards.js";
 import {
   dailyDate as dateToday,
@@ -67,11 +68,11 @@ const planner = $(".planner");
 async function start() {
   const world = await configureWorld();
   const citySlug = world?.city.slug ?? "";
+  const worldNetwork = isWorldCity(world?.city);
   const modeKey = world
     ? `trainrot-world-mode:${citySlug}`
     : "trainrot-game-mode-v2";
-  const dataRoot =
-    world && citySlug !== "nyc" ? `/world-data/${citySlug}/` : "/data/";
+  const dataRoot = worldNetwork ? `/world-data/${citySlug}/` : "/data/";
   async function loadData<T>(name: string): Promise<T> {
     const value = await loadDataset<T>(`${dataRoot}${name}.json`);
     return rushRound !== null && name === "network"
@@ -80,7 +81,7 @@ async function start() {
   }
   const [network, boroughs, challenges] = await Promise.all([
     loadData<Network>("network"),
-    world && citySlug !== "nyc"
+    worldNetwork
       ? Promise.resolve<Boroughs>({ type: "FeatureCollection", features: [] })
       : loadData<Boroughs>("boroughs"),
     loadData<Challenge[]>("challenges"),
@@ -100,8 +101,7 @@ async function start() {
   }
   const router = createRouter(network),
     map = createMap($("#city-map"), boroughs, network);
-  const allowMapHint =
-    Boolean(network.metadata.mapName) || Boolean(world && citySlug !== "nyc");
+  const allowMapHint = networkMapAllowed(network);
   const rewards = createRewards(planner, $("#city-map"));
   const storageKey = `${world ? "trainrot-world-practice" : "trainrot-endless-v1"}:${network.metadata.feedVersion}`;
   const nycRouteOrder = [
@@ -132,34 +132,34 @@ async function start() {
     "FS",
     "H",
   ];
-  const routeOrder =
-    world && citySlug !== "nyc"
-      ? Object.keys(network.routes).sort((a, b) =>
-          network.routes[a].name.localeCompare(
-            network.routes[b].name,
-            undefined,
-            { numeric: true },
-          ),
-        )
-      : nycRouteOrder;
+  const routeOrder = worldNetwork
+    ? Object.keys(network.routes).sort((a, b) =>
+        network.routes[a].name.localeCompare(
+          network.routes[b].name,
+          undefined,
+          { numeric: true },
+        ),
+      )
+    : nycRouteOrder;
+  const nycRoutes: Record<
+    string,
+    { title: string; symbol: string; suffix?: string } | undefined
+  > = {
+    GS: { title: "42 St shuttle", symbol: "S", suffix: "42" },
+    FS: { title: "Franklin shuttle", symbol: "S", suffix: "F" },
+    H: { title: "Rockaway shuttle", symbol: "S", suffix: "R" },
+    "6X": { title: "6 express", symbol: "6" },
+    "7X": { title: "7 express", symbol: "7" },
+  };
+  const nycRoute = (id: string) =>
+    worldNetwork ? undefined : nycRoutes[id];
   const routeTitle = (id: string) =>
-    world && citySlug !== "nyc"
+    worldNetwork
       ? (network.routes[id].title ?? network.routes[id].name)
-      : (recordValue(
-          {
-            GS: "42 St shuttle",
-            FS: "Franklin shuttle",
-            H: "Rockaway shuttle",
-            "6X": "6 express",
-            "7X": "7 express",
-          },
-          id,
-        ) ?? id);
+      : (nycRoute(id)?.title ?? id);
   const routeSymbol = (id: string) =>
-    world && citySlug !== "nyc"
-      ? network.routes[id].name
-      : (recordValue({ GS: "S", FS: "S", H: "S", "6X": "6", "7X": "7" }, id) ??
-        id);
+    worldNetwork ? network.routes[id].name : (nycRoute(id)?.symbol ?? id);
+  const shuttleSuffix = (id: string) => nycRoute(id)?.suffix;
   const badgeColor = (id: string) => {
     const hex = network.routes[id].color;
     const rgb = [0, 2, 4]
@@ -169,13 +169,10 @@ async function start() {
       ? "var(--route-ink-dark)"
       : "var(--route-ink-light)";
   };
-  const shuttleSuffix: Record<string, string | undefined> = {
-    GS: "42",
-    FS: "F",
-    H: "R",
+  const badge = (id: string) => {
+    const suffix = shuttleSuffix(id);
+    return `<span class="train-badge${id.endsWith("X") ? " express" : ""}${suffix ? " shuttle-badge" : ""}" style="--route-color:#${network.routes[id].color};color:${badgeColor(id)}" role="img" aria-label="${escape(routeTitle(id))} train">${suffix ? `<span class="shuttle-symbol">S</span><span class="shuttle-suffix">${suffix}</span>` : escape(routeSymbol(id))}</span>`;
   };
-  const badge = (id: string) =>
-    `<span class="train-badge${id.endsWith("X") ? " express" : ""}${shuttleSuffix[id] ? " shuttle-badge" : ""}" style="--route-color:#${network.routes[id].color};color:${badgeColor(id)}" role="img" aria-label="${escape(routeTitle(id))} train">${shuttleSuffix[id] ? `<span class="shuttle-symbol">S</span><span class="shuttle-suffix">${shuttleSuffix[id]}</span>` : escape(routeSymbol(id))}</span>`;
   const newSeed = () => `endless:${Date.now()}:${Math.random()}`;
   const difficulties = ["easy", "medium", "hard"];
   let difficulty: Challenge["difficulty"] = "easy";
@@ -258,16 +255,16 @@ async function start() {
       if (mode === "daily") dailySaved = false;
     }
   }
+  const validLegs = (legs: DraftLeg[]) =>
+    Array.isArray(legs) &&
+    legs.length <= 6 &&
+    legs.every(
+      (l) =>
+        l &&
+        network.routes[l.route] &&
+        (l.to === undefined || network.stations[l.to]),
+    );
   function load() {
-    const validLegs = (legs: DraftLeg[]) =>
-      Array.isArray(legs) &&
-      legs.length <= 6 &&
-      legs.every(
-        (l) =>
-          l &&
-          network.routes[l.route] &&
-          (l.to === undefined || network.stations[l.to]),
-      );
     const validState = (s: TrainState) =>
       s &&
       ["planning", "revealed"].includes(s.phase) &&
@@ -458,10 +455,6 @@ async function start() {
         localStorage.getItem(dailyKey(dailyDate)) ?? "null",
       ) as Omit<TrainState, "challenge"> | null;
     } catch {}
-    const validLegs = (legs: DraftLeg[]) =>
-      Array.isArray(legs) &&
-      legs.length <= 6 &&
-      legs.every((l) => l && network.routes[l.route]);
     if (
       !saved ||
       !["planning", "revealed"].includes(saved.phase) ||
@@ -527,18 +520,17 @@ async function start() {
     network.patterns.some((p) => p.route === id),
   );
   function trainButton(id: string) {
-    const symbol = shuttleSuffix[id]
-      ? "S" + shuttleSuffix[id]
-      : routeSymbol(id);
+    const suffix = shuttleSuffix(id);
+    const symbol = suffix ? "S" + suffix : routeSymbol(id);
     const actionName = world
       ? symbol
-      : `Add ${symbol}${shuttleSuffix[id] ? " " + routeTitle(id) : id.endsWith("X") ? " express" : ""} train`;
+      : `Add ${symbol}${suffix ? " " + routeTitle(id) : id.endsWith("X") ? " express" : ""} train`;
     const content = world
       ? badge(id)
           .replace('role="img"', "")
           .replace(/ aria-label="[^"]*"/, "")
       : badge(id).replace('role="img"', 'aria-hidden="true"');
-    return `<button type="button" ${world ? `aria-description="Add ${escape(routeTitle(id))} train"` : `aria-label="${escape(actionName)}"`} title="${escape(world ? routeTitle(id) : shuttleSuffix[id] ? routeTitle(id) : routeSymbol(id))}" tabindex="${id === usedRoutes[0] ? 0 : -1}" class="train-choice" data-route="${id}" ${state.legs.length >= 6 ? "disabled" : ""}>${content}${world && citySlug !== "nyc" && routeTitle(id) !== symbol ? `<span class="train-line-name">${escape(routeTitle(id))}</span>` : ""}</button>`;
+    return `<button type="button" ${world ? `aria-description="Add ${escape(routeTitle(id))} train"` : `aria-label="${escape(actionName)}"`} title="${escape(world || suffix ? routeTitle(id) : routeSymbol(id))}" tabindex="${id === usedRoutes[0] ? 0 : -1}" class="train-choice" data-route="${id}" ${state.legs.length >= 6 ? "disabled" : ""}>${content}${worldNetwork && routeTitle(id) !== symbol ? `<span class="train-line-name">${escape(routeTitle(id))}</span>` : ""}</button>`;
   }
   const same = (a: object | undefined, b: object) =>
     JSON.stringify(a) === JSON.stringify(b);
@@ -559,10 +551,12 @@ async function start() {
           : "Add another train.";
     return `<div class="route-feedback" id="guess-feedback-title" tabindex="-1" role="status"><p>${escape(message)}</p>${state.assisted ? "" : `<span class="partial-score">${result.score} points so far</span>`}</div>`;
   }
-  function mapTools(planning: boolean) {
-    $("#map-caption").hidden = planning;
-    $("#map-caption").textContent = planning ? "" : "Your route";
-    $(".map-caption").hidden = planning;
+  // The route toggle already names "Your route" and "Fastest route"; the map
+  // caption only appears when it explains something the toggle does not.
+  function mapCaption(text = "") {
+    $("#map-caption").textContent = text;
+    $("#map-caption").hidden = !text;
+    $(".map-caption").hidden = !text;
   }
   function recordResult() {
     save();
@@ -575,7 +569,7 @@ async function start() {
     rewards.decorate({ valid: false });
     const c = state.challenge,
       full = state.legs.length >= 6;
-    mapTools(true);
+    mapCaption();
     planner.innerHTML = `
       ${rushRound !== null ? '<h2 id="rush-journey" tabindex="-1">Find the fastest route</h2>' : ""}
       ${ticket(c)}
@@ -616,7 +610,7 @@ async function start() {
       .forEach((button) => {
         button.onclick = () => {
           const route = button.dataset.route!;
-          state = transition(state, { type: "add", leg: { route } }, router);
+          state = trainTransition(state, { type: "add", leg: { route } }, router);
           save();
           drawPlanning();
           const next = planner.querySelector<HTMLButtonElement>(
@@ -661,7 +655,7 @@ async function start() {
       });
     if (document.querySelector("#undo-train"))
       $("#undo-train").onclick = () => {
-        state = transition(
+        state = trainTransition(
           state,
           { type: "remove", index: state.legs.length - 1 },
           router,
@@ -680,7 +674,7 @@ async function start() {
       }
       const previous =
         router.grade(c.from, c.to, state.guesses ?? []).score ?? 0;
-      const next = transition(state, { type: "submit" }, router);
+      const next = trainTransition(state, { type: "submit" }, router);
       if (next === state) return;
       state = next;
       if (state.phase === "planning") {
@@ -707,12 +701,12 @@ async function start() {
         finishRush(false);
         return;
       }
-      state = transition(state, { type: "show-answer" }, router);
+      state = trainTransition(state, { type: "show-answer" }, router);
       recordResult();
     };
     if (document.querySelector("#hint"))
       $("#hint").onclick = () => {
-        state = transition(state, { type: "hint" }, router);
+        state = trainTransition(state, { type: "hint" }, router);
         save();
         map.showNetwork();
         drawPlanning();
@@ -745,7 +739,7 @@ async function start() {
   function finishRush(submitted: boolean) {
     if (state.phase !== "planning") return;
     const c = state.challenge;
-    const answer = transition(state, { type: "show-answer" }, router);
+    const answer = trainTransition(state, { type: "show-answer" }, router);
     const result = submitted ? router.evaluate(c.from, c.to, state.legs) : null;
     const correct =
       result?.valid === true &&
@@ -764,14 +758,13 @@ async function start() {
     const r = displayed.result!,
       c = displayed.challenge;
     displayed = { ...displayed, legs: r.draft ?? displayed.legs };
-    mapTools(false);
+    mapCaption(displayed.skipped ? "Fastest route" : "");
     rewards.decorate(
       displayed.skipped
         ? { valid: false }
         : { ...r, assisted: displayed.assisted },
     );
     map.filter(displayed.skipped ? "best" : "yours");
-    if (displayed.skipped) $("#map-caption").textContent = "Fastest route";
     const rideKey = (legs: Ride[]) =>
       legs.map(({ route, from, to }) => ({ route, from, to }));
     const tied =
@@ -780,7 +773,7 @@ async function start() {
       r.seconds === r.optimal.seconds &&
       !same(rideKey(r.legs), rideKey(r.optimal.legs));
     const subtitle = tied
-      ? "Your route ties the fastest time. The alternative below takes the same time."
+      ? "Your route ties the fastest time."
       : displayed.assisted
         ? ""
         : r.valid
@@ -817,9 +810,8 @@ async function start() {
       : r.valid
         ? `<h1 class="result-score">${score}</h1>`
         : `<h1>${status}</h1><div class="result-score">${score}</div>`;
-    const verdict = displayed.skipped
-      ? ""
-      : displayed.assisted
+    const verdict =
+      displayed.skipped || displayed.assisted
         ? ""
         : r.valid
           ? r.seconds === r.optimal?.seconds
@@ -828,6 +820,12 @@ async function start() {
               : "Fastest route"
             : "Route completed"
           : "";
+    const resultOutcome = () =>
+      displayed.skipped
+        ? "Answer shown"
+        : displayed.assisted
+          ? "Map used"
+          : `${r.score ?? 0} points`;
     const copyControl =
       mode === "daily"
         ? '<span class="copy-control"><button id="copy-results" class="copy-icon" type="button" aria-label="Copy results" >Copy results</button></span>'
@@ -845,7 +843,7 @@ async function start() {
         displayed.skipped
           ? ""
           : `<details class="route-details"><summary>${tied ? "Another fastest route" : "Route details"}</summary>
-        <div class="comparison"><div class="comparison-row"><span>Your route</span><span>${displayed.skipped ? "Not submitted" : r.valid ? formatTime(r.seconds ?? 0) : "Incomplete"}</span></div><div class="comparison-row"><span>Fastest route</span><span>${r.optimal ? formatTime(r.optimal.seconds) : "Unavailable"}</span></div></div>
+        <div class="comparison"><div class="comparison-row"><span>Your route</span><span>${r.valid ? formatTime(r.seconds ?? 0) : "Incomplete"}</span></div><div class="comparison-row"><span>Fastest route</span><span>${r.optimal ? formatTime(r.optimal.seconds) : "Unavailable"}</span></div></div>
         <div class="result-route alternative-itinerary"><h3>${tied ? "Another fastest route" : "Fastest route"}${r.optimal ? ` · ${formatTime(r.optimal.seconds)}` : ""}</h3>${resultLegs(r.optimal?.legs ?? [])}</div>
         ${!displayed.assisted && r.points?.length ? `<div class="ride-points"><h3>Points by train</h3><ol>${r.points.map((p) => `<li>${badge(p.route)}<span>${p.points} points</span></li>`).join("")}</ol></div>` : ""}
       </details>`
@@ -858,12 +856,11 @@ async function start() {
       (button) =>
         (button.onclick = () => {
           map.filter(button.dataset.view!);
-          $("#map-caption").textContent =
+          mapCaption(
             button.dataset.view === "compare"
               ? "Your route solid · Fastest route dashed"
-              : button.dataset.view === "best"
-                ? "Fastest route"
-                : "Your route";
+              : "",
+          );
           planner.querySelectorAll<HTMLElement>("[data-view]").forEach((b) => {
             b.classList.toggle("active", b === button);
             b.setAttribute("aria-pressed", String(b === button));
@@ -872,7 +869,7 @@ async function start() {
     );
     if (document.querySelector("#resume-guessing"))
       $("#resume-guessing").onclick = () => {
-        const next = transition(state, { type: "retry" }, router);
+        const next = trainTransition(state, { type: "retry" }, router);
         if (next === state) return;
         state = {
           ...next,
@@ -888,11 +885,7 @@ async function start() {
     if (mode === "daily") {
       $("#start-practice").onclick = () => selectMode("practice");
       $("#copy-results").onclick = async () => {
-        const outcome = displayed.skipped
-          ? "Answer shown"
-          : displayed.assisted
-            ? "Map used"
-            : `${r.score ?? 0} points`;
+        const outcome = resultOutcome();
         const history = (displayed.guesses ?? [])
           .map((guess) => {
             const assessment = router.assess(c.from, c.to, guess);
@@ -942,11 +935,7 @@ async function start() {
     }
     reportDaily(
       "complete",
-      displayed.skipped
-        ? "Answer shown"
-        : displayed.assisted
-          ? "Map used"
-          : `${r.score ?? 0} points`,
+      resultOutcome(),
       dailyDate,
       dailyKey(dailyDate),
       dailySaved,
@@ -990,7 +979,7 @@ async function start() {
       );
     if (chosen < 0) chosen = next;
     [deck[next], deck[chosen]] = [deck[chosen], deck[next]];
-    state = transition(state, { type: "next", challenge: deck[next] }, router);
+    state = trainTransition(state, { type: "next", challenge: deck[next] }, router);
     position = next;
     recent = [...recent, pair(state.challenge)].slice(-4);
     save();
@@ -1042,7 +1031,7 @@ async function start() {
       )
     ) {
       for (const route of draft)
-        state = transition(state, { type: "add", leg: { route } }, router);
+        state = trainTransition(state, { type: "add", leg: { route } }, router);
     }
     saveRushDraft(() => state.legs.map((l) => l.route));
     onRushTimeout(() => finishRush(false));

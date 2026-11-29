@@ -1,1 +1,1 @@
-export function designValue(e,t=document.documentElement){const n=getComputedStyle(t).getPropertyValue(e).trim();if(!n)throw Error(`Missing design token ${e}`);return n}
+export function designValue(e,t=document.documentElement){const n=getComputedStyle(t).getPropertyValue(e).trim();if(!n)throw Error(`Missing design token ${e}`);return n}export function designDuration(e){return Number.parseFloat(designValue(e))}let r;export function reducedMotion(){return r??=matchMedia("(prefers-reduced-motion: reduce)")}

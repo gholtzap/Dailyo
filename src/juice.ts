@@ -1,12 +1,13 @@
 // Game feel shared by every page: celebrate what the player just did.
 // The layer is decorative only: it never changes game text, focus or state.
 
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+import { designDuration, designValue, reducedMotion } from "./design.js";
+
 // Automated audits read the settled page; decorative motion would only obscure it.
 if (navigator.webdriver) document.documentElement.dataset.quietMotion = "";
 const quiet = {
   get matches() {
-    return reduced.matches || navigator.webdriver;
+    return reducedMotion().matches || navigator.webdriver;
   },
 };
 const PIECES = 7;
@@ -45,7 +46,7 @@ function centre(element: Element) {
   return { x: box.left + box.width / 2, y: box.top + box.height / 2, box };
 }
 
-export function confetti(from: Element, count = 28, power = 1) {
+function confetti(from: Element, count = 28, power = 1) {
   if (quiet.matches) return;
   const { x, y } = centre(from);
   const host = fxLayer();
@@ -77,7 +78,7 @@ export function confetti(from: Element, count = 28, power = 1) {
         ],
         {
           duration: 1100 + Math.random() * 500,
-          easing: "cubic-bezier(.2,.7,.4,1)",
+          easing: designValue("--ease-burst"),
           fill: "forwards",
         },
       )
@@ -88,7 +89,7 @@ export function confetti(from: Element, count = 28, power = 1) {
   }
 }
 
-export function cheer(
+function cheer(
   from: Element,
   word: string,
   tone: "good" | "bad" = "good",
@@ -121,8 +122,8 @@ export function cheer(
         },
       ],
       {
-        duration: 950,
-        easing: "cubic-bezier(.34,1.56,.64,1)",
+        duration: designDuration("--duration-celebrate"),
+        easing: designValue("--ease-spring"),
         fill: "forwards",
       },
     )

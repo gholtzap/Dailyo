@@ -325,11 +325,6 @@ function result({ puzzle, state }: ExtraSession): HTMLElement[] {
       button(
         "New puzzle",
         () => {
-          if (
-            mode !== "practice" ||
-            sessions.practice.state.phase !== "complete"
-          )
-            return;
           const next = nextPracticePuzzle(
             data,
             practiceNonce(),

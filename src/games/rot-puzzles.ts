@@ -14,7 +14,14 @@ import type {
   YearQuestion,
 } from "./rot-types.js";
 import type { PracticeDifficulty } from "./difficulty.js";
-export const roundCount = 5;
+import { roundCount } from "./game-rules.js";
+export { roundCount };
+export const EARTH_RADIUS_KM = 6371;
+
+export function borderGraph(data: RotData): CountryGraph {
+  if (data.kind !== "borderrot") throw new Error("Border data unavailable");
+  return data.graph;
+}
 
 const isCoordinate = (
   point: JsonValue | RotAnswer | undefined,
@@ -37,7 +44,7 @@ export function distanceKm([lonA, latA]: Coordinate, [lonB, latB]: Coordinate) {
     Math.cos(latA * radians) *
       Math.cos(latB * radians) *
       Math.sin(((lonB - lonA) * radians) / 2) ** 2;
-  return Math.round(12_742 * Math.asin(Math.sqrt(Math.min(1, arc))));
+  return Math.round(2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(Math.min(1, arc))));
 }
 
 const maxBorderCountries = 7;
@@ -213,7 +220,7 @@ function validPath(
   graph: CountryGraph,
   question: string[],
   path: JsonValue | RotAnswer,
-) {
+): path is string[] {
   if (
     !Array.isArray(path) ||
     path.length >= graph.size ||
@@ -255,20 +262,14 @@ export function restoreSession(
     if (kind === "maprot") return isCoordinate(answer);
     if (kind === "yearrot")
       return (
+        typeof answer === "number" &&
         Number.isInteger(answer) &&
-        typeof answer === "number" &&
         answer >= 0 &&
-        typeof answer === "number" &&
         answer <= (question as YearQuestion).timeline.length
       );
     return (
       answer === null ||
-      (validPath(
-        (data as Extract<RotData, { kind: "borderrot" }>).graph,
-        question as string[],
-        answer,
-      ) &&
-        Array.isArray(answer) &&
+      (validPath(borderGraph(data), question as string[], answer) &&
         answer.at(-1) === (question as string[]).at(-1))
     );
   });
@@ -280,7 +281,7 @@ export function restoreSession(
         ? isCoordinate(draft)
         : kind === "borderrot" &&
           validPath(
-            (data as Extract<RotData, { kind: "borderrot" }>).graph,
+            borderGraph(data),
             questions[candidate.index] as string[],
             draft,
           ) &&
@@ -329,7 +330,7 @@ export function transition(
       const path = [...(state.draft as string[]), action.country];
       if (
         validPath(
-          (data as Extract<RotData, { kind: "borderrot" }>).graph,
+          borderGraph(data),
           question as string[],
           path,
         )
@@ -360,8 +361,7 @@ export function scoreAnswer(
     );
   }
   return Number(
-    answer !== null &&
-      Array.isArray(answer) &&
+    Array.isArray(answer) &&
       answer.length === (question as string[]).length - 1,
   );
 }

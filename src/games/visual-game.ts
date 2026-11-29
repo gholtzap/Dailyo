@@ -1,5 +1,5 @@
 import { loadDataset } from "../data.js";
-import { MAX_PRICE_CENTS, priceControl } from "./price-control.js";
+import { priceControl } from "./price-control.js";
 import { gameName } from "../game-names.js";
 import type { JsonValue, Mode } from "../types.js";
 import { showGameProgress } from "./help.js";
@@ -37,6 +37,7 @@ import {
   validAnswer,
   answered,
   answerPoints,
+  MAX_PRICE_CENTS,
   gradeVisual,
   priceError,
   rushCorrect,
@@ -137,13 +138,17 @@ function save() {
     if (mode === "daily") dailySaved = saved;
   }
 }
+// A new question or set starts without the previous guess in progress.
+function clearDraft() {
+  draft = [];
+  priceDraft = undefined;
+  imageFailed = false;
+}
 function resetDay() {
   if (isRush || dailyDate() === day) return false;
   day = dailyDate();
   sessions.daily = mount(day, read(`daily:${day}`));
-  draft = [];
-  priceDraft = undefined;
-  imageFailed = false;
+  clearDraft();
   return true;
 }
 function selectMode(next: "daily" | "practice") {
@@ -151,9 +156,7 @@ function selectMode(next: "daily" | "practice") {
   mode = next;
   resetDay();
   write("mode", mode);
-  draft = [];
-  priceDraft = undefined;
-  imageFailed = false;
+  clearDraft();
   draw();
 }
 function current() {
@@ -392,15 +395,14 @@ function reveal(q: VisualQuestion, a: VisualAnswer, review = false) {
       const guesses = a.guesses
         .map((id) => q.options.find((option) => option.id === id)?.name)
         .filter(Boolean);
-      content.append(
-        image,
-        el(
-          "p",
-          guesses.length
-            ? `Your ${guesses.length === 1 ? "guess" : "guesses"}: ${guesses.join(", ")}`
-            : "Your answer: Answer shown",
-        ),
-      );
+      content.append(image);
+      if (guesses.length)
+        content.append(
+          el(
+            "p",
+            `Your ${guesses.length === 1 ? "guess" : "guesses"}: ${guesses.join(", ")}`,
+          ),
+        );
     }
   }
   if (game !== "pricerot" && q.item.explanation)
@@ -413,11 +415,9 @@ function drawQuestion() {
     complete = answered(game, q, a);
   const heading = el(
     "h2",
-    game === "pricerot"
+    game === "pricerot" || game === "orderrot"
       ? q.item.name
-      : game === "orderrot"
-        ? q.item.name
-        : game === "zoomrot"
+      : game === "zoomrot"
           ? "What is this object?"
           : "Which city is this?",
   );
@@ -458,9 +458,7 @@ function drawQuestion() {
           s.index === s.questions.length - 1 ? "See results" : "Next",
           () => {
             s.index++;
-            draft = [];
-            priceDraft = undefined;
-            imageFailed = false;
+            clearDraft();
             save();
             focusNext = true;
             draw();
@@ -599,17 +597,15 @@ function drawResults() {
   showGameProgress();
   const s = sessions[mode];
   const score = gradeVisual(game, s.questions, s.answers) ?? 0;
-  const title = el("h2", `${score} / ${s.questions.length * 100} points`);
+  const total = `${score} / ${s.questions.length * 100} points`;
+  const title = el("h2", total);
   title.id = "question-title";
   title.tabIndex = -1;
   const dots = s.answers
-    .map((a, i) =>
-      answerPoints(game, s.questions[i]!, a) >= 65
-        ? "🟩"
-        : answerPoints(game, s.questions[i]!, a) > 0
-          ? "🟨"
-          : "⬛",
-    )
+    .map((a, i) => {
+      const points = answerPoints(game, s.questions[i]!, a);
+      return points >= 65 ? "🟩" : points > 0 ? "🟨" : "⬛";
+    })
     .join("");
   quiz.append(title);
   const review = el("ol", undefined, "visual-recap");
@@ -656,7 +652,7 @@ function drawResults() {
           "Copy results",
           () =>
             void copyResults(
-              `${gameName(game)} ${day}\n${score} / 500 points\n${dots}\n${SHARE_ORIGIN}/${game}/`,
+              `${gameName(game)} ${day}\n${total}\n${dots}\n${SHARE_ORIGIN}/${game}/`,
               status,
             ),
         ),
@@ -668,8 +664,7 @@ function drawResults() {
           if (mode === "practice") {
             sessions.practice = mount(practiceSeed(), undefined, difficulty);
             save();
-            draft = [];
-            priceDraft = undefined;
+            clearDraft();
             focusNext = true;
             draw();
           } else selectMode("practice");
@@ -682,7 +677,7 @@ function drawResults() {
   }
   reportDaily(
     "complete",
-    `${score} / 500 points`,
+    total,
     day,
     storageKey(`daily:${day}`),
     dailySaved,
@@ -739,10 +734,10 @@ async function start() {
     )
       draft = saved.draft;
     if (
-      Number.isInteger(saved?.priceDraft) &&
-      saved!.priceDraft! >= 0 &&
-      saved!.priceDraft! <= 1000000
+      Number.isSafeInteger(saved?.priceDraft) &&
+      saved!.priceDraft! >= 0
     )
+      // An out-of-range draft resumes at the top of the picker.
       priceDraft = Math.min(saved!.priceDraft!, MAX_PRICE_CENTS);
     saveRushDraft(() => ({
       seed: sessions.daily.seed,
@@ -793,9 +788,7 @@ async function start() {
         difficulty = next;
         write("difficulty", difficulty);
         sessions.practice = loadPractice();
-        draft = [];
-        priceDraft = undefined;
-        imageFailed = false;
+        clearDraft();
         save();
         draw();
       },

@@ -2,7 +2,8 @@
 // assessment handoff, and emitted modules used by both the API and browser build.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createRouter, transition } from "../src/router.js";
+import { createRouter } from "../src/router.js";
+import { trainTransition as transition } from "../src/verified/train-state.js";
 import type { Challenge, Network, TrainState } from "../src/types.js";
 
 const challenge = { from: "北", to: "終" } as Challenge;

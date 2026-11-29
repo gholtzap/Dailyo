@@ -1,7 +1,6 @@
 import type { IncomingMessage } from "node:http";
 import type { TLSSocket } from "node:tls";
 import type { JsonValue } from "../src/types.js";
-export type ScoreRequest = IncomingMessage;
 type BodyResult =
   { status: 400 | 413; body?: never } | { status?: never; body: JsonValue };
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -19,7 +18,7 @@ function digest(secret: string, scope: string, value: string) {
     .digest("base64url");
 }
 
-export function browserOriginAllowed(req: ScoreRequest) {
+export function browserOriginAllowed(req: IncomingMessage) {
   const { origin, host, "sec-fetch-site": site } = req.headers;
   if (site === "cross-site" || site === "same-site") return false;
   const scheme =
@@ -50,13 +49,13 @@ export function playerCookie(player: string, secret: string) {
   return `dailyo_player=${player}.${digest(secret, "player", player)}; Path=/api; Max-Age=31536000; HttpOnly; SameSite=Strict${secure}`;
 }
 
-export function clientNetwork(req: ScoreRequest) {
+export function clientNetwork(req: IncomingMessage) {
   const address =
     process.env.VERCEL === "1"
       ? req.headers["x-forwarded-for"]
       : req.socket.remoteAddress;
-  const version = typeof address === "string" ? isIP(address) : 0;
   if (typeof address !== "string") return null;
+  const version = isIP(address);
   if (version === 4) return address;
   if (version !== 6) return null;
 
@@ -115,7 +114,7 @@ export function requestNetworkKey(secret: string, network: string) {
   return digest(secret, "request-network", network);
 }
 
-export async function readScoreBody(req: ScoreRequest): Promise<BodyResult> {
+export async function readScoreBody(req: IncomingMessage): Promise<BodyResult> {
   if (Number(req.headers["content-length"]) > maxBody) return { status: 413 };
   const chunks: Buffer[] = [];
   let bytes = 0;

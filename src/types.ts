@@ -107,7 +107,7 @@ export interface RoutePath {
   seconds: number;
   legs: Ride[];
 }
-export interface RidePoint {
+interface RidePoint {
   route: string;
   to: string;
   points: number;
@@ -164,7 +164,6 @@ export interface RankResponse {
 // Untrusted JSON is kept at the serialization boundary, never used as a domain model.
 export type JsonValue =
   string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
-export type JsonObject = { [key: string]: JsonValue };
 export interface DailyMessage {
   type: "daily-game";
   save?: { key: string; value: string | null };

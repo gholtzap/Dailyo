@@ -2,6 +2,12 @@ import type { JsonValue } from "../types.js";
 import { releasedPool } from "./pool-version.js";
 import { shuffle } from "../daily/puzzles.js";
 import type { PracticeDifficulty } from "./difficulty.js";
+import { RUSH_PRICE_TOLERANCE } from "./game-rules.js";
+
+/** The price picker spans $0 to $100; every recorded price fits inside it. */
+export const MAX_PRICE_CENTS = 10000;
+/** Points for a photo answer on the first, second and widest view. */
+const PHOTO_POINTS = [100, 65, 35] as const;
 
 export const visualGames = [
   "skyrot",
@@ -208,7 +214,7 @@ export function validAnswer(
         ? true
         : Number.isSafeInteger(a.price) &&
           a.price >= 0 &&
-          a.price <= 1000000 &&
+          a.price <= MAX_PRICE_CENTS &&
           !a.skipped)
     );
   if (game === "orderrot")
@@ -265,7 +271,7 @@ export function answerPoints(
       ? 100
       : 0;
   return a.guesses.includes(q.item.id)
-    ? [100, 65, 35][Math.max(a.hint, a.guesses.length - 1)]!
+    ? photoPoints(Math.max(a.hint, a.guesses.length - 1))
     : 0;
 }
 export function rushCorrect(
@@ -276,7 +282,8 @@ export function rushCorrect(
   return (
     !a.skipped &&
     (game === "pricerot"
-      ? a.price !== null && priceError(a.price, q.item.cents!) <= 0.200000001
+      ? a.price !== null && // Allow for float error at exactly the tolerance.
+        priceError(a.price, q.item.cents!) <= RUSH_PRICE_TOLERANCE + 1e-9
       : answerPoints(game, q, a) > 0)
   );
 }
@@ -310,4 +317,4 @@ export function photoScale(
   return scales[difficulty][Math.max(0, Math.min(2, view))]!;
 }
 export const photoPoints = (view: number) =>
-  [100, 65, 35][Math.max(0, Math.min(2, view))]!;
+  PHOTO_POINTS[Math.max(0, Math.min(2, view))]!;

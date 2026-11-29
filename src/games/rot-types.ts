@@ -37,4 +37,6 @@ export type RotAction =
 export interface BorderGeometry {
   paths: [string, string][];
   anchors: Record<string, Coordinate>;
+  /** Country names by id; present in the map-geometry file used for labels. */
+  names?: [string, string][];
 }

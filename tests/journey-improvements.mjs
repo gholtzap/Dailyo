@@ -108,13 +108,13 @@ try {
     await page.locator("#reveal").click();
     assert.equal(
       await page.locator(".result-subtitle").innerText(),
-      "Your route ties the fastest time. The alternative below takes the same time.",
+      "Your route ties the fastest time.",
     );
     await page.reload();
     await page.locator("#next").waitFor();
     assert.equal(
       await page.locator(".result-subtitle").innerText(),
-      "Your route ties the fastest time. The alternative below takes the same time.",
+      "Your route ties the fastest time.",
     );
     await page.close();
     console.log(`${width}px reverse spacing, reload and tied routes passed`);

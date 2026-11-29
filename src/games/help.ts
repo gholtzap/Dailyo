@@ -1,4 +1,5 @@
 import { rushRound } from "../daily/bridge.js";
+import { RUSH_PIN_KM, RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 
 const instructions: Record<string, string[]> = {
   sudoku: [
@@ -27,16 +28,16 @@ const instructions: Record<string, string[]> = {
   ],
   skyrot: [
     "Identify the city from an overhead photograph. Each missed guess reveals a wider view. You have three guesses per photo.",
-    "A correct answer earns 100, 65, or 35 points depending on the view and guesses used. Rush gives one guess per photo.",
+    "A correct answer earns 100, 65, or 35 points depending on the view and guesses used.",
   ],
   pricerot: ["Prices are in US dollars, before tax."],
   skylinerot: [
     "Choose the city shown in the skyline photograph. You have up to three guesses.",
-    "First guesses earn 100 points, second guesses 65, third guesses 35. Rush gives one guess per photo.",
+    "First guesses earn 100 points, second guesses 65, third guesses 35.",
   ],
   zoomrot: [
-    "Identify an everyday object from a close-up photograph. Wrong guesses reveal a wider view, or use Reveal a wider view for a hint.",
-    "A correct answer earns 100, 65, or 35 points depending on the view and guesses used. Rush gives one guess per photo.",
+    "Identify an everyday object from a close-up photograph. Each wrong guess reveals a wider view.",
+    "A correct answer earns 100, 65, or 35 points depending on the view and guesses used.",
   ],
   orderrot: ["Order the items from lowest to highest."],
   train: [
@@ -80,7 +81,7 @@ const rushRules: Record<string, string[]> = {
   flags: [instructions.flags[0]],
   languages: [instructions.languages[0]],
   vocabulary: [instructions.vocabulary[0]],
-  maprot: [instructions.maprot[0], "Place your pin within 500 km."],
+  maprot: [instructions.maprot[0], `Place your pin within ${RUSH_PIN_KM} km.`],
   yearrot: [instructions.yearrot[0]],
   borderrot: [
     instructions.borderrot[0],
@@ -97,7 +98,7 @@ const rushRules: Record<string, string[]> = {
   zoomrot: [
     "Identify the object from the close-up photograph. You have one guess.",
   ],
-  pricerot: [instructions.pricerot[0], "Estimate within 20%."],
+  pricerot: [instructions.pricerot[0], `Estimate within ${Math.round(RUSH_PRICE_TOLERANCE * 100)}%.`],
   orderrot: [instructions.orderrot[0]],
 };
 const steps =

@@ -27,14 +27,15 @@ export function sizeFeedFrame(frame: HTMLIFrameElement) {
     if (!doc || !main) return;
     const style = getComputedStyle(main);
     const dialog = doc.querySelector<HTMLDialogElement>("#help-dialog[open]");
-    const dialogStyle = dialog && getComputedStyle(dialog);
-    const dialogHeight =
-      dialog && dialogStyle
-        ? dialog.scrollHeight +
-          parseFloat(dialogStyle.borderTopWidth) +
-          parseFloat(dialogStyle.borderBottomWidth) +
-          Number.parseFloat(designValue("--space-8"))
-        : 0;
+    let dialogHeight = 0;
+    if (dialog) {
+      const dialogStyle = getComputedStyle(dialog);
+      dialogHeight =
+        dialog.scrollHeight +
+        parseFloat(dialogStyle.borderTopWidth) +
+        parseFloat(dialogStyle.borderBottomWidth) +
+        Number.parseFloat(designValue("--space-8"));
+    }
     const naturalHeight = Math.ceil(
       Math.max(
         Math.max(main.scrollHeight, main.getBoundingClientRect().height) +

@@ -1,7 +1,8 @@
 import type {Assessment} from './types.js';
+import {designDuration, designValue, reducedMotion} from './design.js';
 // Presentation only: the router supplies every score, delta, and accepted ride.
 export function createRewards(planner: HTMLElement,svg: SVGSVGElement){
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const motion=reducedMotion();
   let phase='idle',frame=0,finishCount=()=>{};
   let timers: ReturnType<typeof setTimeout>[] = [], animations: Animation[] = [];
   function reset(){
@@ -22,7 +23,9 @@ export function createRewards(planner: HTMLElement,svg: SVGSVGElement){
     if(assisted)return;
     const target=planner.querySelector(result.valid?'.result-score':'#guess-feedback-title .partial-score');
     if(!target)return;
-    const score=result.score??0,delta=score-previous;
+    const score=result.score??0,delta=score-previous,easeOut=designValue('--ease-out');
+    const badgeMs=designDuration('--duration-reward-badge'),routeMs=designDuration('--duration-reward-route'),countMs=designDuration('--duration-reward-count');
+    const rippleDelay=designDuration('--duration-connect'),rippleMs=designDuration('--duration-reward-ripple');
     const text=[...target.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&/^\d+/.test(n.textContent ?? ''));
     if(!text)return;
     target.setAttribute('aria-label',target.textContent ?? '');
@@ -37,21 +40,21 @@ export function createRewards(planner: HTMLElement,svg: SVGSVGElement){
       const accepted=planner.querySelectorAll('.train-sequence li')[result.legs.length-1];
       if(accepted&&result.legs.length){
         accepted.classList.add('reward-accepted');
-        if(!motion.matches)animate(accepted.querySelector('.train-badge')!,[{transform:'scale(1)'},{transform:'scale(1.14)',offset:.45},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});
+        if(!motion.matches)animate(accepted.querySelector('.train-badge')!,[{transform:'scale(1)'},{transform:'scale(1.14)',offset:.45},{transform:'scale(1)'}],{duration:badgeMs,easing:easeOut});
       }
     }
-    const routeDelay=result.valid&&!motion.matches?360:0;
+    const routeDelay=result.valid&&!motion.matches?routeMs:0;
     if(routeDelay){
       const paths=[...svg.querySelectorAll('[data-route-layer=yours] .route-path')];
       paths.forEach((path,index)=>{
         path.setAttribute('pathLength','1');
-        animate(path,[{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}],{duration:360/paths.length,delay:index*360/paths.length,fill:'both',easing:'ease-out'});
+        animate(path,[{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}],{duration:routeMs/paths.length,delay:index*routeMs/paths.length,fill:'both',easing:easeOut});
       });
     }
     if(score===100&&result.valid&&!motion.matches){
       const ripple=document.createElement('span');ripple.className='reward-ripple';ripple.setAttribute('aria-hidden','true');target.append(ripple);
-      animate(ripple,[{opacity:.65,transform:'scale(.96)'},{opacity:0,transform:'scale(1.2)'}],{duration:520,delay:routeDelay+300,fill:'both',easing:'ease-out'});
-      timers.push(setTimeout(()=>ripple.remove(),routeDelay+820));
+      animate(ripple,[{opacity:.65,transform:'scale(.96)'},{opacity:0,transform:'scale(1.2)'}],{duration:rippleMs,delay:routeDelay+rippleDelay,fill:'both',easing:easeOut});
+      timers.push(setTimeout(()=>ripple.remove(),routeDelay+rippleDelay+rippleMs));
     }
     if(delta>0&&!motion.matches){
       number.textContent=String(previous);
@@ -59,13 +62,13 @@ export function createRewards(planner: HTMLElement,svg: SVGSVGElement){
       const started=performance.now()+routeDelay;
       function count(now: number){
         if(!number.isConnected)return;
-        const progress=Math.max(0,Math.min(1,(now-started)/460));
+        const progress=Math.max(0,Math.min(1,(now-started)/countMs));
         number.textContent=String(Math.round(previous+delta*(1-(1-progress)**3)));
         if(progress<1)frame=requestAnimationFrame(count);else finishCount=()=>{};
       }
       frame=requestAnimationFrame(count);
     }
-    const duration=motion.matches?0:routeDelay+(score===100&&result.valid?820:delta>0?460:0);
+    const duration=motion.matches?0:routeDelay+(score===100&&result.valid?rippleDelay+rippleMs:delta>0?countMs:0);
     if(duration)timers.push(setTimeout(()=>{phase='idle';planner.dataset.rewardPhase=phase;},duration));
     else{phase='idle';planner.dataset.rewardPhase=phase;}
   }

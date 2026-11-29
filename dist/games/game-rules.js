@@ -1,0 +1,1 @@
+export const roundCount=5,RUSH_PIN_KM=500,RUSH_PRICE_TOLERANCE=0.2;

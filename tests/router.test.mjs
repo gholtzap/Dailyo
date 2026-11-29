@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createRouter, transition, formatTime } from "../src/router.js";
+import { createRouter, formatTime } from "../src/router.js";
+import { trainTransition as transition } from "../src/verified/train-state.js";
 
 // These risks are hard to establish from a handful of real map journeys:
 // asymmetric service, express skips, impossible transfers, and scoring ties.

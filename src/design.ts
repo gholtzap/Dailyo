@@ -9,3 +9,14 @@ export function designValue(
   if (!value) throw new Error(`Missing design token ${name}`);
   return value;
 }
+
+/** A motion token in milliseconds, for Web Animations and timers. */
+export function designDuration(name: DesignToken): number {
+  return Number.parseFloat(designValue(name));
+}
+
+let motionQuery: MediaQueryList | undefined;
+/** The reduced-motion preference shared by every decorative effect. */
+export function reducedMotion(): MediaQueryList {
+  return (motionQuery ??= matchMedia("(prefers-reduced-motion: reduce)"));
+}

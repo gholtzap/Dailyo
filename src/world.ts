@@ -1,5 +1,5 @@
 import type {Network,WorldCity} from './types.js';
-export interface WorldSelection {city: WorldCity; cities: WorldCity[]}
+interface WorldSelection {city: WorldCity; cities: WorldCity[]}
 export {worldDailyChallenge} from './daily/puzzles.js';
 export async function configureWorld(): Promise<WorldSelection | null>{
  const slug=document.body.dataset.worldCity;

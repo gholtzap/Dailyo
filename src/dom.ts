@@ -20,15 +20,9 @@ export function required<S extends string>(selector: S): Selected<S> {
   if (!node) throw new Error(`Missing required element: ${selector}`);
   return node as Selected<S>;
 }
-export function recordValue<T>(
-  record: Record<string, T>,
-  key: string,
-): T | undefined {
-  return record[key];
-}
 export function button(
   text: string,
-  onClick: () => void,
+  onClick: (event: MouseEvent) => void,
   className = "secondary",
 ) {
   const node = element("button", text, className);

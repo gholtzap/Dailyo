@@ -143,9 +143,11 @@ function drawSudoku() {
 }
 function drawGroups() {
   if (puzzle.kind !== "groups") throw new Error("Wrong board");
+  // Closures below cannot see narrowing of the module-level puzzle.
+  const current = puzzle;
   const section = el("div");
   for (const id of state.found) {
-    const group = puzzle.groups[id];
+    const group = current.groups[id];
     const solved = el("div", undefined, "puzzle-found");
     solved.append(el("h3", group.name), el("p", group.words.join(" · ")));
     section.append(solved);
@@ -153,14 +155,8 @@ function drawGroups() {
   const grid = el("div", undefined, "puzzle-grid columns-4 groups-grid");
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", "Groups board");
-  puzzle.items.forEach((word, i) => {
-    if (
-      puzzle.kind !== "groups" ||
-      state.found.some(
-        (g) =>
-          puzzle.kind === "groups" && puzzle.groups[g].words.includes(word),
-      )
-    )
+  current.items.forEach((word, i) => {
+    if (state.found.some((g) => current.groups[g].words.includes(word)))
       return;
     const b = button(
       word[0] + word.slice(1).toLowerCase(),
@@ -179,6 +175,7 @@ function drawGroups() {
 let entryDirection: "Across" | "Down" = "Across";
 function drawCrossword() {
   if (puzzle.kind !== "crossword") throw new Error("Wrong board");
+  // Closures below cannot see narrowing of the module-level puzzle.
   const current = puzzle;
   const grid = el("div", undefined, "puzzle-grid columns-5 crossword-grid");
   grid.setAttribute("role", "group");
@@ -210,12 +207,9 @@ function drawCrossword() {
       }
       act({ type: "input", index: i, value });
       if (value) {
-        const clue =
-          puzzle.kind === "crossword"
-            ? puzzle.clues.find(
-                (c) => c.direction === entryDirection && c.cells.includes(i),
-              )
-            : undefined;
+        const clue = current.clues.find(
+          (c) => c.direction === entryDirection && c.cells.includes(i),
+        );
         const next = clue?.cells[clue.cells.indexOf(i) + 1];
         if (next !== undefined)
           quiz.querySelector<HTMLElement>(`[data-cell="${next}"]`)?.focus();
@@ -313,7 +307,10 @@ function drawBoard() {
         : checkpoint >= 0
           ? String(checkpoint + 1)
           : "",
-      () => {},
+      // Pointer input acts on pointerdown; this handles keyboard activation.
+      (e) => {
+        if (e.detail === 0) act({ type: "cell", index: i });
+      },
       "puzzle-cell",
     );
     b.dataset.cell = String(i);
@@ -367,9 +364,6 @@ function drawBoard() {
     b.append(tip);
     b.setAttribute("aria-pressed", String(position >= 0));
     b.disabled = state.phase !== "playing";
-    b.onclick = (e) => {
-      if ((e as PointerEvent).detail === 0) act({ type: "cell", index: i });
-    };
     b.onpointerdown = (e) => {
       if (e.button !== 0 || !e.isPrimary) return;
       e.preventDefault();
@@ -505,7 +499,6 @@ function newPuzzle() {
     localStorage.removeItem(slot());
   } catch {}
   load();
-  save();
   draw();
 }
 function copyResults() {

@@ -27,6 +27,7 @@ import { readJson as read, writeJson } from "../storage.js";
 import { copyResults, SHARE_ORIGIN } from "../share.js";
 import { watchDay } from "../daily/day-change.js";
 import { practiceSeed, showStartupFailure } from "./game-shell.js";
+import { roundCount } from "./game-rules.js";
 
 const kind = document.body.dataset.game as QuizGame;
 const vocabulary = kind === "vocabulary";
@@ -75,12 +76,12 @@ function dailyState(fallback?: WorldState): WorldState {
     stored &&
     Number.isInteger(stored.index) &&
     stored.index >= 0 &&
-    stored.index <= 5 &&
+    stored.index <= roundCount &&
     Array.isArray(stored.answers) &&
     stored.answers.length >= stored.index &&
-    stored.answers.length <= Math.min(5, stored.index + 1) &&
+    stored.answers.length <= Math.min(roundCount, stored.index + 1) &&
     stored.answers.every(knownAnswer) &&
-    (stored.index !== 5 || stored.answers.length === 5)
+    (stored.index !== roundCount || stored.answers.length === roundCount)
   )
     return stored;
   return fallback ?? blank();
@@ -191,7 +192,7 @@ function choose(id: string, item: QuizItem) {
     return;
   }
   if (mode === "daily") {
-    if (s.index >= 5 || s.answers.length > s.index) return;
+    if (s.index >= roundCount || s.answers.length > s.index) return;
     s.answers.push(id);
   } else {
     if (s.selected !== null) return;
@@ -208,7 +209,7 @@ function choose(id: string, item: QuizItem) {
 function advance() {
   const s = modeState[mode];
   if (mode === "daily") {
-    if (s.index >= 5 || s.answers.length !== s.index + 1) return;
+    if (s.index >= roundCount || s.answers.length !== s.index + 1) return;
     s.index++;
   } else {
     if (s.selected === null) return;
@@ -234,7 +235,7 @@ function dailyProgress() {
     deck = dailyDeck(),
     list = make("ol", undefined, "daily-progress");
   list.setAttribute("aria-label", "Daily question progress");
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < roundCount; i++) {
     const status =
       i < state.answers.length
         ? state.answers[i] === deck[i].id
@@ -256,7 +257,7 @@ function result() {
     deck = dailyDeck(),
     score = s.answers.filter((answer, i) => answer === deck[i].id).length;
   const box = make("div", undefined, "result"),
-    title = make("h2", `${score} out of 5`);
+    title = make("h2", `${score} out of ${roundCount}`);
   title.tabIndex = -1;
   box.append(title, dailyProgress());
   const rank = make("div", undefined, "daily-rank");
@@ -316,7 +317,7 @@ function result() {
     const copy = button("Copy results", () => {
       const text = [
         `${gameName(kind)} ${day}`,
-        `${score} out of 5`,
+        `${score} out of ${roundCount}`,
         s.answers
           .map((answer, i) => (answer === deck[i].id ? "🟩" : "⬛"))
           .join(""),
@@ -345,7 +346,7 @@ function draw() {
   for (const [id, button] of Object.entries(controls))
     button.setAttribute("aria-pressed", String(id === mode));
   const s = modeState[mode];
-  if (rushRound === null && mode === "daily" && s.index === 5) {
+  if (rushRound === null && mode === "daily" && s.index === roundCount) {
     result();
     return;
   }
@@ -355,7 +356,7 @@ function draw() {
     counter = make(
       "p",
       mode === "daily"
-        ? `Question ${s.index + 1} of 5`
+        ? `Question ${s.index + 1} of ${roundCount}`
         : `Question ${s.total + (selected === null ? 1 : 0)}`,
     ),
     score = make(
@@ -457,7 +458,7 @@ async function start() {
   items = await loadDataset<QuizItem[]>(`/games/data/${kind}.json`);
   if (
     !Array.isArray(items) ||
-    items.length < 5 ||
+    items.length < roundCount ||
     items.some(
       (x) =>
         !x ||
