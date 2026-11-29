@@ -25,6 +25,7 @@ import { playCrosswordFinish } from "./crossword-motion.js";
 import { playSudokuFinish } from "./sudoku-motion.js";
 import { playCrownsFinish } from "./crowns-motion.js";
 import { playPathFinish } from "./path-motion.js";
+import { playWordGrid, snapshotSwap } from "./word-grid-motion.js";
 import "./help.js";
 const game = document.body.dataset.game as BoardGame;
 const info = boardGames.find((x) => x.id === game)!;
@@ -104,14 +105,25 @@ function act(action: BoardAction) {
   const next = stepBoard(puzzle, state, action);
   if (next === state) return;
   missed = next.mistakes > state.mistakes ? next.selected : [];
-  picked =
-    puzzle.kind === "crowns"
+  const target = puzzle.kind === "wordgrid" ? puzzle.solution : null;
+  picked = target
+    ? next.values.flatMap((v, i) =>
+        v === target[i] && state.values[i] !== v ? [i] : [],
+      )
+    : puzzle.kind === "crowns"
       ? next.values.flatMap((v, i) =>
           v === "C" && state.values[i] !== "C" ? [i] : [],
         )
       : next.selected.filter((i) => !state.selected.includes(i));
   const ended = state.phase === "playing" && next.phase !== "playing";
   const tiles = puzzle.kind === "groups" ? snapshotTiles(quiz) : null;
+  const swap =
+    puzzle.kind === "wordgrid" &&
+    action.type === "cell" &&
+    next.moves > state.moves &&
+    state.selected.length
+      ? snapshotSwap(quiz, state.selected[0]!, action.index)
+      : null;
   const prior = state.values;
   trackChecks(action, next);
   state = next;
@@ -124,6 +136,19 @@ function act(action: BoardAction) {
       ?.focus({ preventScroll: true });
   if (ended && puzzle.kind === "crossword")
     playCrosswordFinish(quiz, prior, state.phase === "solved");
+  if (puzzle.kind === "wordgrid" && (swap || ended))
+    playWordGrid(
+      quiz,
+      swap,
+      !ended
+        ? null
+        : state.phase === "solved"
+          ? "solved"
+          : state.phase === "revealed"
+            ? "revealed"
+            : "ended",
+      prior,
+    );
   if (ended && puzzle.kind === "path")
     playPathFinish(quiz, state.phase === "solved");
   if (ended && puzzle.kind === "crowns")
@@ -167,6 +192,46 @@ function groupsVerdict() {
   const status = el("div", undefined, "groups-status");
   status.append(el("p", detail, "puzzle-progress round-verdict-detail"));
   return [roundVerdict(result(), "", tone, "puzzle-title"), status];
+}
+// The finished board's verdict, then the line that held its progress, so
+// the board stays where it was under the player's last move.
+function resultRows(): HTMLElement[] {
+  if (puzzle.kind === "groups") return groupsVerdict();
+  const tone: RoundTone =
+    state.phase === "solved"
+      ? "hit"
+      : state.phase === "failed"
+        ? "miss"
+        : "plain";
+  const line = resultLine();
+  return [
+    roundVerdict(result(), "", tone, "puzzle-title"),
+    ...(line ? [el("p", line, "puzzle-progress")] : []),
+  ];
+}
+function resultLine() {
+  if (state.phase === "revealed") return "";
+  switch (puzzle.kind) {
+    case "sudoku":
+      return "36 of 36 squares";
+    case "crossword":
+      return "21 of 21 letters";
+    case "crowns":
+      return "6 of 6 crowns";
+    case "path":
+      return `${puzzle.size ** 2} of ${puzzle.size ** 2} squares`;
+    case "wordgrid": {
+      const solution = puzzle.solution;
+      const placed = state.values.filter(
+        (v, i) => v !== "#" && v === solution[i],
+      ).length;
+      return state.phase === "solved"
+        ? `${state.moves} of ${puzzle.maxMoves} swaps used`
+        : `${placed} of 21 letters in place`;
+    }
+    default:
+      return "";
+  }
 }
 function drawSudoku() {
   if (puzzle.kind !== "sudoku") throw new Error("Wrong board");
@@ -384,8 +449,11 @@ function crosswordClues() {
 function drawWordGrid() {
   if (puzzle.kind !== "wordgrid") throw new Error("Wrong board");
   const grid = el("div", undefined, "puzzle-grid columns-5 word-grid");
+  grid.classList.toggle("is-revealed", state.phase === "revealed");
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", "Word grid board");
+  const fresh = picked;
+  picked = [];
   puzzle.solution.forEach((target, i) => {
     if (target === "#") {
       const blank = el("div", undefined, "puzzle-block");
@@ -401,7 +469,11 @@ function drawWordGrid() {
     );
     b.dataset.cell = String(i);
     b.dataset.value = value;
-    b.classList.toggle("letter-right", value === target);
+    // Only a letter the player just placed counts as news; earlier ones
+    // look the same but stay quiet when the board redraws.
+    const right = value === target && state.phase !== "revealed";
+    b.classList.toggle("letter-right", right && fresh.includes(i));
+    b.classList.toggle("letter-set", right && !fresh.includes(i));
     b.classList.toggle("is-picked", state.selected.includes(i));
     b.disabled = state.phase !== "playing" || value === target;
     b.setAttribute(
@@ -564,39 +636,7 @@ function draw() {
   title.id = "puzzle-title";
   title.tabIndex = -1;
   const content: HTMLElement[] =
-    state.phase === "playing"
-      ? [title]
-      : puzzle.kind === "groups"
-        ? groupsVerdict()
-        : puzzle.kind === "crossword" ||
-            puzzle.kind === "sudoku" ||
-            puzzle.kind === "crowns" ||
-            puzzle.kind === "path"
-          ? [
-              roundVerdict(
-                result(),
-                "",
-                state.phase === "solved" ? "hit" : "plain",
-                "puzzle-title",
-              ),
-              // A full count keeps the grid still under the last letter typed.
-              ...(state.phase === "solved"
-                ? [
-                    el(
-                      "p",
-                      puzzle.kind === "sudoku"
-                        ? "36 of 36 squares"
-                        : puzzle.kind === "crowns"
-                          ? "6 of 6 crowns"
-                          : puzzle.kind === "path"
-                            ? `${puzzle.size ** 2} of ${puzzle.size ** 2} squares`
-                            : "21 of 21 letters",
-                      "puzzle-progress",
-                    ),
-                  ]
-                : []),
-            ]
-          : [title];
+    state.phase === "playing" ? [title] : resultRows();
   const progress =
     state.phase === "playing" &&
     el(

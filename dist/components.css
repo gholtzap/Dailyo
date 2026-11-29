@@ -1418,7 +1418,9 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 }
 /* Shown crowns are not a win: plain white, no gold. */
 .crowns-grid.is-revealed .crowns-crown { background: var(--ink); opacity: var(--opacity-secondary); }
-.puzzle-cell.letter-right { background: var(--candy-green); color: var(--success-ink); box-shadow: 0 var(--lip-small) 0 var(--candy-green-lip), var(--shadow-gloss); animation: answer-pop var(--duration-pop) var(--ease-spring); }
+.puzzle-cell:is(.letter-right, .letter-set) { background: var(--candy-green); color: var(--success-ink); box-shadow: 0 var(--lip-small) 0 var(--candy-green-lip), var(--shadow-gloss); }
+/* Shown letters are not a win: quiet outlined tiles. */
+.word-grid.is-revealed .puzzle-cell { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
 .puzzle-entry { position: relative; }
 .puzzle-input { display: block; width: 100%; min-width: 0; aspect-ratio: 1; padding: var(--space-2); text-align: center; font: inherit; font-size: var(--font-size-20); font-weight: var(--font-weight-black); color: var(--ink); background: var(--surface-raised); border: 0; border-radius: var(--radius-control); box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss); }
 .puzzle-input[readonly] { background: var(--success-surface); }

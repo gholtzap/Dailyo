@@ -487,6 +487,91 @@ try {
     });
     await context.close();
   }
+  // Word grid: a swap flies both tiles; a wrong swap earns no praise, and a
+  // solve settles to the reloaded page.
+  {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+    });
+    await context.addInitScript(() =>
+      Object.defineProperty(Navigator.prototype, "webdriver", {
+        get: () => false,
+      }),
+    );
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+    await page.goto(`${base}/wordgrid/`);
+    await page.locator(".puzzle-grid").waitFor();
+    const words = makeBoard("wordgrid", day);
+    const values = [...words.initial];
+    const swap = async (a, b) => {
+      await page.locator(`[data-cell="${a}"]`).click();
+      await page.locator(`[data-cell="${b}"]`).click();
+      [values[a], values[b]] = [values[b], values[a]];
+    };
+    const open = values.flatMap((v, i) =>
+      v !== "#" && v !== words.solution[i] ? [i] : [],
+    );
+    const [a, b] = open.flatMap((x) =>
+      open
+        .filter(
+          (y) =>
+            x < y &&
+            values[x] !== values[y] &&
+            values[x] !== words.solution[y] &&
+            values[y] !== words.solution[x],
+        )
+        .map((y) => [x, y]),
+    )[0];
+    await swap(a, b);
+    assert.ok(
+      await page.evaluate(() => document.getAnimations().length > 0),
+      "A swap must move its tiles",
+    );
+    await page.waitForTimeout(200);
+    assert.equal(
+      await page.locator(".juice-toast").count(),
+      0,
+      "A wrong swap must not be praised",
+    );
+    await swap(a, b);
+    for (let i = 0; i < 25; i++) {
+      if (words.solution[i] === "#" || values[i] === words.solution[i])
+        continue;
+      const j = values.findIndex(
+        (v, k) => k !== i && v === words.solution[i] && v !== words.solution[k],
+      );
+      await swap(i, j);
+    }
+    await page.evaluate(() =>
+      Promise.all(document.getAnimations().map((x) => x.finished)),
+    );
+    const layout = () =>
+      page.evaluate(() => ({
+        verdict: document.querySelector("#puzzle-title").textContent,
+        tiles: [...document.querySelectorAll(".word-grid .puzzle-cell")].map(
+          (n) => {
+            const r = n.getBoundingClientRect();
+            return [
+              Math.round(r.x),
+              Math.round(r.y),
+              getComputedStyle(n).backgroundColor,
+            ];
+          },
+        ),
+      }));
+    const settled = await layout();
+    assert.equal(settled.verdict, "Solved");
+    await page.reload();
+    await page.locator(".puzzle-grid").waitFor();
+    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+    assert.deepEqual(await layout(), settled);
+    receipts.push({
+      width: 390,
+      checks: ["swap motion", "no praise for a wrong swap", "solve settles"],
+    });
+    await context.close();
+  }
   // With motion on, the player's own last move plays the Groups result;
   // once it settles the page matches the static result exactly.
   for (const ending of ["solved", "lost"]) {
