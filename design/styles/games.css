@@ -178,12 +178,6 @@
   font-size: var(--font-size-18);
   line-height: var(--leading-1-4);
 }
-.rot-year-choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-}
 .rot-slot {
   width: 100%;
   min-height: var(--control-size-compact);
@@ -1289,13 +1283,13 @@ body[data-game=yearrot] .main {
 .extra-metric {
   line-height: normal;
 }
-/* Timeline clues wrap; all answer positions remain available on phones. */
+/* Each answer sits in its chronological gap between the dated clues. */
 .timeline-playfield {
   padding: var(--space-2) 0;
 }
 .timeline-playfield .rot-timeline {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   padding: 0;
   margin: 0;
@@ -1315,6 +1309,18 @@ body[data-game=yearrot] .main {
 .timeline-playfield .rot-event time {
   font-size: var(--font-size-18);
   color: var(--focus);
+}
+.timeline-choices .rot-event {
+  display: grid;
+  grid-template-columns: var(--space-14) minmax(0, 1fr);
+  align-items: start;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control-compact);
+  font-size: var(--font-size-13);
+}
+.timeline-playfield .timeline-choices .rot-event time {
+  font-size: var(--font-size-14);
 }
 /* The answer is one line through time with the event in its true place. */
 .timeline-playfield .timeline-result {
@@ -1400,12 +1406,6 @@ body[data-game=yearrot] .main {
 }
 .timeline-result > .timeline-pick::after {
   background: var(--error);
-}
-body[data-game=yearrot] .rot-year-choices {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: var(--space-2);
-  margin-top: var(--space-2);
 }
 @media (max-width: breakpoint(mobile)) {
   body[data-game=yearrot] .rot-year-event {

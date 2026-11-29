@@ -12,7 +12,81 @@ const data = preparePuzzles(
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const browser = await engine.launch();
 const receipts = [];
+
+async function checkLongClueRound() {
+  const viewport = { width: 390, height: 620 };
+  const page = await browser.newPage({
+    viewport,
+    deviceScaleFactor: 2,
+    colorScheme: "dark",
+    reducedMotion: "reduce",
+    isMobile: true,
+    hasTouch: true,
+  });
+  const date = "2026-11-29";
+  const runId = "00000000-0000-4000-8000-000000005e0e";
+  const questions = makeSet("yearrot", data, `rush:yearrot:${date}:${runId}`);
+  await page.addInitScript(
+    (saved) => {
+      if (parent === window)
+        sessionStorage.setItem(
+          "dailyo:rush:run:yearrot",
+          JSON.stringify(saved),
+        );
+    },
+    {
+      date,
+      games: "yearrot",
+      runId,
+      index: 0,
+      round: 0,
+      remaining: 0,
+      scores: [0],
+      streak: 0,
+    },
+  );
+  await page.clock.install({ time: new Date(`${date}T17:00:00Z`) });
+  await page.clock.pauseAt(new Date(`${date}T17:00:01Z`));
+  await page.goto(`${base}/rush/yearrot/`);
+  const child = page.frameLocator("iframe[title=yearrot]");
+  await child.locator(".rot-slot").first().waitFor({ state: "attached" });
+  await page.clock.runFor(100);
+  const first = questions[0];
+  await child
+    .locator(".rot-slot")
+    .nth(first.timeline.filter(([year]) => year < first.event[0]).length)
+    .press("Enter");
+  await page.getByRole("button", { name: "Next", exact: true }).press("Enter");
+  await child.locator(".rot-slot").first().waitFor({ state: "attached" });
+  await page.clock.runFor(100);
+  await page.waitForTimeout(1600);
+  await page.evaluate(() => scrollTo(0, 0));
+  assert.ok(questions[1].timeline.some(([, text]) => text.length >= 65));
+  const last = await child.locator(".rot-slot").last().boundingBox();
+  await page.screenshot({ path: `${output}/${engine.name()}-long-clue.png` });
+  assert.ok(
+    last.y + last.height <= viewport.height,
+    `All four timed answers must fit without scrolling: last answer ends at ${last.y + last.height}`,
+  );
+  assert.ok(last.height >= 44, "Keep a full-size touch target");
+  const positions = await child
+    .locator(".rot-timeline > li")
+    .evaluateAll((rows) =>
+      rows.map((row) => {
+        if (row.querySelector("button")) return "slot";
+        return Number(row.querySelector("time").textContent);
+      }),
+    );
+  assert.deepEqual(
+    positions,
+    questions[1].timeline.flatMap(([year]) => ["slot", year]).concat("slot"),
+    "Each answer belongs directly before, between, or after its dated clues",
+  );
+  receipts.push({ viewport, scenario: "long-clue", lastAnswer: last });
+  await page.close();
+}
 try {
+  await checkLongClueRound();
   for (const viewport of [
     { width: 390, height: 568 },
     { width: 390, height: 620 },

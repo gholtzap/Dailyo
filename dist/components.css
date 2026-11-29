@@ -571,10 +571,11 @@ input.country-search {
 .rot-actions :is(.primary,.secondary):disabled {
   opacity: var(--opacity-muted);
 }
-.choice.rot-slot {
-  min-height: var(--control-size-large);
-  padding: var(--space-3) var(--space-2) var(--space-4);
+.timeline-choices .choice.rot-slot {
+  min-height: var(--control-size);
+  padding: var(--space-2) var(--space-3);
   font-size: var(--font-size-13);
+  line-height: var(--leading-1-5);
   white-space: normal;
   text-align: center;
 }
@@ -623,15 +624,15 @@ input.country-search {
   min-height: var(--space-14);
   padding: var(--space-2) var(--space-3);
 }
-.choice:nth-child(4n+2) {
+.choice:nth-child(4n+2), .choice[data-answer-color="orange"] {
   --answer-face: var(--candy-orange);
   --answer-lip: var(--candy-orange-lip);
 }
-.choice:nth-child(4n+3) {
+.choice:nth-child(4n+3), .choice[data-answer-color="purple"] {
   --answer-face: var(--candy-purple);
   --answer-lip: var(--candy-purple-lip);
 }
-.choice:nth-child(4n+4) {
+.choice:nth-child(4n+4), .choice[data-answer-color="pink"] {
   --answer-face: var(--candy-pink);
   --answer-lip: var(--candy-pink-lip);
 }

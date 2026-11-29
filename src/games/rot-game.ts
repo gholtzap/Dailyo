@@ -988,7 +988,9 @@ function drawTimeline(
       board,
     ];
   }
-  const list = element("ol", undefined, "rot-timeline");
+  board.setAttribute("role", "group");
+  board.setAttribute("aria-label", "Choose when it happened");
+  const list = element("ol", undefined, "rot-timeline timeline-choices");
   list.setAttribute("aria-label", "Timeline");
   const addEvent = ([year, description]: YearEvent) => {
     const row = element("li", undefined, "rot-event");
@@ -997,10 +999,6 @@ function drawTimeline(
     row.append(date, element("span", description));
     list.append(row);
   };
-  for (const item of timeline) addEvent(item);
-  const choices = element("div", undefined, "rot-year-choices");
-  choices.setAttribute("role", "group");
-  choices.setAttribute("aria-label", "Choose when it happened");
   for (let slot = 0; slot <= timeline.length; slot++) {
     const earlier = timeline[slot - 1],
       later = timeline[slot];
@@ -1009,12 +1007,21 @@ function drawTimeline(
       : !later
         ? `After ${earlier[0]}`
         : `Between ${earlier[0]} and ${later[0]}`;
-    choices.append(
-      button(label, () => update({ type: "place", slot }), "choice rot-slot"),
+    const choice = button(
+      label,
+      () => update({ type: "place", slot }),
+      "choice rot-slot",
     );
+    choice.dataset.answerColor = ["blue", "orange", "purple", "pink"][
+      slot % 4
+    ]!;
+    const position = element("li", undefined, "rot-timeline-slot");
+    position.append(choice);
+    list.append(position);
+    if (later) addEvent(later);
   }
   board.append(list);
-  return [heading, board, choices];
+  return [heading, board];
 }
 
 function drawBorderMap(
