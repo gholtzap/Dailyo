@@ -85,6 +85,30 @@ try {
     );
     await p.close();
   }
+  // With motion on, a skipped game sinks away once the next one is ready,
+  // and only the next game is left on screen.
+  const moving = await b.newPage({ viewport: { width: 390, height: 844 } });
+  await moving.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, "webdriver", {
+      get: () => false,
+    }),
+  );
+  await moving.goto(`${base}/daily/`);
+  await moving.locator("#feed-game iframe[title]:not(.feed-loading)").waitFor();
+  const first = await moving
+    .locator("#feed-game iframe[title]:not(.feed-loading)")
+    .getAttribute("title");
+  await moving.locator("#feed-skip").click();
+  const leaving = moving.locator("#feed-game iframe.feed-leaving");
+  await leaving.waitFor({ state: "attached" });
+  assert.equal(await leaving.evaluate((node) => node.inert), true);
+  await leaving.waitFor({ state: "detached" });
+  const shown = moving.locator(
+    "#feed-game iframe:not([hidden]):not(.feed-loading)",
+  );
+  assert.equal(await shown.count(), 1);
+  assert.notEqual(await shown.getAttribute("title"), first);
+  await moving.close();
 } finally {
   await b.close();
 }

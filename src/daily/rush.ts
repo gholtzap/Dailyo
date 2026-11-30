@@ -1,6 +1,7 @@
 import { setActionLabel } from "../action-control.js";
 import { enableDatasetCache } from "../data.js";
 import { sizeFeedFrame } from "./frame-size.js";
+import { handOver, rollLabel } from "./frame-transition.js";
 import { RushMachine } from "../verified/rush-state.js";
 import type { RushEffect } from "../verified/rush.mjs";
 import { required } from "../dom.js";
@@ -543,8 +544,8 @@ function openRound(
     showRecap();
     return;
   }
-  $("#rush-game-name").textContent = gameName(game.label);
-  roundLabel.textContent = `Round ${round + 1}`;
+  rollLabel($("#rush-game-name"), gameName(game.label));
+  rollLabel(roundLabel, `Round ${round + 1}`);
   retry.hidden = true;
   next.removeAttribute("disabled");
   setActionLabel(next, "Skip game", "skip");
@@ -610,13 +611,24 @@ function showRound() {
   );
   gameHelp.textContent = priceRound ? "Help" : "How to play";
   frame.classList.remove("feed-loading");
-  if (visible) frame.classList.add("rush-enter");
-  if (visible === lastAnswer?.frame) {
-    visible!.hidden = true;
-    visible!.inert = true;
-    visible!.removeAttribute("title");
-  } else visible?.remove();
+  const outgoing = visible;
   visible = frame;
+  const kept = outgoing !== null && outgoing === lastAnswer?.frame;
+  // A leaving frame no longer counts as the game on screen.
+  outgoing?.removeAttribute("title");
+  if (outgoing) outgoing.inert = true;
+  // The next round of the same game is dealt from the side; a new game rises.
+  handOver(
+    outgoing,
+    frame,
+    kept && lastAnswer?.game === game.label ? "round" : "game",
+    () => {
+      // Review may have brought the kept answer back while it was leaving.
+      if (outgoing === visible) return;
+      if (kept) outgoing.hidden = true;
+      else outgoing?.remove();
+    },
+  );
   frame.inert = false;
   frame.contentDocument?.documentElement.toggleAttribute(
     "data-rush-preview",
@@ -723,7 +735,8 @@ function showFinish(effect: RushEffect, atDeadline = false) {
     generation: run.generation,
     index: nextIndex,
     round: nextRound,
-    remaining: correct ? 180 : 2400,
+    // A correct answer holds long enough for its pop to land before moving on.
+    remaining: correct ? 560 : 2400,
     deadline: 0,
   };
   scheduleAdvance();

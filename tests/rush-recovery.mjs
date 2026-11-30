@@ -56,7 +56,7 @@ try {
     const flag = page.frameLocator("iframe[title=flagrot]");
     await flag.getByRole("button", { name: deck[0].name, exact: true }).click();
     await status.filter({ hasText: "Correct" }).waitFor();
-    await page.clock.runFor(200);
+    await page.clock.runFor(600);
     await status.filter({ hasText: "Round 2" }).waitFor();
     await page
       .getByRole("button", { name: "How to play", exact: true })
@@ -183,7 +183,7 @@ try {
       .getByRole("button", { name: mixed[0].name, exact: true })
       .click();
     await status.filter({ hasText: "Correct" }).waitFor();
-    await page.clock.runFor(200);
+    await page.clock.runFor(600);
     await status.filter({ hasText: "Round 2" }).waitFor();
     await page.clock.runFor(2000);
     await page.route(
