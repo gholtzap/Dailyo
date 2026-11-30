@@ -1839,12 +1839,20 @@ body[data-game=pricerot] .game-help-dialog {
 ::view-transition-old(question) {
   z-index: var(--layer-base);
   mix-blend-mode: normal;
+  /* An opaque card in the colour it sat on, lifted as it goes. */
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-drop);
   animation: question-leave var(--duration-turn) cubic-bezier(.35,0,.65,.3) both;
   transform-origin: 50% 100%;
 }
 ::view-transition-new(question) {
   mix-blend-mode: normal;
   animation: question-arrive var(--duration-turn-arrive) var(--ease-standard) var(--duration-fast) both;
+}
+:root[data-daily-feed]::view-transition-old(question) { background: var(--paper); }
+@media (max-width: 700px) {
+  ::view-transition-old(question) { background: var(--paper); }
 }
 @keyframes question-leave {
   45% { opacity: 1; translate: -18% 0; rotate: -2deg; scale: .98; }
