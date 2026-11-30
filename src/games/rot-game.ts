@@ -1,4 +1,5 @@
 import { loadDataset } from "../data.js";
+import { turnQuestion } from "./question-turn.js";
 import { releasedPool } from "./pool-version.js";
 import { designValue } from "../design.js";
 import { gameName } from "../game-names.js";
@@ -145,14 +146,19 @@ function update(action: RotAction, paint = true) {
   }
   const saved = write(session.slot!, next);
   if (mode === "daily") dailySaved = saved;
-  if (paint) draw();
-  if (paint) playReveal(action);
-  if (paint && phase(next) === "review")
-    document
-      .querySelector<HTMLElement>(".rot-next")
-      ?.focus({ preventScroll: inFeed });
-  if (action.type === "next")
-    document.querySelector<HTMLElement>("#round-title")?.focus();
+  const repaint = () => {
+    if (paint) draw();
+    if (paint) playReveal(action);
+    if (paint && phase(next) === "review")
+      document
+        .querySelector<HTMLElement>(".rot-next")
+        ?.focus({ preventScroll: inFeed });
+    if (action.type === "next")
+      document.querySelector<HTMLElement>("#round-title")?.focus();
+  };
+  // Next turns to the following question like a card; everything else paints in place.
+  if (paint && action.type === "next") turnQuestion(repaint);
+  else repaint();
   return true;
 }
 

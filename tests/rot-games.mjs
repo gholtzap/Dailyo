@@ -602,6 +602,38 @@ try {
       await context.close();
     }
   }
+  // With motion on, Next turns to the following Borders question like a card
+  // and still leaves the new round focused.
+  const turning = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+  });
+  const turnErrors = collectErrors(turning);
+  await turning.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, "webdriver", {
+      get: () => false,
+    }),
+  );
+  await turning.goto(`${base}/borderrot/`);
+  await turning
+    .getByRole("button", { name: "Show shortest route", exact: true })
+    .click();
+  const answered = await turning.locator("#round-title").innerText();
+  await turning.getByRole("button", { name: "Next", exact: true }).click();
+  if (await turning.evaluate(() => "startViewTransition" in document)) {
+    await turning.waitForFunction(
+      () => "turning" in document.documentElement.dataset,
+    );
+    await turning.waitForFunction(
+      () => !("turning" in document.documentElement.dataset),
+    );
+  }
+  assert.notEqual(await turning.locator("#round-title").innerText(), answered);
+  assert.equal(
+    await turning.evaluate(() => document.activeElement?.id),
+    "round-title",
+  );
+  assert.deepEqual(turnErrors, []);
+  await turning.close();
 } finally {
   await browser.close();
   if (ui) {
