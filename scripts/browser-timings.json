@@ -141,7 +141,8 @@
     "node tests/trainrot-world.mjs nyc san-jose lyon barcelona oslo wellington istanbul --ci-cities-only": 31455.081648,
     "node tests/trainrot-world.mjs los-angeles toronto berlin amsterdam geneva osaka --ci-cities-only": 25618.753668999998,
     "node tests/price-screen.mjs": 13479.69321,
-    "node tests/price-touch.mjs": 6000
+    "node tests/price-touch.mjs": 6000,
+    "node tests/shape-games.mjs": 10000
   },
   "additionalMeasurements": [
     {

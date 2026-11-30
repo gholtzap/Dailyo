@@ -4,9 +4,9 @@
 
 Daily board games: [Path](https://trainrot.vercel.app/path/), [Crowns](https://trainrot.vercel.app/crowns/), [Word grid](https://trainrot.vercel.app/wordgrid/), [Mini crossword](https://trainrot.vercel.app/crossword/), [Groups](https://trainrot.vercel.app/groups/), [Mini Sudoku](https://trainrot.vercel.app/sudoku/), and [Word guess](https://trainrot.vercel.app/wordguess/). Each has a shared daily puzzle, saved progress, answer review, and practice. Open them through Games.
 
-[Rush](https://trainrot.vercel.app/rush/) rotates through nine quick games on a clock that shortens as you keep answering correctly. A miss or timeout shows the answer, then advances. Timed rounds pause while the tab is hidden or How to play is open. Each game also has its own Rush, such as [Flags Rush](https://trainrot.vercel.app/rush/flagrot/).
+[Rush](https://trainrot.vercel.app/rush/) rotates through ten quick games on a clock that shortens as you keep answering correctly. A miss or timeout shows the answer, then advances. Timed rounds pause while the tab is hidden or How to play is open. Each game also has its own Rush, such as [Flags Rush](https://trainrot.vercel.app/rush/flagrot/).
 
-[Daily mix](https://trainrot.vercel.app/daily/) plays all fifteen daily games in one session. It resumes from the first unfinished game, shares progress with the individual game pages, and shows a recap. Skipped games can be played from the recap.
+[Daily mix](https://trainrot.vercel.app/daily/) plays the daily games you choose, in your order, in one session. It starts with Flags and Words; **Edit games** adds, removes, and reorders any of the 23 daily games. It resumes from the first unfinished game, shares progress with the individual game pages, and shows a recap. Skipped games can be played from the recap.
 
 [Subway](https://trainrot.vercel.app/trainrot/) is a routing game. See two stations, choose the trains you would take, then compare your route with the fastest one.
 
@@ -15,6 +15,7 @@ The site also has [Flags](https://trainrot.vercel.app/flags/), [Languages](https
 - [Cities](https://trainrot.vercel.app/maprot/) asks you to pin five cities on a blank world map. Enlarge the map, zoom with the controls or pinch, drag to pan, and drag your pin for precision. Arrow keys move the pin; hold Shift for finer adjustment. Your score is the total distance from the answers.
 - [Timeline](https://trainrot.vercel.app/yearrot/) asks you to place five events on a timeline that grows with each turn.
 - [Borders](https://trainrot.vercel.app/borderrot/) asks you to connect countries by crossing as few land borders as possible.
+- [Shapes](https://trainrot.vercel.app/shaperot/) shows one country's outline, with no map around it, and asks you to name the country. You get one guess; the answer is then placed on the world map with its flag.
 - [Word ladder](https://trainrot.vercel.app/ladderrot/) challenges you to connect two words one letter at a time.
 - [Clues](https://trainrot.vercel.app/cluerot/) gives you up to five clues to identify the answer.
 - [Capitals](https://trainrot.vercel.app/capitalrot/) names a country and asks you to choose its capital from four capitals in the same region. A miss shows the right capital. Practice offers Easy (well-known countries), Standard (every country), and Hard (less familiar countries). Capitals also joins Daily mix and Rush, and has its own [Capitals Rush](https://trainrot.vercel.app/rush/capitalrot/).
@@ -40,7 +41,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [localhost:4173](http://localhost:4173). The local build includes all twenty-two games and uses Harbour City, a fictional subway network. No API keys or downloads of transit feeds are needed to play.
+Open [localhost:4173](http://localhost:4173). The local build includes all twenty-three games and uses Harbour City, a fictional subway network. No API keys or downloads of transit feeds are needed to play.
 
 ## Subway
 
@@ -121,6 +122,8 @@ budget. The production-NYC router suite needs production data and runs only with
 `python3 scripts/build-atlas-data.py land.geojson places.geojson countryInfo.txt` rebuilds the map and border data from local Natural Earth 110m land and populated-place GeoJSON files and the GeoNames country information extract. See the [data sources](THIRD_PARTY_NOTICES.md).
 
 `python3 scripts/build-border-map.py ne_50m_admin_0_map_units.geojson` rebuilds Borders’ country outlines and label positions from Natural Earth 50m map units.
+
+`python3 scripts/build-shapes.py ne_50m_admin_0_map_units.geojson` rebuilds Shapes from the same file. It writes `dist/games/data/shaperot.json`: the 198 searchable countries, 162 asked outlines and a coarse world map for answers. Each outline keeps the main landmass and the parts near it, so the United States is the contiguous states and Spain leaves out the Canaries; archipelagos such as Indonesia and Japan keep every island. Microstates, small island nations and outlines that read as a blob are searchable but never asked. The script assigns each asked country an Easy, Standard or Hard level by how recognisable its outline is.
 
 To optimize newly fetched photo decks, run `uv run --with pillow==13.0.0 python scripts/optimize-visual-assets.py`. Photos larger than 500 KB become WebP at quality 85, with width capped at 1000 pixels and their aspect ratios and crop positions preserved. The shipped files need no image tools at build time. Original files are backed up in `.cache/visual-originals/` locally.
 
@@ -221,11 +224,13 @@ To rebuild source data, run `node scripts/rebuild-world.mjs` with Python 3, Node
 
 ## Practice difficulty and puzzle review
 
-From above, Skylines, Close-up, and Timeline offer Easy, Standard, and Hard in Practice.
+From above, Skylines, Close-up, Timeline, and Shapes offer Easy, Standard, and Hard in Practice.
 Each level keeps its own progress, including after a reload. Daily and Rush use the
 shared Standard puzzle; practice difficulty does not change daily rankings.
 Hard photo rounds use tighter crops and curated lookalikes. Hard timelines use
-nearby dated events without exposing a later question's answer.
+nearby dated events without exposing a later question's answer. Shapes draws
+Easy from the best-known outlines, Standard (also Daily and Rush) from Easy and
+Standard outlines, and Hard from smaller, less familiar countries.
 
 Photo hints show the scoring change before you use them (100 → 65 → 35 points).
 Word ladders let you undo the last word while playing and inspect a shortest

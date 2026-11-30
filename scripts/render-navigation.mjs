@@ -44,6 +44,7 @@ const games = [
   ["zoomrot", "zoomrot", "Close-up objects"],
   ["orderrot", "orderrot", "Ordering"],
   ["capitalrot", "capitalrot", "Capitals"],
+  ["shaperot", "shaperot", "Country outlines"],
   ...boardGames.map(({ id, description }) => [id, id, description]),
 ];
 // Match each game's startup fetches so the HTML parser can start them early.
@@ -60,6 +61,7 @@ const puzzleData = Object.fromEntries(
     "zoomrot",
     "orderrot",
     "capitalrot",
+    "shaperot",
   ].map((game) => [game, [`/games/data/${game}.json`]]),
 );
 puzzleData.maprot = [

@@ -9,7 +9,9 @@ import type {
   RotAction,
   CountryGraph,
   BorderRow,
+  Country,
   Place,
+  ShapeRow,
   YearEvent,
   YearQuestion,
 } from "./rot-types.js";
@@ -44,7 +46,9 @@ export function distanceKm([lonA, latA]: Coordinate, [lonB, latB]: Coordinate) {
     Math.cos(latA * radians) *
       Math.cos(latB * radians) *
       Math.sin(((lonB - lonA) * radians) / 2) ** 2;
-  return Math.round(2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(Math.min(1, arc))));
+  return Math.round(
+    2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(Math.min(1, arc))),
+  );
 }
 
 const maxBorderCountries = 7;
@@ -60,7 +64,72 @@ function shortestRoutes(graph: CountryGraph, start: string) {
   return routes;
 }
 
+const outline = (value: JsonValue | undefined) =>
+  typeof value === "string" && /^(?:M[\d.,L-]+Z)*$/.test(value);
+
+function prepareShapes(raw: JsonValue): RotData {
+  if (
+    !raw ||
+    Array.isArray(raw) ||
+    typeof raw !== "object" ||
+    !Array.isArray(raw.countries) ||
+    !Array.isArray(raw.shapes) ||
+    !Array.isArray(raw.world) ||
+    !raw.world.every(outline) ||
+    !raw.countries.every(
+      (row) =>
+        Array.isArray(row) &&
+        row.length === 2 &&
+        typeof row[0] === "string" &&
+        /^[A-Z]{2}$/.test(row[0]) &&
+        typeof row[1] === "string" &&
+        row[1].trim(),
+    )
+  )
+    throw new Error("Invalid shapes");
+  const countries: Country[] = (raw.countries as [string, string][]).map(
+    ([id, name]) => ({ id, name, neighbours: [] }),
+  );
+  const known = new Set(countries.map(({ id }) => id));
+  if (
+    known.size !== countries.length ||
+    !raw.shapes.every(
+      (row) =>
+        Array.isArray(row) &&
+        row.length === 4 &&
+        typeof row[0] === "string" &&
+        known.has(row[0]) &&
+        [1, 2, 3].includes(row[1] as number) &&
+        outline(row[2]) &&
+        (row[2] as string).length > 0 &&
+        outline(row[3]),
+    ) ||
+    !distinct((raw.shapes as ShapeRow[]).map(([id]) => id))
+  )
+    throw new Error("Invalid shapes");
+  return {
+    kind: "shaperot",
+    countries,
+    items: raw.shapes as ShapeRow[],
+    world: raw.world as string[],
+  };
+}
+
+/** Recognisability tiers each practice level draws from; Daily and Rush use standard. */
+const shapeLevels: Record<PracticeDifficulty, number[]> = {
+  easy: [1],
+  standard: [1, 2],
+  hard: [3],
+};
+
+/** The outlines a Shapes level can ask. */
+export const shapePool = (
+  data: Extract<RotData, { kind: "shaperot" }>,
+  difficulty: PracticeDifficulty = "standard",
+) => data.items.filter(([, level]) => shapeLevels[difficulty].includes(level));
+
 export function preparePuzzles(kind: string, raw: JsonValue): RotData {
+  if (kind === "shaperot") return prepareShapes(raw);
   if (kind === "maprot") {
     if (
       !raw ||
@@ -148,9 +217,18 @@ export function makeSet(
   offset = 0,
   difficulty: PracticeDifficulty = "standard",
 ): RotQuestion[] {
+  if (data.kind === "shaperot")
+    return seededDeck(seed, shapePool(data, difficulty)).slice(
+      offset,
+      offset + roundCount,
+    );
   const deck = seededDeck<Place | YearEvent | string[]>(
     seed,
-    releasedPool<Place | YearEvent | string[]>(kind, data.items, seed),
+    releasedPool<Place | YearEvent | string[]>(
+      kind,
+      data.items as (Place | YearEvent | string[])[],
+      seed,
+    ),
   );
   const questions = deck.slice(offset, offset + roundCount);
   if (kind === "yearrot") {
@@ -259,6 +337,12 @@ export function restoreSession(
     return newSession(seed);
   const valid = candidate.answers.every((answer, index) => {
     const question = questions[index];
+    if (data.kind === "shaperot")
+      return (
+        answer === null ||
+        (typeof answer === "string" &&
+          data.countries.some(({ id }) => id === answer))
+      );
     if (kind === "maprot") return isCoordinate(answer);
     if (kind === "yearrot")
       return (
@@ -307,7 +391,14 @@ export function transition(
     draft: [],
   });
 
-  if (kind === "maprot") {
+  if (data.kind === "shaperot") {
+    if (action.type === "skip") return submit(null);
+    if (
+      action.type === "name" &&
+      data.countries.some(({ id }) => id === action.country)
+    )
+      return submit(action.country);
+  } else if (kind === "maprot") {
     if (action.type === "clear-position" && state.draft.length)
       return { ...state, draft: [] };
     if (action.type === "position" && isCoordinate(action.point))
@@ -328,13 +419,7 @@ export function transition(
       return { ...state, draft: state.draft.slice(0, -1) };
     if (action.type === "add") {
       const path = [...(state.draft as string[]), action.country];
-      if (
-        validPath(
-          borderGraph(data),
-          question as string[],
-          path,
-        )
-      ) {
+      if (validPath(borderGraph(data), question as string[], path)) {
         return action.country === (question as string[]).at(-1)
           ? submit(path)
           : { ...state, draft: path };
@@ -354,6 +439,7 @@ export function scoreAnswer(
       (question as Place).slice(2) as Coordinate,
       answer as Coordinate,
     );
+  if (kind === "shaperot") return Number(answer === (question as ShapeRow)[0]);
   if (kind === "yearrot") {
     const q = question as YearQuestion;
     return Number(
@@ -378,6 +464,9 @@ export function rankingPuzzle(kind: string, questions: RotQuestion[]) {
     );
   }
   if (kind === "borderrot") return JSON.stringify([2, questions]);
+  // Outlines are data; the countries asked identify the puzzle.
+  if (kind === "shaperot")
+    return JSON.stringify((questions as ShapeRow[]).map(([id]) => id));
   return JSON.stringify(
     kind === "yearrot"
       ? (questions as YearQuestion[]).map(({ event, timeline }) => [

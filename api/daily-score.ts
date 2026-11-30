@@ -82,7 +82,7 @@ import {
   replayExtra,
 } from "../src/games/extra-puzzles.js";
 
-const rotGames = ["maprot", "yearrot", "borderrot"];
+const rotGames = ["maprot", "yearrot", "borderrot", "shaperot"];
 const games = [
   "train",
   "flags",
