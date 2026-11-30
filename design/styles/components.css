@@ -2198,3 +2198,41 @@ body[data-game=pricerot] .game-help-dialog {
     gap: var(--space-2);
   }
 }
+
+.score-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-size);
+  border: var(--stroke-1) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--well);
+  color: var(--muted);
+  font-size: var(--font-size-14);
+  font-variant-numeric: tabular-nums;
+}
+.score-step.is-current {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.score-step.is-filled {
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+.rare-answers > summary {
+  display: list-item;
+  width: fit-content;
+  min-height: var(--control-size);
+  padding: var(--space-3) var(--space-2);
+  color: var(--muted);
+  cursor: pointer;
+}
+.rare-answers > summary:hover { color: var(--ink); }
+.rare-answers > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size);
+  padding: var(--space-2);
+  color: var(--muted);
+  line-height: var(--leading-1-5);
+}

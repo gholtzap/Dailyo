@@ -31,6 +31,7 @@ for (const file of feedFiles.sort())
 const feedVersion = feedHash.digest("hex");
 
 const games = [
+  ["rare", "rare", "Less obvious trivia answers score more"],
   ...quickRushGames.map(({ label }) => [
     label,
     label,
@@ -115,7 +116,8 @@ async function visit(directory) {
         ...games
           .filter((game) =>
             rush
-              ? boardGames.some((board) => board.id === game[1]) ||
+              ? game[1] === "rare" ||
+                boardGames.some((board) => board.id === game[1]) ||
                 rushMenuGames.some(
                   (candidate) =>
                     candidate.label.toLowerCase() === game[0].toLowerCase(),
@@ -123,7 +125,8 @@ async function visit(directory) {
               : game !== current,
           )
           .map(([name, slug, description]) => {
-            const board = boardGames.some((game) => game.id === slug);
+            const board =
+              slug === "rare" || boardGames.some((game) => game.id === slug);
             const rushOnly = quickRushGames.some((game) => game.label === name);
             const href =
               (rush || rushOnly) && !board
@@ -258,6 +261,19 @@ async function visit(directory) {
   }
 }
 // Board games share the site shell; their own module owns the puzzle.
+await fs.mkdir("dist/rare", { recursive: true });
+await fs.writeFile(
+  "dist/rare/index.html",
+  `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="${themeColor}"><title>Rare answers | dailyo</title>
+<link rel="stylesheet" href="/design-system.css"><link rel="stylesheet" href="/components.css"><link rel="stylesheet" href="/games.css"></head>
+<body data-game="rare"><header class="site-masthead"></header>
+<main class="main rot-main puzzle-main rare-main"><div class="heading"><p class="game-title">Rare answers</p></div>
+<nav class="modes" aria-label="Game mode"><button id="daily" type="button" aria-pressed="true">Daily</button><button id="practice" type="button" aria-pressed="false">Practice</button></nav>
+<section id="quiz" aria-label="Rare answers game"></section></main>
+<script type="module" src="/games/rare-game.js"></script></body></html>`,
+);
 for (const game of boardGames) {
   const directory = path.join("dist", game.id);
   await fs.mkdir(directory, { recursive: true });

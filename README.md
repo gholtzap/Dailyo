@@ -204,6 +204,20 @@ receipt is written to `test-results/score-hardening/receipt.json`.
 
 ## Visual and everyday games
 
+**Rare answers** (`/rare/`) is an original category-trivia game inspired by
+[Krillion](https://krillion.io/). Answer seven prompts with 25 seconds per prompt;
+less obvious answers earn 25–100 points. Scores are fixed editorial difficulty
+ratings, not measured player frequencies. Ten bounded categories include 362
+accepted answers, with aliases and source links. Each round reveals its full
+answer set after submission. Daily uses the same seven prompts for everyone and
+resets at midnight in New York; Practice creates new shuffled sets. Both save
+progress locally, including active deadlines and drafts. Reloading does not reset
+the clock. The game is available in the Games menu in Daily and Rush.
+
+Run `node tests/rare-game.mjs` against the local site for the mobile/desktop,
+keyboard, timer, restoration, sharing and UI-policy journeys. Evidence is saved
+to `test-results/rare-game/`.
+
 - **From above** identifies cities from overhead NASA photography. Daily and Practice reveal wider views after misses; Rush gives one guess.
 - **Prices** estimates recorded US supermarket prices before tax, with the exact package size, retailer, currency, and snapshot date displayed. Images are locally bundled photographs of the exact products. Items without sourced product photographs are excluded from Daily, Practice, and Rush. Rush accepts estimates within 20%.
 - **Skylines** identifies cities from skyline photos.

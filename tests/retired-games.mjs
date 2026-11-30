@@ -76,7 +76,8 @@ try {
         assert.equal(
           labels.length,
           (mix === "rush" ? rushMenuGames.length : 18 + quickRushGames.length) +
-            boardGames.length,
+            boardGames.length +
+            1,
         ); // Daily's directory includes Subway cities.
         reports.push({
           viewport,

@@ -1884,3 +1884,56 @@ body[data-game=maprot] > .city-main {
   height: var(--shape-flag-height);
   object-fit: contain;
 }
+
+.rare-main #quiz {
+  display: grid;
+  gap: var(--space-4);
+}
+.rare-main #quiz > h2 { margin: 0; }
+.rare-main .round-head { margin: 0; }
+.rare-main .rot-actions { margin: 0; }
+.rare-track {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rare-form {
+  display: grid;
+  gap: var(--space-2);
+}
+.rare-form .primary { margin-top: var(--space-2); }
+.rare-meta, .rare-clock { color: var(--muted); }
+.rare-clock { font-variant-numeric: tabular-nums; }
+.rare-award { color: var(--success); font-size: var(--font-size-18); }
+.rare-award.is-zero { color: var(--muted); }
+.rare-notice { min-height: var(--space-5); color: var(--error); }
+.rare-examples { display: grid; gap: var(--space-2); }
+.rare-examples h3 { margin-bottom: var(--space-2); }
+.rare-examples p, .rare-answer-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+.rare-examples p > :last-child, .rare-answer-list li > :last-child {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.rare-answer-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  padding: 0 var(--space-2);
+  list-style: none;
+}
+.rare-recap {
+  display: grid;
+  gap: var(--space-6);
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+.rare-recap > li { display: grid; gap: var(--space-2); }
