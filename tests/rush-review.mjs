@@ -170,7 +170,8 @@ try {
         touchPoints: [],
       });
     else await page.mouse.up();
-    await page.clock.fastForward(2500);
+    // A missed price holds 3.4 s: the usual 2.4 s plus Prices' extra second.
+    await page.clock.fastForward(3500);
     await page
       .getByRole("heading", { name: "Rush recap", exact: true })
       .waitFor();
