@@ -29,32 +29,35 @@ try {
       const showing = () =>
         page.locator("#feed-game iframe[title]:not(.feed-loading)");
       await page
-        .frameLocator('iframe[title="flagrot"]')
-        .locator(".choice")
+        .frameLocator('iframe[title="wordguess"]')
+        .locator(".wordguess-key")
         .first()
         .waitFor();
-      assert.equal(await page.locator("#feed-progress").innerText(), "1 of 2");
+      assert.equal(await page.locator("#feed-progress").innerText(), "1 of 3");
       await page
         .getByRole("button", { name: "Edit games", exact: true })
         .press("Enter");
       const editor = page.getByRole("dialog", { name: "Your games" });
-      for (const name of [
-        "Shapes",
-        "Letter hive",
-        "Balance",
+      assert.deepEqual(await editor.locator(".lineup-name").allTextContents(), [
         "Word guess",
-        "Chess",
-      ])
+        "Groups",
+        "Letter hive",
+      ]);
+      for (const name of ["Shapes", "Balance", "Chess"])
         await editor
           .getByRole("button", { name: `Add ${name}`, exact: true })
           .press("Enter");
-      for (const name of ["Flags", "Words"])
+      for (const name of ["Groups"])
         await editor
           .getByRole("button", { name: `Remove ${name}`, exact: true })
           .press("Enter");
       await editor
         .getByRole("button", { name: "Move Letter hive up", exact: true })
         .press("Enter");
+      for (let i = 0; i < 2; i++)
+        await editor
+          .getByRole("button", { name: "Move Word guess down", exact: true })
+          .press("Enter");
       assert.deepEqual(await editor.locator(".lineup-name").allTextContents(), [
         "Letter hive",
         "Shapes",

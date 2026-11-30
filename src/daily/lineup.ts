@@ -25,7 +25,7 @@ export const feedCatalog: FeedGame[] = [
 ];
 
 /** What a new player's feed starts with until they choose their own games. */
-export const defaultLineup = ["flags", "vocabulary"];
+export const defaultLineup = ["wordguess", "groups", "hive"];
 
 const key = "dailyo:feed:lineup";
 
