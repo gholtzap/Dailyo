@@ -102,7 +102,7 @@ try {
     const directory = page.getByText("Games", { exact: true });
     await directory.press("Enter");
     const nav = page.getByRole("navigation", { name: "Games" });
-    assert.equal(await nav.getByRole("link").count(), 16 + boardGames.length);
+    assert.equal(await nav.getByRole("link").count(), 17 + boardGames.length);
     await nav
       .getByRole("link", { name: "Subway cities", exact: true })
       .waitFor();
@@ -158,7 +158,7 @@ try {
     );
     await train.locator(".map-marker:visible").nth(1).waitFor();
     assert.equal(await train.locator(".map-marker:visible").count(), 2);
-    assert.equal(await progress.innerText(), "1 of 15");
+    assert.equal(await progress.innerText(), "1 of 16");
     assert.equal(
       await page.locator(".feed-header").evaluate((header) => {
         const children = [...header.children];
@@ -186,7 +186,7 @@ try {
         mapX = bounds.x + bounds.width / 2,
         mapY = bounds.y + bounds.height / 2;
       await swipe(touch, mapX, mapY + 65, mapY);
-      assert.equal(await progress.innerText(), "1 of 15");
+      assert.equal(await progress.innerText(), "1 of 16");
       assert.equal(await next.isVisible(), false);
     }
     const warmed = page.locator("iframe[data-feed-preload]");
@@ -194,7 +194,7 @@ try {
     await firstFlagLoad;
     assert.equal(await warmed.count(), 1);
     assert.equal(await warmed.isVisible(), false);
-    assert.equal(await progress.innerText(), "1 of 15");
+    assert.equal(await progress.innerText(), "1 of 16");
     await inspect("train-questions", "trainrot");
     await verifyHelp("trainrot");
     const standalone = await context.newPage();
@@ -237,7 +237,7 @@ try {
     }
     const flags = frame("flagrot");
     await flags.locator(".choice").first().waitFor();
-    assert.equal(await progress.innerText(), "2 of 15");
+    assert.equal(await progress.innerText(), "2 of 16");
     if (mobile) assert.equal(flagLoads, 1);
     await page.unroute("**/games/data/flags.json");
     assert.equal(
@@ -293,7 +293,7 @@ try {
 
     const languages = frame("langrot");
     await languages.locator(".choice").first().waitFor();
-    assert.equal(await progress.innerText(), "3 of 15");
+    assert.equal(await progress.innerText(), "3 of 16");
     await inspect("language-question", "langrot");
     await verifyHelp("langrot");
     await backgroundFailure;
@@ -322,7 +322,7 @@ try {
     await page.reload();
     await words.locator(".example").waitFor();
     assert.equal(await words.locator(".vocabulary-word").innerText(), word);
-    assert.equal(await progress.innerText(), "4 of 15");
+    assert.equal(await progress.innerText(), "4 of 16");
     await inspect("vocabulary-answer", "Vocabulary");
     await verifyHelp("Vocabulary");
     await words.locator("#next").click();
@@ -349,6 +349,7 @@ try {
       "zoomrot",
       "orderrot",
       "capitalrot",
+      "shaperot",
     ]) {
       await frame(name)
         .locator("#round-title,#extra-title,#question-title")
@@ -376,6 +377,7 @@ try {
       "Close-upSkipped",
       "OrderingSkipped",
       "CapitalsSkipped",
+      "ShapesSkipped",
     ]);
     async function score(kind) {
       const check = await context.newPage();
@@ -397,7 +399,7 @@ try {
       exact: true,
     });
     const expectedRecap = `dailyo | Nov 16, 2026
-3 of 15 games completed
+3 of 16 games completed
 
 Subway        Answer shown
 Flags         ${flagScore.replace(" out of ", "/")}
@@ -414,6 +416,7 @@ Skylines      Skipped
 Close-up      Skipped
 Ordering      Skipped
 Capitals      Skipped
+Shapes        Skipped
 
 Play today’s Daily Games
 https://trainrot.vercel.app/daily/`;
@@ -447,11 +450,11 @@ https://trainrot.vercel.app/daily/`;
     );
     await inspect("recap-copy-fallback");
     await undo.click();
-    await frame("capitalrot").locator("#question-title").waitFor();
+    await frame("shaperot").locator("#round-title").waitFor();
     assert.equal(await undo.isVisible(), false);
     await skip.click();
     await page.getByRole("heading", { name: "Daily recap" }).waitFor();
-    assert.equal(await rows.filter({ hasText: "Skipped" }).count(), 12);
+    assert.equal(await rows.filter({ hasText: "Skipped" }).count(), 13);
     let resumeDatasets = 0;
     const countResumeData = (request) => {
       if (/\/(?:games\/)?data\/.*\.json$/.test(new URL(request.url()).pathname))
@@ -596,6 +599,19 @@ https://trainrot.vercel.app/daily/`;
       await capitals.locator(".choice").first().click();
       await capitals.locator("#next").click();
     }
+    await next.click();
+    const shapes = frame("shaperot");
+    for (let round = 0; round < 5; round++) {
+      await shapes
+        .getByRole("button", { name: "Show answer", exact: true })
+        .click();
+      await shapes
+        .getByRole("button", {
+          name: round === 4 ? "See results" : "Next",
+          exact: true,
+        })
+        .click();
+    }
     await page
       .getByRole("button", { name: "See recap", exact: true })
       .waitFor();
@@ -612,7 +628,7 @@ https://trainrot.vercel.app/daily/`;
       await copyRecap.click();
       await copyStatus.filter({ hasText: "Copied" }).waitFor();
       const full = await page.evaluate(() => navigator.clipboard.readText());
-      assert.match(full, /15 of 15 games completed/);
+      assert.match(full, /16 of 16 games completed/);
       assert.match(full, /Word ladder +Completed\nClues +Completed/);
       assert.doesNotMatch(full, /Skipped| out of /);
     }
@@ -663,7 +679,7 @@ https://trainrot.vercel.app/daily/`;
     await flags.locator(".choice").first().waitFor();
     assert.equal(
       await progress.innerText(),
-      "2 of 15",
+      "2 of 16",
       "Changed standalone progress must invalidate the recap hint",
     );
     await page.evaluate(({ key, value }) => localStorage.setItem(key, value), {
@@ -678,7 +694,7 @@ https://trainrot.vercel.app/daily/`;
       document.dispatchEvent(new Event("visibilitychange")),
     );
     await frame("trainrot").locator("[data-route]").first().waitFor();
-    assert.equal(await progress.innerText(), "1 of 15");
+    assert.equal(await progress.innerText(), "1 of 16");
     assert.equal(await undo.isVisible(), false);
     await train.locator("[data-route]").first().click();
     const drafted = await train.locator(".train-sequence").innerText();
@@ -689,7 +705,7 @@ https://trainrot.vercel.app/daily/`;
     await undo.press("Enter");
     await train.locator(".train-sequence").waitFor();
     assert.equal(await train.locator(".train-sequence").innerText(), drafted);
-    assert.equal(await progress.innerText(), "1 of 15");
+    assert.equal(await progress.innerText(), "1 of 16");
     assert.equal(await undo.isVisible(), false);
     await skip.click();
     await flags.locator(".choice").first().waitFor();
@@ -724,7 +740,7 @@ https://trainrot.vercel.app/daily/`;
     );
     await page.reload();
     await flags.locator("#next").waitFor();
-    assert.equal(await progress.innerText(), "2 of 15");
+    assert.equal(await progress.innerText(), "2 of 16");
     await flags.locator("#next").click();
     await next.waitFor();
     assert.equal(
@@ -738,7 +754,7 @@ https://trainrot.vercel.app/daily/`;
     assert.deepEqual(errors, []);
     await context.close();
     console.log(
-      `${width}px Daily Feed: shared progress, all fifteen games, skip, retry, recap, reload, and daily rollover passed`,
+      `${width}px Daily Feed: shared progress, all sixteen games, skip, retry, recap, reload, and daily rollover passed`,
     );
   }
 } finally {

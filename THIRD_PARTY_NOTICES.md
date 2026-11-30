@@ -6,10 +6,10 @@ The PolyForm Noncommercial License 1.0.0 covers dailyo's original software. The 
 - **Capitals.** The capitals in `dist/games/data/capitalrot.json` come from [Wikidata](https://www.wikidata.org/), which is dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). `scripts/build-capitals.py` records the query and the curated answer choices, regions, levels and notes. The review shows the bundled flag artwork above.
 - **Language excerpts.** `dist/games/data/languages.json` contains excerpts from the [Universal Declaration of Human Rights translations](https://www.ohchr.org/en/human-rights/universal-declaration/translations). The excerpts were drawn from the `udhr2` corpus, which [NLTK lists as public domain](https://github.com/nltk/nltk_data/blob/gh-pages/DATASET-LICENSES.md#public-domain).
 - **World map and city coordinates.** The outline and city points in `dist/games/data/maprot.json` were derived from [Natural Earth’s land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) and [populated places](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-populated-places/), which are [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The expanded city pool uses the 10m populated places v5.1.2 dataset.
-- **Country map outlines.** `dist/games/data/border-map.json`, used by Borderrot and maprot, uses [Natural Earth 50m admin-0 map units, v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_0_map_units.geojson), which are public domain.
+- **Country map outlines.** `dist/games/data/border-map.json`, used by Borderrot and maprot, and `dist/games/data/shaperot.json`, used by Shapes, use [Natural Earth 50m admin-0 map units, v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_0_map_units.geojson), which are public domain. Shapes' answer flags reuse the flag-icons artwork above.
 - **Country neighbours.** The border graph in `dist/games/data/borderrot.json` adapts [GeoNames country information](https://download.geonames.org/export/dump/countryInfo.txt) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We keep reciprocal land borders, omit overseas territories and the Guantánamo lease, treat Kosovo as a separate node from Serbia, and adjust a few display names.
 
-- **Word guess words.** `src/games/boards/wordguess-answers.ts` and `dist/games/data/wordguess-guesses.json` are five-letter words selected from [SCOWL](http://wordlist.aspell.net/) 2020.12.07 and the public-domain [ENABLE word list](https://github.com/dolph/dictionary/blob/master/enable1.txt). SCOWL is used under the notice below.
+- **Word guess and Letter hive words.** `src/games/boards/wordguess-answers.ts`, `dist/games/data/wordguess-guesses.json` and `src/games/boards/hive-data.ts` are words selected from [SCOWL](http://wordlist.aspell.net/) 2020.12.07 and the public-domain [ENABLE word list](https://github.com/dolph/dictionary/blob/master/enable1.txt). SCOWL is used under the notice below.
 
   > Copyright 2000-2018 by Kevin Atkinson
   >
@@ -38,6 +38,12 @@ From above, Skylines, and Close-up bundle photographs with per-file source, auth
 Prices uses factual price snapshots from Trader Joe’s public product catalog, recorded 2026-11-17 for the original 12 products and 2026-11-26 for the expanded food and beverage catalog, with exact product source URLs in `dist/games/data/pricerot.json`. Product photographs are © Trader Joe’s and are bundled locally for identification of the exact products. Each item records its photograph URL in `imageSource`. The frozen official product records and import exclusions are in `scripts/product-catalog-snapshot.json` and `scripts/product-catalog-report.json`. The Assorted Belgian Chocolates photo is credited to Trader Joe’s by Martha Stewart; its source page is recorded in `imageSourcePage`. These photos and product packaging are outside dailyo’s code license. Prices are before tax and are not live offers. Trader Joe’s does not sponsor this game.
 
 Ordering uses NASA planetary fact sheets, NIST measurement definitions, CIAAW atomic numbers, Nobel Prize award records, Pixar release years, and mathematical facts. Each question links to its source.
+
+## Chess puzzles and pieces
+
+Chess puzzles in `dist/games/data/chessrot.json` are a curated subset of the [Lichess puzzle database](https://database.lichess.org/#puzzles), which Lichess releases under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/). `scripts/build-chess-puzzles.py` extracts the subset from the downloaded file. Each answer links to its puzzle on lichess.org. Lichess does not sponsor this game.
+
+The chess pieces in `dist/games/media/chess/` are the unmodified [Chessnut](https://github.com/LexLuengas/chessnut-pieces) set, copyright 2015 Alexis Luengas, under the Apache License 2.0. The license and notice are in `dist/games/media/chess/LICENSE` and `dist/games/media/chess/NOTICE`.
 
 ## Subway world rail data
 

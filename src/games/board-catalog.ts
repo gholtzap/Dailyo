@@ -31,5 +31,10 @@ export const boardGames = [
     name: "Balance",
     description: "Fill a grid with discs and rings",
   },
+  {
+    id: "hive",
+    name: "Letter hive",
+    description: "Make words from seven letters",
+  },
 ] as const;
 export type BoardGame = (typeof boardGames)[number]["id"];

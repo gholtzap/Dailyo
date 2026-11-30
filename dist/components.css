@@ -321,6 +321,7 @@ input::placeholder {
 .site-more-links a[href*="groups"] { --nav-tile-icon: url('/assets/game-icons/groups.svg'); }
 .site-more-links a[href*="sudoku"] { --nav-tile-icon: url('/assets/game-icons/sudoku.svg'); }
 .site-more-links a[href*="wordguess"] { --nav-tile-icon: url('/assets/game-icons/letters.svg'); }
+.site-more-links a[href*="hive"] { --nav-tile-icon: url('/assets/game-icons/letters.svg'); }
 .site-more:not([open]) .site-more-links {
   display: none;
 }
@@ -1880,6 +1881,88 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
   }
 }
 
+/* Letter hive pieces. Each letter is a raised hexagon: the slot paints its
+   lip and focus ring around the clipped face, so the tap area is the shape. */
+.hive-slot {
+  --hive-slot-lip: var(--plate-lip);
+  pointer-events: none;
+  filter: drop-shadow(0 var(--lip-small) 0 var(--hive-slot-lip));
+  transition: filter var(--duration-fast) var(--ease-out);
+}
+.hive-slot[data-slot="0"] { --hive-slot-lip: var(--action-lip); }
+.hive-slot:has(.hive-cell:active) { filter: drop-shadow(0 0 0 var(--hive-slot-lip)); }
+.hive-slot:has(.hive-cell:focus-visible) {
+  filter:
+    drop-shadow(0 var(--lip-small) 0 var(--hive-slot-lip))
+    drop-shadow(var(--stroke-2) 0 0 var(--focus))
+    drop-shadow(calc(-1 * var(--stroke-2)) 0 0 var(--focus))
+    drop-shadow(0 var(--stroke-2) 0 var(--focus))
+    drop-shadow(0 calc(-1 * var(--stroke-2)) 0 var(--focus));
+}
+.hive-cell {
+  --hive-cell-shape: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  clip-path: var(--hive-cell-shape);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-1);
+  outline: none;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.hive-cell:hover { background: var(--surface-hover); }
+.hive-cell:active { transform: translateY(var(--lip-small)); }
+.hive-slot[data-slot="0"] .hive-cell { background: var(--action); color: var(--action-ink); }
+.hive-slot[data-slot="0"] .hive-cell:hover { background: var(--action-hover); }
+.hive-board.is-shuffled .hive-slot:not([data-slot="0"]) .hive-cell { animation: answer-pop var(--duration-pop) var(--ease-spring); }
+.hive-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-size);
+  margin: 0;
+  border-bottom: var(--stroke-2) solid var(--line);
+  color: var(--ink);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-1);
+  overflow-wrap: anywhere;
+}
+.hive-entry-center { color: var(--action); }
+.hive-entry.is-stale { color: var(--muted); }
+.hive-entry.is-stale .hive-entry-center { color: inherit; }
+.hive-entry.is-missed { animation: answer-shake var(--duration-feedback) var(--ease-out); }
+.hive-feedback { margin: 0; color: var(--ink); font-weight: var(--font-weight-bold); text-align: center; }
+.hive-feedback[data-tone=hit] { color: var(--success); }
+.hive-meter-line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.hive-rank { color: var(--ink); font-size: var(--font-size-18); font-weight: var(--font-weight-black); }
+.hive-points { color: var(--muted); font-size: var(--font-size-14); }
+.hive-track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-1); margin-top: var(--space-2); }
+.hive-step { height: var(--space-2); border-radius: var(--radius-pill); background: var(--well); box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
+.hive-step.is-reached { background: var(--action); box-shadow: none; }
+.hive-words h3 { margin: 0 0 var(--space-2); color: var(--ink); font-size: var(--font-size-14); font-weight: var(--font-weight-bold); }
+.hive-words ul { margin: 0; padding: 0; list-style: none; color: var(--ink); font-size: var(--font-size-14); }
+.hive-words li.is-all-letters { color: var(--action); font-weight: var(--font-weight-black); }
+.hive-words li.is-fresh { animation: answer-pop var(--duration-pop) var(--ease-spring); }
+.hive-words[data-outcome=missed] ul { color: var(--muted); }
+:is(.hive-slot, .hive-cell, .hive-entry, .hive-words li) {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+    transition: none !important;
+  }
+  :root[data-quiet-motion] & {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 
 /* Secondary navigation actions share icon sizing and linked tooltips. */
 .action-control { position: relative; display: inline-flex; align-items: center; }

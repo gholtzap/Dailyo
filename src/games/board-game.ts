@@ -34,6 +34,12 @@ import {
   type LetterMark,
 } from "./boards/wordguess.js";
 import { wordguessAnswers } from "./boards/wordguess-answers.js";
+import {
+  hiveRank,
+  hiveScore,
+  rankThresholds,
+  usesAllLetters,
+} from "./boards/hive.js";
 import { loadDataset } from "../data.js";
 import "./help.js";
 const game = document.body.dataset.game as BoardGame;
@@ -65,6 +71,12 @@ let sudokuCell: number | null = null;
 let draft = "";
 // Set when a rejected guess should shake its row on the next draw.
 let rejected = false;
+// Letter hive: the outer letters' current order, the word last found, and
+// whether the word on show was just rejected (the next letter starts anew).
+let hiveOrder: string[] = [];
+let hiveFound = "";
+let hiveStale = false;
+let hiveShuffled = false;
 // Set when the accepted-guess list could not load for the last check.
 let listFailed = false;
 let wordList: Promise<Set<string>> | null = null;
@@ -134,6 +146,8 @@ function showClock() {
 function load() {
   sudokuCell = null;
   draft = "";
+  hiveFound = "";
+  hiveStale = false;
   listFailed = false;
   crosswordSelection = { clue: 0, cell: 0 };
   flagged.clear();
@@ -147,6 +161,7 @@ function load() {
         : practiceSeed();
   puzzle = makeBoard(game, seed);
   state = restoreBoard(puzzle, raw?.state);
+  if (puzzle.kind === "hive") hiveOrder = [...puzzle.outer];
   save();
 }
 function save() {
@@ -157,6 +172,8 @@ function save() {
   writeJson(slot(), { seed, state: saved });
 }
 function result() {
+  if (puzzle.kind === "hive")
+    return hiveRank(puzzle, hiveScore(state.values)).name;
   return state.phase === "solved"
     ? "Solved"
     : state.phase === "failed"
@@ -301,6 +318,8 @@ function resultRows(): HTMLElement[] {
   ];
 }
 function resultLine() {
+  if (puzzle.kind === "hive")
+    return `${hiveScore(state.values)} of ${puzzle.maxScore} points · ${state.values.length} of ${puzzle.answers.length} words`;
   if (puzzle.kind === "wordguess")
     return state.phase === "solved"
       ? `${state.values.length} of ${puzzle.tries} tries`
@@ -832,8 +851,186 @@ function drawWordGuess() {
   section.append(keys);
   return section;
 }
+const capitalize = (word: string) => word[0] + word.slice(1).toLowerCase();
+function typeHive(key: string) {
+  if (puzzle.kind !== "hive" || state.phase !== "playing") return;
+  // A rejected word stays on show until the next key replaces it.
+  const base = hiveStale ? "" : draft;
+  const next =
+    key === "Backspace"
+      ? base.slice(0, -1)
+      : base.length < 19
+        ? base + key.toUpperCase()
+        : base;
+  hiveStale = false;
+  if (next === draft) return;
+  draft = next;
+  hiveFound = "";
+  if (state.notice) act({ type: "clear" });
+  else draw();
+}
+function submitHive() {
+  if (puzzle.kind !== "hive" || state.phase !== "playing" || hiveStale) return;
+  if (!draft) return;
+  const word = draft;
+  const next = stepBoard(puzzle, state, { type: "word", word });
+  if (next.values.length > state.values.length) {
+    draft = "";
+    hiveFound = word;
+  } else {
+    rejected = true;
+    hiveStale = true;
+  }
+  if (next === state) draw();
+  else act({ type: "word", word });
+}
+function shuffleHive() {
+  if (puzzle.kind !== "hive" || state.phase !== "playing") return;
+  const before = hiveOrder.join("");
+  do
+    for (let i = hiveOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [hiveOrder[i], hiveOrder[j]] = [hiveOrder[j], hiveOrder[i]];
+    }
+  while (hiveOrder.join("") === before);
+  hiveShuffled = true;
+  draw();
+}
+function hiveMeter() {
+  if (puzzle.kind !== "hive") throw new Error("Wrong board");
+  const score = hiveScore(state.values);
+  const rank = hiveRank(puzzle, score);
+  const ranks = rankThresholds(puzzle);
+  const next = ranks.find((r) => r.points > score);
+  const meter = el("div", undefined, "hive-meter");
+  meter.setAttribute("role", "meter");
+  meter.setAttribute("aria-label", "Rank");
+  meter.setAttribute("aria-valuemin", "0");
+  meter.setAttribute("aria-valuemax", String(puzzle.maxScore));
+  meter.setAttribute("aria-valuenow", String(score));
+  meter.setAttribute(
+    "aria-valuetext",
+    `${rank.name}, ${score} of ${puzzle.maxScore} points`,
+  );
+  const line = el("div", undefined, "hive-meter-line");
+  line.append(
+    el("strong", rank.name, "hive-rank"),
+    el(
+      "span",
+      next
+        ? `${score} ${score === 1 ? "point" : "points"} · ${next.name} at ${next.points}`
+        : `${score} points`,
+      "hive-points",
+    ),
+  );
+  // One step for each rank after the first, filled once it is reached.
+  const track = el("div", undefined, "hive-track");
+  track.setAttribute("aria-hidden", "true");
+  for (const r of ranks.slice(1)) {
+    const step = el("span", undefined, "hive-step");
+    step.classList.toggle("is-reached", score >= r.points);
+    track.append(step);
+  }
+  meter.append(line, track);
+  return meter;
+}
+function hiveWordList(words: string[], label: string, outcome: string) {
+  const group = el("section", undefined, "hive-words");
+  group.dataset.outcome = outcome;
+  const heading = el("h3", label);
+  const list = el("ul");
+  for (const word of [...words].sort()) {
+    const item = el("li", capitalize(word));
+    item.lang = "en";
+    if (usesAllLetters(word)) {
+      item.classList.add("is-all-letters");
+      item.setAttribute("aria-label", `${capitalize(word)}, all seven letters`);
+    }
+    item.classList.toggle("is-fresh", word === hiveFound);
+    list.append(item);
+  }
+  group.append(heading, list);
+  return group;
+}
+function drawHive() {
+  if (puzzle.kind !== "hive") throw new Error("Wrong board");
+  const current = puzzle;
+  const section = el("div", undefined, "hive");
+  const found = state.values;
+  if (state.phase !== "playing") {
+    const missed = current.answers.filter((w) => !found.includes(w));
+    if (found.length)
+      section.append(hiveWordList(found, `Found ${found.length}`, "found"));
+    if (missed.length)
+      section.append(hiveWordList(missed, `Missed ${missed.length}`, "missed"));
+    hiveFound = "";
+    return section;
+  }
+  const shake = rejected;
+  rejected = false;
+  // An output echoes each letter to screen readers as it is typed.
+  const entry = el("output", undefined, "hive-entry");
+  entry.setAttribute("aria-label", "Your word");
+  entry.classList.toggle("is-missed", shake);
+  entry.classList.toggle("is-stale", hiveStale);
+  for (const letter of draft)
+    entry.append(
+      el(
+        "span",
+        letter,
+        letter === current.center ? "hive-entry-center" : undefined,
+      ),
+    );
+  const status = el("div", undefined, "hive-status");
+  const feedback = el("p", state.notice, "hive-feedback");
+  feedback.setAttribute("role", "status");
+  feedback.dataset.tone = /^(All seven letters )?\+/.test(state.notice)
+    ? "hit"
+    : "miss";
+  status.append(feedback);
+  const board = el("div", undefined, "puzzle-grid hive-board");
+  board.setAttribute("role", "group");
+  board.setAttribute("aria-label", "Letters");
+  board.classList.toggle("is-shuffled", hiveShuffled);
+  hiveShuffled = false;
+  [current.center, ...hiveOrder].forEach((letter, slot) => {
+    const place = el("div", undefined, "hive-slot");
+    place.dataset.slot = String(slot);
+    const cell = button(letter, () => typeHive(letter), "hive-cell");
+    cell.dataset.key = letter;
+    cell.setAttribute(
+      "aria-label",
+      slot === 0 ? `${letter}, center letter` : letter,
+    );
+    cell.onmousedown = (e) => e.preventDefault();
+    place.append(cell);
+    board.append(place);
+  });
+  const controls = el("div", undefined, "hive-controls");
+  for (const [name, label, run, style] of [
+    ["Backspace", "Delete", () => typeHive("Backspace"), "secondary"],
+    ["Shuffle", "Shuffle", shuffleHive, "secondary"],
+    ["Enter", "Enter", submitHive, "primary"],
+  ] as const) {
+    const control = button(label, run, style);
+    control.dataset.key = name;
+    control.onmousedown = (e) => e.preventDefault();
+    controls.append(control);
+  }
+  section.append(hiveMeter(), entry, status, board, controls);
+  section.append(
+    hiveWordList(
+      found,
+      `${found.length} ${found.length === 1 ? "word" : "words"}`,
+      "found",
+    ),
+  );
+  hiveFound = "";
+  return section;
+}
 function drawBoard() {
   if (puzzle.kind === "balance") return drawBalance();
+  if (puzzle.kind === "hive") return drawHive();
   if (puzzle.kind === "wordguess") return drawWordGuess();
   if (puzzle.kind === "sudoku") return drawSudoku();
   if (puzzle.kind === "groups") return drawGroups();
@@ -975,15 +1172,17 @@ function draw() {
         ? "Fill the grid"
         : puzzle.kind === "wordguess"
           ? "Guess the word"
-          : puzzle.kind === "groups"
-            ? "Find four groups of four"
-            : puzzle.kind === "crossword"
-              ? "Solve the crossword"
-              : puzzle.kind === "wordgrid"
-                ? "Complete six words"
-                : puzzle.kind === "crowns"
-                  ? "Place six crowns"
-                  : "Connect the checkpoints"
+          : puzzle.kind === "hive"
+            ? "Make words"
+            : puzzle.kind === "groups"
+              ? "Find four groups of four"
+              : puzzle.kind === "crossword"
+                ? "Solve the crossword"
+                : puzzle.kind === "wordgrid"
+                  ? "Complete six words"
+                  : puzzle.kind === "crowns"
+                    ? "Place six crowns"
+                    : "Connect the checkpoints"
       : result(),
   );
   title.id = "puzzle-title";
@@ -996,6 +1195,7 @@ function draw() {
   const content: HTMLElement[] =
     state.phase === "playing" ? [title] : resultBelowBoard ? [] : resultRows();
   const progress =
+    puzzle.kind !== "hive" &&
     (state.phase === "playing" ||
       (puzzle.kind === "crossword" && state.phase === "solved")) &&
     el(
@@ -1068,7 +1268,12 @@ function draw() {
     boardContent.push(outcome);
   }
   if (crosswordLayout) boardContent.push(crosswordClues());
-  if (state.notice && puzzle.kind !== "groups" && puzzle.kind !== "wordguess") {
+  if (
+    state.notice &&
+    puzzle.kind !== "groups" &&
+    puzzle.kind !== "wordguess" &&
+    puzzle.kind !== "hive"
+  ) {
     const note = el("p", state.notice, "rot-feedback");
     note.setAttribute("role", "status");
     boardContent.push(note);
@@ -1085,7 +1290,7 @@ function draw() {
       actions.append(submit);
     }
     const undo =
-      puzzle.kind === "wordguess"
+      puzzle.kind === "wordguess" || puzzle.kind === "hive"
         ? null
         : puzzle.kind === "groups"
           ? button("Deselect all", () => act({ type: "clear" }))
@@ -1104,16 +1309,26 @@ function draw() {
       puzzle.kind === "path" || puzzle.kind === "groups"
         ? state.selected.length === 0
         : !state.values.some(Boolean);
-    if (puzzle.kind !== "groups" && puzzle.kind !== "wordguess")
+    if (
+      puzzle.kind !== "groups" &&
+      puzzle.kind !== "wordguess" &&
+      puzzle.kind !== "hive"
+    )
       actions.append(reset);
     if (puzzle.kind === "balance") {
       const { initial } = puzzle;
       reset.disabled = state.values.every((v, i) => v === initial[i]);
     }
+    // Finishing Letter hive ends today's game, so it asks once more.
     const answer = el("details", undefined, "puzzle-assistance");
     answer.append(
-      el("summary", "Help with this puzzle"),
-      button("Show answer", () => act({ type: "reveal" })),
+      el(
+        "summary",
+        puzzle.kind === "hive" ? "Finish puzzle" : "Help with this puzzle",
+      ),
+      button(puzzle.kind === "hive" ? "Show missed words" : "Show answer", () =>
+        act({ type: "reveal" }),
+      ),
     );
     if (actions.childElementCount) boardContent.push(actions);
     content.push(answer);
@@ -1209,8 +1424,13 @@ function copyResults() {
           )
           .join("\n")}`
       : "";
+  // Letter hive shares its rank and points, never the words.
+  const points =
+    current.kind === "hive"
+      ? ` · ${hiveScore(state.values)} of ${current.maxScore} points`
+      : "";
   void copyText(
-    `dailyo · ${info.name} · ${mode === "daily" ? day : "Practice"}\n${sharedResult()}${current.kind === "wordguess" && state.phase === "solved" ? ` in ${state.values.length} of 6` : ""}${grid}\n\n${SHARE_ORIGIN}/${game}/`,
+    `dailyo · ${info.name} · ${mode === "daily" ? day : "Practice"}\n${sharedResult()}${points}${current.kind === "wordguess" && state.phase === "solved" ? ` in ${state.values.length} of 6` : ""}${grid}\n\n${SHARE_ORIGIN}/${game}/`,
     status,
   );
 }
@@ -1307,6 +1527,38 @@ quiz.addEventListener("keydown", (e) => {
   if (e.key === "Backspace") {
     e.preventDefault();
     act({ type: "undo" });
+  }
+});
+// Letters, Backspace and Enter type into Letter hive the same way. Letters
+// outside the puzzle do nothing.
+document.addEventListener("keydown", (e) => {
+  if (
+    puzzle.kind !== "hive" ||
+    state.phase !== "playing" ||
+    e.defaultPrevented ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.altKey ||
+    document.querySelector("dialog[open]")
+  )
+    return;
+  const target = e.target as HTMLElement;
+  if (target.closest("input, textarea, select, [contenteditable]")) return;
+  const letter = e.key.toUpperCase();
+  if (e.key === "Enter") {
+    const control = target.closest("button, a, summary");
+    if (control && (!draft || control.closest(".hive"))) return;
+    e.preventDefault();
+    submitHive();
+  } else if (e.key === "Backspace") {
+    e.preventDefault();
+    typeHive("Backspace");
+  } else if (
+    /^[a-zA-Z]$/.test(e.key) &&
+    (letter === puzzle.center || hiveOrder.includes(letter))
+  ) {
+    e.preventDefault();
+    typeHive(letter);
   }
 });
 // Letters, Backspace and Enter type into Word guess from anywhere on the page,
