@@ -20,6 +20,11 @@ const safari = process.argv.includes("--webkit");
 const browser = await (safari ? webkit : chromium).launch();
 const only = process.argv.find((a) => a.startsWith("--game="))?.split("=")[1];
 async function solve(page, puzzle) {
+  if (puzzle.kind === "hive")
+    for (const word of puzzle.answers) {
+      await page.keyboard.type(word.toLowerCase());
+      await page.keyboard.press("Enter");
+    }
   if (puzzle.kind === "wordguess") {
     await page.keyboard.type(puzzle.answer.toLowerCase());
     await page.keyboard.press("Enter");
@@ -354,10 +359,12 @@ try {
           );
           await page.getByRole("button", { name: "Undo", exact: true }).click();
         }
+        // Letter hive's result is the rank; every word found is Complete.
+        const solvedTitle = puzzle.kind === "hive" ? "Complete" : "Solved";
         await solve(page, puzzle);
         await page
           .locator("#puzzle-title")
-          .filter({ hasText: "Solved" })
+          .filter({ hasText: solvedTitle })
           .waitFor();
         const finishedSave = await page.evaluate(
           ({ game, day }) =>
@@ -384,7 +391,7 @@ try {
         await page.reload();
         await page
           .locator("#puzzle-title")
-          .filter({ hasText: "Solved" })
+          .filter({ hasText: solvedTitle })
           .waitFor();
         if (safari)
           await page.evaluate(() =>
@@ -421,11 +428,16 @@ try {
 
         await page.locator(".puzzle-assistance summary").click();
         await page
-          .getByRole("button", { name: "Show answer", exact: true })
+          .getByRole("button", {
+            name: puzzle.kind === "hive" ? "Show missed words" : "Show answer",
+            exact: true,
+          })
           .click();
         await page
           .locator("#puzzle-title")
-          .filter({ hasText: "Answer shown" })
+          .filter({
+            hasText: puzzle.kind === "hive" ? "Starting" : "Answer shown",
+          })
           .waitFor();
         await inspect("revealed");
         await page
@@ -435,7 +447,7 @@ try {
         await page.getByRole("button", { name: "Daily", exact: true }).click();
         await page
           .locator("#puzzle-title")
-          .filter({ hasText: "Solved" })
+          .filter({ hasText: solvedTitle })
           .waitFor();
         await page.clock.setFixedTime(new Date("2026-11-27T17:00:00Z"));
         await page.evaluate(() =>
@@ -443,7 +455,7 @@ try {
         );
         await page
           .locator(
-            ":is(.puzzle-grid :is(button:not(:disabled),input:not([readonly])), .wordguess-key)",
+            ":is(.puzzle-grid :is(button:not(:disabled),input:not([readonly])), .wordguess-key, .hive-cell)",
           )
           .first()
           .waitFor();

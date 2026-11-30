@@ -9,7 +9,7 @@ The PolyForm Noncommercial License 1.0.0 covers dailyo's original software. The 
 - **Country map outlines.** `dist/games/data/border-map.json`, used by Borderrot and maprot, uses [Natural Earth 50m admin-0 map units, v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_0_map_units.geojson), which are public domain.
 - **Country neighbours.** The border graph in `dist/games/data/borderrot.json` adapts [GeoNames country information](https://download.geonames.org/export/dump/countryInfo.txt) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We keep reciprocal land borders, omit overseas territories and the Guantánamo lease, treat Kosovo as a separate node from Serbia, and adjust a few display names.
 
-- **Word guess words.** `src/games/boards/wordguess-answers.ts` and `dist/games/data/wordguess-guesses.json` are five-letter words selected from [SCOWL](http://wordlist.aspell.net/) 2020.12.07 and the public-domain [ENABLE word list](https://github.com/dolph/dictionary/blob/master/enable1.txt). SCOWL is used under the notice below.
+- **Word guess and Letter hive words.** `src/games/boards/wordguess-answers.ts`, `dist/games/data/wordguess-guesses.json` and `src/games/boards/hive-data.ts` are words selected from [SCOWL](http://wordlist.aspell.net/) 2020.12.07 and the public-domain [ENABLE word list](https://github.com/dolph/dictionary/blob/master/enable1.txt). SCOWL is used under the notice below.
 
   > Copyright 2000-2018 by Kevin Atkinson
   >

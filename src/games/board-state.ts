@@ -5,6 +5,13 @@ import {
 } from "./boards/sudoku.js";
 import { makeGroups, type GroupsPuzzle } from "./boards/groups.js";
 import { makeWordGuess, type WordGuessPuzzle } from "./boards/wordguess.js";
+import {
+  makeHive,
+  rejectWord,
+  wordScore,
+  usesAllLetters,
+  type HivePuzzle,
+} from "./boards/hive.js";
 import { makeCrossword, type CrosswordPuzzle } from "./boards/crossword.js";
 import { makeWordGrid, type WordGridPuzzle } from "./boards/word-grid.js";
 import { makeCrowns, crownsSolved, type CrownPuzzle } from "./boards/crowns.js";
@@ -22,7 +29,8 @@ export type BoardPuzzle =
   | CrosswordPuzzle
   | GroupsPuzzle
   | SudokuPuzzle
-  | WordGuessPuzzle;
+  | WordGuessPuzzle
+  | HivePuzzle;
 export interface BoardState {
   phase: "playing" | "solved" | "revealed" | "failed";
   values: string[];
@@ -42,13 +50,17 @@ export type BoardAction =
   | { type: "reveal" }
   | { type: "check" }
   // `known` says whether the word list accepts the word; the caller owns the list.
-  | { type: "guess"; word: string; known: boolean };
+  | { type: "guess"; word: string; known: boolean }
+  // A Letter hive word; the puzzle carries its own word list.
+  | { type: "word"; word: string };
 export function makeBoard(game: BoardGame, seed: string): BoardPuzzle {
   switch (game) {
     case "sudoku":
       return makeSudoku(seed);
     case "wordguess":
       return makeWordGuess(seed);
+    case "hive":
+      return makeHive(seed);
     case "groups":
       return makeGroups(seed);
     case "crossword":
@@ -69,7 +81,7 @@ export function initialBoard(p: BoardPuzzle): BoardState {
         ? [...p.initial]
         : p.kind === "crossword"
           ? p.solution.map((v) => (v === "#" ? "#" : ""))
-          : p.kind === "wordguess"
+          : p.kind === "wordguess" || p.kind === "hive"
             ? []
             : Array(p.size * p.size).fill(""),
     history: [],
@@ -222,6 +234,28 @@ function stepWordGuess(
           : "playing",
   };
 }
+// Playing + new word -> Playing, or Solved once every word is found. Reveal
+// is how the player finishes early; it lists the words they missed. Found
+// words are the whole record, so Reset is not offered.
+function stepHive(p: HivePuzzle, s: BoardState, a: BoardAction): BoardState {
+  if (a.type === "reveal" && s.phase === "playing")
+    return { ...s, phase: "revealed", notice: "" };
+  if (s.phase !== "playing") return s;
+  if (a.type === "clear") return s.notice ? { ...s, notice: "" } : s;
+  if (a.type !== "word") return s;
+  const word = a.word.toUpperCase();
+  const notice = rejectWord(p, s.values, word);
+  if (notice) return s.notice === notice ? s : { ...s, notice };
+  const values = [...s.values, word];
+  const points = wordScore(word);
+  return {
+    ...s,
+    values,
+    moves: values.length,
+    notice: `${usesAllLetters(word) ? "All seven letters " : ""}+${points}`,
+    phase: values.length === p.answers.length ? "solved" : "playing",
+  };
+}
 // Playing + legal edit -> Playing/Solved. Terminal puzzles reject edits; Reset
 // starts the same puzzle again. Reveal is terminal and never counts as solved.
 export function stepBoard(
@@ -230,6 +264,7 @@ export function stepBoard(
   a: BoardAction,
 ): BoardState {
   if (p.kind === "wordguess") return stepWordGuess(p, s, a);
+  if (p.kind === "hive") return stepHive(p, s, a);
   if (a.type === "reset") return initialBoard(p);
   if (p.kind === "sudoku" || p.kind === "crossword") return stepFill(p, s, a);
   if (p.kind === "groups") {
@@ -416,6 +451,25 @@ export function restoreBoard(p: BoardPuzzle, raw: unknown): BoardState {
       if (next.values.length === restored.values.length) return blank;
       restored = next;
     }
+    return saved.phase === "revealed"
+      ? stepBoard(p, restored, { type: "reveal" })
+      : restored;
+  }
+  if (p.kind === "hive") {
+    // Replaying keeps the scoring rules in one place; any word the puzzle
+    // would not accept discards the save.
+    if (!Array.isArray(saved.values) || saved.values.length > p.answers.length)
+      return blank;
+    let restored = blank;
+    for (const word of saved.values) {
+      const next =
+        typeof word === "string"
+          ? stepBoard(p, restored, { type: "word", word })
+          : restored;
+      if (next.values.length === restored.values.length) return blank;
+      restored = next;
+    }
+    restored = { ...restored, notice: "" };
     return saved.phase === "revealed"
       ? stepBoard(p, restored, { type: "reveal" })
       : restored;

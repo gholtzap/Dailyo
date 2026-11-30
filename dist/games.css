@@ -1502,6 +1502,47 @@ body[data-game=sudoku] > .main.puzzle-main {
   .wordguess-keys { margin-top: var(--space-4); }
 }
 
+/* Letter hive: rank, the word being made, the seven hexagons, controls and
+   found words in one column. Six letters ring the centre one; each sits one
+   hexagon height (plus a gap) from the centre. */
+.hive { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+.hive-board {
+  --hive-board-cell-width: 96px;
+  --hive-board-cell-height: calc(var(--hive-board-cell-width) * 0.866);
+  --hive-board-reach: calc(var(--hive-board-cell-height) + var(--space-1));
+  position: relative;
+  margin-top: 0;
+  width: calc(var(--hive-board-reach) * 1.732 + var(--hive-board-cell-width));
+  height: calc(var(--hive-board-reach) * 2 + var(--hive-board-cell-height));
+  margin-inline: auto;
+}
+.hive-slot {
+  --hive-slot-x: 0;
+  --hive-slot-y: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--hive-board-cell-width);
+  height: var(--hive-board-cell-height);
+  translate:
+    calc(-50% + var(--hive-slot-x) * var(--hive-board-reach))
+    calc(-50% + var(--hive-slot-y) * var(--hive-board-reach));
+}
+.hive-slot[data-slot="1"] { --hive-slot-y: -1; }
+.hive-slot[data-slot="2"] { --hive-slot-x: 0.866; --hive-slot-y: -0.5; }
+.hive-slot[data-slot="3"] { --hive-slot-x: 0.866; --hive-slot-y: 0.5; }
+.hive-slot[data-slot="4"] { --hive-slot-y: 1; }
+.hive-slot[data-slot="5"] { --hive-slot-x: -0.866; --hive-slot-y: 0.5; }
+.hive-slot[data-slot="6"] { --hive-slot-x: -0.866; --hive-slot-y: -0.5; }
+.hive-status { min-height: var(--space-5); }
+.hive-controls { display: flex; justify-content: center; gap: var(--space-2); }
+.hive-words {
+  --hive-words-column: 112px;
+}
+.hive-words ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hive-words-column), 1fr)); gap: var(--space-1) var(--space-4); }
+@media (max-width: 700px) {
+  .hive-board { --hive-board-cell-width: 88px; }
+}
 
 /* Atlas stage. Embedded sizing depends on width, never its resizing iframe. */
 body[data-game=maprot] > .city-main {
