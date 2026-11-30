@@ -21,5 +21,10 @@ export const boardGames = [
     name: "Mini Sudoku",
     description: "Complete a six-by-six Sudoku",
   },
+  {
+    id: "wordguess",
+    name: "Word guess",
+    description: "Find a five-letter word in six tries",
+  },
 ] as const;
 export type BoardGame = (typeof boardGames)[number]["id"];

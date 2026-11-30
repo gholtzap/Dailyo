@@ -1437,8 +1437,8 @@ body:not(.daily-feed) > .main.puzzle-main { max-width: var(--layout-dialog); }
 .puzzle-grid.columns-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .path-grid { touch-action: none; user-select: none; }
 .puzzle-progress { color: var(--muted); margin: 0; }
-.groups-status { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
-.groups-feedback { margin: 0; color: var(--ink); font-weight: var(--font-weight-bold); text-align: right; }
+.puzzle-status { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.puzzle-feedback { margin: 0; color: var(--ink); font-weight: var(--font-weight-bold); text-align: right; }
 .puzzle-clues { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-4); margin-top: var(--space-4); }
 .puzzle-clues h3 { font-size: var(--font-size-14); font-weight: var(--font-weight-bold); margin: 0 0 var(--space-2); }
 .puzzle-grid.columns-4 { grid-template-columns: repeat(4,minmax(0,1fr)); }
@@ -1483,6 +1483,20 @@ body[data-game=sudoku] > .main.puzzle-main {
 .sudoku-result { margin-top: var(--space-4); }
 @media (max-width: 700px) {
   body[data-game=sudoku] > .main.puzzle-main { --puzzle-main-sudoku-board-width: 320px; }
+}
+
+/* Word guess keeps the board and keyboard together in one column. */
+.wordguess-grid {
+  --wordguess-grid-width: 312px;
+  width: min(100%, var(--wordguess-grid-width));
+  margin-inline: auto;
+}
+.wordguess-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
+.wordguess-keys { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-6); }
+.wordguess-keys .wordguess-key:is([data-key=Enter], [data-key=Backspace]) { grid-column: span 3; }
+@media (max-width: 700px) {
+  .wordguess-grid { --wordguess-grid-width: 264px; }
+  .wordguess-keys { margin-top: var(--space-4); }
 }
 
 

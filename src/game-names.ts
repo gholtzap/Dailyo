@@ -4,6 +4,7 @@ const names: Record<string, string> = {
   crossword: "Mini crossword",
   groups: "Groups",
   sudoku: "Mini Sudoku",
+  wordguess: "Word guess",
   path: "Path",
   crowns: "Crowns",
   train: "Subway",

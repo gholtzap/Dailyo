@@ -318,6 +318,7 @@ input::placeholder {
 .site-more-links a[href*="crossword"] { --nav-tile-icon: url('/assets/game-icons/crossword.svg'); }
 .site-more-links a[href*="groups"] { --nav-tile-icon: url('/assets/game-icons/groups.svg'); }
 .site-more-links a[href*="sudoku"] { --nav-tile-icon: url('/assets/game-icons/sudoku.svg'); }
+.site-more-links a[href*="wordguess"] { --nav-tile-icon: url('/assets/game-icons/letters.svg'); }
 .site-more:not([open]) .site-more-links {
   display: none;
 }
@@ -1716,6 +1717,70 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
 .sudoku-grid .puzzle-entry:nth-child(6n) .puzzle-tooltip { left: auto; right: 0; }
 /* Shown answers are not a win: plain squares, quieter digits. */
 .sudoku-grid.is-revealed .sudoku-cell:not(.is-given) { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
+
+/* Word guess tiles and keys. Every mark has a shape as well as a colour: a bar
+   for the right spot, a dot for elsewhere, and a flat, dark face for missing. */
+.wordguess-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 var(--stroke-2) var(--line);
+  color: var(--ink);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-1);
+}
+.wordguess-key {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: var(--control-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control-compact);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-black);
+  box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss);
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+.wordguess-key:is([data-key=Enter], [data-key=Backspace]) { font-size: var(--font-size-14); }
+.wordguess-key:hover { background: var(--surface-hover); }
+.wordguess-key:active { transform: translateY(var(--lip-small)); box-shadow: 0 0 0 var(--plate-lip), var(--shadow-gloss); }
+.wordguess-key[data-key=Enter] { background: var(--action); color: var(--action-ink); box-shadow: 0 var(--lip-small) 0 var(--action-lip), var(--shadow-gloss); }
+.wordguess-key[data-key=Enter]:hover { background: var(--action-hover); }
+.wordguess-key[data-key=Enter]:active { box-shadow: 0 0 0 var(--action-lip), var(--shadow-gloss); }
+.wordguess-tile[data-mark=typed] { background: var(--surface-raised); box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss); animation: answer-pop var(--duration-pop) var(--ease-spring); }
+.wordguess-tile[data-mark=hit], .wordguess-key[data-mark=hit] { background: var(--candy-green); color: var(--success-ink); box-shadow: 0 var(--lip-small) 0 var(--candy-green-lip), var(--shadow-gloss); }
+.wordguess-tile[data-mark=near], .wordguess-key[data-mark=near] { background: var(--candy-orange); color: var(--ink); box-shadow: 0 var(--lip-small) 0 var(--candy-orange-lip), var(--shadow-gloss); }
+.wordguess-tile[data-mark=miss], .wordguess-key[data-mark=miss] { background: var(--well); color: var(--muted); box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
+.wordguess-tile:is([data-mark=hit], [data-mark=near])::after, .wordguess-key:is([data-mark=hit], [data-mark=near])::after {
+  content: "";
+  position: absolute;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+.wordguess-tile[data-mark=hit]::after { bottom: var(--space-2); left: 50%; width: var(--space-4); height: var(--stroke-3); translate: -50% 0; }
+.wordguess-tile[data-mark=near]::after { top: var(--space-2); right: var(--space-2); width: var(--space-2); height: var(--space-2); }
+.wordguess-key[data-mark=hit]::after { bottom: var(--space-1); left: 50%; width: var(--space-3); height: var(--stroke-2); translate: -50% 0; }
+.wordguess-key[data-mark=near]::after { top: var(--space-1); right: var(--space-1); width: var(--space-1); height: var(--space-1); }
+.wordguess-row.is-missed { animation: answer-shake var(--duration-feedback) var(--ease-out); }
+:is(.wordguess-tile, .wordguess-key, .wordguess-row) {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+    transition: none !important;
+  }
+  :root[data-quiet-motion] & {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 
 
 /* Secondary navigation actions share icon sizing and linked tooltips. */
