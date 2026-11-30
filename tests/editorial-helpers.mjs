@@ -28,7 +28,7 @@ export async function assertEditorialUI(surface) {
   });
   assert.doesNotMatch(
     text,
-    /\b(?:trainrot|flagrot|langrot|maprot|yearrot|borderrot|ladderrot|cluerot|skyrot|pricerot|skylinerot|zoomrot|orderrot|capitalrot)\b/,
+    /\b(?:trainrot|flagrot|langrot|maprot|yearrot|borderrot|ladderrot|cluerot|skyrot|pricerot|skylinerot|zoomrot|orderrot|capitalrot|chessrot)\b/,
   );
   assert.doesNotMatch(text, /Review answers\s+Review answers/);
   return text;

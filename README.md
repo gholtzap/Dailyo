@@ -6,7 +6,7 @@ Daily board games: [Path](https://trainrot.vercel.app/path/), [Crowns](https://t
 
 [Rush](https://trainrot.vercel.app/rush/) rotates through nine quick games on a clock that shortens as you keep answering correctly. A miss or timeout shows the answer, then advances. Timed rounds pause while the tab is hidden or How to play is open. Each game also has its own Rush, such as [Flags Rush](https://trainrot.vercel.app/rush/flagrot/).
 
-[Daily mix](https://trainrot.vercel.app/daily/) plays all fifteen daily games in one session. It resumes from the first unfinished game, shares progress with the individual game pages, and shows a recap. Skipped games can be played from the recap.
+[Daily mix](https://trainrot.vercel.app/daily/) plays the daily games you choose, in your order, in one session. It resumes from the first unfinished game, shares progress with the individual game pages, and shows a recap. Skipped games can be played from the recap.
 
 [Subway](https://trainrot.vercel.app/trainrot/) is a routing game. See two stations, choose the trains you would take, then compare your route with the fastest one.
 
@@ -40,7 +40,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [localhost:4173](http://localhost:4173). The local build includes all twenty-two games and uses Harbour City, a fictional subway network. No API keys or downloads of transit feeds are needed to play.
+Open [localhost:4173](http://localhost:4173). The local build includes all twenty-three games and uses Harbour City, a fictional subway network. No API keys or downloads of transit feeds are needed to play.
 
 ## Subway
 
@@ -206,6 +206,14 @@ receipt is written to `test-results/score-hardening/receipt.json`.
 - **Ordering** arranges four items from lowest to highest across facts, measurements, and chronology. Results show your submitted order beside the correct order. Rush uses three.
 
 Each has five daily questions, unlimited Practice sets, local progress, shareable results, daily rankings when configured, and a dedicated `/rush/<game>/` route. All five are in Daily mix; all but Ordering also join the mixed Rush rotation. Photo and answer sources appear after each round.
+
+## Chess
+
+[Chess](https://trainrot.vercel.app/chessrot/) shows a position and the side to move; find the best move. Tap or drag a piece to its square, or use the arrow keys with Enter. Legal moves for the selected piece are marked, and a pawn reaching the last rank asks which piece to promote to. In longer puzzles the opponent replies after each correct move. A wrong move ends the puzzle, and the answer then plays out on the board. Any move that delivers checkmate also counts.
+
+The daily set has four puzzles rated about 800–1100, 1200–1500, 1600–1900 and 2000–2300. Chess puzzles take longer than a quiz question, so four keeps the set close to its siblings' length while it climbs from beginner to strong club level. Practice offers Easy (rated 700–1300), Standard (1300–1900) and Hard (1900–2500). Players can add Chess to Daily mix with Edit games. [Chess Rush](https://trainrot.vercel.app/rush/chessrot/) uses mate-in-one puzzles only, where any checkmating move counts, and gets harder each round; it is not part of the mixed Rush rotation.
+
+The 2,100 puzzles and 1,251 mate-in-one puzzles come from the [Lichess puzzle database](https://database.lichess.org/#puzzles) (CC0). To rebuild them, download `https://database.lichess.org/lichess_db_puzzle.csv.zst` outside the repository and run `python3 -I scripts/build-chess-puzzles.py <path-to-file>`; it needs `zstd`. The build keeps well-liked, often-played puzzles with settled ratings, spread across the rating range. Pieces are the Apache-2.0 Chessnut set. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Subway world cities
 

@@ -11,7 +11,8 @@ export type Game =
   | "pricerot"
   | "skylinerot"
   | "zoomrot"
-  | "orderrot";
+  | "orderrot"
+  | "chessrot";
 export type RotGame = "maprot" | "yearrot" | "borderrot";
 export type ExtraGame = "ladderrot" | "cluerot";
 export type QuizGame = "flags" | "languages" | "vocabulary" | "capitalrot";

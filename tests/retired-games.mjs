@@ -67,7 +67,7 @@ try {
           assert.ok(!labels.includes(label), label);
         assert.equal(
           labels.length,
-          (mix === "rush" ? 9 : 16) + boardGames.length,
+          (mix === "rush" ? 9 : 17) + boardGames.length,
         ); // Daily's directory includes Subway cities.
         reports.push({
           viewport,

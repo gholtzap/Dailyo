@@ -29,9 +29,11 @@ export const individualRushGames: RushGame[] = [
   { label: "zoomrot", path: "/zoomrot/", seconds: [12, 9, 6] },
   { label: "orderrot", path: "/orderrot/", seconds: [25, 20, 15] },
   { label: "capitalrot", path: "/capitalrot/", seconds: [8, 6, 4] },
+  { label: "chessrot", path: "/chessrot/", seconds: [18, 14, 10] },
 ];
 
 // Mixed Rush favors quick recognition and short inputs over multi-step puzzles.
+// Chess stays out: players who do not know chess would stall there.
 export const rushGames = individualRushGames.filter((game) =>
   [
     "flagrot",

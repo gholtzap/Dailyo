@@ -62,6 +62,7 @@ try {
       for (const route of [
         "/flags/",
         "/orderrot/",
+        "/chessrot/",
         "/maprot/",
         "/daily/",
         "/rush/flagrot/",

@@ -45,6 +45,10 @@ const instructions: Record<string, string[]> = {
     "A correct answer earns 100, 65, or 35 points depending on the view and guesses used.",
   ],
   orderrot: ["Order the items from lowest to highest."],
+  chessrot: [
+    "Find the best move for the side to move. Tap or drag a piece, then its destination. Arrow keys and Enter also work.",
+    "Some puzzles take several moves; your opponent replies after each correct one. A wrong move ends the puzzle.",
+  ],
   train: [
     "Find the fastest subway route from A to B.",
     "Tap the trains you would take in order. You don’t need to choose transfer stations.",
@@ -113,6 +117,9 @@ const rushRules: Record<string, string[]> = {
     `Estimate within ${Math.round(RUSH_PRICE_TOLERANCE * 100)}%.`,
   ],
   orderrot: [instructions.orderrot[0]],
+  chessrot: [
+    "Find checkmate in one move. Tap or drag a piece, then its destination.",
+  ],
 };
 const steps =
   rushRound === null

@@ -102,7 +102,7 @@ try {
     const directory = page.getByText("Games", { exact: true });
     await directory.press("Enter");
     const nav = page.getByRole("navigation", { name: "Games" });
-    assert.equal(await nav.getByRole("link").count(), 16 + boardGames.length);
+    assert.equal(await nav.getByRole("link").count(), 17 + boardGames.length);
     await nav
       .getByRole("link", { name: "Subway cities", exact: true })
       .waitFor();
