@@ -26,6 +26,8 @@ import { playSudokuFinish } from "./sudoku-motion.js";
 import { playCrownsFinish } from "./crowns-motion.js";
 import { playPathFinish } from "./path-motion.js";
 import { playWordGrid, snapshotSwap } from "./word-grid-motion.js";
+import { playBalanceFinish } from "./balance-motion.js";
+import { balanceConflicts, formatSolveTime } from "./boards/balance.js";
 import {
   scoreGuess,
   letterMarks,
@@ -84,13 +86,50 @@ function loadWordList() {
 // Selection belongs to this view; puzzle values and completion stay in BoardState.
 let crosswordSelection = { clue: 0, cell: 0 };
 const puzzleModes =
-  game === "crossword" || game === "sudoku"
+  game === "crossword" || game === "sudoku" || game === "balance"
     ? el("div", undefined, "puzzle-modes")
     : null;
 if (puzzleModes) {
   const modes = required(".modes");
   modes.before(puzzleModes);
   puzzleModes.append(modes);
+}
+// Balance times the solve while its board is on a visible page. The running
+// stretch belongs to this view; it is added to BoardState before each move and
+// whenever the clock stops, so saved progress keeps the time.
+let clockSince: number | null = null;
+let clockTimer: ReturnType<typeof setInterval> | undefined;
+function settleClock() {
+  if (clockSince === null) return;
+  const now = performance.now();
+  state = stepBoard(puzzle, state, { type: "tick", ms: now - clockSince });
+  clockSince = now;
+}
+function stopClock() {
+  if (clockSince === null) return;
+  settleClock();
+  save();
+  clockSince = null;
+  clearInterval(clockTimer);
+  clockTimer = undefined;
+}
+function runClock() {
+  if (
+    puzzle.kind !== "balance" ||
+    state.phase !== "playing" ||
+    document.visibilityState !== "visible"
+  )
+    return stopClock();
+  clockSince ??= performance.now();
+  clockTimer ??= setInterval(showClock, 250);
+  showClock();
+}
+function showClock() {
+  const clock = document.querySelector<HTMLElement>("[data-clock]");
+  const ms =
+    state.elapsed + (clockSince === null ? 0 : performance.now() - clockSince);
+  const text = formatSolveTime(ms);
+  if (clock && clock.textContent !== text) clock.textContent = text;
 }
 function load() {
   sudokuCell = null;
@@ -145,6 +184,7 @@ function trackChecks(action: BoardAction, next: BoardState) {
   else flagged.clear();
 }
 function act(action: BoardAction) {
+  settleClock();
   const next = stepBoard(puzzle, state, action);
   if (next === state) return;
   missed = next.mistakes > state.mistakes ? next.selected : [];
@@ -157,7 +197,11 @@ function act(action: BoardAction) {
       ? next.values.flatMap((v, i) =>
           v === "C" && state.values[i] !== "C" ? [i] : [],
         )
-      : next.selected.filter((i) => !state.selected.includes(i));
+      : puzzle.kind === "balance"
+        ? next.values.flatMap((v, i) =>
+            v && v !== state.values[i] && next.phase === "playing" ? [i] : [],
+          )
+        : next.selected.filter((i) => !state.selected.includes(i));
   const ended = state.phase === "playing" && next.phase !== "playing";
   const tiles = puzzle.kind === "groups" ? snapshotTiles(quiz) : null;
   const swap =
@@ -199,6 +243,8 @@ function act(action: BoardAction) {
     playCrownsFinish(quiz, state.phase === "solved");
   if (ended && puzzle.kind === "sudoku")
     playSudokuFinish(quiz, prior, state.phase === "solved");
+  if (ended && puzzle.kind === "balance")
+    playBalanceFinish(quiz, prior, state.phase === "solved");
   if (tiles)
     playGroupsMotion(
       quiz,
@@ -261,6 +307,8 @@ function resultLine() {
       : `The word was ${puzzle.answer}`;
   if (state.phase === "revealed") return "";
   switch (puzzle.kind) {
+    case "balance":
+      return `Time ${formatSolveTime(state.elapsed)}`;
     case "sudoku":
       return "36 of 36 squares";
     case "crossword":
@@ -355,6 +403,84 @@ function drawSudoku() {
     section.append(palette);
   }
   return section;
+}
+const sides = [
+  { delta: 1, name: "right" },
+  { delta: -1, name: "left" },
+  { delta: 6, name: "below" },
+  { delta: -6, name: "above" },
+];
+function drawBalance() {
+  if (puzzle.kind !== "balance") throw new Error("Wrong board");
+  const current = puzzle;
+  const marks =
+    state.phase === "playing"
+      ? balanceConflicts(current, state.values)
+      : { cells: [], edges: [] };
+  const fresh = picked;
+  picked = [];
+  const grid = el("div", undefined, "puzzle-grid columns-6 balance-grid");
+  grid.classList.toggle("is-revealed", state.phase === "revealed");
+  grid.classList.toggle("is-solved", state.phase === "solved");
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", "Balance board");
+  const names: Record<string, string> = { D: "disc", R: "ring" };
+  state.values.forEach((value, i) => {
+    const given = Boolean(current.initial[i]);
+    const wrong = marks.cells.includes(i);
+    const square = el("div", undefined, "puzzle-entry");
+    const cell = button(
+      "",
+      () => act({ type: "cell", index: i }),
+      "puzzle-cell balance-cell",
+    );
+    cell.dataset.cell = String(i);
+    cell.disabled = given || state.phase !== "playing";
+    cell.classList.toggle("is-given", given);
+    cell.classList.toggle("is-wrong", wrong);
+    if (value) {
+      const symbol = el("span", undefined, "balance-symbol");
+      symbol.dataset.symbol = value;
+      symbol.classList.toggle("is-fresh", fresh.includes(i));
+      symbol.setAttribute("aria-hidden", "true");
+      cell.append(symbol);
+    }
+    // Each marker's rule is part of both squares' names.
+    const rules = sides.flatMap(({ delta, name }) => {
+      const other = i + delta;
+      const edge = current.edges.find(
+        (e) => (e.a === i && e.b === other) || (e.b === i && e.a === other),
+      );
+      return edge ? [`${edge.same ? "same as" : "opposite to"} ${name}`] : [];
+    });
+    cell.setAttribute(
+      "aria-label",
+      [
+        `Row ${Math.floor(i / 6) + 1}, column ${(i % 6) + 1}`,
+        value ? names[value] : "empty",
+        ...(given ? ["given"] : []),
+        ...rules,
+        ...(wrong ? ["breaks a rule"] : []),
+      ].join(", "),
+    );
+    const tip = el("span", cell.getAttribute("aria-label")!, "puzzle-tooltip");
+    tip.id = `balance-tip-${i}`;
+    tip.setAttribute("role", "tooltip");
+    tip.setAttribute("aria-hidden", "true");
+    cell.setAttribute("aria-describedby", tip.id);
+    square.append(cell, tip);
+    current.edges.forEach((edge, n) => {
+      if (edge.a !== i) return;
+      const marker = el("span", undefined, "balance-marker");
+      marker.dataset.rule = edge.same ? "same" : "opposite";
+      marker.dataset.side = edge.b === i + 1 ? "right" : "down";
+      marker.classList.toggle("is-wrong", marks.edges.includes(n));
+      marker.setAttribute("aria-hidden", "true");
+      square.append(marker);
+    });
+    grid.append(square);
+  });
+  return grid;
 }
 function drawGroups() {
   if (puzzle.kind !== "groups") throw new Error("Wrong board");
@@ -707,6 +833,7 @@ function drawWordGuess() {
   return section;
 }
 function drawBoard() {
+  if (puzzle.kind === "balance") return drawBalance();
   if (puzzle.kind === "wordguess") return drawWordGuess();
   if (puzzle.kind === "sudoku") return drawSudoku();
   if (puzzle.kind === "groups") return drawGroups();
@@ -844,7 +971,7 @@ function draw() {
   const title = el(
     "h2",
     state.phase === "playing"
-      ? puzzle.kind === "sudoku"
+      ? puzzle.kind === "sudoku" || puzzle.kind === "balance"
         ? "Fill the grid"
         : puzzle.kind === "wordguess"
           ? "Guess the word"
@@ -864,7 +991,8 @@ function draw() {
   if (puzzleModes && state.phase === "playing")
     title.className = "screen-reader-only";
   const resultBelowBoard =
-    puzzle.kind === "sudoku" && state.phase !== "playing";
+    (puzzle.kind === "sudoku" || puzzle.kind === "balance") &&
+    state.phase !== "playing";
   const content: HTMLElement[] =
     state.phase === "playing" ? [title] : resultBelowBoard ? [] : resultRows();
   const progress =
@@ -872,21 +1000,29 @@ function draw() {
       (puzzle.kind === "crossword" && state.phase === "solved")) &&
     el(
       "p",
-      puzzle.kind === "sudoku"
-        ? `${state.values.filter(Boolean).length} of 36 squares`
-        : puzzle.kind === "groups"
-          ? `${4 - state.mistakes} mistakes left`
-          : puzzle.kind === "wordguess"
-            ? `${puzzle.tries - state.values.length} ${puzzle.tries - state.values.length === 1 ? "try" : "tries"} left`
-            : puzzle.kind === "crossword"
-              ? `${state.values.filter((v) => v && v !== "#").length} of 21 letters`
-              : puzzle.kind === "wordgrid"
-                ? `${puzzle.maxMoves - state.moves} swaps left`
-                : puzzle.kind === "crowns"
-                  ? `${state.values.filter((v) => v === "C").length} of 6 crowns`
-                  : `${state.selected.length} of ${puzzle.size * puzzle.size} squares`,
+      puzzle.kind === "balance"
+        ? ""
+        : puzzle.kind === "sudoku"
+          ? `${state.values.filter(Boolean).length} of 36 squares`
+          : puzzle.kind === "groups"
+            ? `${4 - state.mistakes} mistakes left`
+            : puzzle.kind === "wordguess"
+              ? `${puzzle.tries - state.values.length} ${puzzle.tries - state.values.length === 1 ? "try" : "tries"} left`
+              : puzzle.kind === "crossword"
+                ? `${state.values.filter((v) => v && v !== "#").length} of 21 letters`
+                : puzzle.kind === "wordgrid"
+                  ? `${puzzle.maxMoves - state.moves} swaps left`
+                  : puzzle.kind === "crowns"
+                    ? `${state.values.filter((v) => v === "C").length} of 6 crowns`
+                    : `${state.selected.length} of ${puzzle.size * puzzle.size} squares`,
       "puzzle-progress",
     );
+  if (progress && puzzle.kind === "balance") {
+    const time = el("span", formatSolveTime(state.elapsed));
+    time.dataset.clock = "";
+    progress.setAttribute("role", "timer");
+    progress.append(el("span", "Time ", "screen-reader-only"), time);
+  }
   puzzleModes?.querySelector(".puzzle-progress")?.remove();
   if (progress && puzzleModes) puzzleModes.append(progress);
   if (progress && (puzzle.kind === "groups" || puzzle.kind === "wordguess")) {
@@ -927,7 +1063,7 @@ function draw() {
   }
   boardContent.push(drawBoard());
   if (resultBelowBoard) {
-    const outcome = el("div", undefined, "sudoku-result");
+    const outcome = el("div", undefined, "puzzle-result-below");
     outcome.append(...resultRows());
     boardContent.push(outcome);
   }
@@ -970,6 +1106,10 @@ function draw() {
         : !state.values.some(Boolean);
     if (puzzle.kind !== "groups" && puzzle.kind !== "wordguess")
       actions.append(reset);
+    if (puzzle.kind === "balance") {
+      const { initial } = puzzle;
+      reset.disabled = state.values.every((v, i) => v === initial[i]);
+    }
     const answer = el("details", undefined, "puzzle-assistance");
     answer.append(
       el("summary", "Help with this puzzle"),
@@ -1019,11 +1159,19 @@ function draw() {
   }
   reportDaily(
     state.phase === "playing" ? "playing" : "complete",
-    state.phase === "playing" ? undefined : result(),
+    state.phase === "playing" ? undefined : sharedResult(),
     day,
   );
+  runClock();
+}
+// Balance shares its solve time with the outcome.
+function sharedResult() {
+  return puzzle.kind === "balance" && state.phase === "solved"
+    ? `Solved in ${formatSolveTime(state.elapsed)}`
+    : result();
 }
 function selectMode(next: "daily" | "practice") {
+  stopClock();
   gesture = { state: "idle" };
   mode = next;
   if (!inFeed)
@@ -1034,6 +1182,7 @@ function selectMode(next: "daily" | "practice") {
   draw();
 }
 function newPuzzle() {
+  stopClock();
   try {
     localStorage.removeItem(slot());
   } catch {}
@@ -1061,7 +1210,7 @@ function copyResults() {
           .join("\n")}`
       : "";
   void copyText(
-    `dailyo · ${info.name} · ${mode === "daily" ? day : "Practice"}\n${result()}${current.kind === "wordguess" && state.phase === "solved" ? ` in ${state.values.length} of 6` : ""}${grid}\n\n${SHARE_ORIGIN}/${game}/`,
+    `dailyo · ${info.name} · ${mode === "daily" ? day : "Practice"}\n${sharedResult()}${current.kind === "wordguess" && state.phase === "solved" ? ` in ${state.values.length} of 6` : ""}${grid}\n\n${SHARE_ORIGIN}/${game}/`,
     status,
   );
 }
@@ -1100,7 +1249,7 @@ quiz.addEventListener("keydown", (e) => {
   if (delta !== undefined) {
     e.preventDefault();
     let n = i + delta;
-    if (puzzle.kind === "sudoku") {
+    if (puzzle.kind === "sudoku" || puzzle.kind === "balance") {
       while (
         n >= 0 &&
         n < puzzle.size * puzzle.size &&
@@ -1123,6 +1272,21 @@ quiz.addEventListener("keydown", (e) => {
         );
       quiz.querySelector<HTMLElement>(`[data-cell="${n}"]`)?.focus();
     }
+  }
+  if (puzzle.kind === "balance") {
+    const value =
+      e.key === "1"
+        ? "D"
+        : e.key === "2"
+          ? "R"
+          : ["Backspace", "Delete", "0"].includes(e.key)
+            ? ""
+            : null;
+    if (value !== null && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      act({ type: "input", index: i, value });
+    }
+    return;
   }
   if (puzzle.kind === "sudoku") {
     if (/^[1-6]$/.test(e.key) || e.key === "Backspace" || e.key === "Delete") {
@@ -1175,6 +1339,7 @@ document.addEventListener("keydown", (e) => {
 function changeDay() {
   const next = dailyDate();
   if (next === day) return;
+  if (mode === "daily") stopClock();
   day = next;
   if (mode === "daily") {
     load();
@@ -1182,6 +1347,9 @@ function changeDay() {
   }
 }
 watchDay(changeDay);
+// A hidden page stops the clock; the saved time survives closing the tab.
+document.addEventListener("visibilitychange", runClock);
+window.addEventListener("pagehide", stopClock);
 try {
   await waitForFeedActivation();
   load();

@@ -1483,10 +1483,18 @@ body[data-game=sudoku] > .main.puzzle-main {
 }
 .sudoku-grid, .sudoku-palette { max-width: var(--puzzle-main-sudoku-board-width); margin-inline: auto; }
 .sudoku-grid { margin-top: 0; }
-.sudoku-result { margin-top: var(--space-4); }
+.puzzle-result-below { margin-top: var(--space-4); }
 @media (max-width: 700px) {
   body[data-game=sudoku] > .main.puzzle-main { --puzzle-main-sudoku-board-width: 320px; }
 }
+
+/* Balance keeps the board and its controls in one column. */
+body[data-game=balance] > .main.puzzle-main {
+  --puzzle-main-balance-width: 400px;
+  --puzzle-main-balance-board-width: 352px;
+  max-width: var(--puzzle-main-balance-width);
+}
+.balance-grid { max-width: var(--puzzle-main-balance-board-width); margin: 0 auto; }
 
 /* Word guess keeps the board and keyboard together in one column. */
 .wordguess-grid {
