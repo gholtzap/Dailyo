@@ -92,8 +92,9 @@ try {
     const enterFeed = () =>
       page.getByRole("link", { name: "Daily mix", exact: true }).click();
 
+    // The site opens on the player's Daily feed.
     await page.goto(base);
-    await page.getByRole("link", { name: "Rush", exact: true }).waitFor();
+    await progress.filter({ hasText: /^1 of / }).waitFor();
     assert.equal(new URL(page.url()).pathname, "/");
     await enterFeed();
     await page.getByRole("link", { name: "Daily mix", exact: true }).waitFor();

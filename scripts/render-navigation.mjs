@@ -93,8 +93,9 @@ async function visit(directory) {
           .filter(Boolean)
           .join("/") +
         "/";
-      const rush = route === "//" || route.startsWith("/rush/"),
-        daily = route === "/daily/";
+      // The home page is the player's Daily feed.
+      const rush = route.startsWith("/rush/"),
+        daily = route === "/daily/" || route === "//";
       const current = games.find(([, slug]) => route === `/${slug}/`);
       const links = games
         .filter((game) =>
@@ -190,7 +191,7 @@ async function visit(directory) {
           /<meta name="theme-color" content="[^"]*">/g,
           `<meta name="theme-color" content="${themeColor}">`,
         );
-      if (route === "/daily/")
+      if (daily)
         html = html.replace(
           /<body([^>]*)>/,
           (_, attributes) =>
@@ -243,8 +244,7 @@ for (const game of boardGames) {
   );
 }
 // Every Rush URL serves the same app shell, including in local static servers.
-const rushShell = await fs.readFile("dist/index.html", "utf8");
-await fs.writeFile("dist/rush/index.html", rushShell);
+const rushShell = await fs.readFile("dist/rush/index.html", "utf8");
 for (const entry of await fs.readdir("dist/rush", { withFileTypes: true })) {
   if (entry.isDirectory())
     await fs.writeFile(
@@ -252,6 +252,8 @@ for (const entry of await fs.readdir("dist/rush", { withFileTypes: true })) {
       rushShell,
     );
 }
+// The site opens on the player's Daily feed.
+await fs.copyFile("dist/daily/index.html", "dist/index.html");
 await visit("dist");
 
 // Legacy Rush links lead to their named game instead of a random mixed round.

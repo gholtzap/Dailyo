@@ -44,7 +44,7 @@ try {
     currentPage = page;
     page.on("pageerror", (e) => errors.push(e.message));
     await page.clock.setFixedTime(new Date("2026-11-19T16:00:00Z"));
-    await page.goto(base);
+    await page.goto(`${base}/rush/`);
     for (const game of ciGames(["skyrot", "skylinerot", "zoomrot"])) {
       const rows = await read(game),
         old = game === "zoomrot" ? 11 : 12,
