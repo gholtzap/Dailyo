@@ -1,4 +1,5 @@
 import { loadDataset } from "../data.js";
+import { turnQuestion } from "./question-turn.js";
 import { gameName } from "../game-names.js";
 import type { Mode, QuizGame, QuizItem } from "../types.js";
 import { showGameProgress } from "./help.js";
@@ -224,11 +225,13 @@ function advance() {
     }
   }
   save();
-  draw();
-  (
-    document.querySelector<HTMLElement>("#question-title") ??
-    document.querySelector<HTMLElement>(".result h2")
-  )?.focus();
+  turnQuestion(() => {
+    draw();
+    (
+      document.querySelector<HTMLElement>("#question-title") ??
+      document.querySelector<HTMLElement>(".result h2")
+    )?.focus();
+  });
 }
 function dailyProgress() {
   const state = modeState.daily,

@@ -164,6 +164,8 @@ export type DesignToken =
   | "--duration-reward-route"
   | "--duration-reward-count"
   | "--duration-reward-ripple"
+  | "--duration-turn"
+  | "--duration-turn-arrive"
   | "--control-size"
   | "--control-size-compact"
   | "--control-size-large"
