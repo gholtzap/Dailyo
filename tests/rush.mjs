@@ -416,12 +416,19 @@ try {
     await setPrice(scale, puzzle.item.cents / 100);
     await scale.getByRole("button", { name: "Lock in" }).click();
     await status.filter({ hasText: "Correct" }).waitFor();
+    // Prices holds its result a second longer than other games.
+    await page.clock.fastForward(1000);
+    assert.equal(
+      await status.textContent(),
+      "Correct",
+      "A correct price stays on screen past the usual 0.56 s",
+    );
     await page.clock.fastForward(600);
     await status.filter({ hasText: "Round 2" }).waitFor();
     await timer.filter({ hasText: "18" }).waitFor();
     await page.clock.fastForward(18100);
     await scale.locator(".visual-reveal").waitFor();
-    await page.clock.fastForward(2400);
+    await page.clock.fastForward(3400);
     await page.locator(".rush-breakdown > summary").click();
     await page.locator("#feed-results li").waitFor();
     assert.equal(await page.locator("#feed-results li").count(), 1);

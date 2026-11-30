@@ -735,8 +735,9 @@ function showFinish(effect: RushEffect, atDeadline = false) {
     generation: run.generation,
     index: nextIndex,
     round: nextRound,
-    // A correct answer holds long enough for its pop to land before moving on.
-    remaining: correct ? 560 : 2400,
+    // A correct answer holds long enough for its pop to land before moving on;
+    // some games need longer to read their result.
+    remaining: (correct ? 560 : 2400) + (games[index]?.hold ?? 0),
     deadline: 0,
   };
   scheduleAdvance();
