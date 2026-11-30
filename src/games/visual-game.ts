@@ -1,5 +1,6 @@
 import { loadDataset } from "../data.js";
 import { priceControl } from "./price-control.js";
+import { turnQuestion } from "./question-turn.js";
 import {
   money,
   NEAR_PRICE_ERROR,
@@ -611,7 +612,7 @@ function drawQuestion() {
             clearDraft();
             save();
             focusNext = true;
-            draw();
+            turnQuestion(draw);
           },
           "primary visual-next",
         ),

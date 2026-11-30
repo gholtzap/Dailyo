@@ -400,6 +400,26 @@ try {
     await moving.locator(".visual-reveal .choice.is-answer").count(),
     1,
   );
+  // Next turns to the next photo like a card, then settles on it.
+  await moving.evaluate(
+    () => delete document.documentElement.dataset.quietMotion,
+  );
+  const shown = await moving
+    .locator(".visual-viewport img")
+    .getAttribute("src");
+  await moving.getByRole("button", { name: "Next", exact: true }).click();
+  if (await moving.evaluate(() => "startViewTransition" in document)) {
+    await moving.waitForFunction(
+      () => "turning" in document.documentElement.dataset,
+    );
+    await moving.waitForFunction(
+      () => !("turning" in document.documentElement.dataset),
+    );
+  }
+  assert.notEqual(
+    await moving.locator(".visual-viewport img").getAttribute("src"),
+    shown,
+  );
   await moving.close();
 } finally {
   await browser.close();
