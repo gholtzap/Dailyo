@@ -27,7 +27,7 @@ for (const game of extraGames) {
     }
   }
 }
-for (const game of ["maprot", "yearrot", "borderrot"]) {
+for (const game of ["maprot", "yearrot", "borderrot", "shaperot"]) {
   assert.ok(fs.statSync(new URL(`${game}/index.html`, root)).size > 0);
   const data = preparePuzzles(
     game,

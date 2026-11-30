@@ -69,7 +69,11 @@ const split = {
     ),
   ),
   "node tests/visual-games.mjs": [
-    ...[1280, 390].map((width) => `--ci-width=${width}`),
+    ...[1280, 390].flatMap((width) =>
+      ["skyrot", "pricerot", "skylinerot", "zoomrot", "orderrot"].map(
+        (game) => `--ci-width=${width} --ci-game=${game}`,
+      ),
+    ),
     "--ci-shared",
   ],
   "node tests/daily-feed.mjs": [390, 1440].map(
@@ -80,6 +84,9 @@ const split = {
     "--ci-shared",
   ],
   "node tests/capitals.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
+  "node tests/photo-layout.mjs": [390, 1440].map(
+    (width) => `--ci-width=${width}`,
+  ),
 };
 if (scripts["test:e2e"].includes("node tests/board-games.mjs")) {
   const { boardGames } = await import("../dist/games/board-catalog.js");

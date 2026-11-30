@@ -1,7 +1,7 @@
 import { loadDataset } from "../data.js";
 import { turnQuestion } from "./question-turn.js";
 import { releasedPool } from "./pool-version.js";
-import { designValue } from "../design.js";
+import { designDuration, designValue } from "../design.js";
 import { gameName } from "../game-names.js";
 import type { Mode, RotGame, Coordinate } from "../types.js";
 import type {
@@ -14,6 +14,7 @@ import type {
   YearEvent,
   Country,
   BorderGeometry,
+  ShapeRow,
 } from "./rot-types.js";
 import { button, element, required } from "../dom.js";
 import { readJson, writeJson } from "../storage.js";
@@ -33,6 +34,7 @@ import {
   roundCount,
   scoreAnswer,
   scoreSet,
+  shapePool,
   transition,
 } from "./rot-puzzles.js";
 import {
@@ -50,7 +52,11 @@ import {
   saveRushDraft,
 } from "../daily/bridge.js";
 import { showRank } from "../daily/rank.js";
-import { playRoundVerdict, roundVerdict } from "./round-verdict.js";
+import {
+  playRoundVerdict,
+  revealMotionAllowed,
+  roundVerdict,
+} from "./round-verdict.js";
 import { playTimelineReveal, timelineReveal } from "./timeline-reveal.js";
 import { playCityReveal } from "./city-reveal.js";
 import { playBorderReveal } from "./border-reveal.js";
@@ -81,6 +87,7 @@ const write = (part: string, value: RotState | Mode | PracticeDifficulty) =>
 const number = new Intl.NumberFormat("en");
 const mapGame = kind === "maprot";
 const yearGame = kind === "yearrot";
+const shapeGame = kind === "shaperot";
 const sessions = {} as Record<Mode, RotSession>;
 let loadPractice: () => RotSession;
 let dailySaved = true;
@@ -171,6 +178,16 @@ function playReveal(action: RotAction) {
   if (action.type === "submit" && mapGame) {
     const landed = playCityReveal(quiz);
     if (landed !== undefined) playRoundVerdict(quiz, landed);
+  }
+  if (
+    shapeGame &&
+    (action.type === "name" || action.type === "skip") &&
+    phase(sessions[mode].state) === "review"
+  ) {
+    const canvas = quiz.querySelector<HTMLCanvasElement>(".shape-canvas");
+    const landed = canvas && shapeReveals.get(canvas)?.();
+    if (landed) playRoundVerdict(quiz, landed - 150);
+    return;
   }
   if (
     (action.type === "add" || action.type === "skip") &&
@@ -1161,6 +1178,68 @@ function drawBorderMap(
   return panel;
 }
 
+/**
+ * The shared country search: typing a full, unambiguous name commits it;
+ * Enter picks an exact or only match; matching names are buttons.
+ * `countries` are the ones offered; `atlas` decides what a name means.
+ */
+function countryField(
+  title: string,
+  atlas: readonly Country[],
+  offered: readonly Country[],
+  pick: (country: Country) => void,
+) {
+  const label = element("label", title, "rot-search-label");
+  label.htmlFor = "country-search";
+  const input = element("input", undefined, "country-search");
+  input.id = "country-search";
+  input.type = "search";
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  const choices = element("div", undefined, "choices rot-choices");
+  choices.setAttribute("role", "group");
+  choices.setAttribute("aria-label", "Matching countries");
+  const feedback = element("p", undefined, "rot-feedback");
+  feedback.setAttribute("role", "status");
+  feedback.id = "country-feedback";
+  input.setAttribute("aria-describedby", feedback.id);
+  const countries = [...offered].sort((a, b) => a.name.localeCompare(b.name));
+  let matches: Country[] = [];
+  let composing = false;
+  input.addEventListener("compositionstart", () => {
+    composing = true;
+  });
+  input.addEventListener("compositionend", () => {
+    composing = false;
+    search();
+  });
+  function search() {
+    const query = input.value.trim();
+    feedback.textContent = "";
+    input.removeAttribute("aria-invalid");
+    matches = searchCountries(countries, query);
+    choices.replaceChildren(
+      ...matches.map((country) =>
+        button(country.name, () => pick(country), "choice"),
+      ),
+    );
+    if (query && !matches.length) choices.append(element("p", "No matches"));
+    const automatic = !composing && automaticCountryMatch(atlas, query);
+    if (automatic && countries.includes(automatic)) pick(automatic);
+  }
+  input.oninput = search;
+  input.onkeydown = (event) => {
+    if (event.key !== "Enter" || composing || event.isComposing) return;
+    event.preventDefault();
+    const exactMatches = matches.filter((country) =>
+      exactCountryMatch(country, input.value),
+    );
+    const exact = exactMatches.length === 1 ? exactMatches[0] : undefined;
+    if (exact || matches.length === 1) pick(exact ?? matches[0]);
+  };
+  return { input, feedback, nodes: [label, input, feedback, choices] };
+}
+
 function drawBorders(
   question: string[],
   state: RotState,
@@ -1231,24 +1310,14 @@ function drawBorders(
 
   const selected = [start, ...(state.draft as string[])];
   const last = selected.at(-1)!;
-  const label = element("label", "Add a country", "rot-search-label");
-  label.htmlFor = "country-search";
-  const input = element("input", undefined, "country-search");
-  input.id = "country-search";
-  input.type = "search";
-  input.autocomplete = "off";
-  const choices = element("div", undefined, "choices rot-choices");
-  choices.setAttribute("role", "group");
-  choices.setAttribute("aria-label", "Matching countries");
-  const feedback = element("p", undefined, "rot-feedback");
-  feedback.setAttribute("role", "status");
-  feedback.id = "country-feedback";
-  input.setAttribute("aria-describedby", feedback.id);
   const atlas = [...borderGraph(data).values()];
-  const countries = atlas
-    .filter((country) => !selected.includes(country.id))
-    .sort((a, b) => a.name.localeCompare(b.name));
-  let matches: Country[] = [];
+  const field = countryField(
+    "Add a country",
+    atlas,
+    atlas.filter((country) => !selected.includes(country.id)),
+    add,
+  );
+  const { input, feedback } = field;
 
   function add(country: Country) {
     if (!update({ type: "add", country: country.id })) {
@@ -1261,41 +1330,6 @@ function drawBorders(
     } else if (phase(sessions[mode].state) === "guess")
       document.querySelector<HTMLElement>("#country-search")!.focus();
   }
-
-  let composing = false;
-  input.addEventListener("compositionstart", () => {
-    composing = true;
-  });
-  input.addEventListener("compositionend", () => {
-    composing = false;
-    search();
-  });
-  function search() {
-    const query = input.value.trim();
-    feedback.textContent = "";
-    input.removeAttribute("aria-invalid");
-    matches = searchCountries(countries, query);
-    choices.replaceChildren(
-      ...matches.map((country) =>
-        button(country.name, () => add(country), "choice"),
-      ),
-    );
-    if (query && !matches.length) choices.append(element("p", "No matches"));
-    const automatic = !composing && automaticCountryMatch(atlas, query);
-    if (automatic && !selected.includes(automatic.id)) add(automatic);
-  }
-  input.oninput = search;
-  input.onkeydown = (event) => {
-    if (event.key !== "Enter" || composing || event.isComposing) return;
-    event.preventDefault();
-    const exactMatches = matches.filter((country) =>
-      exactCountryMatch(country, input.value),
-    );
-    const exact = exactMatches.length === 1 ? exactMatches[0] : undefined;
-    if (exact || matches.length === 1) {
-      add(exact ?? matches[0]);
-    }
-  };
 
   const actions = element("div", undefined, "rot-actions");
   if (state.draft.length)
@@ -1313,12 +1347,214 @@ function drawBorders(
       if (country) add(country);
     }),
     chain(selected, "Your route"),
-    label,
-    input,
-    feedback,
-    choices,
+    ...field.nodes,
     actions,
   ];
+}
+
+type ShapeView = { x: number; y: number; w: number; h: number };
+const SHAPE_ASPECT = 4 / 3;
+const shapePaths = new Map<string, Path2D>();
+const shapeData = () => data as Extract<RotData, { kind: "shaperot" }>;
+const shapePath = (d: string) => {
+  let path = shapePaths.get(d);
+  if (!path) shapePaths.set(d, (path = new Path2D(d)));
+  return path;
+};
+function pathBounds(...paths: string[]) {
+  const values = paths.flatMap((d) => d.match(/-?[\d.]+/g) ?? []).map(Number);
+  const xs = values.filter((_, i) => i % 2 === 0),
+    ys = values.filter((_, i) => i % 2 === 1);
+  return {
+    left: Math.min(...xs),
+    top: Math.min(...ys),
+    right: Math.max(...xs),
+    bottom: Math.max(...ys),
+  };
+}
+// Fit a box into the canvas's 4:3 frame, with `room` times its size around it.
+function frameAround(
+  box: ReturnType<typeof pathBounds>,
+  room: number,
+  least = 0,
+) {
+  const w = Math.max(
+    least,
+    (box.right - box.left) * room,
+    (box.bottom - box.top) * room * SHAPE_ASPECT,
+  );
+  const h = w / SHAPE_ASPECT;
+  return {
+    x: (box.left + box.right - w) / 2,
+    y: (box.top + box.bottom - h) / 2,
+    w,
+    h,
+  };
+}
+
+/**
+ * One canvas draws the bare outline while you guess, then the same country on
+ * the world map. The answer pulls back from the outline into its place.
+ */
+function drawShapeCanvas(
+  question: ShapeRow,
+  answer: { guess: string | null; correct: boolean } | null,
+) {
+  const [id, , near, remote] = question;
+  const canvas = element("canvas", undefined, "shape-canvas");
+  canvas.width = 1200;
+  canvas.height = 900;
+  canvas.setAttribute("role", "img");
+  const context = canvas.getContext("2d")!;
+  const outlineView = frameAround(pathBounds(near), 1.18);
+  const missed =
+    answer && !answer.correct && answer.guess
+      ? shapeData().items.find(([country]) => country === answer.guess)
+      : undefined;
+  // A wrong guess stays in view when it is a near neighbour of the answer.
+  const together = missed && pathBounds(near, missed[2]);
+  const contextView =
+    together && together.right - together.left < 90
+      ? frameAround(together, 1.5, 30)
+      : frameAround(pathBounds(near), 3.2, 30);
+  const name = (country: string) =>
+    shapeData().countries.find((c) => c.id === country)?.name ?? country;
+  canvas.setAttribute(
+    "aria-label",
+    answer
+      ? `Map showing ${name(id)}${missed ? ` and ${name(missed[0])}` : ""}`
+      : "Country outline",
+  );
+  const paint = {
+    outline: designValue("--candy-gold"),
+    country: designValue("--map-country"),
+    border: designValue("--map-country-border"),
+    found: designValue("--map-country-selected"),
+    shown: designValue("--candy-blue"),
+    guess: designValue("--candy-red"),
+    stroke: Number.parseFloat(designValue("--stroke-country-border")),
+  };
+  const world = answer ? shapeData().world.map(shapePath) : [];
+  function draw(view: ShapeView, mapOpacity: number) {
+    const scale = canvas.width / view.w;
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.lineJoin = "round";
+    context.lineWidth = paint.stroke / scale;
+    const place = (shift: number) =>
+      context.setTransform(
+        scale,
+        0,
+        0,
+        scale,
+        (shift - view.x) * scale,
+        -view.y * scale,
+      );
+    if (mapOpacity > 0) {
+      context.globalAlpha = mapOpacity;
+      context.fillStyle = paint.country;
+      context.strokeStyle = paint.border;
+      // Parts brought across the date line need the world copied beside them.
+      for (const shift of [-360, 0, 360]) {
+        if (view.x + view.w < shift - 180 || view.x > shift + 180) continue;
+        place(shift);
+        for (const path of world) {
+          context.fill(path, "evenodd");
+          context.stroke(path);
+        }
+      }
+      context.globalAlpha = 1;
+    }
+    place(0);
+    const highlight = (d: string, colour: string) => {
+      if (!d) return;
+      const path = shapePath(d);
+      context.fillStyle = context.strokeStyle = colour;
+      context.fill(path, "evenodd");
+      // A matching edge closes hairline seams between map units.
+      context.stroke(path);
+    };
+    if (missed) highlight(missed[2], paint.guess);
+    const colour = !answer
+      ? paint.outline
+      : answer.correct
+        ? paint.found
+        : paint.shown;
+    highlight(near, colour);
+    if (answer) highlight(remote, colour);
+  }
+  draw(answer ? contextView : outlineView, answer ? 1 : 0);
+  const reveal = () => {
+    if (!answer || !revealMotionAllowed()) return 0;
+    const duration = designDuration("--duration-reveal") + 300;
+    const start = performance.now();
+    const ease = (t: number) => 1 - (1 - t) ** 3;
+    const frame = (now: number) => {
+      if (!canvas.isConnected) return;
+      const t = Math.min(1, (now - start) / duration),
+        k = ease(t);
+      const mix = (a: number, b: number) => a + (b - a) * k;
+      draw(
+        {
+          x: mix(outlineView.x, contextView.x),
+          y: mix(outlineView.y, contextView.y),
+          w: mix(outlineView.w, contextView.w),
+          h: mix(outlineView.h, contextView.h),
+        },
+        Math.min(1, t * 2),
+      );
+      if (t < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+    return duration;
+  };
+  shapeReveals.set(canvas, reveal);
+  return canvas;
+}
+const shapeReveals = new WeakMap<HTMLCanvasElement, () => number>();
+
+function drawShape(
+  question: ShapeRow,
+  state: RotState,
+  reviewing: boolean,
+  recap = false,
+): Content {
+  const { countries } = shapeData();
+  const name = (id: string) => countries.find((c) => c.id === id)!.name;
+  const [answerId] = question;
+  if (reviewing) {
+    const guess = state.answers[state.index] as string | null;
+    const correct = scoreAnswer(kind, question, guess) === 1;
+    const heading = element("h2", undefined, "shape-answer");
+    const flag = element("img", undefined, "shape-flag");
+    flag.src = `/games/flags/${answerId.toLowerCase()}.svg`;
+    flag.alt = "";
+    heading.append(flag, element("span", name(answerId)));
+    const said =
+      rushRound !== null
+        ? rushFeedback(correct)
+        : correct
+          ? "Correct"
+          : guess
+            ? "Missed"
+            : "Answer shown";
+    const verdict = recap
+      ? null
+      : roundVerdict(
+          said,
+          guess && !correct ? `You said ${name(guess)}` : "",
+          correct ? "hit" : guess ? "miss" : "plain",
+          "rot-verdict",
+        );
+    return [heading, verdict, drawShapeCanvas(question, { guess, correct })];
+  }
+  const heading = element("h2", "Which country is this?");
+  const field = countryField("Your answer", countries, countries, (country) =>
+    update({ type: "name", country: country.id }),
+  );
+  const actions = element("div", undefined, "rot-actions");
+  actions.append(button("Show answer", () => update({ type: "skip" })));
+  return [heading, drawShapeCanvas(question, null), ...field.nodes, actions];
 }
 
 function questionReview(session: RotSession, scores: number[]) {
@@ -1327,14 +1563,18 @@ function questionReview(session: RotSession, scores: number[]) {
   session.questions.forEach((question, index) => {
     const row = element("li");
     const details = element("details");
-    const title = mapGame
-      ? (question as Place)[0]
-      : yearGame
-        ? (question as YearQuestion).event[1]
-        : (question as string[])
-            .filter((_, i, array) => i === 0 || i === array.length - 1)
-            .map((id) => borderGraph(data).get(id)!.name)
-            .join(" to ");
+    const title = shapeGame
+      ? shapeData().countries.find(
+          ({ id }) => id === (question as ShapeRow)[0],
+        )!.name
+      : mapGame
+        ? (question as Place)[0]
+        : yearGame
+          ? (question as YearQuestion).event[1]
+          : (question as string[])
+              .filter((_, i, array) => i === 0 || i === array.length - 1)
+              .map((id) => borderGraph(data).get(id)!.name)
+              .join(" to ");
     const score = mapGame
       ? `${number.format(scores[index])} km away`
       : session.state.answers[index] === null
@@ -1352,11 +1592,13 @@ function questionReview(session: RotSession, scores: number[]) {
     details.ontoggle = () => {
       if (!details.open || details.childElementCount > 1) return;
       const state = { ...session.state, index };
-      const content = mapGame
-        ? drawMap(question as Place, state, true, true)
-        : yearGame
-          ? drawTimeline(question as YearQuestion, state, true, true)
-          : drawBorders(question as string[], state, true, true);
+      const content = shapeGame
+        ? drawShape(question as ShapeRow, state, true, true)
+        : mapGame
+          ? drawMap(question as Place, state, true, true)
+          : yearGame
+            ? drawTimeline(question as YearQuestion, state, true, true)
+            : drawBorders(question as string[], state, true, true);
       const panel = element("div", undefined, "rot-recap-detail");
       panel.append(
         ...content
@@ -1459,6 +1701,14 @@ function summary(session: RotSession): Content {
   return [...content, footer];
 }
 
+function hostIdle() {
+  try {
+    return !parent.document.querySelector("details[open], dialog[open]");
+  } catch {
+    return false;
+  }
+}
+
 function draw() {
   window.frameElement?.classList.remove("feed-map-expanded");
   for (const observer of mapObservers) observer.disconnect();
@@ -1481,11 +1731,17 @@ function draw() {
   const content =
     current === "complete"
       ? summary(session)
-      : mapGame
-        ? drawMap(question as Place, state, current === "review")
-        : yearGame
-          ? drawTimeline(question as YearQuestion, state, current === "review")
-          : drawBorders(question as string[], state, current === "review");
+      : shapeGame
+        ? drawShape(question as ShapeRow, state, current === "review")
+        : mapGame
+          ? drawMap(question as Place, state, current === "review")
+          : yearGame
+            ? drawTimeline(
+                question as YearQuestion,
+                state,
+                current === "review",
+              )
+            : drawBorders(question as string[], state, current === "review");
   const heading = content[0]!;
   heading.id = "round-title";
   heading.tabIndex = -1;
@@ -1505,6 +1761,24 @@ function draw() {
       (node): node is HTMLElement | SVGElement => node !== null,
     ),
   );
+  // Rush's clock runs once the round is shown: with a keyboard, start typing
+  // straight away, unless the Games menu or a dialog is open on the page.
+  const answerField = document.querySelector<HTMLElement>("#country-search");
+  if (
+    shapeGame &&
+    answerField &&
+    rushRound !== null &&
+    matchMedia("(pointer: fine)").matches
+  ) {
+    // A preloaded round waits hidden and inert until Rush shows it.
+    const whenShown = () => {
+      if (!answerField.isConnected) return;
+      const host = frameElement as HTMLElement | null;
+      if (host?.hidden || host?.inert) requestAnimationFrame(whenShown);
+      else if (hostIdle()) answerField.focus({ preventScroll: true });
+    };
+    whenShown();
+  }
   reportDaily(
     current === "complete" ? "complete" : "playing",
     current === "complete" ? heading.textContent : undefined,
@@ -1536,11 +1810,10 @@ async function start() {
       : null;
   if (rushRound !== null) {
     const seed = rushSeed(kind);
-    const pool = releasedPool<Place | YearEvent | string[]>(
-      kind,
-      data.items,
-      seed,
-    );
+    const pool =
+      data.kind === "shaperot"
+        ? shapePool(data)
+        : releasedPool<Place | YearEvent | string[]>(kind, data.items, seed);
     const position = rushRound % pool.length;
     const index = position % roundCount;
     const question = makeSet(kind, data, seed, position - index)[index];
@@ -1577,13 +1850,19 @@ async function start() {
     return session;
   };
   if (mode === "practice") sessions.practice = loadPractice();
-  if (yearGame && !inFeed) {
+  if ((yearGame || shapeGame) && !inFeed) {
     settings = practiceSettings(
-      {
-        easy: "Broad eras.",
-        standard: "",
-        hard: "Nearby events.",
-      },
+      shapeGame
+        ? {
+            easy: "Well-known outlines.",
+            standard: "",
+            hard: "Smaller and less familiar countries.",
+          }
+        : {
+            easy: "Broad eras.",
+            standard: "",
+            hard: "Nearby events.",
+          },
       (next) => {
         if (next === difficulty) return;
         difficulty = next;
