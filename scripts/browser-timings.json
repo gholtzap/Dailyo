@@ -1,6 +1,6 @@
 {
   "sourceSha": "e8a0b79",
-  "measurement": "GitHub Ubuntu 24.04 run 46096062561: all 16 four-worker browser shards, API, proofs, build and source checks passed. Total workflow took 62 seconds and failed the strict one-minute gate. Refresh observed command durations to balance every existing case; independent motion preferences and playtest viewports use proportional estimates until measured. Prices reel journey measured in run 46154162163 attempt 2 on the same Ubuntu runners: 13,479.69321ms; all six viewport/theme combinations remain included. New native touch regression has an initial conservative 6000ms estimate pending hosted measurement.",
+  "measurement": "GitHub Ubuntu 24.04 run 46096062561: all 16 four-worker browser shards, API, proofs, build and source checks passed. Total workflow took 62 seconds and failed the strict one-minute gate. Refresh observed command durations to balance every existing case; independent motion preferences and playtest viewports use proportional estimates until measured. Prices reel journey measured in run 46154162163 attempt 2 on the same Ubuntu runners: 13,479.69321ms; all six viewport/theme combinations remain included. New native touch regression has an initial conservative 6000ms estimate pending hosted measurement. Photo layout, board failures, board directory and Shapes use their durations from run 46452862825 attempt 2.",
   "durationsMs": {
     "node tests/puzzle-pools-browser.mjs": 113231.803143,
     "node tests/second-playtest.mjs": 28391.858299,
@@ -72,7 +72,7 @@
     "node tests/daily-layout.mjs": 7395.962704999998,
     "node tests/cities-layout.mjs": 4514.951556,
     "node tests/app-layout.mjs": 46553.140471,
-    "node tests/photo-layout.mjs": 2733.6737319999993,
+    "node tests/photo-layout.mjs": 37804.106780999995,
     "node tests/mobile-opening.mjs": 14617.27783,
     "node tests/result-stability.mjs": 24320.851013,
     "node tests/retired-games.mjs": 39403.376126,
@@ -95,8 +95,8 @@
     "node tests/board-games.mjs --game=path": 11796.146644,
     "node tests/board-games.mjs --game=path --ci-width=390": 10432.67901,
     "node tests/board-games.mjs --game=path --ci-width=1440": 11520.758053,
-    "node tests/board-failures.mjs": 11015.468637,
-    "node tests/board-directory.mjs": 16307.001782000001,
+    "node tests/board-failures.mjs": 33992.28392,
+    "node tests/board-directory.mjs": 20469.28437,
     "node tests/wordguess.mjs": 14000,
     "node tests/board-games.mjs --game=wordguess --ci-width=390": 7000,
     "node tests/board-games.mjs --game=wordguess --ci-width=1440": 7000,
@@ -142,7 +142,7 @@
     "node tests/trainrot-world.mjs los-angeles toronto berlin amsterdam geneva osaka --ci-cities-only": 25618.753668999998,
     "node tests/price-screen.mjs": 13479.69321,
     "node tests/price-touch.mjs": 6000,
-    "node tests/shape-games.mjs": 10000
+    "node tests/shape-games.mjs": 10459.520528000001
   },
   "additionalMeasurements": [
     {
