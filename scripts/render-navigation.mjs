@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { boardGames } from "../dist/games/board-catalog.js";
 import { gameName } from "../dist/game-names.js";
+import { compareGamePopularity } from "../dist/game-order.js";
 import { retiredGames } from "../dist/retired-games.js";
 import { rushMenuGames, quickRushGames } from "../dist/daily/rush-games.js";
 
@@ -110,25 +111,40 @@ async function visit(directory) {
       const rush = route.startsWith("/rush/"),
         daily = route === "/daily/" || route === "//";
       const current = games.find(([, slug]) => route === `/${slug}/`);
-      const links = games
-        .filter((game) =>
-          rush
-            ? boardGames.some((board) => board.id === game[1]) ||
-              rushMenuGames.some(
-                (candidate) =>
-                  candidate.label.toLowerCase() === game[0].toLowerCase(),
-              )
-            : game !== current,
-        )
-        .map(([name, slug, description]) => {
-          const board = boardGames.some((game) => game.id === slug);
-          const rushOnly = quickRushGames.some((game) => game.label === name);
-          const href =
-            (rush || rushOnly) && !board
-              ? `/rush/${name.toLowerCase()}/`
-              : `/${slug}/`;
-          return `<a aria-description="${description}${(rush || rushOnly) && !board ? " in Rush" : " · Daily and Practice"}" href="${href}"><span>${gameName(name)}</span></a>`;
-        })
+      const links = [
+        ...games
+          .filter((game) =>
+            rush
+              ? boardGames.some((board) => board.id === game[1]) ||
+                rushMenuGames.some(
+                  (candidate) =>
+                    candidate.label.toLowerCase() === game[0].toLowerCase(),
+                )
+              : game !== current,
+          )
+          .map(([name, slug, description]) => {
+            const board = boardGames.some((game) => game.id === slug);
+            const rushOnly = quickRushGames.some((game) => game.label === name);
+            const href =
+              (rush || rushOnly) && !board
+                ? `/rush/${name.toLowerCase()}/`
+                : `/${slug}/`;
+            return {
+              id: slug,
+              html: `<a aria-description="${description}${(rush || rushOnly) && !board ? " in Rush" : " · Daily and Practice"}" href="${href}"><span>${gameName(name)}</span></a>`,
+            };
+          }),
+        ...(!rush
+          ? [
+              {
+                id: "trainrot-world",
+                html: '<a href="/trainrot-world/nyc/"><span>Subway cities</span></a>',
+              },
+            ]
+          : []),
+      ]
+        .sort((a, b) => compareGamePopularity(a.id, b.id))
+        .map(({ html }) => html)
         .join("\n          ");
       const cities = current?.[1] === "maprot";
       const header = `<header class="site-masthead${rush || daily ? " feed-header" : ""}${daily ? " daily-header" : ""}">
@@ -146,7 +162,6 @@ async function visit(directory) {
       <summary>Games</summary>
       <nav class="site-more-links" aria-label="Games">
           ${links}
-          ${rush ? "" : '<a href="/trainrot-world/nyc/"><span>Subway cities</span></a>'}
       </nav>
     </details>
   </header>`;

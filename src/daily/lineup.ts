@@ -1,8 +1,9 @@
 import { boardGames } from "../games/board-catalog.js";
+import { compareGamePopularity } from "../game-order.js";
 
 export type FeedGame = { id: string; label: string; path: string };
 
-/** Every daily game that can run in the feed, in catalog order. */
+/** Daily games available to add, in the shared discovery order. */
 export const feedCatalog: FeedGame[] = [
   { id: "train", label: "trainrot", path: "/trainrot/" },
   { id: "flags", label: "flagrot", path: "/flags/" },
@@ -22,7 +23,9 @@ export const feedCatalog: FeedGame[] = [
   { id: "chessrot", label: "chessrot", path: "/chessrot/" },
   { id: "shaperot", label: "shaperot", path: "/shaperot/" },
   ...boardGames.map(({ id }) => ({ id, label: id, path: `/${id}/` })),
-];
+].sort((a, b) =>
+  compareGamePopularity(a.path.split("/")[1]!, b.path.split("/")[1]!),
+);
 
 /** What a new player's feed starts with until they choose their own games. */
 export const defaultLineup = ["wordguess", "groups", "hive"];
