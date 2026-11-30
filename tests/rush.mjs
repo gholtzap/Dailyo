@@ -76,7 +76,7 @@ try {
     const loadJson = async (path) =>
       (await page.request.get(new URL(path, base).href)).json();
 
-    await page.goto(base);
+    await page.goto(`${base}/rush/`);
     await page.getByRole("link", { name: "Rush", exact: true }).waitFor();
     await status.filter({ hasText: "Flags didn’t load." }).waitFor();
     await inspect("error");
@@ -374,7 +374,7 @@ try {
     await page
       .getByRole("button", { name: "Practice", exact: true, pressed: true })
       .waitFor();
-    await page.goto(base);
+    await page.goto(`${base}/rush/`);
     await page.getByRole("heading", { name: "Rush recap" }).waitFor();
     await page.getByRole("button", { name: "Play again" }).click();
     await status.filter({ hasText: "Round 1" }).waitFor();

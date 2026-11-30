@@ -7,15 +7,15 @@
   "rewrites": [
     {
       "source": "/rush/",
-      "destination": "/index.html"
+      "destination": "/rush/index.html"
     },
     {
       "source": "/rush/:game/",
-      "destination": "/index.html"
+      "destination": "/rush/index.html"
     },
     {
       "source": "/rush/:game*",
-      "destination": "/index.html"
+      "destination": "/rush/index.html"
     }
   ],
   "headers": [

@@ -54,7 +54,7 @@ try {
     const errors = collectErrors(page);
     await page.route("**/api/daily-score", (r) => r.fulfill({ status: 404 }));
     for (const route of [
-      "/",
+      "/rush/",
       "/daily/",
       "/trainrot/",
       "/zoomrot/",
@@ -92,7 +92,7 @@ try {
         }
       } else
         await page.locator("iframe:not(.feed-loading):not([hidden])").waitFor();
-      if (route === "/") {
+      if (route === "/rush/") {
         const status = await page.locator(".feed-actions").boundingBox();
         const puzzle = await page.locator("#feed-game").boundingBox();
         assert.ok(
@@ -154,7 +154,7 @@ try {
           .count(),
         0,
       );
-      if (route !== "/")
+      if (route !== "/rush/")
         await menu
           .getByRole("link", { name: "Subway cities", exact: true })
           .waitFor();
@@ -163,7 +163,7 @@ try {
       assert.equal(await vocabulary.locator("small").count(), 0);
       assert.equal(
         await vocabulary.getAttribute("href"),
-        route === "/" ? "/rush/vocabulary/" : "/vocabulary/",
+        route === "/rush/" ? "/rush/vocabulary/" : "/vocabulary/",
       );
       assert.ok((await menu.boundingBox()).x >= 0);
       await inspect(page, `${route}-${width}-menu`);
@@ -176,7 +176,7 @@ try {
       await summary.click();
       await header.click({ position: { x: 4, y: 4 } });
       assert.equal(await header.locator("details").getAttribute("open"), null);
-      if (route === "/") {
+      if (route === "/rush/") {
         await summary.click();
         await page
           .frameLocator("iframe:not(.feed-loading):not([hidden])")
@@ -188,7 +188,7 @@ try {
           "Clicking inside an embedded game closes the menu",
         );
       }
-      const name = route.replaceAll("/", "") || "rush";
+      const name = route.replaceAll("/", "");
       await page.screenshot({
         path: `${output}/${name}-${width}.png`,
         fullPage: true,

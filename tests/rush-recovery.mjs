@@ -176,7 +176,7 @@ try {
     assert.equal(await train.locator(".sequence-row").innerText(), route);
 
     await seedMixedRun(page, "2026-11-20");
-    await page.goto(base);
+    await page.goto(`${base}/rush/`);
     await status.filter({ hasText: "Round 1" }).waitFor();
     const mixed = shuffle(flags, await rushSeed(page, "flags"));
     await flag
