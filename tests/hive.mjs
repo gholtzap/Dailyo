@@ -1,0 +1,240 @@
+// Letter hive: inline rejections, scoring and rank, shuffle and delete,
+// on-screen and physical keys, reload, finishing early with the missed words,
+// and a word-free share on phones and desktop under both color preferences.
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import { chromium } from "playwright";
+import { checkPage } from "lintapple";
+import { makeBoard } from "../dist/games/board-state.js";
+import { wordScore, usesAllLetters } from "../dist/games/boards/hive.js";
+import { base, collectErrors } from "./browser-helpers.mjs";
+
+const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
+const output = "test-results/hive";
+await fs.mkdir(output, { recursive: true });
+const day = "2026-11-30";
+const puzzle = makeBoard("hive", day);
+// Issued daily puzzles never change; this pins the rotation for this date.
+assert.equal(puzzle.center + [...puzzle.outer].sort().join(""), "ABDGINR");
+const four = puzzle.answers.find((w) => w.length === 4);
+const long = puzzle.answers.find((w) => w.length > 5 && !usesAllLetters(w));
+const seven = puzzle.answers.find(usesAllLetters);
+const browser = await chromium.launch();
+const receipts = [],
+  reports = [];
+try {
+  for (const [width, colorScheme] of [
+    [390, "light"],
+    [1440, "dark"],
+  ]) {
+    const viewport = { width, height: width === 390 ? 844 : 1000 };
+    const context = await browser.newContext({
+      viewport,
+      colorScheme,
+      hasTouch: width === 390,
+      permissions: ["clipboard-read", "clipboard-write"],
+    });
+    const page = await context.newPage();
+    const errors = collectErrors(page);
+    page.setDefaultTimeout(10000);
+    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+    await page.goto(`${base}/hive/`);
+    await page.locator(".hive-cell").first().waitFor();
+    assert.equal(
+      await page.evaluate(
+        () => getComputedStyle(document.documentElement).colorScheme,
+      ),
+      "dark",
+    );
+    const inspect = async (state) => {
+      reports.push({
+        width,
+        colorScheme,
+        state,
+        ...(await checkPage(page, policy)),
+      });
+      await page.screenshot({
+        path: `${output}/${width}-${state}.png`,
+        fullPage: true,
+      });
+    };
+    const entry = page.locator(".hive-entry");
+    const feedback = page.locator(".hive-feedback");
+    const points = () => page.locator(".hive-points").innerText();
+    const tap = (key) =>
+      page.locator(`[data-key="${key}"]`)[width === 390 ? "tap" : "click"]();
+    const enter = async (word) => {
+      await page.keyboard.type(word.toLowerCase());
+      await page.keyboard.press("Enter");
+    };
+
+    // Every letter target is at least 44px and inside a 390px phone.
+    const cells = await page
+      .locator(".hive-cell")
+      .evaluateAll((nodes) =>
+        nodes.map((n) => n.getBoundingClientRect().toJSON()),
+      );
+    assert.equal(cells.length, 7);
+    for (const box of cells) {
+      assert.ok(box.width >= 44 && box.height >= 44, JSON.stringify(box));
+      assert.ok(box.left >= 0 && box.right <= width);
+    }
+    assert.equal(
+      await page.locator('.hive-slot[data-slot="0"] .hive-cell').innerText(),
+      puzzle.center,
+    );
+    await inspect("opening");
+
+    // Each rejection is short, inline, and keeps the score.
+    const outer = puzzle.outer[0];
+    for (const [word, notice] of [
+      [puzzle.center + outer, "Too short"],
+      [outer.repeat(4), "Missing center letter"],
+      [puzzle.center.repeat(4), "Not in word list"],
+    ]) {
+      await enter(word);
+      await feedback.filter({ hasText: notice }).waitFor();
+      assert.equal(await page.locator(".hive-words li").count(), 0);
+    }
+    assert.match(await points(), /^0 points/);
+    await inspect("rejected");
+    // The rejected word stays until the next letter replaces it.
+    assert.equal(await entry.textContent(), puzzle.center.repeat(4));
+    await page.keyboard.type(four[0].toLowerCase());
+    assert.equal(await entry.textContent(), four[0]);
+    assert.equal(await feedback.innerText(), "");
+    // Letters outside the puzzle are ignored; Delete removes the last letter.
+    const absent = [..."QXZJV"].find(
+      (c) => c !== puzzle.center && !puzzle.outer.includes(c),
+    );
+    await page.keyboard.press(absent.toLowerCase());
+    assert.equal(await entry.textContent(), four[0]);
+    await tap("Backspace");
+    assert.equal(await entry.textContent(), "");
+
+    // On-screen letters and Enter score a four-letter word as 1 point.
+    for (const letter of four) await tap(letter);
+    await tap("Enter");
+    await feedback.filter({ hasText: "+1" }).waitFor();
+    assert.match(await points(), /^1 point ·/);
+    await enter(four);
+    await feedback.filter({ hasText: "Already found" }).waitFor();
+    // A longer word scores its length; the seven-letter word adds 7.
+    await enter(long);
+    await feedback.filter({ hasText: `+${long.length}` }).waitFor();
+    await enter(seven);
+    await feedback
+      .filter({ hasText: `All seven letters +${seven.length + 7}` })
+      .waitFor();
+    const score = 1 + long.length + seven.length + 7;
+    assert.equal(
+      score,
+      [four, long, seven].map(wordScore).reduce((a, b) => a + b),
+    );
+    assert.match(await points(), new RegExp(`^${score} points`));
+    assert.equal(
+      await page.locator(".hive-words li.is-all-letters").innerText(),
+      seven[0] + seven.slice(1).toLowerCase(),
+    );
+    assert.equal(await page.locator(".hive-words h3").innerText(), "3 words");
+    const rank = await page.locator(".hive-rank").innerText();
+    assert.notEqual(rank, "Starting");
+    assert.ok(
+      (await page.locator(".hive-step.is-reached").count()) >= 1,
+      "Reached ranks fill their steps",
+    );
+    await inspect("scoring");
+
+    // Shuffle moves only the outer letters.
+    const order = () =>
+      page.locator(".hive-cell").evaluateAll((n) => n.map((x) => x.innerText));
+    const before = await order();
+    await tap("Shuffle");
+    const after = await order();
+    assert.equal(after[0], before[0]);
+    assert.notDeepEqual(after, before);
+    assert.deepEqual([...after].sort(), [...before].sort());
+
+    // Reload keeps the found words and drops the unsent word.
+    await page.keyboard.type(puzzle.center.toLowerCase());
+    await page.reload();
+    await page.locator(".hive-cell").first().waitFor();
+    assert.equal(await entry.textContent(), "");
+    assert.equal(await page.locator(".hive-words li").count(), 3);
+    assert.match(await points(), new RegExp(`^${score} points`));
+
+    // Finishing early shows the rank, points and every missed word.
+    await page.locator(".puzzle-assistance summary").click();
+    await page
+      .getByRole("button", { name: "Show missed words", exact: true })
+      .click();
+    await page.locator("#puzzle-title").filter({ hasText: rank }).waitFor();
+    assert.equal(
+      await page.locator(".puzzle-progress").innerText(),
+      `${score} of ${puzzle.maxScore} points · 3 of ${puzzle.answers.length} words`,
+    );
+    const missed = await page
+      .locator(".hive-words[data-outcome=missed] li")
+      .allInnerTexts();
+    assert.equal(missed.length, puzzle.answers.length - 3);
+    assert.ok(!missed.includes(four[0] + four.slice(1).toLowerCase()));
+    assert.equal(await page.locator(".hive-cell").count(), 0);
+    await inspect("finished");
+    await page.reload();
+    await page.locator("#puzzle-title").filter({ hasText: rank }).waitFor();
+    await page
+      .getByRole("button", { name: "Copy results", exact: true })
+      .click();
+    const shared = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(
+      shared,
+      new RegExp(
+        `^dailyo · Letter hive · ${day}\\n${rank} · ${score} of ${puzzle.maxScore} points\\n\\n`,
+      ),
+    );
+    // The link follows a blank line; the result above it names no word.
+    const summary = shared.split("\n\n")[0].toUpperCase();
+    for (const word of puzzle.answers) assert.ok(!summary.includes(word), word);
+
+    // Practice is a separate puzzle with its own progress.
+    await page
+      .getByRole("button", { name: "Play practice", exact: true })
+      .click();
+    await page.locator(".hive-cell").first().waitFor();
+    assert.equal(await page.locator(".hive-words li").count(), 0);
+    await inspect("practice");
+    assert.deepEqual(errors, []);
+    receipts.push({
+      width,
+      colorScheme,
+      checks: [
+        "dark by default",
+        "large letter targets",
+        "too short, missing center, not in list, already found",
+        "letters outside the puzzle ignored",
+        "delete and on-screen keys",
+        "1 point, length, and all-seven bonus",
+        "rank steps",
+        "shuffle keeps the center",
+        "reload restore",
+        "finish lists missed words",
+        "share shows rank and points, no words",
+        "practice",
+      ],
+    });
+    await context.close();
+  }
+} finally {
+  await browser.close();
+  await fs.writeFile(
+    `${output}/receipt.json`,
+    JSON.stringify({ base, day, receipts, reports }, null, 2),
+  );
+}
+assert.deepEqual(
+  reports.flatMap((r) => r.findings.filter((f) => f.status !== "unresolved")),
+  [],
+);
+console.log(
+  `${receipts.length} Letter hive journeys passed, including UI policy.`,
+);

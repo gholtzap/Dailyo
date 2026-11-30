@@ -26,5 +26,10 @@ export const boardGames = [
     name: "Word guess",
     description: "Find a five-letter word in six tries",
   },
+  {
+    id: "hive",
+    name: "Letter hive",
+    description: "Make words from seven letters",
+  },
 ] as const;
 export type BoardGame = (typeof boardGames)[number]["id"];

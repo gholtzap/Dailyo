@@ -2,6 +2,12 @@ import { rushRound } from "../daily/bridge.js";
 import { RUSH_PIN_KM, RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 
 const instructions: Record<string, string[]> = {
+  hive: [
+    "Make words of four or more letters from the seven letters. Every word must use the yellow center letter, and letters can repeat.",
+    "A four-letter word scores 1 point; a longer word scores 1 point per letter. A word that uses all seven letters scores 7 more, and every puzzle has at least one.",
+    "Your rank rises with your share of the puzzle's total points. Finish when you like to see the words you missed.",
+    "Type with your keyboard or tap the letters, then press Enter. Shuffle moves the outer letters.",
+  ],
   wordguess: [
     "Find the hidden five-letter word in six tries. Each guess must be a real word.",
     "After each guess, a green tile with a bar is in the right spot, an orange tile with a dot is in the word but elsewhere, and a dark tile is not in the word.",

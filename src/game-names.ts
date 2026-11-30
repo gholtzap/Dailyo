@@ -5,6 +5,7 @@ const names: Record<string, string> = {
   groups: "Groups",
   sudoku: "Mini Sudoku",
   wordguess: "Word guess",
+  hive: "Letter hive",
   path: "Path",
   crowns: "Crowns",
   train: "Subway",
