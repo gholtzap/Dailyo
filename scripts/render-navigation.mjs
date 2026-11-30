@@ -72,6 +72,7 @@ const puzzleData = Object.fromEntries(
     "shaperot",
   ].map((game) => [game, [`/games/data/${game}.json`]]),
 );
+puzzleData.anagram = ["/games/data/wordguess-guesses.json"];
 puzzleData.maprot = [
   "/games/data/maprot.json",
   "/games/data/map-geometry.json",

@@ -7,9 +7,27 @@ import {
   stepQuick,
   restoreQuick,
   anagramDeck,
+  withAnagramAnswers,
   numberDeck,
   type NumberStep,
 } from "../src/games/quick-puzzles.js";
+
+test("accepted anagrams validate the dictionary and retain the preferred reveal", () => {
+  const puzzle = anagramDeck.find((p) => p.answers.includes("STARE"))!;
+  const expanded = withAnagramAnswers(puzzle, "tearsRATEStaresTEARSother");
+  assert.deepEqual(expanded.answers, ["STARE", "TEARS", "RATES", "TARES"]);
+  assert.deepEqual(puzzle.answers, ["STARE"]);
+  for (const invalid of [
+    null,
+    [],
+    {},
+    "",
+    "tears!",
+    "tear!",
+    "tears".repeat(50001),
+  ])
+    assert.throws(() => withAnagramAnswers(puzzle, invalid));
+});
 
 test("anagrams use five or six letters, accept alternate words and never open solved", () => {
   assert.ok(anagramDeck.length > 500);

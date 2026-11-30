@@ -4,6 +4,8 @@ import {
   quickRushGames,
 } from "../dist/daily/rush-games.js";
 import { boardGames } from "../dist/games/board-catalog.js";
+import { gameName } from "../dist/game-names.js";
+import { initialMixedRun } from "./rush-helpers.mjs";
 import { ciWidths } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -35,6 +37,7 @@ try {
       const page = await browser.newPage({ viewport, colorScheme });
       page.setDefaultTimeout(10000);
       await useLineup(page);
+      await initialMixedRun(page, "2026-11-26");
       const errors = collectErrors(page);
       await page.route("**/api/daily-score", (route) =>
         route.fulfill({ status: 404 }),
@@ -106,7 +109,9 @@ try {
                 .click();
             await page
               .locator("#rush-status")
-              .filter({ hasText: "Round 1" })
+              .filter({
+                hasText: `${gameName(rushGames[round].label)} · Round 1`,
+              })
               .waitFor();
             const title = await page
               .locator("iframe[title]:not([hidden])")

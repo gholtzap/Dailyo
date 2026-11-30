@@ -104,9 +104,12 @@ try {
             await page.keyboard.type(word);
             await page.keyboard.press("Enter");
           } else {
-            const remaining = p.letters.map((_, i) => i);
+            const letters = await frame
+              .locator(".quick-rack [data-tile]")
+              .allTextContents();
+            const remaining = letters.map((_, i) => i);
             for (const char of word) {
-              const at = remaining.findIndex((i) => p.letters[i] === char);
+              const at = remaining.findIndex((i) => letters[i] === char);
               const [i] = remaining.splice(at, 1);
               await frame.locator(`[data-tile="${i}"]`).click();
             }

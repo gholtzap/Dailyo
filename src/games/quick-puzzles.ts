@@ -59,6 +59,31 @@ export function anagramPuzzle(seed: string, round: number): AnagramPuzzle {
   return deck[index % deck.length]!;
 }
 
+/** Share Word guess's packed accepted-word list without changing seeded puzzles. */
+export function withAnagramAnswers(
+  puzzle: AnagramPuzzle,
+  raw: unknown,
+): AnagramPuzzle {
+  if (
+    typeof raw !== "string" ||
+    !raw.length ||
+    raw.length > 250000 ||
+    raw.length % 5 ||
+    !/^[a-z]+$/i.test(raw)
+  )
+    throw new Error("Invalid Anagram dictionary");
+  const key = [...puzzle.letters].sort().join("");
+  const answers = new Set(puzzle.answers);
+  for (let i = 0; i < raw.length; i += 5) {
+    const word = raw.slice(i, i + 5).toUpperCase();
+    if ([...word].sort().join("") === key) answers.add(word);
+  }
+  let letters = puzzle.letters;
+  for (let i = 0; answers.has(letters.join("")); i++)
+    letters = shuffle([...key], `anagram:accepted:${key}:${i}`);
+  return { ...puzzle, letters, answers: [...answers] };
+}
+
 /** Small numbers and a solution requiring at most one multiplication. */
 export const numberDeck: NumberPuzzle[] = [];
 for (let a = 1; a <= 9; a++)
