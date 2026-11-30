@@ -1,0 +1,1 @@
+import{revealMotionAllowed as e}from"./round-verdict.js";export function turnQuestion(t){const i=document.startViewTransition?.bind(document);if(!i||!e()){t();return}const n=document.documentElement;n.dataset.turning="";i(t).finished.finally(()=>delete n.dataset.turning)}

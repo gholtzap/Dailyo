@@ -1827,6 +1827,34 @@ body[data-game=pricerot] .game-help-dialog {
   text-shadow: 0 var(--lip-small) 0 var(--candy-red-lip);
 }
 
+/* Next question: the answered card swipes away and the next is dealt in.
+   The progress dots stay put and update in place. */
+:root[data-turning] #quiz { view-transition-name: question; }
+:root[data-turning] #quiz .daily-progress { view-transition-name: question-progress; }
+::view-transition-group(question) {
+  animation-duration: var(--duration-turn-arrive);
+  animation-timing-function: var(--ease-standard);
+}
+/* The answered card stays on top while it leaves; the next is revealed beneath. */
+::view-transition-old(question) {
+  z-index: var(--layer-base);
+  mix-blend-mode: normal;
+  animation: question-leave var(--duration-turn) cubic-bezier(.35,0,.65,.3) both;
+  transform-origin: 50% 100%;
+}
+::view-transition-new(question) {
+  mix-blend-mode: normal;
+  animation: question-arrive var(--duration-turn-arrive) var(--ease-standard) var(--duration-fast) both;
+}
+@keyframes question-leave {
+  45% { opacity: 1; translate: -18% 0; rotate: -2deg; scale: .98; }
+  to { opacity: 0; translate: -46% 0; rotate: -5deg; scale: .93; }
+}
+@keyframes question-arrive {
+  from { opacity: 0; translate: 34% 0; rotate: 3deg; scale: .96; }
+  35% { opacity: 1; }
+}
+
 /* Reduced motion and automated audits keep every state change but drop the new travel. */
 :is(.choice, .choice-mark, .puzzle-cell, .progress-dot, .result-score, .result > h2, .result-verdict, .site-modes a, .site-more-links, .site-more-links a, .streak-block, .primary, .primary-button, .secondary, .secondary-button, #rush-score, #feed-recap h2) {
   @media (prefers-reduced-motion: reduce) {

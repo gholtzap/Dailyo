@@ -390,6 +390,41 @@ try {
     console.log(`All ${flags.length} flag images load`);
     await imagePage.close();
   }
+  // With motion on, Next turns to the next question like a card and still
+  // leaves the new question focused once the turn ends.
+  const turning = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+  });
+  const turnErrors = collectErrors(turning);
+  await turning.addInitScript(() =>
+    Object.defineProperty(Navigator.prototype, "webdriver", {
+      get: () => false,
+    }),
+  );
+  await turning.goto(`${base}/flags/`);
+  await turning.locator(".choice").first().click();
+  const before = await turning
+    .locator("#question-title img")
+    .getAttribute("src");
+  await turning.getByRole("button", { name: "Next", exact: true }).click();
+  if (await turning.evaluate(() => "startViewTransition" in document)) {
+    await turning.waitForFunction(
+      () => "turning" in document.documentElement.dataset,
+    );
+    await turning.waitForFunction(
+      () => !("turning" in document.documentElement.dataset),
+    );
+  }
+  assert.notEqual(
+    await turning.locator("#question-title img").getAttribute("src"),
+    before,
+  );
+  assert.equal(
+    await turning.evaluate(() => document.activeElement?.id),
+    "question-title",
+  );
+  assert.deepEqual(turnErrors, []);
+  await turning.close();
 } finally {
   await browser.close();
 }
