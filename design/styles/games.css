@@ -1187,7 +1187,10 @@ body[data-game=zoomrot] #quiz > .visual-reveal {
 #quiz .result>.primary {
   margin-top: var(--space-2);
 }
-.vocabulary-word {
+.capital-country {
+  text-align: center;
+}
+.vocabulary-word, .capital-country {
   font-size: var(--font-size-24);
   font-weight: var(--font-weight-bold);
   margin: 0;

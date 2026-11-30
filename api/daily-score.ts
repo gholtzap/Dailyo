@@ -88,6 +88,7 @@ const games = [
   "flags",
   "languages",
   "vocabulary",
+  "capitalrot",
   ...rotGames,
   ...extraGames,
   ...visualGames,

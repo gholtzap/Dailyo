@@ -4,9 +4,9 @@
 
 Daily board games: [Path](https://trainrot.vercel.app/path/), [Crowns](https://trainrot.vercel.app/crowns/), [Word grid](https://trainrot.vercel.app/wordgrid/), [Mini crossword](https://trainrot.vercel.app/crossword/), [Groups](https://trainrot.vercel.app/groups/), [Mini Sudoku](https://trainrot.vercel.app/sudoku/), and [Word guess](https://trainrot.vercel.app/wordguess/). Each has a shared daily puzzle, saved progress, answer review, and practice. Open them through Games.
 
-[Rush](https://trainrot.vercel.app/rush/) rotates through eight quick games on a clock that shortens as you keep answering correctly. A miss or timeout shows the answer, then advances. Timed rounds pause while the tab is hidden or How to play is open. Each game also has its own Rush, such as [Flags Rush](https://trainrot.vercel.app/rush/flagrot/).
+[Rush](https://trainrot.vercel.app/rush/) rotates through nine quick games on a clock that shortens as you keep answering correctly. A miss or timeout shows the answer, then advances. Timed rounds pause while the tab is hidden or How to play is open. Each game also has its own Rush, such as [Flags Rush](https://trainrot.vercel.app/rush/flagrot/).
 
-[Daily mix](https://trainrot.vercel.app/daily/) plays all fourteen daily games in one session. It resumes from the first unfinished game, shares progress with the individual game pages, and shows a recap. Skipped games can be played from the recap.
+[Daily mix](https://trainrot.vercel.app/daily/) plays all fifteen daily games in one session. It resumes from the first unfinished game, shares progress with the individual game pages, and shows a recap. Skipped games can be played from the recap.
 
 [Subway](https://trainrot.vercel.app/trainrot/) is a routing game. See two stations, choose the trains you would take, then compare your route with the fastest one.
 
@@ -17,8 +17,11 @@ The site also has [Flags](https://trainrot.vercel.app/flags/), [Languages](https
 - [Borders](https://trainrot.vercel.app/borderrot/) asks you to connect countries by crossing as few land borders as possible.
 - [Word ladder](https://trainrot.vercel.app/ladderrot/) challenges you to connect two words one letter at a time.
 - [Clues](https://trainrot.vercel.app/cluerot/) gives you up to five clues to identify the answer.
+- [Capitals](https://trainrot.vercel.app/capitalrot/) names a country and asks you to choose its capital from four capitals in the same region. A miss shows the right capital. Practice offers Easy (well-known countries), Standard (every country), and Hard (less familiar countries). Capitals also joins Daily mix and Rush, and has its own [Capitals Rush](https://trainrot.vercel.app/rush/capitalrot/).
 
 These games have daily puzzles and practice. The daily results can be copied without revealing the answers.
+
+Capitals covers 184 countries: the 193 UN member states plus Kosovo and Taiwan, leaving out the 11 whose capital contains the country’s name, such as Mexico City and Singapore. Territories and Palestine, whose capital is unsettled, are not included. Where a country has several capitals, the answer is its official or constitutional one, and the others are explained after you answer. South Africa’s answer is Pretoria, with Cape Town and Bloemfontein named. Capitals come from [Wikidata](https://www.wikidata.org/) (CC0). To rebuild them, run `python3 scripts/build-capitals.py --query > capitals.rq`, download the query result as SPARQL JSON from `https://query.wikidata.org/sparql`, and run `python3 scripts/build-capitals.py <path-to-result>`. The script checks each answer against Wikidata and records the regions, difficulty levels, and notes.
 
 Flag artwork is from [flag-icons](https://github.com/lipis/flag-icons) (MIT; the license is in `dist/games/flags/LICENSE`). Language excerpts come from the [Universal Declaration of Human Rights translations](https://www.ohchr.org/en/human-rights/universal-declaration/translations), distributed in the NLTK `udhr2` corpus. To rebuild them, download `https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/udhr2.zip` and run `python3 scripts/build-languages.py <path-to-zip>`. The game data is bundled and does not require a network request to either source.
 
@@ -37,7 +40,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [localhost:4173](http://localhost:4173). The local build includes all twenty-one games and uses Harbour City, a fictional subway network. No API keys or downloads of transit feeds are needed to play.
+Open [localhost:4173](http://localhost:4173). The local build includes all twenty-two games and uses Harbour City, a fictional subway network. No API keys or downloads of transit feeds are needed to play.
 
 ## Subway
 

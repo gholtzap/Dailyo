@@ -67,7 +67,7 @@ try {
           assert.ok(!labels.includes(label), label);
         assert.equal(
           labels.length,
-          (mix === "rush" ? 8 : 15) + boardGames.length,
+          (mix === "rush" ? 9 : 16) + boardGames.length,
         ); // Daily's directory includes Subway cities.
         reports.push({
           viewport,
@@ -81,15 +81,15 @@ try {
         });
         await menu.locator("summary").press("Enter");
         if (mix === "daily") {
-          for (let round = 0; round < 14; round++) {
+          for (let round = 0; round < 15; round++) {
             await page
               .locator("#feed-progress")
-              .filter({ hasText: `${round + 1} of 14` })
+              .filter({ hasText: `${round + 1} of 15` })
               .waitFor();
             await page.locator("#feed-skip").click();
           }
         } else {
-          for (let round = 0; round < 8; round++) {
+          for (let round = 0; round < 9; round++) {
             if (
               await page
                 .getByRole("button", { name: "Resume", exact: true })
@@ -120,7 +120,7 @@ try {
           await page.locator(".rush-breakdown > summary").click();
         assert.equal(
           await page.locator("#feed-results li").count(),
-          mix === "daily" ? 14 : 8,
+          mix === "daily" ? 15 : 9,
         );
         for (const label of retiredLabels)
           assert.equal(

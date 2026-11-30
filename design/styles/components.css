@@ -311,6 +311,7 @@ input::placeholder {
 .site-more-links a[href*="pricerot"] { --nav-tile-icon: url('/assets/game-icons/tag.svg'); }
 .site-more-links a[href*="skylinerot"] { --nav-tile-icon: url('/assets/game-icons/skyline.svg'); }
 .site-more-links a[href*="zoomrot"] { --nav-tile-icon: url('/assets/game-icons/magnifier.svg'); }
+.site-more-links a[href*="capitalrot"] { --nav-tile-icon: url('/assets/game-icons/pin.svg'); }
 .site-more-links a[href*="/orderrot"] { --nav-tile-icon: url('/assets/game-icons/stack.svg'); }
 .site-more-links a[href*="/path"] { --nav-tile-icon: url('/assets/game-icons/path.svg'); }
 .site-more-links a[href*="crowns"] { --nav-tile-icon: url('/assets/game-icons/crown.svg'); }
@@ -699,6 +700,13 @@ input.country-search {
 }
 .wrong .choice-mark {
   color: var(--candy-red-lip);
+}
+/* Quiz answers carry the mark after their text, so long answers never run under it. */
+.choices > .choice > .choice-mark {
+  position: static;
+  display: inline-grid;
+  margin-left: var(--space-2);
+  vertical-align: middle;
 }
 .choices {
   display: grid;

@@ -54,6 +54,10 @@ const instructions: Record<string, string[]> = {
   flags: ["Choose the place represented by the flag."],
   languages: ["Read the excerpt and choose the language it’s written in."],
   vocabulary: ["Read the word and choose its meaning."],
+  capitalrot: [
+    "Choose the capital of the country.",
+    "Some countries have more than one capital. Only one is among the choices.",
+  ],
   maprot: [
     "Pin the named city. Drag the map to pan or drag your pin to adjust it. Arrow keys move the pin; hold Shift for finer adjustment.",
     "Your score is the total distance you were off across five cities. Lower is better.",
@@ -86,6 +90,7 @@ const rushRules: Record<string, string[]> = {
   flags: [instructions.flags[0]],
   languages: [instructions.languages[0]],
   vocabulary: [instructions.vocabulary[0]],
+  capitalrot: [instructions.capitalrot[0]],
   maprot: [instructions.maprot[0], `Place your pin within ${RUSH_PIN_KM} km.`],
   yearrot: [instructions.yearrot[0]],
   borderrot: [

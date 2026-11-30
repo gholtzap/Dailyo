@@ -79,6 +79,7 @@ const split = {
     ...[390, 1440].map((width) => `--ci-width=${width}`),
     "--ci-shared",
   ],
+  "node tests/capitals.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
 };
 if (scripts["test:e2e"].includes("node tests/board-games.mjs")) {
   const { boardGames } = await import("../dist/games/board-catalog.js");

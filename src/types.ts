@@ -4,6 +4,7 @@ export type Game =
   | "flags"
   | "languages"
   | "vocabulary"
+  | "capitalrot"
   | RotGame
   | ExtraGame
   | "skyrot"
@@ -13,7 +14,7 @@ export type Game =
   | "orderrot";
 export type RotGame = "maprot" | "yearrot" | "borderrot";
 export type ExtraGame = "ladderrot" | "cluerot";
-export type QuizGame = "flags" | "languages" | "vocabulary";
+export type QuizGame = "flags" | "languages" | "vocabulary" | "capitalrot";
 export type Mode = "daily" | "practice";
 export interface Station {
   id: string;
@@ -148,6 +149,11 @@ export interface QuizItem {
   samples?: string[];
   distractors?: string[];
   example?: string;
+  /** Capitals: the country asked about, its answer-choice region and level. */
+  country?: string;
+  region?: string;
+  level?: "easy" | "standard" | "hard";
+  note?: string;
 }
 export interface RankRequest {
   game: Game;

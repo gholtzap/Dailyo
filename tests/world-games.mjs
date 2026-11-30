@@ -17,6 +17,11 @@ const vocabulary = JSON.parse(
     new URL("../dist/games/data/vocabulary.json", import.meta.url),
   ),
 );
+const capitals = JSON.parse(
+  fs.readFileSync(
+    new URL("../dist/games/data/capitalrot.json", import.meta.url),
+  ),
+);
 const issuedLanguageSamples = JSON.parse(
   fs.readFileSync(
     new URL("./fixtures/issued-language-samples.json", import.meta.url),
@@ -29,7 +34,7 @@ const issuedVocabulary = JSON.parse(
 );
 const browser = await chromium.launch();
 try {
-  for (const kind of ["flags", "languages", "vocabulary"])
+  for (const kind of ["flags", "languages", "vocabulary", "capitalrot"])
     for (const width of ciWidths([390, 1440])) {
       const ctx = await browser.newContext({
           viewport: { width, height: 844 },
@@ -102,7 +107,12 @@ try {
         kind === "flags"
           ? await p.locator(".flag").getAttribute("src")
           : await p
-              .locator(kind === "vocabulary" ? ".vocabulary-word" : ".sample")
+              .locator(
+                {
+                  vocabulary: ".vocabulary-word",
+                  capitalrot: ".capital-country",
+                }[kind] ?? ".sample",
+              )
               .innerText();
       const answer = async (p) => {
         if (kind === "flags") {
@@ -111,6 +121,8 @@ try {
           return flags.find((x) => x.id === id).name;
         }
         const text = await content(p);
+        if (kind === "capitalrot")
+          return capitals.find((x) => x.country === text).name;
         return kind === "vocabulary"
           ? vocabulary.find((x) => x.id === text).name
           : languages.find((x) => x.samples.includes(text)).name;
@@ -191,7 +203,11 @@ try {
           );
           assert.equal(
             await page.locator(".feedback").count(),
-            kind === "vocabulary" ? 1 : 0,
+            kind === "vocabulary" ||
+              (kind === "capitalrot" &&
+                capitals.find((x) => x.country === prompt).note)
+              ? 1
+              : 0,
           );
           assert.equal(
             await page.locator("#next").getAttribute("aria-describedby"),

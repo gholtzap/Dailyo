@@ -93,6 +93,17 @@ export function quizOptions(
     }));
     return shuffle([item, ...distractors], `${seed}:order`);
   }
+  if (kind === "capitalrot") {
+    // Capitals from the same region are the plausible wrong answers.
+    const others = items.filter((x) => x.id !== item.id);
+    const near = others.filter((x) => x.region === item.region);
+    const far = others.filter((x) => x.region !== item.region);
+    const decoys = [
+      ...shuffle(near, `${seed}:options`),
+      ...shuffle(far, `${seed}:options`),
+    ].slice(0, 3);
+    return shuffle([item, ...decoys], `${seed}:order`);
+  }
   const sameFlags = [
     ["id", "mc"],
     ["ro", "td"],

@@ -65,6 +65,8 @@ try {
         "/maprot/",
         "/daily/",
         "/rush/flagrot/",
+        "/capitalrot/",
+        "/rush/capitalrot/",
       ]) {
         await page.goto(new URL(route, base).href);
         await page.locator(".site-masthead").waitFor();

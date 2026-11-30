@@ -110,7 +110,9 @@ try {
       });
       await child.getByRole("button", { name: "Close", exact: true }).click();
       await fit(page);
-      if (["flagrot", "langrot", "Vocabulary"].includes(game.label)) {
+      if (
+        ["flagrot", "langrot", "Vocabulary", "capitalrot"].includes(game.label)
+      ) {
         await child.locator(".choice").first().click();
         await page
           .getByRole("button", { name: "Keep answer", exact: true })

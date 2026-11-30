@@ -51,21 +51,31 @@ for (const game of ["maprot", "yearrot", "borderrot"]) {
     }
   }
 }
-for (const game of ["flags", "languages"]) {
+for (const game of ["flags", "languages", "capitalrot"]) {
   assert.ok(fs.statSync(new URL(`${game}/index.html`, root)).size > 0);
   const items = JSON.parse(
     fs.readFileSync(new URL(`games/data/${game}.json`, root)),
   );
-  assert.ok(items.length >= (game === "flags" ? 253 : 50));
+  assert.ok(
+    items.length >= { flags: 253, languages: 50, capitalrot: 180 }[game],
+  );
   assert.equal(new Set(items.map((item) => item.id)).size, items.length);
   assert.equal(new Set(items.map((item) => item.name)).size, items.length);
   for (const item of items) {
     assert.ok(item.id && item.name);
-    if (game === "flags")
+    if (game === "flags" || game === "capitalrot")
       assert.ok(
         fs.statSync(new URL(`games/flags/${item.id}.svg`, root)).size > 0,
       );
-    else
+    if (game === "capitalrot")
+      // Every answer needs three wrong choices from its own region.
+      assert.ok(
+        item.country &&
+          ["easy", "standard", "hard"].includes(item.level) &&
+          items.filter((other) => other.region === item.region).length >= 4,
+        `Capitals needs a country, level and region for ${item.id}`,
+      );
+    else if (game === "languages")
       assert.ok(
         item.samples.length >= 5 &&
           item.samples.every(
