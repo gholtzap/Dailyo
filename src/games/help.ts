@@ -2,6 +2,11 @@ import { rushRound } from "../daily/bridge.js";
 import { RUSH_PIN_KM, RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 
 const instructions: Record<string, string[]> = {
+  wordguess: [
+    "Find the hidden five-letter word in six tries. Each guess must be a real word.",
+    "After each guess, a green tile with a bar is in the right spot, an orange tile with a dot is in the word but elsewhere, and a dark tile is not in the word.",
+    "Type with your keyboard or the keys below, then press Enter.",
+  ],
   sudoku: [
     "Fill each row, column and outlined 2-by-3 box with the numbers 1 to 6, using each number once.",
     "Select a square, then choose a number. Erase clears the square. You can also use number keys and Backspace.",
@@ -98,7 +103,10 @@ const rushRules: Record<string, string[]> = {
   zoomrot: [
     "Identify the object from the close-up photograph. You have one guess.",
   ],
-  pricerot: [instructions.pricerot[0], `Estimate within ${Math.round(RUSH_PRICE_TOLERANCE * 100)}%.`],
+  pricerot: [
+    instructions.pricerot[0],
+    `Estimate within ${Math.round(RUSH_PRICE_TOLERANCE * 100)}%.`,
+  ],
   orderrot: [instructions.orderrot[0]],
 };
 const steps =

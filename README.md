@@ -2,7 +2,7 @@
 
 [Play dailyo](https://trainrot.vercel.app)
 
-Daily board games: [Path](https://trainrot.vercel.app/path/), [Crowns](https://trainrot.vercel.app/crowns/), [Word grid](https://trainrot.vercel.app/wordgrid/), [Mini crossword](https://trainrot.vercel.app/crossword/), [Groups](https://trainrot.vercel.app/groups/), and [Mini Sudoku](https://trainrot.vercel.app/sudoku/). Each has a shared daily puzzle, saved progress, answer review, and practice. Open them through Games.
+Daily board games: [Path](https://trainrot.vercel.app/path/), [Crowns](https://trainrot.vercel.app/crowns/), [Word grid](https://trainrot.vercel.app/wordgrid/), [Mini crossword](https://trainrot.vercel.app/crossword/), [Groups](https://trainrot.vercel.app/groups/), [Mini Sudoku](https://trainrot.vercel.app/sudoku/), and [Word guess](https://trainrot.vercel.app/wordguess/). Each has a shared daily puzzle, saved progress, answer review, and practice. Open them through Games.
 
 [Rush](https://trainrot.vercel.app/rush/) rotates through eight quick games on a clock that shortens as you keep answering correctly. A miss or timeout shows the answer, then advances. Timed rounds pause while the tab is hidden or How to play is open. Each game also has its own Rush, such as [Flags Rush](https://trainrot.vercel.app/rush/flagrot/).
 
@@ -37,7 +37,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [localhost:4173](http://localhost:4173). The local build includes all twenty games and uses Harbour City, a fictional subway network. No API keys or downloads of transit feeds are needed to play.
+Open [localhost:4173](http://localhost:4173). The local build includes all twenty-one games and uses Harbour City, a fictional subway network. No API keys or downloads of transit feeds are needed to play.
 
 ## Subway
 
@@ -258,6 +258,8 @@ Word ladder includes 1,000 solvable word pairs. `python3 scripts/expand-ladders.
 Cities includes 1,000 cities. Rebuild the expansion with `python3 scripts/expand-map-cities.py ne_10m_populated_places.geojson` using Natural Earth v5.1.2. The original 214 cities remain the pool for daily puzzles issued through 2026-11-27.
 
 Languages retains up to 32 qualifying excerpts per language from the bundled UDHR source. Daily and dated Rush puzzles issued through 2026-11-27 retain their original eight-excerpt selection.
+
+Word guess has 1,921 common five-letter answers, enough for over five years of daily words, and accepts 8,565 guesses. Daily answers follow a fixed rotation and do not repeat until every answer has been used. The answers are SCOWL size-35 words that ENABLE also lists, without plurals ending in s, -ed forms, offensive words, or reviewed obscure words; guesses add the rest of ENABLE and SCOWL size 50. The guess list loads after the board appears. To rebuild, download [ENABLE](https://github.com/dolph/dictionary/blob/master/enable1.txt) and [SCOWL 2020.12.07](http://wordlist.aspell.net/), then run `python3 scripts/build-wordguess.py enable1.txt scowl-2020.12.07/final`. Existing answers keep their positions; new answers are appended.
 
 Word grid and Mini crossword share 1,000 crossing layouts built from 280 clued words. `python3 scripts/expand-word-boards.py` rebuilds the layouts. Issued daily puzzles through 2026-11-27 retain the original 120 layouts.
 

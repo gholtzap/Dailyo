@@ -110,7 +110,7 @@ try {
       await submit.click();
       if (guess === 3) break;
       if (guess === 0) {
-        const feedback = page.locator(".groups-status [role=status]");
+        const feedback = page.locator(".puzzle-status [role=status]");
         assert.equal(await feedback.innerText(), "Not a group");
         assert.equal(await actionsTop(), top, "Feedback moved the actions");
         await submit.click();

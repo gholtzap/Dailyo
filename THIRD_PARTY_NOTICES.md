@@ -8,6 +8,14 @@ The PolyForm Noncommercial License 1.0.0 covers dailyo's original software. The 
 - **Country map outlines.** `dist/games/data/border-map.json`, used by Borderrot and maprot, uses [Natural Earth 50m admin-0 map units, v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_0_map_units.geojson), which are public domain.
 - **Country neighbours.** The border graph in `dist/games/data/borderrot.json` adapts [GeoNames country information](https://download.geonames.org/export/dump/countryInfo.txt) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We keep reciprocal land borders, omit overseas territories and the Guantánamo lease, treat Kosovo as a separate node from Serbia, and adjust a few display names.
 
+- **Word guess words.** `src/games/boards/wordguess-answers.ts` and `dist/games/data/wordguess-guesses.json` are five-letter words selected from [SCOWL](http://wordlist.aspell.net/) 2020.12.07 and the public-domain [ENABLE word list](https://github.com/dolph/dictionary/blob/master/enable1.txt). SCOWL is used under the notice below.
+
+  > Copyright 2000-2018 by Kevin Atkinson
+  >
+  > Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty.
+
+  SCOWL's sources, including WordNet 1.6 (Copyright 1997 by Princeton University), VarCon and the Ispell word lists (Copyright 1993, Geoff Kuenning), carry their own notices. The complete SCOWL copyright file is bundled verbatim in `dist/games/data/SCOWL-COPYRIGHT.txt` and published at [/games/data/SCOWL-COPYRIGHT.txt](https://trainrot.vercel.app/games/data/SCOWL-COPYRIGHT.txt).
+
 - **Ladder words.** `dist/games/data/ladder-words.json` is the four-letter subset of the public-domain ENABLE word list, compiled by Alan Beale and maintained by Mendel Cooper. [Source list](https://github.com/dolph/dictionary/blob/master/enable1.txt) · [ENABLE readme](https://github.com/BartMassey/wordlists/blob/main/README-enable2k.txt)
 
 ## GitHub icon

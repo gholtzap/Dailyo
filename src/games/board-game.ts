@@ -26,6 +26,13 @@ import { playSudokuFinish } from "./sudoku-motion.js";
 import { playCrownsFinish } from "./crowns-motion.js";
 import { playPathFinish } from "./path-motion.js";
 import { playWordGrid, snapshotSwap } from "./word-grid-motion.js";
+import {
+  scoreGuess,
+  letterMarks,
+  type LetterMark,
+} from "./boards/wordguess.js";
+import { wordguessAnswers } from "./boards/wordguess-answers.js";
+import { loadDataset } from "../data.js";
 import "./help.js";
 const game = document.body.dataset.game as BoardGame;
 const info = boardGames.find((x) => x.id === game)!;
@@ -52,6 +59,28 @@ const slot = (m = mode) =>
   `dailyo:${game}:v1:${m === "daily" ? `daily:${day}` : "practice"}`;
 const read = () => readJson<{ seed?: unknown; state?: unknown }>(slot());
 let sudokuCell: number | null = null;
+// The word being typed belongs to this view; accepted guesses live in BoardState.
+let draft = "";
+// Set when a rejected guess should shake its row on the next draw.
+let rejected = false;
+// Set when the accepted-guess list could not load for the last check.
+let listFailed = false;
+let wordList: Promise<Set<string>> | null = null;
+// The accepted-guess list loads after the first paint; answers are bundled.
+function loadWordList() {
+  wordList ??= loadDataset<string>("/games/data/wordguess-guesses.json")
+    .then((words) => {
+      const known = new Set(wordguessAnswers.map((w) => w.toUpperCase()));
+      for (let i = 0; i + 5 <= words.length; i += 5)
+        known.add(words.slice(i, i + 5));
+      return known;
+    })
+    .catch((error) => {
+      wordList = null;
+      throw error;
+    });
+  return wordList;
+}
 // Selection belongs to this view; puzzle values and completion stay in BoardState.
 let crosswordSelection = { clue: 0, cell: 0 };
 const puzzleModes =
@@ -65,6 +94,8 @@ if (puzzleModes) {
 }
 function load() {
   sudokuCell = null;
+  draft = "";
+  listFailed = false;
   crosswordSelection = { clue: 0, cell: 0 };
   flagged.clear();
   const raw = read();
@@ -202,7 +233,7 @@ function groupsVerdict() {
         : `${state.mistakes} ${state.mistakes === 1 ? "mistake" : "mistakes"}`
       : `${found} of 4 groups found`;
   // The detail takes the mistakes line, so the board stays where it was.
-  const status = el("div", undefined, "groups-status");
+  const status = el("div", undefined, "puzzle-status");
   status.append(el("p", detail, "puzzle-progress round-verdict-detail"));
   return [roundVerdict(result(), "", tone, "puzzle-title"), status];
 }
@@ -224,6 +255,10 @@ function resultRows(): HTMLElement[] {
   ];
 }
 function resultLine() {
+  if (puzzle.kind === "wordguess")
+    return state.phase === "solved"
+      ? `${state.values.length} of ${puzzle.tries} tries`
+      : `The word was ${puzzle.answer}`;
   if (state.phase === "revealed") return "";
   switch (puzzle.kind) {
     case "sudoku":
@@ -556,7 +591,123 @@ function drawWordGrid() {
   });
   return grid;
 }
+const markLabels: Record<LetterMark, string> = {
+  hit: "in the right spot",
+  near: "in the word, elsewhere",
+  miss: "not in the word",
+};
+function typeLetter(key: string) {
+  if (puzzle.kind !== "wordguess" || state.phase !== "playing") return;
+  const next =
+    key === "Backspace"
+      ? draft.slice(0, -1)
+      : draft.length < 5
+        ? draft + key.toUpperCase()
+        : draft;
+  if (next === draft) return;
+  draft = next;
+  listFailed = false;
+  // Editing the word answers the last notice, so it goes with the change.
+  if (state.notice) act({ type: "clear" });
+  else draw();
+}
+async function submitGuess() {
+  if (puzzle.kind !== "wordguess" || state.phase !== "playing") return;
+  const word = draft,
+    current = puzzle;
+  let known = false;
+  if (word.length === 5 && word !== current.answer)
+    try {
+      known = (await loadWordList()).has(word);
+      listFailed = false;
+    } catch {
+      // The guess waits; it is neither accepted nor called unknown.
+      listFailed = true;
+      draw();
+      return;
+    }
+  // A mode or day change while the list loaded makes this guess stale.
+  if (puzzle !== current || draft !== word) return;
+  const action: BoardAction = { type: "guess", word, known };
+  const next = stepBoard(puzzle, state, action);
+  if (next.values.length > state.values.length) draft = "";
+  else rejected = true;
+  if (next === state) draw();
+  else act(action);
+}
+function drawWordGuess() {
+  if (puzzle.kind !== "wordguess") throw new Error("Wrong board");
+  const current = puzzle;
+  const section = el("div", undefined, "wordguess");
+  const board = el("div", undefined, "puzzle-grid wordguess-grid");
+  board.setAttribute("role", "group");
+  board.setAttribute("aria-label", "Word guess board");
+  const shake = rejected;
+  rejected = false;
+  // A finished board keeps only the rows that were played.
+  const rows = state.phase === "playing" ? current.tries : state.values.length;
+  for (let row = 0; row < rows; row++) {
+    const guess = state.values[row];
+    const typing =
+      !guess && row === state.values.length && state.phase === "playing";
+    const word = guess ?? (typing ? draft : "");
+    const marks = guess ? scoreGuess(guess, current.answer) : null;
+    const line = el("div", undefined, "wordguess-row");
+    line.dataset.row = String(row);
+    if (word) {
+      line.setAttribute("role", "group");
+      line.setAttribute("aria-label", `Guess ${row + 1}`);
+    } else line.setAttribute("aria-hidden", "true");
+    line.classList.toggle("is-missed", typing && shake);
+    for (let i = 0; i < 5; i++) {
+      const letter = word[i] ?? "";
+      const tile = el("span", letter, "wordguess-tile");
+      if (marks) tile.dataset.mark = marks[i];
+      else if (letter) tile.dataset.mark = "typed";
+      if (letter) {
+        tile.setAttribute("role", "img");
+        tile.setAttribute(
+          "aria-label",
+          marks ? `${letter}, ${markLabels[marks[i]]}` : letter,
+        );
+      } else tile.setAttribute("aria-hidden", "true");
+      line.append(tile);
+    }
+    board.append(line);
+  }
+  section.append(board);
+  if (state.phase !== "playing") return section;
+  const known = letterMarks(state.values, current.answer);
+  const keys = el("div", undefined, "wordguess-keys");
+  keys.setAttribute("role", "group");
+  keys.setAttribute("aria-label", "Keyboard");
+  // Alphabetical keys in rows of eight leave every key a comfortable target
+  // on a phone; the two wide keys finish the last row.
+  for (const key of [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "-", "+"]) {
+    const name = key === "+" ? "Enter" : key === "-" ? "Backspace" : key;
+    const label = key === "+" ? "Enter" : key === "-" ? "Delete" : key;
+    const control = button(
+      label,
+      () => (name === "Enter" ? void submitGuess() : typeLetter(name)),
+      "wordguess-key",
+    );
+    control.dataset.key = name;
+    // A mouse press keeps focus where it was, so the physical Enter key
+    // still submits instead of pressing the last letter again.
+    control.onmousedown = (e) => e.preventDefault();
+    const mark = known[key];
+    if (mark) {
+      control.dataset.mark = mark;
+      control.setAttribute("aria-label", `${key}, ${markLabels[mark]}`);
+    } else if (name === "Backspace")
+      control.setAttribute("aria-label", "Delete letter");
+    keys.append(control);
+  }
+  section.append(keys);
+  return section;
+}
 function drawBoard() {
+  if (puzzle.kind === "wordguess") return drawWordGuess();
   if (puzzle.kind === "sudoku") return drawSudoku();
   if (puzzle.kind === "groups") return drawGroups();
   if (puzzle.kind === "crossword") return drawCrossword();
@@ -683,6 +834,7 @@ function draw() {
   const active = document.activeElement as HTMLElement | null;
   const focus = active?.dataset.cell;
   const digitFocus = active?.dataset.digit;
+  const keyFocus = active?.dataset.key;
   const actionFocus = active?.closest(".rot-actions")
     ? active.textContent
     : null;
@@ -694,15 +846,17 @@ function draw() {
     state.phase === "playing"
       ? puzzle.kind === "sudoku"
         ? "Fill the grid"
-        : puzzle.kind === "groups"
-          ? "Find four groups of four"
-          : puzzle.kind === "crossword"
-            ? "Solve the crossword"
-            : puzzle.kind === "wordgrid"
-              ? "Complete six words"
-              : puzzle.kind === "crowns"
-                ? "Place six crowns"
-                : "Connect the checkpoints"
+        : puzzle.kind === "wordguess"
+          ? "Guess the word"
+          : puzzle.kind === "groups"
+            ? "Find four groups of four"
+            : puzzle.kind === "crossword"
+              ? "Solve the crossword"
+              : puzzle.kind === "wordgrid"
+                ? "Complete six words"
+                : puzzle.kind === "crowns"
+                  ? "Place six crowns"
+                  : "Connect the checkpoints"
       : result(),
   );
   title.id = "puzzle-title";
@@ -722,21 +876,30 @@ function draw() {
         ? `${state.values.filter(Boolean).length} of 36 squares`
         : puzzle.kind === "groups"
           ? `${4 - state.mistakes} mistakes left`
-          : puzzle.kind === "crossword"
-            ? `${state.values.filter((v) => v && v !== "#").length} of 21 letters`
-            : puzzle.kind === "wordgrid"
-              ? `${puzzle.maxMoves - state.moves} swaps left`
-              : puzzle.kind === "crowns"
-                ? `${state.values.filter((v) => v === "C").length} of 6 crowns`
-                : `${state.selected.length} of ${puzzle.size * puzzle.size} squares`,
+          : puzzle.kind === "wordguess"
+            ? `${puzzle.tries - state.values.length} ${puzzle.tries - state.values.length === 1 ? "try" : "tries"} left`
+            : puzzle.kind === "crossword"
+              ? `${state.values.filter((v) => v && v !== "#").length} of 21 letters`
+              : puzzle.kind === "wordgrid"
+                ? `${puzzle.maxMoves - state.moves} swaps left`
+                : puzzle.kind === "crowns"
+                  ? `${state.values.filter((v) => v === "C").length} of 6 crowns`
+                  : `${state.selected.length} of ${puzzle.size * puzzle.size} squares`,
       "puzzle-progress",
     );
   puzzleModes?.querySelector(".puzzle-progress")?.remove();
   if (progress && puzzleModes) puzzleModes.append(progress);
-  if (progress && puzzle.kind === "groups") {
-    // The guess result shares the mistakes line so the board never moves.
-    const status = el("div", undefined, "groups-status");
-    const feedback = el("p", state.notice, "groups-feedback");
+  if (progress && (puzzle.kind === "groups" || puzzle.kind === "wordguess")) {
+    // The guess result shares the progress line so the board never moves.
+    const status = el("div", undefined, "puzzle-status");
+    const feedback = el(
+      "p",
+      state.notice ||
+        (listFailed && puzzle.kind === "wordguess"
+          ? "The word list could not load"
+          : ""),
+      "puzzle-feedback",
+    );
     feedback.setAttribute("role", "status");
     status.append(progress, feedback);
     content.push(status);
@@ -769,7 +932,7 @@ function draw() {
     boardContent.push(outcome);
   }
   if (crosswordLayout) boardContent.push(crosswordClues());
-  if (state.notice && puzzle.kind !== "groups") {
+  if (state.notice && puzzle.kind !== "groups" && puzzle.kind !== "wordguess") {
     const note = el("p", state.notice, "rot-feedback");
     note.setAttribute("role", "status");
     boardContent.push(note);
@@ -786,14 +949,18 @@ function draw() {
       actions.append(submit);
     }
     const undo =
-      puzzle.kind === "groups"
-        ? button("Deselect all", () => act({ type: "clear" }))
-        : button("Undo", () => act({ type: "undo" }));
-    undo.disabled =
-      puzzle.kind === "path" || puzzle.kind === "groups"
-        ? state.selected.length === 0
-        : state.history.length === 0;
-    actions.append(undo);
+      puzzle.kind === "wordguess"
+        ? null
+        : puzzle.kind === "groups"
+          ? button("Deselect all", () => act({ type: "clear" }))
+          : button("Undo", () => act({ type: "undo" }));
+    if (undo) {
+      undo.disabled =
+        puzzle.kind === "path" || puzzle.kind === "groups"
+          ? state.selected.length === 0
+          : state.history.length === 0;
+      actions.append(undo);
+    }
     if (puzzle.kind === "crossword" || puzzle.kind === "sudoku")
       actions.append(button("Check answers", () => act({ type: "check" })));
     const reset = button("Restart", () => act({ type: "reset" }));
@@ -801,13 +968,14 @@ function draw() {
       puzzle.kind === "path" || puzzle.kind === "groups"
         ? state.selected.length === 0
         : !state.values.some(Boolean);
-    if (puzzle.kind !== "groups") actions.append(reset);
+    if (puzzle.kind !== "groups" && puzzle.kind !== "wordguess")
+      actions.append(reset);
     const answer = el("details", undefined, "puzzle-assistance");
     answer.append(
       el("summary", "Help with this puzzle"),
       button("Show answer", () => act({ type: "reveal" })),
     );
-    boardContent.push(actions);
+    if (actions.childElementCount) boardContent.push(actions);
     content.push(answer);
   } else {
     if (mode === "daily")
@@ -816,8 +984,12 @@ function draw() {
       );
     else actions.append(button("New puzzle", newPuzzle, "primary"));
     actions.append(button("Copy results", copyResults));
-    // A failed Groups board already lays out every group.
-    if (state.phase === "failed" && puzzle.kind !== "groups")
+    // A failed Groups or Word guess board already shows the answer.
+    if (
+      state.phase === "failed" &&
+      puzzle.kind !== "groups" &&
+      puzzle.kind !== "wordguess"
+    )
       actions.append(button("Show answer", () => act({ type: "reveal" })));
     boardContent.push(actions);
   }
@@ -827,6 +999,10 @@ function draw() {
   if (focus && state.phase === "playing")
     quiz
       .querySelector<HTMLElement>(`[data-cell="${focus}"]`)
+      ?.focus({ preventScroll: true });
+  if (keyFocus && state.phase === "playing")
+    quiz
+      .querySelector<HTMLElement>(`[data-key="${keyFocus}"]`)
       ?.focus({ preventScroll: true });
   if (digitFocus && state.phase === "playing")
     quiz
@@ -872,8 +1048,20 @@ function copyResults() {
     status.setAttribute("role", "status");
     quiz.append(status);
   }
+  // Word guess shares its tile colours, never the letters.
+  const current = puzzle;
+  const grid =
+    current.kind === "wordguess"
+      ? `\n${state.values
+          .map((guess) =>
+            scoreGuess(guess, current.answer)
+              .map((m) => (m === "hit" ? "🟩" : m === "near" ? "🟧" : "⬛"))
+              .join(""),
+          )
+          .join("\n")}`
+      : "";
   void copyText(
-    `dailyo · ${info.name} · ${mode === "daily" ? day : "Practice"}\n${result()}\n\n${SHARE_ORIGIN}/${game}/`,
+    `dailyo · ${info.name} · ${mode === "daily" ? day : "Practice"}\n${result()}${current.kind === "wordguess" && state.phase === "solved" ? ` in ${state.values.length} of 6` : ""}${grid}\n\n${SHARE_ORIGIN}/${game}/`,
     status,
   );
 }
@@ -957,6 +1145,33 @@ quiz.addEventListener("keydown", (e) => {
     act({ type: "undo" });
   }
 });
+// Letters, Backspace and Enter type into Word guess from anywhere on the page,
+// except while a dialog or a text field is using those keys.
+document.addEventListener("keydown", (e) => {
+  if (
+    puzzle.kind !== "wordguess" ||
+    state.phase !== "playing" ||
+    e.defaultPrevented ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.altKey ||
+    document.querySelector("dialog[open]")
+  )
+    return;
+  const target = e.target as HTMLElement;
+  if (target.closest("input, textarea, select, [contenteditable]")) return;
+  if (e.key === "Enter") {
+    // With letters typed, Enter checks the word. Otherwise, and on the
+    // on-screen keys, it presses the focused control as usual.
+    const control = target.closest("button, a, summary");
+    if (control && (!draft || control.closest(".wordguess-keys"))) return;
+    e.preventDefault();
+    void submitGuess();
+  } else if (e.key === "Backspace" || /^[a-zA-Z]$/.test(e.key)) {
+    e.preventDefault();
+    typeLetter(e.key);
+  }
+});
 function changeDay() {
   const next = dailyDate();
   if (next === day) return;
@@ -971,6 +1186,9 @@ try {
   await waitForFeedActivation();
   load();
   draw();
+  // Fetch the accepted-guess list after the board is on screen.
+  if (game === "wordguess")
+    setTimeout(() => void loadWordList().catch(() => {}));
 } catch {
   showStartupFailure(quiz);
 }

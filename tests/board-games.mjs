@@ -20,6 +20,10 @@ const safari = process.argv.includes("--webkit");
 const browser = await (safari ? webkit : chromium).launch();
 const only = process.argv.find((a) => a.startsWith("--game="))?.split("=")[1];
 async function solve(page, puzzle) {
+  if (puzzle.kind === "wordguess") {
+    await page.keyboard.type(puzzle.answer.toLowerCase());
+    await page.keyboard.press("Enter");
+  }
   if (puzzle.kind === "sudoku")
     for (let i = 0; i < 36; i++)
       if (!puzzle.initial[i]) {
@@ -439,7 +443,7 @@ try {
         );
         await page
           .locator(
-            ".puzzle-grid :is(button:not(:disabled),input:not([readonly]))",
+            ":is(.puzzle-grid :is(button:not(:disabled),input:not([readonly])), .wordguess-key)",
           )
           .first()
           .waitFor();
