@@ -5,6 +5,16 @@ import { boardGames } from "../dist/games/board-catalog.js";
 import { base } from "./browser-helpers.mjs";
 const browser = await chromium.launch();
 const receipts = [];
+const popular = [
+  "Word guess",
+  "Groups",
+  "Letter hive",
+  "Mini crossword",
+  "Path",
+  "Mini Sudoku",
+  "Crowns",
+  "Balance",
+];
 try {
   for (const width of [390, 1440]) {
     const page = await browser.newPage({
@@ -37,6 +47,14 @@ try {
         await page.locator(".site-more").evaluate((menu) => menu.open),
         "A game finishing loading must preserve the open Games menu",
       );
+      assert.deepEqual(
+        (await page.locator(".site-more-links a span").allTextContents()).slice(
+          0,
+          popular.length,
+        ),
+        popular,
+        "The full directory leads with familiar, approachable games",
+      );
       const link = page
         .getByRole("navigation", { name: "Games", exact: true })
         .getByRole("link", { name: game.name, exact: true });
@@ -46,6 +64,16 @@ try {
       assert.equal(
         await page.locator("body").getAttribute("data-game"),
         game.id,
+      );
+      assert.deepEqual(
+        (await page.locator(".site-more-links a span").allTextContents()).slice(
+          0,
+          popular.length - 1,
+        ),
+        popular
+          .filter((name) => name !== game.name)
+          .slice(0, popular.length - 1),
+        "Standalone games preserve the directory order while omitting themselves",
       );
       receipts.push({ width, game: game.id, url: page.url() });
     }

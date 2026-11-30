@@ -43,6 +43,14 @@ try {
         "Groups",
         "Letter hive",
       ]);
+      assert.deepEqual(
+        (await editor.locator(".lineup-add button").allTextContents()).slice(
+          0,
+          5,
+        ),
+        ["Mini crossword", "Path", "Mini Sudoku", "Crowns", "Balance"],
+        "Add games follows the shared directory ranking",
+      );
       for (const name of ["Shapes", "Balance", "Chess"])
         await editor
           .getByRole("button", { name: `Add ${name}`, exact: true })
