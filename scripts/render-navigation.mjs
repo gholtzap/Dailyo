@@ -23,6 +23,7 @@ const feedFiles = [
   "src/games/rot-puzzles.ts",
   "src/games/extra-puzzles.ts",
   "src/games/pool-version.ts",
+  "src/games/chess-puzzles.ts",
 ];
 for (const file of feedFiles.sort())
   feedHash.update(file).update(await fs.readFile(file));
@@ -44,6 +45,7 @@ const games = [
   ["zoomrot", "zoomrot", "Close-up objects"],
   ["orderrot", "orderrot", "Ordering"],
   ["capitalrot", "capitalrot", "Capitals"],
+  ["chessrot", "chessrot", "Chess puzzles"],
   ["shaperot", "shaperot", "Country outlines"],
   ...boardGames.map(({ id, description }) => [id, id, description]),
 ];
@@ -61,6 +63,7 @@ const puzzleData = Object.fromEntries(
     "zoomrot",
     "orderrot",
     "capitalrot",
+    "chessrot",
     "shaperot",
   ].map((game) => [game, [`/games/data/${game}.json`]]),
 );

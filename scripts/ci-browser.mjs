@@ -76,6 +76,10 @@ const split = {
     ),
     "--ci-shared",
   ],
+  "node tests/chess-game.mjs": [
+    ...[390, 1440].map((width) => `--ci-width=${width}`),
+    "--ci-shared",
+  ],
   "node tests/daily-feed.mjs": [390, 1440].map(
     (width) => `--ci-width=${width}`,
   ),

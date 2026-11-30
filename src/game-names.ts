@@ -25,6 +25,7 @@ const names: Record<string, string> = {
   zoomrot: "Close-up",
   orderrot: "Ordering",
   capitalrot: "Capitals",
+  chessrot: "Chess",
   shaperot: "Shapes",
 };
 export function gameName(id: string): string {

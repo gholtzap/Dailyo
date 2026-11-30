@@ -39,6 +39,12 @@ Prices uses factual price snapshots from Trader Joe’s public product catalog, 
 
 Ordering uses NASA planetary fact sheets, NIST measurement definitions, CIAAW atomic numbers, Nobel Prize award records, Pixar release years, and mathematical facts. Each question links to its source.
 
+## Chess puzzles and pieces
+
+Chess puzzles in `dist/games/data/chessrot.json` are a curated subset of the [Lichess puzzle database](https://database.lichess.org/#puzzles), which Lichess releases under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/). `scripts/build-chess-puzzles.py` extracts the subset from the downloaded file. Each answer links to its puzzle on lichess.org. Lichess does not sponsor this game.
+
+The chess pieces in `dist/games/media/chess/` are the unmodified [Chessnut](https://github.com/LexLuengas/chessnut-pieces) set, copyright 2015 Alexis Luengas, under the Apache License 2.0. The license and notice are in `dist/games/media/chess/LICENSE` and `dist/games/media/chess/NOTICE`.
+
 ## Subway world rail data
 
 The additional city databases in `dist/world-data/` retain the terms of their underlying sources. Each `network.json` records its source, version, license description, timing model and supplied attribution. The city-by-city public credits and downloads are at `/trainrot-world/sources/`.
