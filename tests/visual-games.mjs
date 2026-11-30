@@ -11,7 +11,7 @@ import {
   visualSet,
   prepareVisual,
 } from "../dist/games/visual-puzzles.js";
-import { classicLineup, base } from "./browser-helpers.mjs";
+import { base } from "./browser-helpers.mjs";
 const day = "2026-11-28";
 const browser = await chromium.launch();
 const data = Object.fromEntries(
@@ -257,29 +257,26 @@ try {
       );
     }
     // Completed standalone daily sets are shared with the feed and appear in its recap.
+    // A feed of one unplayed game and the five visual sets opens on the game
+    // left to play; once it is skipped, the recap shows the finished sets.
     await page.evaluate(
       (ids) => localStorage.setItem("dailyo:feed:lineup", JSON.stringify(ids)),
-      classicLineup,
+      ["flags", ...visualGames],
     );
     await page.goto(`${base}/daily/`);
-    // Skip the nine games before the visual sets, and Capitals and Shapes after them.
-    for (let i = 0; i < 11; i++) {
-      await page
-        .getByRole("button", { name: "Skip game", exact: true })
-        .waitFor();
-      await page
-        .getByRole("button", { name: "Skip game", exact: true })
-        .click();
-    }
+    await page.getByRole("button", { name: "Skip game", exact: true }).click();
     await page
       .getByRole("heading", { name: "Daily recap", exact: true })
       .waitFor();
-    assert.equal(await page.locator("#feed-results li").count(), 16);
+    assert.equal(
+      await page.locator("#feed-results li").count(),
+      visualGames.length + 1,
+    );
     for (const [i, game] of visualGames.entries())
       assert.match(
         await page
           .locator("#feed-results li")
-          .nth(9 + i)
+          .nth(1 + i)
           .textContent(),
         new RegExp(`${gameName(game)}.*500 / 500 points`),
       );
