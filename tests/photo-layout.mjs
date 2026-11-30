@@ -3,13 +3,14 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { useLineup, base } from "./browser-helpers.mjs";
+import { ciWidths } from "./ci-parts.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const b = await engine.launch();
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const reports = [];
 await fs.mkdir("test-results/photo-layout", { recursive: true });
 try {
-  for (const width of [390, 1440]) {
+  for (const width of ciWidths([390, 1440])) {
     const p = await b.newPage({ viewport: { width, height: 844 } });
     for (const game of ["skyrot", "skylinerot", "zoomrot", "pricerot"]) {
       await p.goto(`${base}/rush/${game}/`);
@@ -58,7 +59,7 @@ try {
   for (const viewport of [
     { width: 1440, height: 900 },
     { width: 390, height: 844 },
-  ]) {
+  ].filter(({ width }) => ciWidths([390, 1440]).includes(width))) {
     for (const colorScheme of ["light", "dark"]) {
       for (const game of ["zoomrot", "skyrot", "skylinerot"]) {
         const p = await b.newPage({

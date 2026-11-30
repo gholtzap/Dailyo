@@ -80,6 +80,9 @@ const split = {
     "--ci-shared",
   ],
   "node tests/capitals.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
+  "node tests/photo-layout.mjs": [390, 1440].map(
+    (width) => `--ci-width=${width}`,
+  ),
 };
 if (scripts["test:e2e"].includes("node tests/board-games.mjs")) {
   const { boardGames } = await import("../dist/games/board-catalog.js");
