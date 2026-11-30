@@ -718,6 +718,11 @@ body:has(.feed-actions[hidden]) .rush-controls {
   order: 4;
   width: 100%;
 }
+#feed-edit-recap {
+  order: 4;
+  width: 100%;
+  margin-top: var(--space-3);
+}
 #feed-copy {
   order: 5;
   width: 100%;
@@ -880,4 +885,54 @@ body:has(iframe.feed-map-expanded[title]:not([hidden])) { overflow: hidden; }
   .rush-feed .feed-actions {
     padding-block: var(--space-1) var(--space-2);
   }
+}
+
+/* Choosing and ordering the games in the Daily feed. */
+.lineup-note {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--muted);
+}
+.lineup-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lineup;
+}
+.lineup-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  counter-increment: lineup;
+  border: var(--stroke-1) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--well);
+}
+.lineup-list li::before {
+  content: counter(lineup);
+  width: var(--space-5);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.lineup-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+.lineup-add-title {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+}
+.lineup-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.lineup-save {
+  width: 100%;
+  margin-top: var(--space-6);
 }

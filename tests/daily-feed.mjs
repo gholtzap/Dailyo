@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { extraPuzzle, prepareExtra } from "../dist/games/extra-puzzles.js";
-import { base, collectErrors } from "./browser-helpers.mjs";
+import { useLineup, base, collectErrors } from "./browser-helpers.mjs";
 
 const policy = JSON.parse(
   await fs.readFile(new URL("../ui-policy.json", import.meta.url)),
@@ -41,6 +41,7 @@ try {
     });
     if (engine === chromium)
       await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await useLineup(context);
     const page = await context.newPage();
     const errors = collectErrors(page);
     await page.clock.install({ time: date });

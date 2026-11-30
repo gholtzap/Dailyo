@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
-import { base } from "./browser-helpers.mjs";
+import { useLineup, base } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const browser = await engine.launch();
 await fs.mkdir("test-results/cities-layout", { recursive: true });
@@ -12,6 +12,7 @@ try {
         viewport: { width, height: 568 },
         reducedMotion: "reduce",
       });
+      await useLineup(page);
       await page.clock.setFixedTime(new Date("2026-11-26T17:00:00Z"));
       await page.goto(
         host === "rush" ? `${base}/rush/maprot/` : `${base}/daily/`,

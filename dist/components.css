@@ -884,6 +884,23 @@ body:has(#app) .game-help-header h2 {
 .game-help-header button:hover {
   background: var(--surface-hover);
 }
+/* The Daily games editor uses the same quiet buttons for its rows. */
+:is(.lineup-list, .lineup-add) button {
+  min-height: var(--control-size);
+  padding: 0 var(--space-3);
+  border: var(--stroke-1) solid var(--line);
+  border-radius: var(--radius-control-compact);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-bold);
+}
+:is(.lineup-list, .lineup-add) button:hover:enabled {
+  background: var(--surface-hover);
+}
+.lineup-list button:disabled {
+  opacity: var(--opacity-subtle);
+}
 .game-help-dialog p {
   background: var(--panel);
   margin: var(--space-4) 0 0;

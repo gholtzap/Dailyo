@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
-import { base } from "./browser-helpers.mjs";
+import { useLineup, base } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const b = await engine.launch();
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
@@ -66,6 +66,7 @@ try {
           colorScheme,
           reducedMotion: "reduce",
         });
+        await useLineup(p);
         await p.clock.setFixedTime(new Date("2026-11-29T17:00:00Z"));
         await p.goto(`${base}/${game}/`);
         await p.locator(".visual-choice").first().waitFor();

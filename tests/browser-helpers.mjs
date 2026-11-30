@@ -21,3 +21,29 @@ export function tokenRgb(name) {
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
   return `rgb(${r}, ${g}, ${b})`;
 }
+
+// The full 14-game Daily mix, chosen the way a player would in Edit games.
+export const classicLineup = [
+  "train",
+  "flags",
+  "languages",
+  "vocabulary",
+  "maprot",
+  "yearrot",
+  "borderrot",
+  "ladderrot",
+  "cluerot",
+  "skyrot",
+  "pricerot",
+  "skylinerot",
+  "zoomrot",
+  "orderrot",
+];
+export async function useLineup(target, ids = classicLineup) {
+  await target.addInitScript((ids) => {
+    try {
+      if (!localStorage.getItem("dailyo:feed:lineup"))
+        localStorage.setItem("dailyo:feed:lineup", JSON.stringify(ids));
+    } catch {}
+  }, ids);
+}
