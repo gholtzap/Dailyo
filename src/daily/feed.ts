@@ -13,25 +13,13 @@ import { required } from "../dom.js";
 import { designDuration, designValue } from "../design.js";
 import { revealMotionAllowed } from "../games/round-verdict.js";
 import { handOver } from "./frame-transition.js";
+import { lineupGames, readLineup, saveLineup } from "./lineup.js";
+import { openLineupEditor } from "./lineup-editor.js";
 import type { DailyMessage } from "../types.js";
 import { dailyDate } from "./bridge.js";
 
-const games = [
-  { id: "train", label: "trainrot", path: "/trainrot/" },
-  { id: "flags", label: "flagrot", path: "/flags/" },
-  { id: "languages", label: "langrot", path: "/languages/" },
-  { id: "vocabulary", label: "Vocabulary", path: "/vocabulary/" },
-  { id: "maprot", label: "maprot", path: "/maprot/" },
-  { id: "yearrot", label: "yearrot", path: "/yearrot/" },
-  { id: "borderrot", label: "borderrot", path: "/borderrot/" },
-  { id: "ladderrot", label: "ladderrot", path: "/ladderrot/" },
-  { id: "cluerot", label: "cluerot", path: "/cluerot/" },
-  { id: "skyrot", label: "skyrot", path: "/skyrot/" },
-  { id: "pricerot", label: "pricerot", path: "/pricerot/" },
-  { id: "skylinerot", label: "skylinerot", path: "/skylinerot/" },
-  { id: "zoomrot", label: "zoomrot", path: "/zoomrot/" },
-  { id: "orderrot", label: "orderrot", path: "/orderrot/" },
-];
+// The player's own games, in the order they play them each day.
+let games = lineupGames(readLineup());
 const $ = required;
 const gamePanel = $("#feed-game"),
   recap = $("#feed-recap"),
@@ -51,8 +39,6 @@ const recapDate = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",
 });
-const recapColumn =
-  Math.max(...games.map(({ label }) => gameName(label).length)) + 3;
 const version = document.body.dataset.feedVersion ?? "";
 let day = dailyDate(),
   skipped = readSkips(),
@@ -365,6 +351,8 @@ replay.onclick = () => {
 };
 
 function recapText() {
+  const column =
+    Math.max(...games.map(({ label }) => gameName(label).length)) + 3;
   const rows = games.map(({ id, label }) => {
     const result = results.get(id) ?? "Skipped";
     const solved =
@@ -374,11 +362,11 @@ function recapText() {
     const outcome = solved
       ? "Completed"
       : result.replace(/^(\d+) out of (\d+)$/, "$1/$2");
-    return gameName(label).padEnd(recapColumn) + outcome;
+    return gameName(label).padEnd(column) + outcome;
   });
   return [
     `dailyo | ${recapDate.format(new Date(`${day}T00:00:00Z`))}`,
-    `${results.size} of ${games.length} games completed`,
+    `${games.filter(({ id }) => results.has(id)).length} of ${games.length} games completed`,
     "",
     ...rows,
     "",
@@ -416,5 +404,40 @@ continueArea.addEventListener("pointerup", (event) => {
 continueArea.addEventListener("pointercancel", () => {
   touchStart = null;
 });
+// Choosing games restarts the feed at the first one not yet finished today.
+function applyLineup(ids: string[]) {
+  saveLineup(ids);
+  games = lineupGames(ids);
+  lastSkip = undefined;
+  skipped = readSkips();
+  clearTimeout(timeout);
+  clearPreload();
+  dropDeparting();
+  frame?.remove();
+  frame = null;
+  gamePanel.replaceChildren();
+  focusOnReady = true;
+  showGame(0);
+}
+function editLineup() {
+  openLineupEditor(
+    games.map(({ id }) => id),
+    applyLineup,
+  );
+}
+// While playing, Edit games sits with Skip game; the recap has its own.
+for (const [id, place] of [
+  ["feed-edit", (node: HTMLElement) => actions.prepend(node)],
+  ["feed-edit-recap", (node: HTMLElement) => replay.after(node)],
+] as const) {
+  const edit = document.createElement("button");
+  edit.type = "button";
+  edit.id = id;
+  edit.className = "secondary";
+  edit.textContent = "Edit games";
+  edit.setAttribute("aria-haspopup", "dialog");
+  edit.onclick = editLineup;
+  place(edit);
+}
 watchDay(changeDay);
 showGame(0);

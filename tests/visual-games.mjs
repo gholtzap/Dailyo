@@ -11,7 +11,7 @@ import {
   visualSet,
   prepareVisual,
 } from "../dist/games/visual-puzzles.js";
-import { base } from "./browser-helpers.mjs";
+import { classicLineup, base } from "./browser-helpers.mjs";
 const day = "2026-11-28";
 const browser = await chromium.launch();
 const data = Object.fromEntries(
@@ -257,6 +257,10 @@ try {
       );
     }
     // Completed standalone daily sets are shared with the feed and appear in its recap.
+    await page.evaluate(
+      (ids) => localStorage.setItem("dailyo:feed:lineup", JSON.stringify(ids)),
+      classicLineup,
+    );
     await page.goto(`${base}/daily/`);
     for (let i = 0; i < 9; i++) {
       await page

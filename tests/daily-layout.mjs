@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
-import { base } from "./browser-helpers.mjs";
+import { useLineup, base } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const b = await engine.launch();
 const receipts = [];
@@ -17,6 +17,7 @@ try {
       colorScheme: "light",
       reducedMotion: "reduce",
     });
+    await useLineup(p);
     await p.clock.setFixedTime(new Date("2026-11-26T17:00:00Z"));
     await p.goto(`${base}/daily/`);
     for (let n = 0; n < 14; n++) {
@@ -109,6 +110,70 @@ try {
   assert.equal(await shown.count(), 1);
   assert.notEqual(await shown.getAttribute("title"), first);
   await moving.close();
+  // A new player's feed is Flags then Words; Edit games chooses and orders
+  // the day's games, and the choice is kept for the next visit.
+  const chooser = await b.newPage({ viewport: { width: 390, height: 844 } });
+  await chooser.goto(`${base}/daily/`);
+  const showing = () =>
+    chooser
+      .locator("#feed-game iframe[title]:not(.feed-loading)")
+      .getAttribute("title");
+  await chooser
+    .frameLocator("#feed-game iframe[title]:not(.feed-loading)")
+    .locator(".choice")
+    .first()
+    .waitFor();
+  assert.equal(await chooser.locator("#feed-progress").textContent(), "1 of 2");
+  assert.equal(await showing(), "flagrot");
+  await chooser
+    .getByRole("button", { name: "Edit games", exact: true })
+    .click();
+  const editor = chooser.getByRole("dialog", { name: "Your games" });
+  await editor.getByRole("button", { name: "Add Groups", exact: true }).click();
+  await editor.getByRole("button", { name: "Close", exact: true }).click();
+  await editor.waitFor({ state: "detached" });
+  assert.equal(
+    await chooser.locator("#feed-progress").textContent(),
+    "1 of 2",
+    "Closing without Save keeps the current games",
+  );
+  await chooser
+    .getByRole("button", { name: "Edit games", exact: true })
+    .click();
+  await editor.getByRole("button", { name: "Add Groups", exact: true }).click();
+  for (let i = 0; i < 2; i++)
+    await editor
+      .getByRole("button", { name: "Move Groups up", exact: true })
+      .click();
+  assert.deepEqual(await editor.locator(".lineup-name").allTextContents(), [
+    "Groups",
+    "Flags",
+    "Words",
+  ]);
+  await editor.getByRole("button", { name: "Save", exact: true }).click();
+  await chooser
+    .locator("#feed-game iframe[title=groups]:not(.feed-loading)")
+    .waitFor();
+  assert.equal(await chooser.locator("#feed-progress").textContent(), "1 of 3");
+  await chooser.reload();
+  await chooser
+    .locator("#feed-game iframe[title=groups]:not(.feed-loading)")
+    .waitFor();
+  await chooser
+    .getByRole("button", { name: "Edit games", exact: true })
+    .click();
+  for (const game of ["Flags", "Words"])
+    await editor
+      .getByRole("button", { name: `Remove ${game}`, exact: true })
+      .click();
+  assert.equal(
+    await editor
+      .getByRole("button", { name: "Remove Groups", exact: true })
+      .isDisabled(),
+    true,
+    "The feed always keeps at least one game",
+  );
+  await chooser.close();
 } finally {
   await b.close();
 }

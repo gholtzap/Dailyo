@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { retiredGames } from "../dist/retired-games.js";
-import { base, collectErrors } from "./browser-helpers.mjs";
+import { useLineup, base, collectErrors } from "./browser-helpers.mjs";
 
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const output = "test-results/retired-games";
@@ -29,6 +29,7 @@ try {
     for (const colorScheme of ["light", "dark"]) {
       const page = await browser.newPage({ viewport, colorScheme });
       page.setDefaultTimeout(10000);
+      await useLineup(page);
       const errors = collectErrors(page);
       await page.route("**/api/daily-score", (route) =>
         route.fulfill({ status: 404 }),

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
-import { base, collectErrors } from "./browser-helpers.mjs";
+import { useLineup, base, collectErrors } from "./browser-helpers.mjs";
 
 const policy = JSON.parse(
   await fs.readFile(new URL("../ui-policy.json", import.meta.url)),
@@ -14,6 +14,7 @@ const browser = await chromium.launch();
 try {
   for (const viewport of policy.viewports) {
     const page = await browser.newPage({ viewport, colorScheme: "dark" });
+    await useLineup(page);
     const errors = collectErrors(page);
     const start = new Date("2026-11-19T16:00:00Z");
     await page.clock.install({ time: new Date(start - 1000) });

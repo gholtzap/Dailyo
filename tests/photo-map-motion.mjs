@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { prepareVisual, visualSet } from "../dist/games/visual-puzzles.js";
-import { base } from "./browser-helpers.mjs";
+import { useLineup, base } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const widths = ciWidths([390, 1440]),
   motions = ciMotions();
@@ -125,6 +125,7 @@ try {
         isMobile: width === 390,
       });
       const page = await context.newPage();
+      await useLineup(page);
       page.setDefaultTimeout(10000);
       await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
       for (const game of ["skyrot", "skylinerot", "zoomrot"]) {
