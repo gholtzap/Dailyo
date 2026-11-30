@@ -1,7 +1,7 @@
 import { setPrice } from "./input-helpers.mjs";
 import { assertEditorialUI } from "./editorial-helpers.mjs";
 import { gameName } from "../dist/game-names.js";
-import { ciWidths, ciShared } from "./ci-parts.mjs";
+import { ciWidths, ciShared, ciGames } from "./ci-parts.mjs";
 import { rushSeed } from "./rush-helpers.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -82,7 +82,8 @@ try {
     );
     const page = await context.newPage();
     await page.clock.setFixedTime(new Date(`${day}T16:00:00Z`));
-    for (const game of visualGames) {
+    const played = ciGames([...visualGames]);
+    for (const game of played) {
       await page.goto(`${base}/${game}/`);
       try {
         await page.locator("#question-title").waitFor();
@@ -257,11 +258,11 @@ try {
       );
     }
     // Completed standalone daily sets are shared with the feed and appear in its recap.
-    // A feed of one unplayed game and the five visual sets opens on the game
-    // left to play; once it is skipped, the recap shows the finished sets.
+    // A feed of one unplayed game and the finished visual sets opens on the
+    // game left to play; once it is skipped, the recap shows the sets.
     await page.evaluate(
       (ids) => localStorage.setItem("dailyo:feed:lineup", JSON.stringify(ids)),
-      ["flags", ...visualGames],
+      ["flags", ...played],
     );
     await page.goto(`${base}/daily/`);
     await page.getByRole("button", { name: "Skip game", exact: true }).click();
@@ -270,9 +271,9 @@ try {
       .waitFor();
     assert.equal(
       await page.locator("#feed-results li").count(),
-      visualGames.length + 1,
+      played.length + 1,
     );
-    for (const [i, game] of visualGames.entries())
+    for (const [i, game] of played.entries())
       assert.match(
         await page
           .locator("#feed-results li")

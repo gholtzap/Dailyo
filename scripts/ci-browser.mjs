@@ -69,7 +69,11 @@ const split = {
     ),
   ),
   "node tests/visual-games.mjs": [
-    ...[1280, 390].map((width) => `--ci-width=${width}`),
+    ...[1280, 390].flatMap((width) =>
+      ["skyrot", "pricerot", "skylinerot", "zoomrot", "orderrot"].map(
+        (game) => `--ci-width=${width} --ci-game=${game}`,
+      ),
+    ),
     "--ci-shared",
   ],
   "node tests/daily-feed.mjs": [390, 1440].map(
