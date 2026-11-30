@@ -29,16 +29,32 @@ import { copyResults, SHARE_ORIGIN } from "../share.js";
 import { watchDay } from "../daily/day-change.js";
 import { practiceSeed, showStartupFailure } from "./game-shell.js";
 import { roundCount } from "./game-rules.js";
+import {
+  parseDifficulty,
+  practiceSettings,
+  practiceSlot,
+} from "./difficulty.js";
 
 const kind = document.body.dataset.game as QuizGame;
 const vocabulary = kind === "vocabulary";
+// Capitals asks for a country's capital; Practice can narrow it by how well known the country is.
+const capitals = kind === "capitalrot";
 const quiz = required("#quiz");
 const controls = {
   daily: document.querySelector<HTMLButtonElement>("#daily")!,
   practice: document.querySelector<HTMLButtonElement>("#practice")!,
 };
 const key = (part: string) => `trainrot:${kind}:v1:${part}`;
-const write = (key: string, value: WorldState | Mode) => writeJson(key, value);
+const write = (key: string, value: WorldState | Mode | string) =>
+  writeJson(key, value);
+let difficulty = parseDifficulty(capitals ? read(key("difficulty")) : null);
+let settings: ReturnType<typeof practiceSettings> | undefined;
+const practiceKey = () => key(practiceSlot(difficulty));
+function practicePool(seed: string) {
+  if (!capitals || difficulty === "standard")
+    return quizPool(items, kind, seed);
+  return items.filter((item) => item.level === difficulty);
+}
 interface WorldState {
   index: number;
   answers: string[];
@@ -88,14 +104,14 @@ function dailyState(fallback?: WorldState): WorldState {
   return fallback ?? blank();
 }
 function practiceState() {
-  const s = read<WorldState>(key("practice"));
+  const s = read<WorldState>(practiceKey());
   if (
     s &&
     typeof s.seed === "string" &&
     s.seed.length < 100 &&
     Number.isInteger(s.index) &&
     s.index >= 0 &&
-    s.index < items.length &&
+    s.index < practicePool(s.seed).length &&
     Number.isInteger(s.total) &&
     s.total >= 0 &&
     Number.isInteger(s.correct) &&
@@ -108,7 +124,7 @@ function practiceState() {
 }
 function save() {
   const saved = write(
-    key(mode === "daily" ? `daily:${day}` : "practice"),
+    mode === "daily" ? key(`daily:${day}`) : practiceKey(),
     modeState[mode],
   );
   if (mode === "daily") dailySaved = saved;
@@ -126,7 +142,7 @@ function selectMode(next: Mode) {
   if (next === mode) return;
   mode = next;
   if (mode === "daily") modeState.daily = dailyState(modeState.daily);
-  else if (!read(key("practice"))) save();
+  else if (!read(practiceKey())) save();
   write(key("mode"), mode);
   draw();
 }
@@ -179,7 +195,12 @@ function question() {
   return {
     item: (mode === "daily" && rushRound === null
       ? dailyDeck()
-      : shuffle(quizPool(items, kind, seed), seed))[s.index],
+      : shuffle(
+          mode === "practice"
+            ? practicePool(seed)
+            : quizPool(items, kind, seed),
+          seed,
+        ))[s.index],
     seed: `${seed}:${s.index}`,
   };
 }
@@ -217,11 +238,12 @@ function advance() {
     const previous = question().item.id;
     s.index++;
     s.selected = null;
-    if (s.index >= items.length) {
+    const pool = practicePool(s.seed);
+    if (s.index >= pool.length) {
       s.index = 0;
       do {
         s.seed = practiceSeed();
-      } while (shuffle(items, s.seed)[0].id === previous && items.length > 1);
+      } while (shuffle(pool, s.seed)[0].id === previous && pool.length > 1);
     }
   }
   save();
@@ -279,15 +301,19 @@ function result() {
     const selected = s.answers[index],
       correct = selected === item.id;
     summary.append(
-      make("span", `${index + 1}. ${vocabulary ? item.id : item.name}`),
+      make(
+        "span",
+        `${index + 1}. ${vocabulary ? item.id : capitals ? item.country : item.name}`,
+      ),
       make("span", correct ? "Correct" : "Missed"),
     );
     details.append(summary);
-    if (kind === "flags") {
+    if (kind === "flags" || capitals) {
       const image = make("img", undefined, "review-flag");
       image.src = `/games/flags/${encodeURIComponent(item.id)}.svg`;
-      image.alt = `Flag of ${item.name}`;
+      image.alt = `Flag of ${capitals ? item.country : item.name}`;
       details.append(image);
+      if (capitals) details.append(make("p", `Capital: ${item.name}`));
     } else if (vocabulary) details.append(make("p", `Answer: ${item.name}`));
     else {
       const sample = make(
@@ -308,6 +334,7 @@ function result() {
       if (guess) details.append(make("p", `Your answer: ${guess.name}`));
     }
     if (vocabulary && item.example) details.append(make("p", item.example));
+    if (capitals && item.note) details.append(make("p", item.note));
     review.append(details);
   }
   const reviewToggle = make("details", undefined, "result-review");
@@ -346,6 +373,7 @@ function result() {
   );
 }
 function draw() {
+  settings?.sync(difficulty, mode === "practice");
   for (const [id, button] of Object.entries(controls))
     button.setAttribute("aria-pressed", String(id === mode));
   const s = modeState[mode];
@@ -386,6 +414,8 @@ function draw() {
     prompt.append(image);
   } else if (vocabulary) {
     prompt.append(make("h2", item.id, "vocabulary-word"));
+  } else if (capitals) {
+    prompt.append(make("h2", item.country, "capital-country"));
   } else {
     const text = make("p", languageSample(item.samples!, seed), "sample");
     text.dir = "auto";
@@ -397,9 +427,11 @@ function draw() {
     "aria-label",
     kind === "flags"
       ? "Choose a place"
-      : vocabulary
-        ? "Choose a definition"
-        : "Choose a language",
+      : capitals
+        ? "Choose the capital"
+        : vocabulary
+          ? "Choose a definition"
+          : "Choose a language",
   );
   const options = quizOptions(items, kind, item, seed);
   for (const option of options) {
@@ -450,6 +482,8 @@ function draw() {
     choices.append(status);
     next.setAttribute("aria-describedby", status.id);
     if (vocabulary) content.push(make("p", item.example, "feedback example"));
+    if (capitals && item.note)
+      content.push(make("p", item.note, "feedback example"));
   }
   if (rushRound !== null) quiz.replaceChildren(...content);
   else if (mode === "daily")
@@ -468,7 +502,11 @@ async function start() {
         typeof x.id !== "string" ||
         typeof x.name !== "string" ||
         (kind === "languages" &&
-          (!Array.isArray(x.samples) || !x.samples.length)),
+          (!Array.isArray(x.samples) || !x.samples.length)) ||
+        (capitals &&
+          (typeof x.country !== "string" ||
+            typeof x.region !== "string" ||
+            !["easy", "standard", "hard"].includes(x.level ?? ""))),
     )
   )
     throw new Error("Invalid game data");
@@ -505,6 +543,25 @@ async function start() {
   const saved = read<string>(key("mode"));
   mode =
     startPractice || (!inFeed && saved === "practice") ? "practice" : "daily";
+  if (capitals && !inFeed) {
+    settings = practiceSettings(
+      {
+        easy: "Well-known countries.",
+        standard: "",
+        hard: "Less familiar countries.",
+      },
+      (next) => {
+        if (next === difficulty) return;
+        save();
+        difficulty = next;
+        write(key("difficulty"), difficulty);
+        practice = undefined;
+        if (!read(practiceKey())) save();
+        draw();
+      },
+    );
+    quiz.before(settings.element);
+  }
   controls.daily.onclick = () => selectMode("daily");
   controls.practice.onclick = () => selectMode("practice");
   watchDay(resetDay);

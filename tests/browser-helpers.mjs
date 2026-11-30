@@ -22,7 +22,7 @@ export function tokenRgb(name) {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-// The full 14-game Daily mix, chosen the way a player would in Edit games.
+// The full 15-game Daily mix, chosen the way a player would in Edit games.
 export const classicLineup = [
   "train",
   "flags",
@@ -38,6 +38,7 @@ export const classicLineup = [
   "skylinerot",
   "zoomrot",
   "orderrot",
+  "capitalrot",
 ];
 export async function useLineup(target, ids = classicLineup) {
   await target.addInitScript((ids) => {

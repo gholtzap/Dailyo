@@ -24,6 +24,7 @@ const names: Record<string, string> = {
   skylinerot: "Skylines",
   zoomrot: "Close-up",
   orderrot: "Ordering",
+  capitalrot: "Capitals",
 };
 export function gameName(id: string): string {
   return names[id.toLowerCase()] ?? id;

@@ -28,6 +28,7 @@ export const individualRushGames: RushGame[] = [
   { label: "skylinerot", path: "/skylinerot/", seconds: [12, 9, 6] },
   { label: "zoomrot", path: "/zoomrot/", seconds: [12, 9, 6] },
   { label: "orderrot", path: "/orderrot/", seconds: [25, 20, 15] },
+  { label: "capitalrot", path: "/capitalrot/", seconds: [8, 6, 4] },
 ];
 
 // Mixed Rush favors quick recognition and short inputs over multi-step puzzles.
@@ -41,5 +42,6 @@ export const rushGames = individualRushGames.filter((game) =>
     "pricerot",
     "skylinerot",
     "zoomrot",
+    "capitalrot",
   ].includes(game.label),
 );

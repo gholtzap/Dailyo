@@ -18,6 +18,7 @@ export const feedCatalog: FeedGame[] = [
   { id: "skylinerot", label: "skylinerot", path: "/skylinerot/" },
   { id: "zoomrot", label: "zoomrot", path: "/zoomrot/" },
   { id: "orderrot", label: "orderrot", path: "/orderrot/" },
+  { id: "capitalrot", label: "capitalrot", path: "/capitalrot/" },
   ...boardGames.map(({ id }) => ({ id, label: id, path: `/${id}/` })),
 ];
 

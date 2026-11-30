@@ -20,7 +20,7 @@ try {
     await useLineup(p);
     await p.clock.setFixedTime(new Date("2026-11-26T17:00:00Z"));
     await p.goto(`${base}/daily/`);
-    for (let n = 0; n < 14; n++) {
+    for (let n = 0; n < 15; n++) {
       const iframe = p.locator("iframe[title]:not([hidden])");
       await iframe.waitFor();
       const title = await iframe.getAttribute("title");
@@ -51,7 +51,11 @@ try {
         ),
         true,
       );
-      if (["flagrot", "Vocabulary", "pricerot", "skyrot"].includes(title)) {
+      if (
+        ["flagrot", "Vocabulary", "pricerot", "skyrot", "capitalrot"].includes(
+          title,
+        )
+      ) {
         await f
           .locator("body")
           .evaluate(() =>
@@ -70,9 +74,9 @@ try {
       receipts.push({ viewport, title });
     }
     await p.locator("#feed-recap").waitFor();
-    assert.match(await p.locator("#feed-summary").innerText(), /14 skipped/);
+    assert.match(await p.locator("#feed-summary").innerText(), /15 skipped/);
     // A fully skipped day shows its count without celebrating it.
-    assert.equal(await p.locator("#feed-score").innerText(), "0 of 14");
+    assert.equal(await p.locator("#feed-score").innerText(), "0 of 15");
     assert.equal(await p.locator("#feed-score.result-score").count(), 0);
     assert.deepEqual(
       [
@@ -182,5 +186,5 @@ await fs.writeFile(
   JSON.stringify(receipts, null, 2),
 );
 console.log(
-  "All 14 Daily games render their complete content and controls; skip and recap remain usable.",
+  "All 15 Daily games render their complete content and controls; skip and recap remain usable.",
 );

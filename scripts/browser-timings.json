@@ -49,6 +49,8 @@
     "node tests/trainrot-world.mjs miami edmonton bonn copenhagen wellington --ci-cities-only": 18897.327019,
     "node tests/visual-games.mjs --ci-width=390": 30921.880701000002,
     "node tests/trainrot-world.mjs san-francisco montreal frankfurt vienna brisbane sao-paulo --ci-cities-only": 23819.750437000002,
+    "node tests/capitals.mjs --ci-width=390": 3506,
+    "node tests/capitals.mjs --ci-width=1440": 3689,
     "node tests/world-games.mjs --ci-width=390": 9464.478883999998,
     "node tests/trainrot-world.mjs los-angeles vancouver nuremberg prague perth buenos-aires --ci-cities-only": 25000.518073,
     "node tests/visual-games.mjs --ci-width=1280": 31345.153656,

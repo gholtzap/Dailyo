@@ -262,7 +262,8 @@ try {
       classicLineup,
     );
     await page.goto(`${base}/daily/`);
-    for (let i = 0; i < 9; i++) {
+    // Skip the nine games before the visual sets and Capitals after them.
+    for (let i = 0; i < 10; i++) {
       await page
         .getByRole("button", { name: "Skip game", exact: true })
         .waitFor();
@@ -273,7 +274,7 @@ try {
     await page
       .getByRole("heading", { name: "Daily recap", exact: true })
       .waitFor();
-    assert.equal(await page.locator("#feed-results li").count(), 14);
+    assert.equal(await page.locator("#feed-results li").count(), 15);
     for (const [i, game] of visualGames.entries())
       assert.match(
         await page
