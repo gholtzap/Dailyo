@@ -1,4 +1,9 @@
 import {
+  makeBalance,
+  balanceSolved,
+  type BalancePuzzle,
+} from "./boards/balance.js";
+import {
   makeSudoku,
   sudokuSolved,
   type SudokuPuzzle,
@@ -30,6 +35,7 @@ export type BoardPuzzle =
   | GroupsPuzzle
   | SudokuPuzzle
   | WordGuessPuzzle
+  | BalancePuzzle
   | HivePuzzle;
 export interface BoardState {
   phase: "playing" | "solved" | "revealed" | "failed";
@@ -40,6 +46,8 @@ export interface BoardState {
   moves: number;
   mistakes: number;
   notice: string;
+  // Milliseconds spent on the board while it was open; only Balance keeps time.
+  elapsed: number;
 }
 export type BoardAction =
   | { type: "cell"; index: number }
@@ -49,12 +57,16 @@ export type BoardAction =
   | { type: "reset" }
   | { type: "reveal" }
   | { type: "check" }
+  // Adds time the board was open and playing.
+  | { type: "tick"; ms: number }
   // `known` says whether the word list accepts the word; the caller owns the list.
   | { type: "guess"; word: string; known: boolean }
   // A Letter hive word; the puzzle carries its own word list.
   | { type: "word"; word: string };
 export function makeBoard(game: BoardGame, seed: string): BoardPuzzle {
   switch (game) {
+    case "balance":
+      return makeBalance(seed);
     case "sudoku":
       return makeSudoku(seed);
     case "wordguess":
@@ -77,7 +89,7 @@ export function initialBoard(p: BoardPuzzle): BoardState {
   return {
     phase: "playing",
     values:
-      p.kind === "wordgrid" || p.kind === "sudoku"
+      p.kind === "wordgrid" || p.kind === "sudoku" || p.kind === "balance"
         ? [...p.initial]
         : p.kind === "crossword"
           ? p.solution.map((v) => (v === "#" ? "#" : ""))
@@ -90,6 +102,7 @@ export function initialBoard(p: BoardPuzzle): BoardState {
     moves: 0,
     mistakes: 0,
     notice: "",
+    elapsed: 0,
   };
 }
 // Undo restores the previous grid; history only holds grids, never selections.
@@ -198,6 +211,89 @@ function restoreFill(
       : [],
   };
 }
+// Playing + edit -> Playing, or Solved once every square is filled and keeps
+// every rule. Tapping cycles empty, disc, ring; typed input sets one directly.
+// Restart clears the squares but keeps the clock. Show answer is terminal and
+// never counts as solved.
+function stepBalance(
+  p: BalancePuzzle,
+  s: BoardState,
+  a: BoardAction,
+): BoardState {
+  if (a.type === "reveal" && s.phase === "playing")
+    return { ...s, phase: "revealed", values: [...p.solution], notice: "" };
+  if (s.phase !== "playing") return s;
+  if (a.type === "tick")
+    return Number.isFinite(a.ms) && a.ms > 0
+      ? { ...s, elapsed: s.elapsed + Math.round(a.ms) }
+      : s;
+  if (a.type === "undo") return undo(s);
+  if (a.type === "reset")
+    return s.values.some((v, i) => v !== p.initial[i])
+      ? { ...initialBoard(p), elapsed: s.elapsed }
+      : s;
+  if (a.type !== "cell" && a.type !== "input") return s;
+  if (
+    !Number.isInteger(a.index) ||
+    a.index < 0 ||
+    a.index >= p.size * p.size ||
+    p.initial[a.index]
+  )
+    return s;
+  const current = s.values[a.index];
+  const value =
+    a.type === "cell"
+      ? current === ""
+        ? "D"
+        : current === "D"
+          ? "R"
+          : ""
+      : a.value.toUpperCase();
+  if (!/^[DR]?$/.test(value) || value === current) return s;
+  const values = [...s.values];
+  values[a.index] = value;
+  return {
+    ...s,
+    values,
+    history: [...s.history, s.values].slice(-200),
+    moves: s.moves + 1,
+    notice: "",
+    phase: balanceSolved(p, values) ? "solved" : "playing",
+  };
+}
+function restoreBalance(
+  p: BalancePuzzle,
+  saved: Partial<BoardState>,
+  blank: BoardState,
+): BoardState {
+  const valid = (v: unknown): v is string[] =>
+    Array.isArray(v) &&
+    v.length === p.size * p.size &&
+    v.every(
+      (c, i) =>
+        typeof c === "string" &&
+        /^[DR]?$/.test(c) &&
+        (!p.initial[i] || c === p.initial[i]),
+    );
+  const elapsed =
+    typeof saved.elapsed === "number" &&
+    Number.isFinite(saved.elapsed) &&
+    saved.elapsed >= 0
+      ? Math.round(saved.elapsed)
+      : 0;
+  const timed = { ...blank, elapsed };
+  if (saved.phase === "revealed")
+    return stepBoard(p, timed, { type: "reveal" });
+  if (!valid(saved.values)) return timed;
+  return {
+    ...timed,
+    values: saved.values,
+    phase: balanceSolved(p, saved.values) ? "solved" : "playing",
+    history: Array.isArray(saved.history)
+      ? saved.history.filter(valid).slice(-200)
+      : [],
+  };
+}
 // Playing + accepted guess -> Playing, Solved on the answer, Failed after the
 // last try. Short, unknown and repeated words only set a notice. Accepted
 // guesses are the whole record, so Reset is not offered.
@@ -264,6 +360,7 @@ export function stepBoard(
   a: BoardAction,
 ): BoardState {
   if (p.kind === "wordguess") return stepWordGuess(p, s, a);
+  if (p.kind === "balance") return stepBalance(p, s, a);
   if (p.kind === "hive") return stepHive(p, s, a);
   if (a.type === "reset") return initialBoard(p);
   if (p.kind === "sudoku" || p.kind === "crossword") return stepFill(p, s, a);
@@ -476,6 +573,7 @@ export function restoreBoard(p: BoardPuzzle, raw: unknown): BoardState {
   }
   if (p.kind === "sudoku" || p.kind === "crossword")
     return restoreFill(p, saved, blank);
+  if (p.kind === "balance") return restoreBalance(p, saved, blank);
 
   if (p.kind === "groups") {
     if (!Array.isArray(saved.history) || saved.history.length > 8) return blank;

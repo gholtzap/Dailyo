@@ -13,6 +13,13 @@ const instructions: Record<string, string[]> = {
     "After each guess, a green tile with a bar is in the right spot, an orange tile with a dot is in the word but elsewhere, and a dark tile is not in the word.",
     "Type with your keyboard or the keys below, then press Enter.",
   ],
+  balance: [
+    'Fill the grid so every row and column has three discs <span class="balance-symbol is-inline" data-symbol="D"></span> and three rings <span class="balance-symbol is-inline" data-symbol="R"></span>.',
+    "No more than two of the same symbol can sit side by side, across or down.",
+    'An equals sign <span class="balance-marker is-inline" data-rule="same"></span> between two squares means they hold the same symbol. A cross <span class="balance-marker is-inline" data-rule="opposite"></span> means they hold different ones.',
+    "Some squares are given and cannot change.",
+    "Tap a square to place a disc, tap again for a ring, and once more to clear it. With a keyboard, use the arrow keys, 1 for a disc, 2 for a ring and Backspace to clear.",
+  ],
   sudoku: [
     "Fill each row, column and outlined 2-by-3 box with the numbers 1 to 6, using each number once.",
     "Select a square, then choose a number. Erase clears the square. You can also use number keys and Backspace.",

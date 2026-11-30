@@ -1745,6 +1745,78 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
 /* Shown answers are not a win: plain squares, quieter digits. */
 .sudoku-grid.is-revealed .sudoku-cell:not(.is-given) { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
 
+/* Balance pieces are drawn shapes, so no symbol depends on colour: a filled
+   gold disc and a hollow sky ring. Markers sit on the shared edge: two bars
+   for "same", a cross for "opposite". */
+.balance-cell { padding: 0; }
+.balance-cell.is-given { background: var(--well); box-shadow: inset 0 0 0 var(--stroke-1) var(--line-strong); }
+.balance-cell.is-wrong { background: var(--candy-red); box-shadow: 0 var(--lip-small) 0 var(--candy-red-lip), var(--shadow-gloss); }
+.balance-cell.is-given.is-wrong { box-shadow: inset 0 0 0 var(--stroke-2) var(--error); }
+.balance-cell.is-wrong:hover:not(:disabled) { background: var(--candy-red); }
+/* A tap leaves a sticky hover on touch screens, so only a mouse hover or
+   keyboard focus shows the square's tooltip. */
+.balance-cell:focus-visible + .puzzle-tooltip { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .balance-cell:hover + .puzzle-tooltip { display: block; }
+}
+.balance-grid .puzzle-entry:nth-child(6n) .puzzle-tooltip { left: auto; right: 0; }
+.balance-symbol {
+  --balance-symbol-size: 54%;
+  --balance-symbol-ring: 5px;
+  display: block;
+  width: var(--balance-symbol-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
+  pointer-events: none;
+}
+.balance-symbol[data-symbol=D] { background: var(--candy-gold); box-shadow: inset 0 calc(-1 * var(--stroke-3)) 0 var(--action-lip); }
+.balance-symbol[data-symbol=R] { border: var(--balance-symbol-ring) solid var(--brand-sky); }
+.balance-symbol.is-fresh { animation: answer-pop var(--duration-pop) var(--ease-spring); }
+.balance-grid.is-solved .balance-cell:not(.is-given) { background: var(--success-surface); box-shadow: 0 var(--lip-small) 0 var(--candy-green-lip), var(--shadow-gloss); }
+.balance-grid.is-solved .balance-cell:not(.is-given) .balance-symbol[data-symbol=R] { border-color: var(--ink); }
+/* Shown answers are not a win: plain squares, quieter symbols. */
+.balance-grid.is-revealed .balance-cell:not(.is-given) { background: transparent; box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
+.balance-grid.is-revealed .balance-cell:not(.is-given) .balance-symbol { opacity: var(--opacity-secondary); }
+.balance-marker {
+  --balance-marker-size: 20px;
+  --balance-marker-bar: 10px;
+  position: absolute;
+  z-index: var(--layer-base);
+  display: block;
+  width: var(--balance-marker-size);
+  height: var(--balance-marker-size);
+  border-radius: var(--radius-round);
+  background: var(--paper);
+  box-shadow: 0 0 0 var(--stroke-2) var(--muted);
+  pointer-events: none;
+}
+.balance-marker[data-side=right] { top: 50%; right: calc(-1 * (var(--space-1) + var(--balance-marker-size) / 2)); translate: 0 -50%; }
+.balance-marker[data-side=down] { left: 50%; bottom: calc(-1 * (var(--space-1) + var(--balance-marker-size) / 2)); translate: -50% 0; }
+.balance-marker::before, .balance-marker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--balance-marker-bar);
+  height: var(--stroke-2);
+  border-radius: var(--radius-hairline);
+  background: var(--ink);
+}
+.balance-marker[data-rule=same]::before { translate: -50% calc(-50% - var(--stroke-2)); }
+.balance-marker[data-rule=same]::after { translate: -50% calc(-50% + var(--stroke-2)); }
+.balance-marker[data-rule=opposite]::before { translate: -50% -50%; rotate: 45deg; }
+.balance-marker[data-rule=opposite]::after { translate: -50% -50%; rotate: -45deg; }
+.balance-marker.is-wrong { background: var(--candy-red); box-shadow: 0 0 0 var(--stroke-2) var(--error); }
+.balance-grid.is-revealed .balance-marker { opacity: var(--opacity-secondary); }
+/* The same shapes, inline in How to play. */
+.balance-symbol.is-inline {
+  --balance-symbol-size: 1em;
+  --balance-symbol-ring: 3px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.balance-marker.is-inline { position: relative; display: inline-block; margin-inline: var(--stroke-2); vertical-align: middle; }
+
 /* Word guess tiles and keys. Every mark has a shape as well as a colour: a bar
    for the right spot, a dot for elsewhere, and a flat, dark face for missing. */
 .wordguess-tile {

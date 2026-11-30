@@ -27,6 +27,11 @@ export const boardGames = [
     description: "Find a five-letter word in six tries",
   },
   {
+    id: "balance",
+    name: "Balance",
+    description: "Fill a grid with discs and rings",
+  },
+  {
     id: "hive",
     name: "Letter hive",
     description: "Make words from seven letters",

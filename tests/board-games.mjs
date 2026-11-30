@@ -29,6 +29,13 @@ async function solve(page, puzzle) {
     await page.keyboard.type(puzzle.answer.toLowerCase());
     await page.keyboard.press("Enter");
   }
+  if (puzzle.kind === "balance")
+    for (let i = 0; i < 36; i++)
+      if (!puzzle.initial[i]) {
+        await page.locator(`[data-cell="${i}"]`).click();
+        if (puzzle.solution[i] === "R")
+          await page.locator(`[data-cell="${i}"]`).click();
+      }
   if (puzzle.kind === "sudoku")
     for (let i = 0; i < 36; i++)
       if (!puzzle.initial[i]) {
