@@ -12,6 +12,13 @@ import type {
   VisualItem,
   VisualQuestion,
 } from "../src/games/visual-puzzles.js";
+import {
+  chessPuzzleId,
+  chessSet,
+  gradeChess,
+  prepareChess,
+} from "../src/games/chess-puzzles.js";
+import type { ChessData, ChessPuzzle } from "../src/games/chess-puzzles.js";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type {
   Network,
@@ -30,6 +37,7 @@ import type {
 } from "../src/games/rot-types.js";
 type CachedPuzzle =
   | { id: string; questions: VisualQuestion[] }
+  | { id: string; puzzles: ChessPuzzle[] }
   | { id: string; challenge: Challenge }
   | ExtraPuzzle
   | { id: string; questions: RotQuestion[] }
@@ -82,7 +90,7 @@ import {
   replayExtra,
 } from "../src/games/extra-puzzles.js";
 
-const rotGames = ["maprot", "yearrot", "borderrot"];
+const rotGames = ["maprot", "yearrot", "borderrot", "shaperot"];
 const games = [
   "train",
   "flags",
@@ -92,9 +100,11 @@ const games = [
   ...rotGames,
   ...extraGames,
   ...visualGames,
+  "chessrot",
 ];
 const data = new Map<string, Network | Challenge[] | QuizItem[] | JsonValue>();
 const visualData = new Map<VisualGame, VisualItem[]>();
+let chessData: ChessData | undefined;
 const rotData = new Map<string, RotData | ExtraData>();
 const dailyPuzzles = new Map<string, { day: string; puzzle: CachedPuzzle }>();
 let train:
@@ -155,6 +165,15 @@ export function grade(
     });
     if (puzzle !== expected.id) return;
     return gradeVisual(game, expected.questions, answers);
+  }
+  if (game === "chessrot") {
+    chessData ??= prepareChess(readData("games/data/chessrot.json"));
+    const expected = puzzleFor(game, day, () => {
+      const puzzles = chessSet(chessData!, day);
+      return { id: chessPuzzleId(puzzles), puzzles };
+    });
+    if (puzzle !== expected.id) return;
+    return gradeChess(expected.puzzles, answers);
   }
   if (game === "train") {
     if (!train) {

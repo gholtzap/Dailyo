@@ -180,6 +180,7 @@ const expected = [
   "skylinerot",
   "zoomrot",
   "capitalrot",
+  "shaperot",
 ].sort();
 assert.deepEqual(rushGames.map((g) => g.label).sort(), expected);
 const mixedBrowser = await chromium.launch();

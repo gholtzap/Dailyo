@@ -1,6 +1,6 @@
 import type { JsonValue } from "./types.js";
 
-type Preparation = "json" | "visual" | "rot" | "extra";
+type Preparation = "json" | "visual" | "rot" | "extra" | "chess";
 type Transport = () => Promise<Response>;
 type Host = Window & { dailyoDataset?: typeof cachedDataset };
 const datasets = new Map<string, Promise<unknown>>();
@@ -27,6 +27,10 @@ async function readDataset(
   if (preparation === "rot") {
     const { preparePuzzles } = await import("./games/rot-puzzles.js");
     return preparePuzzles(game, raw);
+  }
+  if (preparation === "chess") {
+    const { prepareChess } = await import("./games/chess-puzzles.js");
+    return prepareChess(raw);
   }
   if (preparation === "extra") {
     const { prepareExtra } = await import("./games/extra-puzzles.js");

@@ -1,7 +1,7 @@
 import { setPrice } from "./input-helpers.mjs";
 import { assertEditorialUI } from "./editorial-helpers.mjs";
 import { gameName } from "../dist/game-names.js";
-import { ciWidths, ciShared } from "./ci-parts.mjs";
+import { ciWidths, ciShared, ciGames } from "./ci-parts.mjs";
 import { rushSeed } from "./rush-helpers.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -11,7 +11,7 @@ import {
   visualSet,
   prepareVisual,
 } from "../dist/games/visual-puzzles.js";
-import { classicLineup, base } from "./browser-helpers.mjs";
+import { base } from "./browser-helpers.mjs";
 const day = "2026-11-28";
 const browser = await chromium.launch();
 const data = Object.fromEntries(
@@ -82,7 +82,8 @@ try {
     );
     const page = await context.newPage();
     await page.clock.setFixedTime(new Date(`${day}T16:00:00Z`));
-    for (const game of visualGames) {
+    const played = ciGames([...visualGames]);
+    for (const game of played) {
       await page.goto(`${base}/${game}/`);
       try {
         await page.locator("#question-title").waitFor();
@@ -257,29 +258,26 @@ try {
       );
     }
     // Completed standalone daily sets are shared with the feed and appear in its recap.
+    // A feed of one unplayed game and the finished visual sets opens on the
+    // game left to play; once it is skipped, the recap shows the sets.
     await page.evaluate(
       (ids) => localStorage.setItem("dailyo:feed:lineup", JSON.stringify(ids)),
-      classicLineup,
+      ["flags", ...played],
     );
     await page.goto(`${base}/daily/`);
-    // Skip the nine games before the visual sets and Capitals after them.
-    for (let i = 0; i < 10; i++) {
-      await page
-        .getByRole("button", { name: "Skip game", exact: true })
-        .waitFor();
-      await page
-        .getByRole("button", { name: "Skip game", exact: true })
-        .click();
-    }
+    await page.getByRole("button", { name: "Skip game", exact: true }).click();
     await page
       .getByRole("heading", { name: "Daily recap", exact: true })
       .waitFor();
-    assert.equal(await page.locator("#feed-results li").count(), 15);
-    for (const [i, game] of visualGames.entries())
+    assert.equal(
+      await page.locator("#feed-results li").count(),
+      played.length + 1,
+    );
+    for (const [i, game] of played.entries())
       assert.match(
         await page
           .locator("#feed-results li")
-          .nth(9 + i)
+          .nth(1 + i)
           .textContent(),
         new RegExp(`${gameName(game)}.*500 / 500 points`),
       );
