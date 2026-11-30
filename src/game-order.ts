@@ -23,6 +23,7 @@ const popularGames = [
   "yearrot",
   "numbertarget",
   "vocabulary",
+  "rare",
   "languages",
   "orderrot",
   "cluerot",
