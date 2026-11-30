@@ -782,6 +782,7 @@ function drawFinished(played?: Move) {
       button(
         s.index === s.puzzles.length - 1 ? "See results" : "Next",
         () => {
+          if (s.puzzles[s.index] !== puzzle) return;
           s.index++;
           save();
           focusNext = true;

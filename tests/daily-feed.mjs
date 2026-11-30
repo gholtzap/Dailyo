@@ -1,4 +1,5 @@
-import { boardGames } from "../dist/games/board-catalog.js";
+import { feedCatalog } from "../dist/daily/lineup.js";
+import { quickRushGames } from "../dist/daily/rush-games.js";
 import { ciWidths } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -102,7 +103,10 @@ try {
     const directory = page.getByText("Games", { exact: true });
     await directory.press("Enter");
     const nav = page.getByRole("navigation", { name: "Games" });
-    assert.equal(await nav.getByRole("link").count(), 17 + boardGames.length);
+    assert.equal(
+      await nav.getByRole("link").count(),
+      feedCatalog.length + quickRushGames.length + 1,
+    );
     await nav
       .getByRole("link", { name: "Subway cities", exact: true })
       .waitFor();

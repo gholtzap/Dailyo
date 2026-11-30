@@ -4,7 +4,7 @@ import path from "node:path";
 import { boardGames } from "../dist/games/board-catalog.js";
 import { gameName } from "../dist/game-names.js";
 import { retiredGames } from "../dist/retired-games.js";
-import { rushGames } from "../dist/daily/rush-games.js";
+import { rushMenuGames, quickRushGames } from "../dist/daily/rush-games.js";
 
 const themeColor = JSON.parse(
   await fs.readFile(new URL("../design/tokens.json", import.meta.url), "utf8"),
@@ -30,6 +30,11 @@ for (const file of feedFiles.sort())
 const feedVersion = feedHash.digest("hex");
 
 const games = [
+  ...quickRushGames.map(({ label }) => [
+    label,
+    label,
+    label === "anagram" ? "Rearrange letters" : "Make 24",
+  ]),
   ["trainrot", "trainrot", "Subway routes"],
   ["flagrot", "flags", "Flags"],
   ["langrot", "languages", "Languages"],
@@ -108,7 +113,7 @@ async function visit(directory) {
         .filter((game) =>
           rush
             ? boardGames.some((board) => board.id === game[1]) ||
-              rushGames.some(
+              rushMenuGames.some(
                 (candidate) =>
                   candidate.label.toLowerCase() === game[0].toLowerCase(),
               )
@@ -116,9 +121,12 @@ async function visit(directory) {
         )
         .map(([name, slug, description]) => {
           const board = boardGames.some((game) => game.id === slug);
+          const rushOnly = quickRushGames.some((game) => game.label === name);
           const href =
-            rush && !board ? `/rush/${name.toLowerCase()}/` : `/${slug}/`;
-          return `<a aria-description="${description}${rush && !board ? " in Rush" : " · Daily and Practice"}" href="${href}"><span>${gameName(name)}</span></a>`;
+            (rush || rushOnly) && !board
+              ? `/rush/${name.toLowerCase()}/`
+              : `/${slug}/`;
+          return `<a aria-description="${description}${(rush || rushOnly) && !board ? " in Rush" : " · Daily and Practice"}" href="${href}"><span>${gameName(name)}</span></a>`;
         })
         .join("\n          ");
       const cities = current?.[1] === "maprot";
@@ -248,6 +256,21 @@ for (const game of boardGames) {
 <nav class="modes" aria-label="Game mode"><button id="daily" type="button" aria-pressed="true">Daily</button><button id="practice" type="button" aria-pressed="false">Practice</button></nav>
 <section id="quiz" aria-label="${game.name} puzzle"></section></main>
 <script type="module" src="/games/board-game.js"></script></body></html>`,
+  );
+}
+// Quick games are short Rush rounds. Direct links enter their individual Rush.
+for (const { label } of quickRushGames) {
+  await fs.mkdir(`dist/${label}`, { recursive: true });
+  await fs.mkdir(`dist/rush/${label}`, { recursive: true });
+  await fs.writeFile(
+    `dist/${label}/index.html`,
+    `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="${themeColor}"><title>${gameName(label)} Rush | dailyo</title>
+<link rel="stylesheet" href="/design-system.css"><link rel="stylesheet" href="/components.css"><link rel="stylesheet" href="/games.css"></head>
+<body data-game="${label}"><header class="site-masthead"></header>
+<main class="main quick-main"><div class="heading"><p class="game-title">${gameName(label)}</p></div><section id="quiz" aria-label="${gameName(label)} game"></section></main>
+<script type="module" src="/games/quick-game.js"></script></body></html>`,
   );
 }
 // Every Rush URL serves the same app shell, including in local static servers.

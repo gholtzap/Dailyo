@@ -41,14 +41,15 @@ export function openLineupEditor(
   const adds = make("div", undefined, "lineup-add");
   const save = make("button", "Save", "primary lineup-save");
   save.type = "button";
-  dialog.append(
-    header,
+  const content = make("div", undefined, "lineup-content");
+  content.append(
     make("p", "Played in this order every day.", "lineup-note"),
     list,
     addTitle,
     adds,
-    save,
   );
+  header.append(save);
+  dialog.append(header, content);
 
   function button(text: string, label: string, onClick: () => void) {
     const node = make("button", text);

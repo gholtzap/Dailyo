@@ -2,6 +2,14 @@ import { rushRound } from "../daily/bridge.js";
 import { RUSH_PIN_KM, RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 
 const instructions: Record<string, string[]> = {
+  anagram: [
+    "Use every tile once to make a word of five or six letters. Any accepted word made from those letters counts.",
+    "Tap the letters or type with your keyboard, then press Enter. Delete takes back a letter; Clear starts the word again. Keep trying while time remains.",
+  ],
+  numbertarget: [
+    "Make 24 using all four numbers exactly once. Select a number, an operation, then another number to combine them.",
+    "Addition, subtraction, multiplication and division are allowed. You can Undo a step or Restart without resetting the clock.",
+  ],
   hive: [
     "Make words of four or more letters from the seven letters. Every word must use the yellow center letter, and letters can repeat.",
     "A four-letter word scores 1 point; a longer word scores 1 point per letter. A word that uses all seven letters scores 7 more, and every puzzle has at least one.",
@@ -103,6 +111,8 @@ const instructions: Record<string, string[]> = {
 const game = (document.body.dataset.game ??
   "train") as keyof typeof instructions;
 const rushRules: Record<string, string[]> = {
+  anagram: instructions.anagram,
+  numbertarget: instructions.numbertarget,
   train: [
     instructions.train[0],
     instructions.train[1],
@@ -144,7 +154,12 @@ const steps =
     ? instructions[game]
     : game === "pricerot"
       ? rushRules[game]
-      : [...rushRules[game], "A miss or timeout ends this game."];
+      : [
+          ...rushRules[game],
+          game === "anagram" || game === "numbertarget"
+            ? "A timeout ends this game."
+            : "A miss or timeout ends this game.",
+        ];
 const anchor = document.querySelector<HTMLElement>(".map-panel, .heading")!;
 anchor.insertAdjacentHTML(
   "beforeend",

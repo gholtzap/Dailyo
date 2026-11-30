@@ -1,3 +1,8 @@
+import {
+  rushGames,
+  rushMenuGames,
+  quickRushGames,
+} from "../dist/daily/rush-games.js";
 import { boardGames } from "../dist/games/board-catalog.js";
 import { ciWidths } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
@@ -67,7 +72,8 @@ try {
           assert.ok(!labels.includes(label), label);
         assert.equal(
           labels.length,
-          (mix === "rush" ? 10 : 18) + boardGames.length,
+          (mix === "rush" ? rushMenuGames.length : 18 + quickRushGames.length) +
+            boardGames.length,
         ); // Daily's directory includes Subway cities.
         reports.push({
           viewport,
@@ -89,7 +95,7 @@ try {
             await page.locator("#feed-skip").click();
           }
         } else {
-          for (let round = 0; round < 10; round++) {
+          for (let round = 0; round < rushGames.length; round++) {
             if (
               await page
                 .getByRole("button", { name: "Resume", exact: true })
@@ -120,7 +126,7 @@ try {
           await page.locator(".rush-breakdown > summary").click();
         assert.equal(
           await page.locator("#feed-results li").count(),
-          mix === "daily" ? 16 : 10,
+          mix === "daily" ? 16 : rushGames.length,
         );
         for (const label of retiredLabels)
           assert.equal(

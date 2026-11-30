@@ -322,6 +322,8 @@ input::placeholder {
 .site-more-links a[href*="sudoku"] { --nav-tile-icon: url('/assets/game-icons/sudoku.svg'); }
 .site-more-links a[href*="wordguess"] { --nav-tile-icon: url('/assets/game-icons/letters.svg'); }
 .site-more-links a[href*="hive"] { --nav-tile-icon: url('/assets/game-icons/letters.svg'); }
+.site-more-links a[href*="anagram"] { --nav-tile-icon: url('/assets/game-icons/letters.svg'); }
+.site-more-links a[href*="numbertarget"] { --nav-tile-icon: url('/assets/game-icons/sudoku.svg'); }
 .site-more:not([open]) .site-more-links {
   display: none;
 }
@@ -894,7 +896,10 @@ body:has(#app) .game-help-header h2 {
 .game-help-header button:hover {
   background: var(--surface-hover);
 }
+.game-help-header .primary { background: var(--action); color: var(--action-ink); border-color: var(--action); }
+.game-help-header .primary:hover { background: var(--action-hover); }
 /* The Daily games editor uses the same quiet buttons for its rows. */
+.lineup-dialog > .game-help-header { background: var(--panel); }
 :is(.lineup-list, .lineup-add) button {
   min-height: var(--control-size);
   padding: 0 var(--space-3);
@@ -1881,8 +1886,28 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
   }
 }
 
-/* Letter hive pieces. Each letter is a raised hexagon: the slot paints its
-   lip and focus ring around the clipped face, so the tap area is the shape. */
+/* Quick Rush tiles use the shared raised-piece treatment. */
+.quick-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--space-14);
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-black);
+  line-height: var(--leading-1);
+  box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss);
+}
+.quick-slot { background: var(--well); box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
+:root[data-rush] .quick-number, .quick-operation { font-size: var(--font-size-24); font-variant-numeric: tabular-nums; }
+.quick-number[aria-pressed="true"] { outline: var(--stroke-3) solid var(--focus); outline-offset: var(--stroke-2); }
+.quick-operation[aria-pressed="true"] { background: var(--action); color: var(--action-ink); box-shadow: 0 var(--lip-small) 0 var(--action-lip); }
+/* Letter hive hexagons keep their lip and focus ring around the clipped face. */
 .hive-slot {
   --hive-slot-lip: var(--plate-lip);
   pointer-events: none;
@@ -2074,9 +2099,14 @@ body[data-game=pricerot] .game-help-dialog {
 
 /* Next question: the answered card swipes away and the next is dealt in.
    The progress dots stay put and update in place. */
-:root[data-turning] #quiz { view-transition-name: question; }
+:root[data-turning] #quiz { view-transition-name: question; background: var(--panel); }
+:root[data-daily-feed][data-turning] #quiz { background: var(--paper); }
+@media (max-width: 700px) {
+  :root[data-turning] #quiz { background: var(--paper); }
+}
 :root[data-turning] #quiz .daily-progress { view-transition-name: question-progress; }
 ::view-transition-group(question) {
+  overflow: clip;
   animation-duration: var(--duration-turn-arrive);
   animation-timing-function: var(--ease-standard);
 }
@@ -2101,7 +2131,7 @@ body[data-game=pricerot] .game-help-dialog {
 }
 @keyframes question-leave {
   45% { opacity: 1; translate: -18% 0; rotate: -2deg; scale: .98; }
-  to { opacity: 0; translate: -46% 0; rotate: -5deg; scale: .93; }
+  to { opacity: 1; translate: -115% 0; rotate: -5deg; scale: .93; }
 }
 @keyframes question-arrive {
   from { opacity: 0; translate: 34% 0; rotate: 3deg; scale: .96; }
