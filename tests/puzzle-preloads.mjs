@@ -19,6 +19,7 @@ const games = [
   "orderrot",
   "capitalrot",
   "chessrot",
+  "shaperot",
   "trainrot",
   "trainrot-world/nyc",
   "trainrot-world/london",

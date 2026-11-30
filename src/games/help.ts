@@ -73,6 +73,10 @@ const instructions: Record<string, string[]> = {
     "Search for and add countries that share a land border with the previous country.",
     "Find a shortest route to earn a point.",
   ],
+  shaperot: [
+    "Name the country from its outline. You have one guess.",
+    "Outlines leave out far-off islands and territories.",
+  ],
   ladderrot: [
     "Change one letter at a time to get from the starting word to the target word. Each step must make a valid four-letter word.",
     "Aim for the fewest moves.",
@@ -101,6 +105,7 @@ const rushRules: Record<string, string[]> = {
     instructions.borderrot[0],
     "Reach the destination using a shortest route.",
   ],
+  shaperot: [instructions.shaperot[0]],
   ladderrot: [instructions.ladderrot[0]],
   cluerot: [instructions.cluerot[0], "An incorrect guess ends this game."],
   skyrot: [
