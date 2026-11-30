@@ -43,6 +43,14 @@ if (actualWorld) {
   durationsMs[world.at(-1)] ??= 5000;
 }
 const split = {
+  "node tests/feed-personalization.mjs": [390, 1440].map(
+    (width) => `--ci-width=${width}`,
+  ),
+  "node tests/quick-games.mjs": [390, 1440].flatMap((width) =>
+    ["anagram", "numbertarget"].map(
+      (game) => `--ci-width=${width} --ci-game=${game}`,
+    ),
+  ),
   "node tests/photo-map-motion.mjs": [390, 1440].flatMap((width) =>
     motionPreferences.map(
       (motion) => `--ci-width=${width} --ci-motion=${motion}`,

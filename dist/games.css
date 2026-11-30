@@ -1513,6 +1513,17 @@ body[data-game=balance] > .main.puzzle-main {
 /* Letter hive: rank, the word being made, the seven hexagons, controls and
    found words in one column. Six letters ring the centre one; each sits one
    hexagon height (plus a gap) from the centre. */
+.quick-main { --quick-main-width: 480px; max-width: var(--quick-main-width); }
+.quick-play { display: grid; gap: var(--space-6); margin-top: var(--space-4); }
+.quick-play > h2 { margin: 0; }
+.quick-answer, .quick-rack { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); }
+:is(.quick-answer, .quick-rack)[data-count="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.quick-actions { display: flex; gap: var(--space-2); }
+.quick-actions > button { flex: 1; min-width: 0; }
+.quick-operators { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.quick-equation { margin: 0; font-size: var(--font-size-24); font-weight: var(--font-weight-black); overflow-wrap: anywhere; }
+.quick-working { min-height: var(--space-8); font-size: var(--font-size-18); }
+.quick-notice { min-height: var(--space-6); margin: 0; color: var(--muted); }
 .hive { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
 .hive-board {
   --hive-board-cell-width: 96px;

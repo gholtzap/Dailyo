@@ -66,6 +66,8 @@ try {
         "/maprot/",
         "/daily/",
         "/rush/flagrot/",
+        "/rush/anagram/",
+        "/rush/numbertarget/",
         "/capitalrot/",
         "/rush/capitalrot/",
       ]) {
@@ -97,7 +99,12 @@ try {
             })),
             {
               scheme: "dark",
-              background: rgb(width < 700 ? "paper" : "panel"),
+              background: rgb(
+                (await embedded.locator("body").evaluate(() => innerWidth)) <
+                  700
+                  ? "paper"
+                  : "panel",
+              ),
             },
             `${route} embedded game stays dark with ${colorScheme} system preference`,
           );

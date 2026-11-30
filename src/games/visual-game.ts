@@ -608,6 +608,7 @@ function drawQuestion() {
         button(
           s.index === s.questions.length - 1 ? "See results" : "Next",
           () => {
+            if (s.questions[s.index] !== q) return;
             s.index++;
             clearDraft();
             save();

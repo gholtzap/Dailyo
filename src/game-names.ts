@@ -1,5 +1,7 @@
 // Presentation names are separate from stable game IDs, URLs and saved scores.
 const names: Record<string, string> = {
+  anagram: "Anagram",
+  numbertarget: "Number target",
   wordgrid: "Word grid",
   crossword: "Mini crossword",
   groups: "Groups",

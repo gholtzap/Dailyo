@@ -9,6 +9,16 @@ type RushGame = {
   hold?: number;
 };
 
+export const quickRushGames = [
+  { label: "anagram", path: "/anagram/", seconds: [16, 14, 12] },
+  {
+    label: "numbertarget",
+    path: "/numbertarget/",
+    seconds: [25, 22, 20],
+    hold: 800,
+  },
+];
+
 export const individualRushGames: RushGame[] = [
   { label: "flagrot", path: "/flags/", seconds: [8, 6, 4] },
   { label: "langrot", path: "/languages/", seconds: [8, 6, 4] },
@@ -37,6 +47,7 @@ export const individualRushGames: RushGame[] = [
     seconds: [12, 9, 7],
     hold: 800,
   },
+  ...quickRushGames,
 ];
 
 // Mixed Rush favors quick recognition and short inputs over multi-step puzzles.
@@ -53,5 +64,12 @@ export const rushGames = individualRushGames.filter((game) =>
     "zoomrot",
     "capitalrot",
     "shaperot",
+    "anagram",
+    "numbertarget",
   ].includes(game.label),
+);
+
+// Chess can be played on its own without putting it in the mixed rotation.
+export const rushMenuGames = individualRushGames.filter(
+  (game) => rushGames.includes(game) || game.label === "chessrot",
 );

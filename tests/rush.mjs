@@ -1,3 +1,4 @@
+import { rushGames } from "../dist/daily/rush-games.js";
 import { setPrice } from "./input-helpers.mjs";
 import { rushSeed, initialMixedRun, seedMixedRun } from "./rush-helpers.mjs";
 import assert from "node:assert/strict";
@@ -322,7 +323,7 @@ try {
         }
       }
     }
-    for (let i = 0; i < 7; i++) await next.click();
+    for (let i = 0; i < rushGames.length - 3; i++) await next.click();
     await page.getByRole("heading", { name: "Rush recap" }).waitFor();
     assert.equal(await page.locator("#rush-score").textContent(), "13 correct");
     assert.equal(
@@ -342,7 +343,7 @@ try {
     const recapRows = await page
       .locator("#feed-results li span")
       .allTextContents();
-    assert.equal(recapRows.length, 10);
+    assert.equal(recapRows.length, rushGames.length);
     assert.ok(recapRows.every((row) => !/ladderrot|cluerot/.test(row)));
     assert.equal(
       share,
@@ -359,7 +360,7 @@ try {
     await page.getByRole("button", { name: "Play again" }).click();
     await status.filter({ hasText: "Round 1" }).waitFor();
     assert.equal(await timer.isVisible(), false);
-    for (let i = 0; i < 10; i++)
+    for (let i = 0; i < rushGames.length; i++)
       await page
         .getByRole("button", { name: "Skip game", exact: true })
         .click();

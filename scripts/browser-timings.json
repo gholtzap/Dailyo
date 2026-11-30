@@ -1,6 +1,6 @@
 {
   "sourceSha": "e8a0b79",
-  "measurement": "GitHub Ubuntu 24.04 run 46096062561: all 16 four-worker browser shards, API, proofs, build and source checks passed. Total workflow took 62 seconds and failed the strict one-minute gate. Refresh observed command durations to balance every existing case; independent motion preferences and playtest viewports use proportional estimates until measured. Prices reel journey measured in run 46154162163 attempt 2 on the same Ubuntu runners: 13,479.69321ms; all six viewport/theme combinations remain included. New native touch regression has an initial conservative 6000ms estimate pending hosted measurement. Photo layout, board failures, board directory and Shapes use their durations from run 46452862825 attempt 2; checks that ran over 30% long use run 46453798032 attempt 3.",
+  "measurement": "GitHub Ubuntu 24.04 run 46096062561: all 16 four-worker browser shards, API, proofs, build and source checks passed. Total workflow took 62 seconds and failed the strict one-minute gate. Refresh observed command durations to balance every existing case; independent motion preferences and playtest viewports use proportional estimates until measured. Prices reel journey measured in run 46154162163 attempt 2 on the same Ubuntu runners: 13,479.69321ms; all six viewport/theme combinations remain included. New native touch regression has an initial conservative 6000ms estimate pending hosted measurement. Photo layout, board failures, board directory and Shapes use their durations from run 46452862825 attempt 2; checks that ran over 30% long use run 46453798032 attempt 3. Quick games, personalized feed and question turn checks have conservative initial estimates, pending hosted measurement.",
   "durationsMs": {
     "node tests/puzzle-pools-browser.mjs": 113231.803143,
     "node tests/second-playtest.mjs": 28391.858299,
@@ -162,7 +162,10 @@
     "node tests/visual-games.mjs --ci-width=390 --ci-game=skylinerot": 9000,
     "node tests/visual-games.mjs --ci-width=390 --ci-game=zoomrot": 9000,
     "node tests/visual-games.mjs --ci-width=390 --ci-game=orderrot": 9000,
-    "node tests/shape-games.mjs": 19045.593084
+    "node tests/shape-games.mjs": 19045.593084,
+    "node tests/quick-games.mjs": 40000,
+    "node tests/feed-personalization.mjs": 12000,
+    "node tests/question-turn.mjs": 12000
   },
   "additionalMeasurements": [
     {

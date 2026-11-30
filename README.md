@@ -4,7 +4,9 @@
 
 Daily board games: [Path](https://trainrot.vercel.app/path/), [Crowns](https://trainrot.vercel.app/crowns/), [Word grid](https://trainrot.vercel.app/wordgrid/), [Mini crossword](https://trainrot.vercel.app/crossword/), [Groups](https://trainrot.vercel.app/groups/), [Mini Sudoku](https://trainrot.vercel.app/sudoku/), [Word guess](https://trainrot.vercel.app/wordguess/), [Balance](https://trainrot.vercel.app/balance/), and [Letter hive](https://trainrot.vercel.app/hive/). Each has a shared daily puzzle, saved progress, answer review, and practice. Open them through Games.
 
-[Rush](https://trainrot.vercel.app/rush/) rotates through ten quick games on a clock that shortens as you keep answering correctly. A miss or timeout shows the answer, then advances. Timed rounds pause while the tab is hidden or How to play is open. Each game also has its own Rush, such as [Flags Rush](https://trainrot.vercel.app/rush/flagrot/).
+[Rush](https://trainrot.vercel.app/rush/) rotates through twelve quick games on a clock that shortens as you keep answering correctly. A miss or timeout shows the answer, then advances. Timed rounds pause while the tab is hidden or How to play is open. Each game also has its own Rush, such as [Flags Rush](https://trainrot.vercel.app/rush/flagrot/).
+
+[Anagram Rush](https://trainrot.vercel.app/rush/anagram/) makes one word from five or six letter tiles; alternate accepted anagrams count. [Number target Rush](https://trainrot.vercel.app/rush/numbertarget/) uses four small numbers to make 24, with Undo and exact fractions. Every issued Number target has a solution requiring at most one multiplication, and the clock never drops below 20 seconds. These are short Rush rounds; the multi-step board games remain Daily and Practice.
 
 [Daily mix](https://trainrot.vercel.app/daily/) plays the daily games you choose, in your order, in one session. It starts with Flags and Words; **Edit games** adds, removes, and reorders any of the available daily games. It resumes from the first unfinished game, shares progress with the individual game pages, and shows a recap. Skipped games can be played from the recap.
 
