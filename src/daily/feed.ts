@@ -12,6 +12,7 @@ import { gameName } from "../game-names.js";
 import { required } from "../dom.js";
 import { designDuration, designValue } from "../design.js";
 import { revealMotionAllowed } from "../games/round-verdict.js";
+import { handOver } from "./frame-transition.js";
 import type { DailyMessage } from "../types.js";
 import { dailyDate } from "./bridge.js";
 
@@ -69,6 +70,12 @@ type Phase = "loading" | "playing" | "complete" | "error" | "recap";
 let index = -1,
   phase: Phase = "loading",
   focusOnReady = false;
+// The finished game stays on screen, inert, until the next one is ready.
+let departing: HTMLIFrameElement | null = null;
+function dropDeparting() {
+  departing?.remove();
+  departing = null;
+}
 let frame: HTMLIFrameElement | null = null,
   preload: { position: number; frame: HTMLIFrameElement } | null = null;
 let timeout: ReturnType<typeof setTimeout> | undefined,
@@ -153,7 +160,12 @@ function showGame(position: number) {
     position++;
   }
   clearTimeout(timeout);
-  frame?.remove();
+  dropDeparting();
+  if (frame && games[position] && !frame.classList.contains("feed-loading")) {
+    frame.inert = true;
+    frame.removeAttribute("title");
+    departing = frame;
+  } else frame?.remove();
   index = position;
   phase = "loading";
   renderActions();
@@ -162,6 +174,7 @@ function showGame(position: number) {
   gamePanel.hidden = !game;
   if (!game) {
     phase = "recap";
+    dropDeparting();
     frame = null;
     clearPreload();
     gamePanel.replaceChildren();
@@ -235,6 +248,7 @@ function showError() {
     return;
   }
   phase = "error";
+  dropDeparting();
   frame?.remove();
   frame = null;
   message(`${gameName(games[index].label)} didn’t load.`, "alert");
@@ -301,6 +315,10 @@ window.addEventListener("message", (event: MessageEvent<DailyMessage>) => {
     clearTimeout(timeout);
     frame.classList.remove("feed-loading");
     gamePanel.querySelector("p")?.remove();
+    // The finished game sinks away as the next one rises into its place.
+    const leaving = departing;
+    departing = null;
+    handOver(leaving, frame, "game", () => leaving?.remove());
     if (focusOnReady) progress.focus();
     focusOnReady = false;
     preloadNext();

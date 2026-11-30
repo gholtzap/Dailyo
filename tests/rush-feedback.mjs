@@ -142,6 +142,47 @@ try {
       assert.deepEqual(errors, []);
       await page.close();
     }
+  // With motion on, a correct answer holds for its pop, then the answered
+  // round swipes away while the next one is dealt in; one round remains.
+  {
+    const page = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+      colorScheme: "dark",
+    });
+    const errors = collectErrors(page);
+    await page.addInitScript(() =>
+      Object.defineProperty(Navigator.prototype, "webdriver", {
+        get: () => false,
+      }),
+    );
+    await page.route("**/games/data/pricerot.json", (route) =>
+      route.fulfill({ json: prices }),
+    );
+    await page.goto(`${base}/rush/pricerot/`);
+    const child = page.frameLocator('iframe[title="pricerot"]');
+    await setPrice(child, 10);
+    await child.getByRole("button", { name: "Lock in" }).click();
+    const leaving = page.locator("#feed-game iframe.feed-leaving");
+    await leaving.waitFor({ state: "attached" });
+    assert.equal(await leaving.getAttribute("title"), null);
+    assert.equal(await leaving.evaluate((node) => node.inert), true);
+    await leaving.waitFor({ state: "detached" });
+    await page.locator("#rush-status").filter({ hasText: "Round 2" }).waitFor();
+    assert.equal(await page.locator("#feed-game iframe[title]").count(), 1);
+    assert.equal(
+      await page
+        .locator("#feed-game iframe:not([hidden]):not(.feed-loading)")
+        .count(),
+      1,
+    );
+    assert.equal(
+      await page.locator("#feed-game iframe[hidden]").count(),
+      1,
+      "The answered round is kept hidden for review",
+    );
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
   // With motion on, the tag slides from the guess to the real price and every
   // effect ends on the same settled reveal that reduced motion shows at once.
   const page = await browser.newPage({

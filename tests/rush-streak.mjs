@@ -75,7 +75,7 @@ try {
         });
         await page.clock.pauseAt(await page.evaluate(() => Date.now() + 100));
         await page.getByRole("button", { name: "Next", exact: true }).click();
-      } else await page.clock.fastForward(200);
+      } else await page.clock.fastForward(600);
     }
     await page.reload();
     await page.locator("#rush-status").filter({ hasText: "Paused" }).waitFor();

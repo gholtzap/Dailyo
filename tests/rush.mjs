@@ -127,7 +127,7 @@ try {
       .getByRole("button", { name: flagDeck[0].name, exact: true })
       .press("Enter");
     await status.filter({ hasText: "Correct" }).waitFor();
-    await page.clock.fastForward(200);
+    await page.clock.fastForward(600);
     await timer.filter({ hasText: "8" }).waitFor();
     assert.equal(
       await page.locator("iframe[title=flagrot][data-preload-check]").count(),
@@ -206,7 +206,7 @@ try {
         .getByRole("button", { name: flagDeck[round].name, exact: true })
         .click();
       await status.filter({ hasText: "Correct" }).waitFor();
-      await page.clock.fastForward(200);
+      await page.clock.fastForward(600);
       await timer.filter({ hasText: String(seconds) }).waitFor();
       // A stopped result clock may already show the next round's time limit.
       await status.filter({ hasText: `Flags · Round ${round + 2}` }).waitFor();
@@ -245,7 +245,7 @@ try {
       .getByRole("button", { name: firstLanguage.name, exact: true })
       .click();
     await status.filter({ hasText: "Correct" }).waitFor();
-    await page.clock.fastForward(200);
+    await page.clock.fastForward(600);
     await timer.filter({ hasText: "6" }).waitFor();
     await inspect("langrot", true);
     await page.clock.fastForward(6100);
@@ -309,13 +309,13 @@ try {
       await inspect(name, true);
       await solve(game(name));
       await status.filter({ hasText: "Correct" }).waitFor();
-      await page.clock.fastForward(200);
+      await page.clock.fastForward(600);
       await timer.filter({ hasText: String(seconds) }).waitFor();
       if (name === "yearrot") {
         for (let round = 1; round <= roundCount; round++) {
           await placeYear(game(name), round);
           await status.filter({ hasText: "Correct" }).waitFor();
-          await page.clock.fastForward(200);
+          await page.clock.fastForward(600);
           await status
             .filter({ hasText: `Timeline · Round ${round + 2}` })
             .waitFor();
@@ -393,7 +393,7 @@ try {
       .getByRole("button", { name: sharedDeck[0].name, exact: true })
       .click();
     await status.filter({ hasText: "Correct" }).waitFor();
-    await page.clock.fastForward(200);
+    await page.clock.fastForward(600);
     await game("flagrot")
       .getByRole("button", { name: sharedDeck[1].name, exact: true })
       .click();
@@ -416,7 +416,7 @@ try {
     await setPrice(scale, puzzle.item.cents / 100);
     await scale.getByRole("button", { name: "Lock in" }).click();
     await status.filter({ hasText: "Correct" }).waitFor();
-    await page.clock.fastForward(200);
+    await page.clock.fastForward(600);
     await status.filter({ hasText: "Round 2" }).waitFor();
     await timer.filter({ hasText: "18" }).waitFor();
     await page.clock.fastForward(18100);

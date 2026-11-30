@@ -252,23 +252,15 @@
 .rush-feed #feed-game {
   overflow: hidden;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .rush-enter {
-    --rush-enter-distance: 6px;
-    animation: rush-enter var(--duration-enter) var(--ease-out);
-  }
+/* A finished game frame stays pinned over its place while it leaves. */
+#feed-game iframe.feed-leaving {
+  position: fixed;
+  z-index: var(--layer-base);
+  pointer-events: none;
+  transform-origin: 50% 100%;
 }
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes rush-enter {
-    from {
-      opacity: var(--opacity-secondary);
-      transform: translateY(var(--rush-enter-distance));
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+#feed-game:has(> iframe.feed-leaving) {
+  overflow-x: clip;
 }
 @media (max-width: 360px) {
   .feed-actions:has(.rush-time[data-timed]) {
