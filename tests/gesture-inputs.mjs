@@ -106,24 +106,28 @@ try {
         index = puzzle.initial.findIndex((v) => !v);
       const cell = page.locator(`[data-cell="${index}"]`);
       await cell.waitFor();
-      assert.equal(await page.locator(".sudoku-grid input").count(), 0);
+      assert.equal(await cell.getAttribute("inputmode"), "none");
+      await cell.fill("2");
+      assert.equal(await cell.inputValue(), "2");
+      await cell.fill("9");
+      assert.equal(await cell.inputValue(), "2");
       await cell.click();
       await page.getByRole("button", { name: "Place 3", exact: true }).click();
-      assert.equal(await cell.textContent(), "3");
+      assert.equal(await cell.inputValue(), "3");
       await page.reload();
-      assert.equal(await cell.textContent(), "3");
+      assert.equal(await cell.inputValue(), "3");
       await cell.click();
       await page.getByRole("button", { name: "Erase", exact: true }).click();
-      assert.equal(await cell.textContent(), "");
+      assert.equal(await cell.inputValue(), "");
       await page.getByRole("button", { name: "Undo", exact: true }).click();
-      assert.equal(await cell.textContent(), "3");
+      assert.equal(await cell.inputValue(), "3");
       await cell.focus();
       await cell.press("Backspace");
-      assert.equal(await cell.textContent(), "");
+      assert.equal(await cell.inputValue(), "");
       await cell.press("9");
-      assert.equal(await cell.textContent(), "");
+      assert.equal(await cell.inputValue(), "");
       await cell.press("2");
-      assert.equal(await cell.textContent(), "2");
+      assert.equal(await cell.inputValue(), "2");
       const nextCell = puzzle.initial.findIndex(
         (v, i) => i > index && i < 6 && !v,
       );

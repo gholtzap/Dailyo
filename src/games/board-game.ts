@@ -359,11 +359,18 @@ function drawSudoku() {
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", "Mini Sudoku board");
   puzzle.initial.forEach((given, i) => {
-    const cell = button(
-      state.values[i],
-      () => cell.focus({ preventScroll: true }),
-      "puzzle-input sudoku-cell",
-    );
+    const cell = el("input", undefined, "puzzle-input sudoku-cell");
+    cell.type = "text";
+    cell.value = state.values[i];
+    // The number palette is the touch keyboard; physical keys still work.
+    cell.inputMode = "none";
+    cell.maxLength = 1;
+    cell.autocomplete = "off";
+    cell.oninput = () => {
+      if (/^[1-6]?$/.test(cell.value))
+        act({ type: "input", index: i, value: cell.value });
+      else cell.value = state.values[i];
+    };
     cell.dataset.cell = String(i);
     cell.disabled = Boolean(given) || state.phase !== "playing";
     cell.setAttribute(
@@ -371,7 +378,7 @@ function drawSudoku() {
       `Row ${Math.floor(i / 6) + 1}, column ${(i % 6) + 1}${given ? ", given" : ""}${state.values[i] ? `, ${state.values[i]}` : ", empty"}`,
     );
     cell.setAttribute(
-      "aria-pressed",
+      "aria-current",
       String(state.phase === "playing" && sudokuCell === i),
     );
     cell.classList.toggle("is-given", Boolean(given));
@@ -382,7 +389,7 @@ function drawSudoku() {
       grid
         .querySelectorAll("[data-cell]")
         .forEach((node) =>
-          node.setAttribute("aria-pressed", String(node === cell)),
+          node.setAttribute("aria-current", String(node === cell)),
         );
       section
         .querySelectorAll<HTMLButtonElement>(".sudoku-palette button")
@@ -390,18 +397,14 @@ function drawSudoku() {
     };
     if (flagged.has(i)) {
       cell.classList.add("is-wrong", ...(shake ? ["is-fresh"] : []));
+      cell.setAttribute("aria-invalid", "true");
       cell.setAttribute(
         "aria-label",
         `${cell.getAttribute("aria-label")}, wrong`,
       );
     }
     const square = el("div", undefined, "puzzle-entry");
-    const tip = el("span", cell.getAttribute("aria-label")!, "puzzle-tooltip");
-    tip.id = `sudoku-tip-${i}`;
-    tip.setAttribute("role", "tooltip");
-    tip.setAttribute("aria-hidden", "true");
-    cell.setAttribute("aria-describedby", tip.id);
-    square.append(cell, tip);
+    square.append(cell);
     grid.append(square);
   });
   section.append(grid);
@@ -1475,7 +1478,9 @@ quiz.addEventListener("keydown", (e) => {
         n < puzzle.size * puzzle.size &&
         (Math.abs(delta) !== 1 ||
           Math.floor(n / puzzle.size) === Math.floor(i / puzzle.size)) &&
-        quiz.querySelector<HTMLButtonElement>(`[data-cell="${n}"]`)?.disabled
+        quiz.querySelector<HTMLButtonElement | HTMLInputElement>(
+          `[data-cell="${n}"]`,
+        )?.disabled
       )
         n += delta;
     }

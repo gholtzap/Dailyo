@@ -43,7 +43,7 @@ async function solve(page, puzzle) {
         await cell.focus();
         await cell.press(puzzle.solution[i]);
         assert.equal(
-          await cell.textContent(),
+          await cell.inputValue(),
           puzzle.solution[i],
           `Sudoku cell ${i}`,
         );
@@ -271,7 +271,28 @@ try {
           );
           const index = puzzle.initial.findIndex((v) => !v);
           const cell = page.locator(`[data-cell="${index}"]`);
+          await cell.hover();
+          assert.equal(
+            await page.locator(".sudoku-grid [role=tooltip]:visible").count(),
+            0,
+            "Hovering a Sudoku square must leave the board unobstructed",
+          );
+          await cell.focus();
+          assert.equal(
+            await page.locator(".sudoku-grid [role=tooltip]:visible").count(),
+            0,
+            "Keyboard focus must leave the board unobstructed",
+          );
+          assert.equal(
+            await cell.getAttribute("aria-label"),
+            `Row ${Math.floor(index / 6) + 1}, column ${(index % 6) + 1}, empty`,
+          );
           await cell.click();
+          assert.equal(
+            await page.locator(".sudoku-grid [role=tooltip]:visible").count(),
+            0,
+            "Selecting a Sudoku square must leave the board unobstructed",
+          );
           await page
             .getByRole("button", {
               name: `Place ${puzzle.solution[index]}`,
@@ -283,7 +304,7 @@ try {
               background: getComputedStyle(n).backgroundColor,
               foreground: getComputedStyle(n).color,
             }));
-          assert.equal(await cell.getAttribute("aria-pressed"), "true");
+          assert.equal(await cell.getAttribute("aria-current"), "true");
           assert.deepEqual(await paint(), {
             background: tokenRgb("action"),
             foreground: tokenRgb("action-ink"),
@@ -291,11 +312,16 @@ try {
           await inspect("sudoku-selected-digit");
           await cell.press(String((Number(puzzle.solution[index]) % 6) + 1));
           await page.getByRole("button", { name: "Check answers" }).click();
+          assert.equal(
+            await page.locator(".rot-feedback").innerText(),
+            `1 square is wrong. ${puzzle.initial.filter((v) => !v).length - 1} still empty.`,
+          );
+          assert.equal(await page.locator(".sudoku-cell.is-wrong").count(), 1);
           await cell.click();
           await page.mouse.move(viewport.width - 4, 4);
           await page.waitForTimeout(500);
           assert.match(await cell.getAttribute("aria-label"), /, wrong$/);
-          assert.equal(await cell.getAttribute("aria-pressed"), "true");
+          assert.equal(await cell.getAttribute("aria-current"), "true");
           assert.deepEqual(await paint(), {
             background: tokenRgb("candy-red"),
             foreground: tokenRgb("error-ink"),
