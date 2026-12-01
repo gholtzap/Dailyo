@@ -1,3 +1,4 @@
+import { ciWidths } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
@@ -8,7 +9,7 @@ const browser = await chromium.launch();
 const receipts = [];
 const day = "2026-11-26";
 try {
-  for (const width of [390, 1440]) {
+  for (const width of ciWidths([390, 1440])) {
     const page = await browser.newPage({
       viewport: { width, height: 1000 },
       colorScheme: "light",

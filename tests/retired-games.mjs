@@ -6,7 +6,7 @@ import {
 import { boardGames } from "../dist/games/board-catalog.js";
 import { gameName } from "../dist/game-names.js";
 import { initialMixedRun } from "./rush-helpers.mjs";
-import { ciWidths } from "./ci-parts.mjs";
+import { ciWidths, ciColorSchemes } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
@@ -33,7 +33,7 @@ try {
   for (const viewport of policy.viewports.filter((v) =>
     ciWidths([390, 1440]).includes(v.width),
   ))
-    for (const colorScheme of ["light", "dark"]) {
+    for (const colorScheme of ciColorSchemes()) {
       const page = await browser.newPage({ viewport, colorScheme });
       page.setDefaultTimeout(10000);
       await useLineup(page);

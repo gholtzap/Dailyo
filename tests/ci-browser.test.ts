@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -53,6 +53,9 @@ test("browser shards cover every package command once and preserve child failure
           "node tests/second-playtest.mjs": 12,
           "node tests/rare-game.mjs": 12,
           "node tests/board-directory.mjs": 12,
+          "node tests/board-failures.mjs": 12,
+          "node tests/retired-games.mjs": 12,
+          "node tests/app-layout.mjs": 12,
         },
       }),
     );
@@ -66,11 +69,19 @@ test("browser shards cover every package command once and preserve child failure
       "second-playtest",
       "rare-game",
       "board-directory",
+      "board-failures",
+      "retired-games",
+      "app-layout",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
         `import {appendFileSync} from 'node:fs';appendFileSync('visited',JSON.stringify(['${name}',...process.argv.slice(2)])+'\\n');`,
       );
+    await mkdir(join(root, "dist/daily"), { recursive: true });
+    await writeFile(
+      join(root, "dist/daily/rush-games.js"),
+      'export const individualRushGames = [{label:"flags"},{label:"orderrot"}];',
+    );
     for (let shard = 1; shard <= 3; shard++)
       assert.equal(
         spawnSync(
@@ -95,6 +106,9 @@ test("browser shards cover every package command once and preserve child failure
             "second-playtest",
             "rare-game",
             "board-directory",
+            "board-failures",
+            "retired-games",
+            "app-layout",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -158,6 +172,33 @@ test("browser shards cover every package command once and preserve child failure
           .sort(),
         ["--ci-width=1440", "--ci-width=390"],
         `${name} must run each viewport exactly once`,
+      );
+    for (const [name, expected] of [
+      ["board-failures", ["--ci-width=390", "--ci-width=1440"]],
+      [
+        "app-layout",
+        [320, 390, 1440].flatMap((width) =>
+          ["flags", "orderrot"].map(
+            (game) => `--ci-width=${width} --ci-game=${game}`,
+          ),
+        ),
+      ],
+      [
+        "retired-games",
+        [390, 1440].flatMap((width) =>
+          ["light", "dark"].map(
+            (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+          ),
+        ),
+      ],
+    ] as const)
+      assert.deepEqual(
+        visited
+          .filter((row) => row[0] === name)
+          .map((row) => row.slice(1).join(" "))
+          .sort(),
+        [...expected].sort(),
+        `${name}: every viewport and system preference must run exactly once`,
       );
     for (const shard of ["0/3", "4/3", "1/0", "wrong"])
       assert.notEqual(

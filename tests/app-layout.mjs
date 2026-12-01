@@ -1,10 +1,13 @@
-import { ciWidths } from "./ci-parts.mjs";
+import { ciWidths, ciGames } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { individualRushGames } from "../dist/daily/rush-games.js";
 import { base, collectErrors } from "./browser-helpers.mjs";
+const selectedGames = new Set(
+  ciGames(individualRushGames.map((game) => game.label)),
+);
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const output = `test-results/app-layout/${engine.name()}`;
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
@@ -28,7 +31,9 @@ try {
     { width: 390, height: 620 },
     { width: 1440, height: 1000 },
   ].filter((viewport) => ciWidths([320, 390, 1440]).includes(viewport.width))) {
-    for (const game of individualRushGames) {
+    for (const game of individualRushGames.filter((game) =>
+      selectedGames.has(game.label),
+    )) {
       const page = await browser.newPage({
         viewport,
         colorScheme: "light",
