@@ -4,7 +4,13 @@ import { chromium } from "playwright";
 import { base, collectErrors } from "./browser-helpers.mjs";
 const out = "test-results/question-turn";
 await fs.mkdir(out, { recursive: true });
-const browser = await chromium.launch({ channel: "chrome" });
+// Chrome has no Linux ARM distribution. The x64 API job retains the Chrome
+// motion cases; ARM also exercises them with the pinned Chromium engine.
+const browser = await chromium.launch(
+  process.platform === "linux" && process.arch === "arm64"
+    ? {}
+    : { channel: "chrome" },
+);
 const receipts = [];
 try {
   for (const viewport of [

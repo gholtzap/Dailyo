@@ -456,10 +456,12 @@ jobs:
           node tests/wordguess.mjs & wordguess=$!
           node tests/dark-theme.mjs & dark=$!
           node tests/subway-layout.mjs & subway=$!
+          node tests/question-turn.mjs & motion=$!
           status=0
           wait "$wordguess" || status=1
           wait "$dark" || status=1
           wait "$subway" || status=1
+          wait "$motion" || status=1
           exit "$status"
       - name: Pack the verified source object cache
         if: success() && steps.source-objects.outputs.cache-hit != 'true'
