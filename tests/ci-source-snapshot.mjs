@@ -14,6 +14,7 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gzipSync, gunzipSync } from "node:zlib";
 const workflow = Bun.YAML.parse(
   await readFile(".github/workflows/checks.yml", "utf8"),
 );
@@ -55,6 +56,13 @@ try {
   git("init", "--quiet", original);
   await writeFile(join(original, "bun.lock"), "frozen-lock\n");
   await writeFile(join(original, "source-marker"), "exact-source\n");
+  const manifest = JSON.stringify({
+    type: "module",
+    patchedDependencies: { "engine@1": "patches/engine.patch" },
+  });
+  await writeFile(join(original, "package.json"), manifest);
+  await mkdir(join(original, "patches"));
+  await writeFile(join(original, "patches/engine.patch"), "exact-patch\n");
   await mkdir(join(original, "scripts"));
   await writeFile(
     join(original, "scripts/stage-data.mjs"),
@@ -77,6 +85,14 @@ try {
   );
   const sourceSha = git("-C", original, "rev-parse", "HEAD"),
     blob = git("-C", original, "rev-parse", "HEAD:source-marker");
+  const sourceArchive = execFileSync("git", [
+    "-C",
+    original,
+    "archive",
+    "--format=tar.gz",
+    "--prefix=fixture/",
+    sourceSha,
+  ]);
   const bin = join(root, "bin");
   await mkdir(bin);
   // Keep the fetch pending deterministically; the wrapper then executes real Git.
@@ -89,6 +105,10 @@ try {
   for (const mode of [
     "success",
     "data-failure",
+    "patch-mismatch",
+    "archive-tamper",
+    "archive-missing",
+    "archive-escape",
     "lock-http-error",
     "source-unavailable",
     "unknown-commit",
@@ -127,10 +147,44 @@ try {
       );
       sha = git("-C", repo, "rev-parse", "HEAD");
     }
+    let archive = sourceArchive;
+    if (mode === "archive-tamper") {
+      const tar = gunzipSync(archive);
+      tar.write("wrong-source", tar.indexOf(Buffer.from("exact-source")));
+      archive = gzipSync(tar);
+    }
+    if (mode === "archive-missing") {
+      const tar = gunzipSync(archive),
+        offset = tar.indexOf(Buffer.from("fixture/source-marker"));
+      archive = gzipSync(
+        Buffer.concat([tar.subarray(0, offset), tar.subarray(offset + 1024)]),
+      );
+    }
+    if (mode === "archive-escape")
+      archive = execFileSync("git", [
+        "-C",
+        original,
+        "archive",
+        "--format=tar.gz",
+        "--prefix=../fixture/",
+        sourceSha,
+      ]);
+    let archiveRequests = 0;
     const server = Bun.serve({
       hostname: "127.0.0.1",
       port: 0,
       fetch(request) {
+        const path = new URL(request.url).pathname;
+        if (path.includes("/tarball/")) {
+          archiveRequests++;
+          return new Response(archive);
+        }
+        if (path.includes("/contents/package.json"))
+          return new Response(manifest);
+        if (path.includes("/contents/patches/engine.patch"))
+          return new Response(
+            mode === "patch-mismatch" ? "wrong-patch\n" : "exact-patch\n",
+          );
         if (new URL(request.url).pathname.includes("/contents/bun.lock"))
           return new Response(
             mode === "lock-mismatch" ? "wrong-lock\n" : "frozen-lock\n",
@@ -154,6 +208,7 @@ try {
             ? "0123456789abcdef0123456789abcdef01234567"
             : sha,
         RUNNER_TEMP: runtime,
+        GITHUB_OUTPUT: join(runtime, "outputs"),
       };
       const started = await run(start, cwd, env);
       if (mode === "lock-http-error") {
@@ -161,6 +216,14 @@ try {
         continue;
       }
       assert.equal(started.code, 0, started.output);
+      assert.match(
+        await readFile(join(runtime, "outputs"), "utf8"),
+        /^setup-hash=[a-f0-9]{64}\n$/,
+      );
+      assert.equal(
+        await readFile(join(cwd, "patches/engine.patch"), "utf8"),
+        mode === "patch-mismatch" ? "wrong-patch\n" : "exact-patch\n",
+      );
       await assert.rejects(
         access(join(runtime, "trainrot-source.exit")),
         "Bootstrap must return while source verification remains pending",
@@ -174,6 +237,11 @@ try {
         `${mode}: ${result.output}`,
       );
       if (mode === "success") {
+        assert.equal(
+          archiveRequests,
+          1,
+          "Source blobs must come from the independently verified archive",
+        );
         assert.equal(
           await readFile(join(cwd, "data-marker"), "utf8"),
           "verified fixtures",

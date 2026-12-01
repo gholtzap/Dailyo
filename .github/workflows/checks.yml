@@ -27,7 +27,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: node_modules
-          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock', 'patches/**') }}
           restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
       - run: bun install --frozen-lockfile
       - name: Lint, typecheck, build and source tests in parallel
@@ -122,24 +122,36 @@ jobs:
           ]
     steps:
       - name: Start fetching the exact tested source snapshot
+        id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
           CI_STAGE_DATA: "1"
         run: &fetch-tested-source |
           set -euo pipefail
           python3 - <<'PY'
-          import os, pathlib, urllib.request
+          import hashlib, json, os, pathlib, re, urllib.request
           base=os.environ['GITHUB_API_URL']; repo=os.environ['GITHUB_REPOSITORY']; sha=os.environ['GITHUB_SHA']
-          request=urllib.request.Request(f'{base}/repos/{repo}/contents/bun.lock?ref={sha}',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github.raw+json'})
-          with urllib.request.urlopen(request,timeout=30) as response: lock=response.read()
-          pathlib.Path('bun.lock').write_bytes(lock)
-          (pathlib.Path(os.environ['RUNNER_TEMP'])/'trainrot-source-bun.lock').write_bytes(lock)
+          def content(path):
+            request=urllib.request.Request(f'{base}/repos/{repo}/contents/{path}?ref={sha}',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github.raw+json'})
+            with urllib.request.urlopen(request,timeout=30) as response: return response.read()
+          setup={'bun.lock':content('bun.lock'),'package.json':content('package.json')}
+          for path in json.loads(setup['package.json']).get('patchedDependencies',{}).values():
+            if not re.fullmatch(r'patches/[\w@.+-]+\.patch',path): raise RuntimeError('Unsupported dependency patch path')
+            setup[path]=content(path)
+          fingerprints={}
+          for path,data in setup.items():
+            target=pathlib.Path(path); target.parent.mkdir(parents=True,exist_ok=True); target.write_bytes(data)
+            fingerprints[path]=hashlib.sha256(data).hexdigest()
+          (pathlib.Path(os.environ['RUNNER_TEMP'])/'trainrot-source-setup.json').write_text(json.dumps(fingerprints))
+          identity={path:digest for path,digest in fingerprints.items() if path!='package.json'}
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+            output.write('setup-hash='+hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()+'\n')
           PY
           rm -f "$RUNNER_TEMP/trainrot-source.exit"
           (
             trap 'echo $? > "$RUNNER_TEMP/trainrot-source.exit"' EXIT
             python3 - <<'PY'
-          import base64, os, pathlib, re, subprocess, time
+          import base64, hashlib, json, os, pathlib, re, subprocess, tarfile, time, urllib.request, urllib.parse, zlib
           started=time.monotonic()
           sha=os.environ['GITHUB_SHA']; runtime=pathlib.Path(os.environ['RUNNER_TEMP'])
           if not re.fullmatch('[0-9a-f]{40}',sha): raise RuntimeError('Invalid source SHA')
@@ -155,17 +167,53 @@ jobs:
             return subprocess.run(['git',*args],env=env,check=True,text=True,stdout=subprocess.PIPE if capture else None).stdout
           git('-c','init.defaultBranch=ci','init','--quiet')
           git('remote','add','origin',os.environ['GITHUB_SERVER_URL']+'/'+os.environ['GITHUB_REPOSITORY']+'.git')
-          git('fetch','--quiet','--no-tags','--depth=1','origin',sha)
+          git('fetch','--quiet','--no-tags','--depth=1','--filter=blob:none','origin',sha)
           if git('rev-parse','FETCH_HEAD',capture=True).strip()!=sha: raise RuntimeError('Source commit did not match the tested SHA')
-          git('fsck','--full','--strict','--no-reflogs',sha)
           entries=git('ls-tree','-rz','--full-tree',sha,capture=True).rstrip('\0').split('\0')
+          expected={}
           for entry in entries:
-            metadata,name=entry.split('\t',1); mode,kind,_=metadata.split(' ')
+            metadata,name=entry.split('\t',1); mode,kind,oid=metadata.split(' ')
             path=pathlib.PurePosixPath(name)
-            if kind!='blob' or mode not in ('100644','100755') or path.is_absolute() or '..' in path.parts:
+            if kind!='blob' or mode not in ('100644','100755') or path.is_absolute() or '..' in path.parts or '.git' in path.parts:
               raise RuntimeError('Unsupported source entry: '+name)
-          git('checkout','--quiet','--detach','--force',sha)
-          if pathlib.Path('bun.lock').read_bytes()!=(runtime/'trainrot-source-bun.lock').read_bytes(): raise RuntimeError('Source lockfile changed during setup')
+            expected[name]=(mode,oid)
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self,request,fp,code,msg,headers,url):
+              redirected=super().redirect_request(request,fp,code,msg,headers,url)
+              if urllib.parse.urlparse(url).netloc!=urllib.parse.urlparse(request.full_url).netloc:
+                if urllib.parse.urlparse(url).scheme!='https': raise RuntimeError('Unsafe archive redirect')
+                redirected.remove_header('Authorization')
+              return redirected
+          request=urllib.request.Request(os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']+'/tarball/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']})
+          seen=set(); prefix=None
+          with urllib.request.build_opener(SafeRedirect).open(request,timeout=30) as response, tarfile.open(fileobj=response,mode='r|gz') as archive:
+            for member in archive:
+              path=pathlib.PurePosixPath(member.name)
+              if path.is_absolute() or '..' in path.parts or '.git' in path.parts: raise RuntimeError('Unsafe archive path')
+              if not path.parts: raise RuntimeError('Empty archive path')
+              prefix=prefix or path.parts[0]
+              if path.parts[0]!=prefix: raise RuntimeError('Multiple archive roots')
+              name='/'.join(path.parts[1:])
+              if member.isdir(): continue
+              if not member.isfile() or name not in expected or name in seen: raise RuntimeError('Unexpected archive entry: '+name)
+              mode,oid=expected[name]
+              if bool(member.mode & 0o111)!=(mode=='100755'): raise RuntimeError('Archive mode mismatch: '+name)
+              data=archive.extractfile(member).read()
+              payload=b'blob '+str(len(data)).encode()+b'\0'+data
+              if hashlib.sha1(payload).hexdigest()!=oid: raise RuntimeError('Archive blob mismatch: '+name)
+              obj=pathlib.Path('.git/objects')/oid[:2]/oid[2:]
+              obj.parent.mkdir(parents=True,exist_ok=True)
+              if not obj.exists(): obj.write_bytes(zlib.compress(payload,1))
+              target=pathlib.Path(name); target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(data); target.chmod(int(mode,8) & 0o777)
+              seen.add(name)
+          if seen!=set(expected): raise RuntimeError('Archive omitted source files')
+          for name,digest in json.loads((runtime/'trainrot-source-setup.json').read_text()).items():
+            if hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()!=digest: raise RuntimeError('Source setup input changed: '+name)
+          git('fsck','--full','--strict','--no-reflogs',sha)
+          git('update-ref','--no-deref','HEAD',sha)
+          git('read-tree',sha)
+          git('update-index','--refresh')
           git('diff','--exit-code','--quiet',sha)
           (runtime/'trainrot-source.sha').write_text(sha+'\n')
           print(f'Verified {len(entries)} source files at {sha} in {time.monotonic()-started:.2f}s')
@@ -196,13 +244,13 @@ jobs:
             node_modules/lintapple
             node_modules/axe-core
             ~/.cache/ms-playwright
-          key: browser-runtime-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          key: browser-runtime-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.tested-source.outputs.setup-hash }}
       - uses: actions/cache@v4
         if: steps.runtime.outputs.cache-hit != 'true'
         id: dependencies
         with:
           path: node_modules
-          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ steps.tested-source.outputs.setup-hash }}
           restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
       - uses: oven-sh/setup-bun@v2
         if: steps.runtime.outputs.cache-hit != 'true' && steps.dependencies.outputs.cache-hit != 'true'
@@ -227,7 +275,7 @@ jobs:
         id: chromium
         with:
           path: ~/.cache/ms-playwright
-          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ steps.tested-source.outputs.setup-hash }}
           restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
       - if: steps.runtime.outputs.cache-hit != 'true' && steps.chromium.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
@@ -284,6 +332,7 @@ jobs:
           --health-retries 10
     steps:
       - name: Start fetching the exact tested source snapshot
+        id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
         run: *fetch-tested-source
@@ -300,7 +349,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: node_modules
-          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ steps.tested-source.outputs.setup-hash }}
           restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
       - name: Require successful source snapshot
         run: *wait-tested-source
@@ -312,7 +361,7 @@ jobs:
         id: api-chromium
         with:
           path: ~/.cache/ms-playwright
-          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ steps.tested-source.outputs.setup-hash }}
           restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
       - if: steps.api-chromium.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
