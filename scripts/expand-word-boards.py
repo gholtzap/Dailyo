@@ -67,13 +67,13 @@ packed = base64.b64encode(b''.join(struct.pack('>H', lookup[word]) for board in 
 # The public array and issued board ordering remain identical.
 prefix += 'const vocabulary = Object.keys(wordClues);\n'
 prefix += 'const packedBoards = atob(' + json.dumps(packed) + ');\n'
-prefix += '''export const wordBoards: string[][] = Array.from(
-  { length: packedBoards.length / 12 },
-  (_, board) => Array.from({ length: 6 }, (_, cell) => {
+prefix += '''export const wordBoardCount = packedBoards.length / 12;
+export function wordBoardAt(board: number): string[] {
+  return Array.from({ length: 6 }, (_, cell) => {
     const offset = board * 12 + cell * 2;
     return vocabulary[(packedBoards.charCodeAt(offset) << 8) | packedBoards.charCodeAt(offset + 1)];
-  }),
-);
+  });
+}
 '''
 path.write_text(prefix)
 print(len(boards), 'crossing layouts;', len(usage), 'distinct words')

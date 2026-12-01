@@ -1,11 +1,8 @@
+import { makeWordGuess } from "../src/games/boards/wordguess-generator.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import {
-  makeWordGuess,
-  scoreGuess,
-  letterMarks,
-} from "../src/games/boards/wordguess.js";
+import { scoreGuess, letterMarks } from "../src/games/boards/wordguess.js";
 import { wordguessAnswers } from "../src/games/boards/wordguess-answers.js";
 import {
   initialBoard,

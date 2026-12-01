@@ -373,3 +373,47 @@ test("indoor walking works at the start, end, and between rides and changes the 
     "unconnected stations cannot be reached on foot",
   );
 });
+
+test("cached station rides preserve route-specific choices, walks, and ties", () => {
+  const network = {
+    ...data,
+    walkingConnections: [{ from: "a", to: "b", seconds: 30 }],
+    patterns: [
+      ...data.patterns,
+      { route: "X", stations: ["a", "c", "d"], seconds: [80, 80] },
+    ],
+  };
+  for (const station of Object.keys(network.stations)) {
+    const warm = createRouter(network);
+    const all = warm.rides(station);
+    for (const route of ["L", "X", "Q", "missing"]) {
+      assert.deepEqual(
+        warm.rides(station, route),
+        createRouter(network).rides(station, route),
+      );
+      assert.deepEqual(
+        warm.rides(station, route),
+        all.filter((ride) => ride.route === route),
+      );
+    }
+  }
+});
+
+test("repeated assessments keep caller drafts and point arrays independent", () => {
+  const router = createRouter(data);
+  const draft = [{ route: "L" }];
+  const first = router.assess("a", "e", draft);
+  const expected = createRouter(data).assess("a", "e", [{ route: "L" }]);
+  draft[0].route = "Q";
+  first.points[0].points = -100;
+  first.legs.length = 0;
+  const fresh = [{ route: "L" }];
+  const second = router.assess("a", "e", fresh);
+  assert.deepEqual(second, expected);
+  assert.equal(second.draft, fresh);
+  assert.deepEqual(
+    router.assess("a", "d", fresh),
+    createRouter(data).assess("a", "d", fresh),
+  );
+  assert.deepEqual(router.grade("a", "e", [fresh]), expected);
+});

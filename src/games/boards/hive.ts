@@ -1,5 +1,3 @@
-import { hash, shuffle } from "../../daily/puzzles.js";
-import { hivePuzzles, hiveWords } from "./hive-data.js";
 export interface HivePuzzle {
   kind: "hive";
   size: 7;
@@ -43,26 +41,7 @@ export function hiveRank(p: HivePuzzle, score: number) {
   return rankThresholds(p).findLast((rank) => score >= rank.points)!;
 }
 // Daily puzzles walk the deck one day at a time; practice picks from it.
-export function makeHive(seed: string): HivePuzzle {
-  const day = /^\d{4}-\d{2}-\d{2}$/.test(seed)
-    ? Math.floor(Date.parse(`${seed}T00:00:00Z`) / 86400000)
-    : hash(seed);
-  const n = hivePuzzles.length;
-  const letters = hivePuzzles[((day % n) + n) % n].toUpperCase();
-  const set = new Set(letters);
-  const center = letters[0];
-  const answers = hiveWords
-    .map((w) => w.toUpperCase())
-    .filter((w) => w.includes(center) && [...w].every((c) => set.has(c)));
-  return {
-    kind: "hive",
-    size: 7,
-    center,
-    outer: shuffle([...letters.slice(1)], `hive:${seed}`),
-    answers,
-    maxScore: hiveScore(answers),
-  };
-}
+
 /** Why a word is not accepted, or "" when it scores. */
 export function rejectWord(
   p: HivePuzzle,

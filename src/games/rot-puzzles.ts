@@ -237,19 +237,30 @@ export function makeSet(
   seed: string,
   offset = 0,
   difficulty: PracticeDifficulty = "standard",
+  preparedDeck?: Array<RotData["items"][number]>,
 ): RotQuestion[] {
   if (data.kind === "shaperot")
-    return seededDeck(seed, shapePool(data, difficulty)).slice(
-      offset,
-      offset + roundCount,
-    );
-  const deck = puzzleDeck(kind, data, seed);
+    return (
+      (preparedDeck as ShapeRow[] | undefined) ??
+      seededDeck(seed, shapePool(data, difficulty))
+    ).slice(offset, offset + roundCount);
+  const deck = (preparedDeck ?? puzzleDeck(kind, data, seed)) as (
+    Place | YearEvent | string[]
+  )[];
   const questions = deck.slice(offset, offset + roundCount);
   if (kind === "yearrot") {
     const anchors = [0, 1].map(
       (index) =>
         deck[(offset + questions.length + index) % deck.length] as YearEvent,
     );
+    const available =
+      difficulty === "standard"
+        ? []
+        : uniqueYears(data.items as YearEvent[])
+            .filter(
+              (row) => !(questions as YearEvent[]).some((q) => q[0] === row[0]),
+            )
+            .sort((a, b) => a[0] - b[0]);
     return (questions as YearEvent[]).map((event, index) => {
       const previous = (questions as YearEvent[]).slice(0, index);
       if (difficulty === "standard")
@@ -257,11 +268,6 @@ export function makeSet(
           event,
           timeline: [...anchors, ...previous].sort((a, b) => a[0] - b[0]),
         };
-      const available = uniqueYears(data.items as YearEvent[])
-        .filter(
-          (row) => !(questions as YearEvent[]).some((q) => q[0] === row[0]),
-        )
-        .sort((a, b) => a[0] - b[0]);
       let selected: YearEvent[];
       if (difficulty === "easy") {
         selected = [

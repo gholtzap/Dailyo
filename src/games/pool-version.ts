@@ -1,1 +1,1 @@
-export { releasedPool } from "../daily/puzzles.js";
+export { releasedPool, releasedPoolSize } from "../daily/puzzles.js";

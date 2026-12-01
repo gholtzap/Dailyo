@@ -5,7 +5,14 @@ import { createHash } from "node:crypto";
 import { makeWordGrid } from "../src/games/boards/word-grid.js";
 import { makeCrossword } from "../src/games/boards/crossword.js";
 import { makeGroups } from "../src/games/boards/groups.js";
-import { wordBoards, wordClues } from "../src/games/boards/word-board-data.js";
+import {
+  wordBoardAt,
+  wordBoardCount,
+  wordClues,
+} from "../src/games/boards/word-board-data.js";
+const wordBoards = Array.from({ length: wordBoardCount }, (_, i) =>
+  wordBoardAt(i),
+);
 import {
   rareCategories as originalRareCategories,
   rareTriviaCategories,
@@ -117,6 +124,10 @@ test("expanded banks preserve every captured issued puzzle and answer", () => {
     // Source URLs can be repaired independently of puzzle identity and grading.
     const playable = (value: Record<string, unknown>) => ({
       ...value,
+      // Ordering rounds grade tiles; photo choices are never consumed.
+      orderrot: (value.orderrot as { options: unknown }[]).map(
+        ({ options: _options, ...question }) => question,
+      ),
       rare: (value.rare as typeof rareCategories).map(
         ({ source: _source, ...category }) => category,
       ),

@@ -164,7 +164,11 @@ const originalSizes: Record<string, number> = {
   zoomrot: 11,
   pricerot: 12,
 };
-export function releasedPool<T>(game: string, rows: T[], seed: string): T[] {
+export function releasedPoolSize(
+  game: string,
+  length: number,
+  seed: string,
+): number {
   const legacyDate = /^(?:rush:[a-z]+:)?(\d{4}-\d{2}-\d{2})(?::\d+)?$/.exec(
     seed,
   )?.[1];
@@ -175,7 +179,7 @@ export function releasedPool<T>(game: string, rows: T[], seed: string): T[] {
     )?.[1];
   const size = originalSizes[game];
   const cutoff = game === "pricerot" ? "2026-11-26" : "2026-11-18";
-  if (size && legacyDate && legacyDate <= cutoff) return rows.slice(0, size);
+  if (size && legacyDate && legacyDate <= cutoff) return Math.min(length, size);
   // Content added after November 27 must not change already-issued puzzles.
   const novemberPools: Record<string, number> = {
     ladderrot: 129,
@@ -189,7 +193,7 @@ export function releasedPool<T>(game: string, rows: T[], seed: string): T[] {
     zoomrot: 36,
   };
   if (novemberPools[game] && date && date <= "2026-11-27")
-    return rows.slice(0, novemberPools[game]);
+    return Math.min(length, novemberPools[game]);
   // Append-only content expansion. Issued Daily and dated Rush games keep their
   // exact deck, choices and scoring; practice immediately uses the larger bank.
   const issuedNovemberPools: Record<string, number> = {
@@ -205,6 +209,11 @@ export function releasedPool<T>(game: string, rows: T[], seed: string): T[] {
     zoomrot: 68,
   };
   if (issuedNovemberPools[game] && date && date <= "2026-11-30")
-    return rows.slice(0, issuedNovemberPools[game]);
-  return rows;
+    return Math.min(length, issuedNovemberPools[game]);
+  return length;
+}
+
+export function releasedPool<T>(game: string, rows: T[], seed: string): T[] {
+  const size = releasedPoolSize(game, rows.length, seed);
+  return size === rows.length ? rows : rows.slice(0, size);
 }
