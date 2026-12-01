@@ -46,7 +46,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # Must equal the browser matrix size; ci-finish.mjs fails on a mismatch.
-          CI_BROWSER_SHARDS: 32
+          CI_BROWSER_SHARDS: 48
         run: node scripts/ci-finish.mjs
 
   proofs:
@@ -123,6 +123,22 @@ jobs:
             30,
             31,
             32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
           ]
     steps:
       - name: Start fetching the exact tested source snapshot

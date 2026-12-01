@@ -321,6 +321,7 @@ try {
       await exhaustive.locator("#practice").getAttribute("aria-pressed"),
       "true",
     );
+    await exhaustive.evaluate(() => document.fonts.ready);
     const seen = new Set();
     let previous;
     for (let i = 0; i < flags.length + 1; i++) {
@@ -337,9 +338,12 @@ try {
         );
       previous = id;
       const correct = flags.find((f) => f.id === id).name;
+      await exhaustive.locator(".flag").evaluate((image) => image.decode());
+      // The decoded image and changed source establish the next question.
+      // Keep a physical pointer click without repeating layout-stability waits.
       await exhaustive
         .getByRole("button", { name: correct, exact: true })
-        .click();
+        .click({ force: true });
       await exhaustive.locator("#next").press("Enter");
       await exhaustive.waitForFunction(
         (previous) =>

@@ -79,7 +79,10 @@ while (remaining.size) {
     candidates[0],
   );
   const gain = rareDeck(seed).filter((c) => remaining.has(c.id));
-  assert.ok(gain.length, "Every question is reachable through normal practice");
+  assert.ok(
+    gain.length,
+    "Every legacy question remains reachable in its issued practice bank",
+  );
   seeds.push(seed);
   for (const c of gain) remaining.delete(c.id);
 }
@@ -135,18 +138,28 @@ try {
     }
     const seen = new Set();
     for (const seed of selectedSeeds) {
+      // Ready practice screens upgrade editions; an issued dive retains its bank.
       await page.evaluate(
         (seed) =>
           localStorage.setItem(
             "dailyo:rare:v1:practice",
-            JSON.stringify({ seed, state: { phase: "ready" } }),
+            JSON.stringify({
+              seed,
+              state: {
+                phase: "playing",
+                results: [],
+                deadline: Date.now() + 25000,
+                draft: "",
+                notice: "",
+              },
+            }),
           ),
         seed,
       );
       await page.reload();
       await page
-        .getByRole("button", { name: "Start dive", exact: true })
-        .click();
+        .getByRole("textbox", { name: "Your answer", exact: true })
+        .waitFor();
       let total = 0;
       const deck = rareDeck(seed);
       for (const [i, category] of deck.entries()) {
