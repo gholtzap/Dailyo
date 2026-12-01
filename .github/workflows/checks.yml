@@ -227,9 +227,10 @@ jobs:
               if hashlib.sha1(payload).hexdigest()!=oid: raise RuntimeError('Cached source blob mismatch: '+oid)
               obj=pathlib.Path('.git/objects')/oid[:2]/oid[2:]
               obj.parent.mkdir(parents=True,exist_ok=True); obj.write_bytes(zlib.compress(payload,1))
-            # Bound API fan-out across the runner matrix; never retry or replace
-            # corrupt objects. Every fetched payload must match its tree hash.
-            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            # Only the API job restores source objects. Fetch its missing blobs
+            # eight at a time; never retry or replace corrupt objects. Every
+            # fetched payload must still match its tree hash.
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
               list(pool.map(fetch_blob,missing))
             print(f'Fetched {len(missing)} missing source blobs by tree hash')
             git('checkout','--quiet','--detach','--force',sha)
