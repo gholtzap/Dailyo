@@ -1,3 +1,4 @@
+import { ciWidths } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
@@ -13,9 +14,11 @@ const safari = process.argv.includes("--webkit");
 const browser = await (safari ? webkit : chromium).launch();
 const reports = [],
   receipts = [];
+const ciWidth = process.argv.find((arg) => arg.startsWith("--ci-width="));
+const variant = ciWidth ? `-${ciWidth.split("=")[1]}` : "";
 const day = "2026-11-30",
   dailyKey = `dailyo:rare:v1:daily:${day}`;
-const widths = process.argv.includes("--quick") ? [390] : [390, 1440];
+const widths = process.argv.includes("--quick") ? [390] : ciWidths([390, 1440]);
 function luminance(rgb) {
   const channels = rgb
     .match(/[\d.]+/g)
@@ -459,7 +462,7 @@ try {
 } finally {
   await browser.close();
   await fs.writeFile(
-    `${output}/${safari ? "webkit-" : ""}receipt.json`,
+    `${output}/${safari ? "webkit-" : ""}receipt${variant}.json`,
     JSON.stringify(
       {
         command:
@@ -467,7 +470,8 @@ try {
           base +
           " node tests/rare-game.mjs" +
           (safari ? " --webkit" : "") +
-          (process.argv.includes("--quick") ? " --quick" : ""),
+          (process.argv.includes("--quick") ? " --quick" : "") +
+          (ciWidth ? ` ${ciWidth}` : ""),
         base,
         receipts,
         reports,

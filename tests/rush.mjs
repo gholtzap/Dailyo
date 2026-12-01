@@ -364,6 +364,7 @@ try {
       await page
         .getByRole("button", { name: "Skip game", exact: true })
         .click();
+    await page.getByRole("heading", { name: "Rush recap" }).waitFor();
     assert.equal(await page.locator("#rush-score").textContent(), "0 correct");
     assert.equal(await page.locator("#rush-copy-status").textContent(), "");
     assert.equal(

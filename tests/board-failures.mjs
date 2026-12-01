@@ -212,8 +212,7 @@ try {
         )
         .first();
       await entry.waitFor();
-      const value = () =>
-        game === "sudoku" ? entry.textContent() : entry.inputValue();
+      const value = () => entry.inputValue();
       if (game === "sudoku") {
         await entry.focus();
         await entry.press("9");

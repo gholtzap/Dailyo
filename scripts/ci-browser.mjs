@@ -43,6 +43,10 @@ if (actualWorld) {
   durationsMs[world.at(-1)] ??= 5000;
 }
 const split = {
+  "node tests/rare-game.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
+  "node tests/board-directory.mjs": [390, 1440].map(
+    (width) => `--ci-width=${width}`,
+  ),
   "node tests/feed-personalization.mjs": [390, 1440].map(
     (width) => `--ci-width=${width}`,
   ),

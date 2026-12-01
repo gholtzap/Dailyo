@@ -15,7 +15,7 @@ export function playSudokuFinish(
   if (!revealMotionAllowed()) return;
   const pop = designDuration("--duration-pop");
   let last = 0;
-  for (const cell of root.querySelectorAll<HTMLElement>(
+  for (const cell of root.querySelectorAll<HTMLInputElement>(
     ".sudoku-grid [data-cell]",
   )) {
     const i = Number(cell.dataset.cell);
@@ -44,7 +44,7 @@ export function playSudokuFinish(
         },
       );
       last = Math.max(last, delay + pop / 2);
-    } else if (before[i] !== cell.textContent) {
+    } else if (before[i] !== cell.value) {
       const delay = i * 10;
       cell.animate(
         [{ color: "transparent" }, { color: designValue("--muted") }],

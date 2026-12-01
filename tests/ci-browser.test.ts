@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -51,6 +51,8 @@ test("browser shards cover every package command once and preserve child failure
           "node tests/puzzle-pools-browser.mjs": 12,
           "node tests/photo-map-motion.mjs": 12,
           "node tests/second-playtest.mjs": 12,
+          "node tests/rare-game.mjs": 12,
+          "node tests/board-directory.mjs": 12,
         },
       }),
     );
@@ -62,6 +64,8 @@ test("browser shards cover every package command once and preserve child failure
       "puzzle-pools-browser",
       "photo-map-motion",
       "second-playtest",
+      "rare-game",
+      "board-directory",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
@@ -89,6 +93,8 @@ test("browser shards cover every package command once and preserve child failure
             "puzzle-pools-browser",
             "photo-map-motion",
             "second-playtest",
+            "rare-game",
+            "board-directory",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -144,6 +150,15 @@ test("browser shards cover every package command once and preserve child failure
       ].sort(),
       "Every playtest viewport and shared recovery journey must run exactly once",
     );
+    for (const name of ["rare-game", "board-directory"])
+      assert.deepEqual(
+        visited
+          .filter((row) => row[0] === name)
+          .map((row) => row.slice(1).join(" "))
+          .sort(),
+        ["--ci-width=1440", "--ci-width=390"],
+        `${name} must run each viewport exactly once`,
+      );
     for (const shard of ["0/3", "4/3", "1/0", "wrong"])
       assert.notEqual(
         spawnSync(
