@@ -1,6 +1,6 @@
 {
   "sourceSha": "b7df481283e6481cd5380aa389fd5f2b94e9af44",
-  "measurement": "Run 46588363501 used the packed source cache and four workers. All checks except a transient Chess Rush feedback assertion passed; that test now controls the clock during feedback, preserving native moves and both verdict checks. Successful command durations below are hosted observations. New independent world-quiz, photo-layout and theme selectors use conservative fractions of their measured parent plus process overhead, pending hosted measurement. This preserves every game, viewport and system-preference context, and leaves the budget at 60000ms plus its mandatory 4000ms finalization reserve. Failed and cold measurements remain in the evidence log.",
+  "measurement": "Run 46588363501 used the packed source cache and four workers. All checks except a transient Chess Rush feedback assertion passed; that test now controls the clock during feedback, preserving native moves and both verdict checks. Successful command durations below are hosted observations. New independent world-quiz, photo-layout and theme selectors use conservative fractions of their measured parent plus process overhead, pending hosted measurement. This preserves every game, viewport and system-preference context, and leaves the budget at 60000ms plus its mandatory 4000ms finalization reserve. Failed and cold measurements remain in the evidence log. The next run uses a 17.7MB sparse browser source object cache, independently tree-verified deferred media, six workers, and four legacy-bank partitions; their performance remains unmeasured on GitHub. Every photo assertion and screenshot remains, with five required fixture images prepared concurrently before each normal game navigation. The verify job also explicitly requires every blob of the complete tested tree and full strict Git integrity.",
   "durationsMs": {
     "node tests/puzzle-pools-browser.mjs": 113231.803143,
     "node tests/second-playtest.mjs": 28391.858299,
@@ -658,7 +658,15 @@
     "node tests/photo-layout.mjs --ci-width=1440 --ci-game=zoomrot": 6589.96705525,
     "node tests/photo-layout.mjs --ci-width=1440 --ci-game=pricerot": 6589.96705525,
     "node tests/dark-theme.mjs --ci-width=1440 --ci-color-scheme=light": 6999.06762025,
-    "node tests/dark-theme.mjs --ci-width=1440 --ci-color-scheme=dark": 6999.06762025
+    "node tests/dark-theme.mjs --ci-width=1440 --ci-color-scheme=dark": 6999.06762025,
+    "node tests/rare-bank-browser.mjs --ci-width=390 --ci-part=1/4": 9855.998456,
+    "node tests/rare-bank-browser.mjs --ci-width=390 --ci-part=2/4": 8155.998455999999,
+    "node tests/rare-bank-browser.mjs --ci-width=390 --ci-part=3/4": 8155.998455999999,
+    "node tests/rare-bank-browser.mjs --ci-width=390 --ci-part=4/4": 8155.998455999999,
+    "node tests/rare-bank-browser.mjs --ci-width=1440 --ci-part=1/4": 16425.8705455,
+    "node tests/rare-bank-browser.mjs --ci-width=1440 --ci-part=2/4": 14725.8705455,
+    "node tests/rare-bank-browser.mjs --ci-width=1440 --ci-part=3/4": 14725.8705455,
+    "node tests/rare-bank-browser.mjs --ci-width=1440 --ci-part=4/4": 14725.8705455
   },
   "additionalMeasurements": [
     {

@@ -65,7 +65,7 @@ const split = {
     ),
   ),
   "node tests/rare-bank-browser.mjs": [390, 1440].flatMap((width) =>
-    [1, 2].map((part) => `--ci-width=${width} --ci-part=${part}/2`),
+    [1, 2, 3, 4].map((part) => `--ci-width=${width} --ci-part=${part}/4`),
   ),
   "node tests/rare-game.mjs": [
     ...[390, 1440].flatMap((width) =>

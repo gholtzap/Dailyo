@@ -134,6 +134,21 @@ try {
         const expected = new Set(selected.flatMap((batch) => batch.targets));
         const seen = new Set();
         for (const batch of selected) {
+          // Prepare these five fixture files concurrently; the game still loads
+          // and decodes every image through its own normal browser request.
+          await Promise.all(
+            batch.deck.map(async ({ item }) => {
+              const response = await page.request.get(
+                new URL(item.image, base).href,
+              );
+              assert.equal(
+                response.status(),
+                200,
+                "Every clue image must be available",
+              );
+              await response.dispose();
+            }),
+          );
           await page.evaluate(
             ({ game, seed, difficulty }) => {
               localStorage.setItem(
