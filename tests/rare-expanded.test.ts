@@ -1,3 +1,4 @@
+import { rareCalendarPracticePrefix } from "../src/games/rare-calendar.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -19,7 +20,7 @@ test("Rare expansion preserves issued editions and keeps the everyday question m
   );
   for (const [seed, expected] of Object.entries(issued))
     assert.deepEqual(rareDeck(seed), expected);
-  assert.ok(newRarePracticeSeed().startsWith(rareExpandedPracticePrefix));
+  assert.ok(newRarePracticeSeed().startsWith(rareCalendarPracticePrefix));
   const seen = new Set<string>();
   for (let i = 0; i < 2000; i++) {
     const deck = rareDeck(`${rareExpandedPracticePrefix}content-${i}`);
@@ -29,19 +30,23 @@ test("Rare expansion preserves issued editions and keeps the everyday question m
     assert.equal(deck.filter((c) => c.group === "wildcard").length, 1);
     for (const c of deck) seen.add(c.id);
   }
-  const dailySeen = new Set<string>();
-  for (let i = 0; i < 135; i++) {
-    const day = new Date(
-      Date.parse(rareExpandedLaunch + "T00:00:00Z") + i * 86400000,
-    )
-      .toISOString()
-      .slice(0, 10);
-    for (const c of rareDeck(day)) dailySeen.add(c.id);
-  }
+  // The intermediate release assigned December 2. The calendar edition
+  // replaces subsequent dates; expanded1 practice still exposes its entire bank.
+  assert.deepEqual(
+    rareDeck(rareExpandedLaunch).map((c) => c.id),
+    [
+      "hobbies",
+      "insects",
+      "kitchen-tools",
+      "board-games",
+      "cleaning",
+      "trivia-taxonomic-ranks",
+      "travel-bag",
+    ],
+  );
   assert.equal(rareTriviaCategories.length, 130);
   for (const c of rareTriviaCategories) {
     assert.ok(seen.has(c.id), c.id);
-    assert.ok(dailySeen.has(c.id), `Daily: ${c.id}`);
     for (const a of c.answers)
       for (const alias of [a.name, ...a.aliases])
         assert.equal(gradeRare(c, alias)?.name, a.name, `${c.id}: ${alias}`);

@@ -8,6 +8,14 @@ import {
 
 import { rareConsumerCategories, rareAnswerForms } from "./rare-bank.js";
 
+import {
+  rareCalendarCategories,
+  rareCalendarDeck,
+  rareCalendarLaunch,
+  rareCalendarPracticePrefix,
+  rarePracticeDeck,
+} from "./rare-calendar.js";
+
 export const rareRounds = 7;
 export const rareSeconds = 25;
 export const rareMaximum = rareRounds * 100;
@@ -46,8 +54,12 @@ export const rareConsumerPracticePrefix = "practice:everyday1-";
 export const rareExpandedLaunch = "2026-12-02";
 export const rareExpandedPracticePrefix = "practice:expanded1-";
 export const newRarePracticeSeed = () =>
-  `${rareExpandedPracticePrefix}${crypto.randomUUID()}`;
+  `${rareCalendarPracticePrefix}${crypto.randomUUID()}`;
 export function rareDeck(seed: string) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(seed) && seed >= rareCalendarLaunch)
+    return rareCalendarDeck(seed);
+  if (seed.startsWith(rareCalendarPracticePrefix))
+    return rarePracticeDeck(seed, []);
   const daily = /^\d{4}-\d{2}-\d{2}$/.test(seed) && seed >= rareConsumerLaunch;
   const expanded =
     (/^\d{4}-\d{2}-\d{2}$/.test(seed) && seed >= rareExpandedLaunch) ||
@@ -140,6 +152,9 @@ function answerForms(category: RareCategory) {
 const knownConsumerWords = new Set(
   rareConsumerCategories.flatMap((c) => [...answerForms(c).keys()]),
 );
+const knownCalendarWords = new Set(
+  rareCalendarCategories.flatMap((c) => [...answerForms(c).keys()]),
+);
 function oneTypo(a: string, b: string) {
   if (Math.abs(a.length - b.length) > 1) return false;
   if (a === b) return true;
@@ -164,7 +179,11 @@ function gradeConsumer(category: RareCategory, value: string) {
   if (exact) return exact.length === 1 ? exact[0] : undefined;
   // No fuzzy matching of short inputs, digits, other known words or multiple
   // possible concepts. One insertion/deletion/substitution/transposition only.
-  if (key.length < 5 || /\d/.test(key) || knownConsumerWords.has(key))
+  if (
+    key.length < 5 ||
+    /\d/.test(key) ||
+    (category.edition ? knownCalendarWords : knownConsumerWords).has(key)
+  )
     return undefined;
   const candidates = new Map<string, RareAnswer>();
   for (const [form, answers] of forms)
