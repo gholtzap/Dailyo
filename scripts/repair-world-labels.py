@@ -19,15 +19,15 @@ for folder in (ROOT / 'dist/world-data').iterdir():
     file = folder / 'network.json'
     if not file.exists():
         continue
-    original = file.read_text()
-    network = json.loads(original)
+    network = json.loads(file.read_text())
+    original_labels = [(station['name'], station.get('label')) for station in network['stations'].values()]
     for sid, entry in overrides.get(folder.name, {}).items():
         network['stations'][sid]['name'] = entry['name']
     # The builder owns public line and geographic context for homonymous stops.
     builder.label_stations(network)
-    encoded = json.dumps(network, ensure_ascii=False, separators=(',', ':'))
-    if json.loads(original) != network:
-        file.write_text(encoded)
+    labels = [(station['name'], station['label']) for station in network['stations'].values()]
+    if labels != original_labels:
+        file.write_text(json.dumps(network, ensure_ascii=False, separators=(',', ':')))
     challenges_file = folder / 'challenges.json'
     challenges = json.loads(challenges_file.read_text())
     changed = False
