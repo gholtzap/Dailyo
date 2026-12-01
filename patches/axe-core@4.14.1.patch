@@ -1,5 +1,5 @@
 diff --git a/axe.js b/axe.js
-index 51cb0ceeb79efca869563411531e1437f57ddd78..511b57e67e8929ad6bc50c6519e1cd9630b28914 100644
+index 51cb0ceeb79efca869563411531e1437f57ddd78..14e8d5692c6277d9fa5ea4ab827a9573cae84942 100644
 --- a/axe.js
 +++ b/axe.js
 @@ -20256,10 +20256,16 @@
@@ -22,20 +22,15 @@ index 51cb0ceeb79efca869563411531e1437f57ddd78..511b57e67e8929ad6bc50c6519e1cd96
          });
        });
        var gridContainer = grid.container;
-@@ -31009,12 +31015,13 @@
+@@ -31009,7 +31015,10 @@
        if (!visibleText) {
          return true;
        }
 -      if (is_human_interpretable_default(accText) < 1 || is_human_interpretable_default(visibleText) < 1) {
--        return void 0;
--      }
-+      // Exact word containment is conclusive even for a single-letter key.
-       if (isLabelContainedInName(visibleText, accText)) {
-         return true;
++      // A literal letter is meaningful on keys and route selectors. Symbols
++      // and other uninterpretable strings retain the engine's review result.
++      var literalLetter = /^\p{L}$/u.test(visibleText);
++      if ((is_human_interpretable_default(accText) < 1 || is_human_interpretable_default(visibleText) < 1) && !literalLetter) {
+         return void 0;
        }
-+      if (is_human_interpretable_default(accText) < 1 || is_human_interpretable_default(visibleText) < 1) {
-+        return void 0;
-+      }
-       var valueTextRoles = (_options$valueTextRol = options === null || options === void 0 ? void 0 : options.valueTextRoles) !== null && _options$valueTextRol !== void 0 ? _options$valueTextRol : [];
-       if (valueTextRoles.includes(get_role_default(virtualNode))) {
-         this.data({
+       if (isLabelContainedInName(visibleText, accText)) {
