@@ -1,4 +1,16 @@
 import type { Challenge, Network, QuizItem } from "../types.js";
+// A dataset is immutable for its page/API lifetime. Retain only recent runs;
+// changing its identity or seed starts a new selection. Factories are not kept.
+const runs = new WeakMap<object, Map<string, unknown>>();
+export function cachedRun<T>(source: object, key: string, prepare: () => T): T {
+  let entries = runs.get(source);
+  if (!entries) runs.set(source, (entries = new Map()));
+  if (entries.has(key)) return entries.get(key) as T;
+  const value = prepare();
+  if (entries.size >= 16) entries.delete(entries.keys().next().value!);
+  entries.set(key, value);
+  return value;
+}
 let dailyFormatter: Intl.DateTimeFormat;
 export function dailyDate() {
   dailyFormatter ??= new Intl.DateTimeFormat("en-CA", {

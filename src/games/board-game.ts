@@ -761,6 +761,61 @@ const markLabels: Record<LetterMark, string> = {
   near: "in the word, elsewhere",
   miss: "not in the word",
 };
+// Playing + draft edit -> Playing: clear the prior notice, save the draft,
+// repaint only the entry. Submitted moves still go through act()/draw();
+// terminal boards reject draft edits in typeLetter()/typeHive().
+function paintDraft() {
+  const previous = state;
+  state = stepBoard(puzzle, state, { type: "clear" });
+  rejected = false;
+  if (puzzle.kind === "wordguess" || state !== previous) save();
+  if (puzzle.kind === "wordguess") {
+    const row = quiz.querySelector<HTMLElement>(
+      `.wordguess-row[data-row="${state.values.length}"]`,
+    )!;
+    row.classList.remove("is-missed");
+    if (draft) {
+      row.removeAttribute("aria-hidden");
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", `Guess ${state.values.length + 1}`);
+    } else {
+      row.setAttribute("aria-hidden", "true");
+      row.removeAttribute("role");
+      row.removeAttribute("aria-label");
+    }
+    row.querySelectorAll<HTMLElement>(".wordguess-tile").forEach((tile, i) => {
+      const letter = draft[i] ?? "";
+      tile.textContent = letter;
+      if (letter) {
+        tile.dataset.mark = "typed";
+        tile.removeAttribute("aria-hidden");
+        tile.setAttribute("role", "img");
+        tile.setAttribute("aria-label", letter);
+      } else {
+        delete tile.dataset.mark;
+        tile.setAttribute("aria-hidden", "true");
+        tile.removeAttribute("role");
+        tile.removeAttribute("aria-label");
+      }
+    });
+    quiz.querySelector(".puzzle-feedback")!.textContent = "";
+  } else if (puzzle.kind === "hive") {
+    const center = puzzle.center;
+    const entry = quiz.querySelector<HTMLElement>(".hive-entry")!;
+    entry.classList.remove("is-missed", "is-stale");
+    entry.replaceChildren(
+      ...[...draft].map((letter) =>
+        el("span", letter, letter === center ? "hive-entry-center" : undefined),
+      ),
+    );
+    quiz
+      .querySelectorAll(".is-fresh")
+      .forEach((node) => node.classList.remove("is-fresh"));
+    const feedback = quiz.querySelector<HTMLElement>(".hive-feedback")!;
+    feedback.textContent = "";
+    feedback.dataset.tone = "miss";
+  }
+}
 function typeLetter(key: string) {
   if (puzzle.kind !== "wordguess" || state.phase !== "playing") return;
   const next =
@@ -773,11 +828,7 @@ function typeLetter(key: string) {
   draft = next;
   listFailed = false;
   // Editing the word answers the last notice, so it goes with the change.
-  if (state.notice) act({ type: "clear" });
-  else {
-    save();
-    draw();
-  }
+  paintDraft();
 }
 async function submitGuess() {
   if (puzzle.kind !== "wordguess" || state.phase !== "playing") return;
@@ -889,8 +940,7 @@ function typeHive(key: string) {
   if (next === draft) return;
   draft = next;
   hiveFound = "";
-  if (state.notice) act({ type: "clear" });
-  else draw();
+  paintDraft();
 }
 function submitHive() {
   if (puzzle.kind !== "hive" || state.phase !== "playing" || hiveStale) return;

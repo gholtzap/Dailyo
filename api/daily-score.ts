@@ -176,15 +176,18 @@ export function grade(
     return gradeChess(expected.puzzles, answers);
   }
   if (game === "train") {
-    if (!train) {
-      const network = readData<Network>("data/network.json");
-      train = {
-        network,
-        challenges: readData<Challenge[]>("data/challenges.json"),
-        router: createRouter(network),
-      };
-    }
-    let selected = train;
+    const defaultTrain = () => {
+      if (!train) {
+        const network = readData<Network>("data/network.json");
+        train = {
+          network,
+          challenges: readData<Challenge[]>("data/challenges.json"),
+          router: createRouter(network),
+        };
+      }
+      return train;
+    };
+    let selected: NonNullable<typeof train>;
     let city: WorldCity | undefined;
     let version: unknown;
     try {
@@ -210,7 +213,7 @@ export function grade(
         };
         const challenges =
           city.slug === "nyc"
-            ? train.challenges
+            ? readData<Challenge[]>("data/challenges.json")
             : readJson<Challenge[]>(`world-data/${city.slug}/challenges.json`);
         worldTrains.set(city.slug, {
           network,
@@ -219,7 +222,7 @@ export function grade(
         });
       }
       selected = worldTrains.get(city.slug)!;
-    }
+    } else selected = defaultTrain();
     const { network, challenges, router } = selected;
     const { id, challenge } = puzzleFor(
       city ? `train-world:${city.slug}` : game,

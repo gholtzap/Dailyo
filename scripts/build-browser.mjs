@@ -12,6 +12,9 @@ function sources(directory) {
 
 // Keep the existing module URLs and public exports. The verified .mjs files
 // are copied separately; this does not transform their generated proof output.
+execFileSync("bun", ["scripts/build-quick-banks.ts", "--check"], {
+  stdio: "inherit",
+});
 execFileSync(
   "bun",
   [

@@ -1,4 +1,4 @@
-import { loadDataset } from "../data.js";
+import { loadDataset, loadRushPuzzle } from "../data.js";
 import { priceControl } from "./price-control.js";
 import { turnQuestion } from "./question-turn.js";
 import {
@@ -90,6 +90,7 @@ interface Session {
   index: number;
 }
 let rows: VisualItem[] = [];
+let rushQuestions: VisualQuestion[] | undefined;
 let day = dailyDate();
 let dailySaved = true;
 let mode: "daily" | "practice" =
@@ -110,7 +111,8 @@ function mount(
   saved?: JsonValue,
   level: PracticeDifficulty = "standard",
 ): Session {
-  const questions = visualSet(game, rows, seed, isRush, rushRound ?? 0, level);
+  const questions =
+    rushQuestions ?? visualSet(game, rows, seed, isRush, rushRound ?? 0, level);
   const session: Session = {
     seed,
     questions,
@@ -861,6 +863,11 @@ function draw() {
 async function start() {
   rows = await loadDataset<VisualItem[]>(`/games/data/${game}.json`, "visual");
   if (isRush) {
+    rushQuestions = await loadRushPuzzle<VisualQuestion[]>(
+      game,
+      rushSeed(game),
+      rushRound!,
+    );
     const saved = readRushDraft<{
       seed: string;
       answers: VisualAnswer[];

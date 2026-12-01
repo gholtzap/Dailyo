@@ -1,5 +1,5 @@
 import type { JsonValue } from "../types.js";
-import { shuffle } from "../daily/puzzles.js";
+import { cachedRun, shuffle } from "../daily/puzzles.js";
 import type { PracticeDifficulty } from "./difficulty.js";
 import { findMove, isCheckmate, parseFen, play } from "./chess-rules.js";
 import type { Position } from "./chess-rules.js";
@@ -84,18 +84,29 @@ export function chessSet(
 ): ChessPuzzle[] {
   if (options.rush !== undefined) {
     // Each round may use harder mates than the last; no mate repeats in a run.
-    const deck = shuffle(data.mates, `chessrot:mates:v1:${seed}`);
-    const used = new Set<ChessPuzzle>();
-    let chosen = deck[0]!;
-    for (let round = 0; round <= options.rush; round++) {
+    const { deck, used, chosen } = cachedRun(data, `mates:${seed}`, () => ({
+      deck: shuffle(data.mates, `chessrot:mates:v1:${seed}`),
+      used: new Set<ChessPuzzle>(),
+      chosen: [] as ChessPuzzle[],
+    }));
+    for (
+      let round = chosen.length;
+      round <= Math.min(options.rush, deck.length - 1);
+      round++
+    ) {
       const cap = RUSH_FIRST_CAP + round * RUSH_CAP_STEP;
-      chosen =
+      const next =
         deck.find((p) => !used.has(p) && p.rating < cap) ??
         deck.find((p) => !used.has(p)) ??
         deck[round % deck.length]!;
-      used.add(chosen);
+      used.add(next);
+      chosen.push(next);
     }
-    return [chosen];
+    return [
+      options.rush < deck.length
+        ? chosen[options.rush]!
+        : deck[options.rush % deck.length]!,
+    ];
   }
   if (options.difficulty) {
     const [low, high] = PRACTICE_RANGES[options.difficulty];
@@ -155,14 +166,23 @@ export function validChessAnswer(
   puzzle: ChessPuzzle,
   value: JsonValue | undefined,
 ): value is ChessAnswer & JsonValue {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  return checkedOutcome(puzzle, value) !== undefined;
+}
+
+function checkedOutcome(
+  puzzle: ChessPuzzle,
+  value: JsonValue | undefined,
+): ChessOutcome | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return;
   const answer = value as unknown as ChessAnswer;
-  return (
+  if (!(
     Array.isArray(answer.moves) &&
     typeof answer.revealed === "boolean" &&
     answer.moves.length <= (puzzle.solution.length + 1) / 2 &&
-    chessOutcome(puzzle, answer) !== undefined
-  );
+    answer.moves.every((move) => typeof move === "string")
+  ))
+    return;
+  return chessOutcome(puzzle, answer);
 }
 
 /** The number solved, or undefined when any answer is unfinished or invalid. */
@@ -171,8 +191,8 @@ export function gradeChess(puzzles: ChessPuzzle[], values: JsonValue[]) {
   let solved = 0;
   for (const [index, puzzle] of puzzles.entries()) {
     const value = values[index];
-    if (!validChessAnswer(puzzle, value)) return;
-    const outcome = chessOutcome(puzzle, value);
+    const outcome = checkedOutcome(puzzle, value);
+    if (outcome === undefined) return;
     if (outcome === "playing") return;
     if (outcome === "solved") solved++;
   }

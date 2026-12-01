@@ -67,11 +67,12 @@ export function priceRuler({
   return ruler;
 }
 
+const currency = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
 export function money(cents: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(cents / 100);
+  return currency.format(cents / 100);
 }
 
 /** "$3.01 over" or "76¢ under"; exact guesses need no distance. */
