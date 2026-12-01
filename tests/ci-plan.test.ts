@@ -55,3 +55,23 @@ test("PR feedback follows imports and falls back safely for unknown inputs", () 
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("documentation-only and full-fallback plans do not read the import graph", () => {
+  const options = {
+    root: join(tmpdir(), "dailyo-plan-unused-root-does-not-exist"),
+    unit: ["tests/a.test.ts"],
+    browser: ["node tests/browser.mjs"],
+  };
+  assert.deepEqual(planChecks(["README.md"], options).unit, []);
+  assert.deepEqual(planChecks([], options).browser, []);
+  for (const changed of [
+    ["bun.lock"],
+    ["AGENTS.md"],
+    ["README.md", "design/tokens.json"],
+  ]) {
+    const plan = planChecks(changed, options);
+    assert.equal(plan.full, true);
+    assert.deepEqual(plan.unit, options.unit);
+    assert.deepEqual(plan.browser, options.browser);
+  }
+});
