@@ -117,6 +117,10 @@ test("expanded banks preserve every captured issued puzzle and answer", () => {
     // Source URLs can be repaired independently of puzzle identity and grading.
     const playable = (value: Record<string, unknown>) => ({
       ...value,
+      // Ordering rounds grade tiles; photo choices are never consumed.
+      orderrot: (value.orderrot as { options: unknown }[]).map(
+        ({ options: _options, ...question }) => question,
+      ),
       rare: (value.rare as typeof rareCategories).map(
         ({ source: _source, ...category }) => category,
       ),
