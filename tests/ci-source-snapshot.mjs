@@ -57,6 +57,8 @@ try {
   git("init", "--quiet", original);
   await writeFile(join(original, "bun.lock"), "frozen-lock\n");
   await writeFile(join(original, "source-marker"), "exact-source\n");
+  const media = new Uint8Array([0, 255, 1, 128, 99]);
+  await writeFile(join(original, "photo.webp"), media);
   const manifest = JSON.stringify({
     type: "module",
     patchedDependencies: { "engine@1": "patches/engine.patch" },
@@ -249,6 +251,10 @@ try {
         `${mode}: ${result.output}`,
       );
       if (mode === "success") {
+        assert.deepEqual(
+          new Uint8Array(await readFile(join(cwd, "photo.webp"))),
+          media,
+        );
         assert.equal(
           archiveRequests,
           1,

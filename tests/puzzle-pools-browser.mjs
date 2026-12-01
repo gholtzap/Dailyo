@@ -125,6 +125,7 @@ try {
             { game, seed: batch.seed, difficulty },
           );
           await page.goto(`${base}/${game}/?practice=1`);
+          await page.evaluate(() => document.fonts.ready);
           for (const [index, q] of batch.deck.entries()) {
             const row = byId.get(q.item.id);
             const capture = batch.targets.includes(row.id);
@@ -161,16 +162,25 @@ try {
                 fullPage: true,
               });
             }
+            // The decoded reduced-motion question is ready. Send real pointer
+            // input without repeating Playwright's two-frame stability wait.
+            await page.locator("#visual-feedback").waitFor({ state: "hidden" });
             await page
               .getByRole("button", { name: row.name, exact: true })
-              .click();
+              .click({ force: true });
             await page
               .locator("#visual-feedback")
               .filter({ hasText: "100 / 100 points" })
               .waitFor();
             await image.evaluate((i) => i.decode());
             assert.equal(await image.getAttribute("alt"), row.name);
-            await page.locator(".visual-source summary").click();
+            await page.locator(".visual-source summary").click({ force: true });
+            assert.equal(
+              await page
+                .locator(".visual-source")
+                .evaluate((node) => node.open),
+              true,
+            );
             assert.equal(
               await page
                 .locator(".visual-source a")
@@ -205,7 +215,7 @@ try {
                 name: index === 4 ? "See results" : "Next",
                 exact: true,
               })
-              .click();
+              .click({ force: true });
           }
           await page
             .getByRole("heading", { name: "500 / 500 points", exact: true })

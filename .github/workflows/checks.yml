@@ -209,7 +209,9 @@ jobs:
               if hashlib.sha1(payload).hexdigest()!=oid: raise RuntimeError('Archive blob mismatch: '+name)
               obj=pathlib.Path('.git/objects')/oid[:2]/oid[2:]
               obj.parent.mkdir(parents=True,exist_ok=True)
-              if not obj.exists(): obj.write_bytes(zlib.compress(payload,1))
+              # Encoded media are already compressed; these local objects are verification scratch.
+              level=0 if pathlib.Path(name).suffix.lower() in {'.webp','.png','.jpg','.jpeg','.woff2','.gif','.ico'} else 1
+              if not obj.exists(): obj.write_bytes(zlib.compress(payload,level))
               target=pathlib.Path(name); target.parent.mkdir(parents=True,exist_ok=True)
               target.write_bytes(data); target.chmod(int(mode,8) & 0o777)
               seen.add(name)

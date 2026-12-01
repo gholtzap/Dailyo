@@ -161,8 +161,10 @@ try {
       await p.getByRole("button", { name: "Practice", exact: true }).click();
       await map.waitFor();
       await map.press("ArrowRight");
+      await p.locator(".city-pin").waitFor({ state: "visible" });
       assert.equal(await p.locator(".city-pin").count(), 1);
       await p.getByRole("button", { name: "Clear pin", exact: true }).click();
+      await p.locator(".city-pin").waitFor({ state: "detached" });
       assert.equal(await p.locator(".city-pin").count(), 0);
       assert.equal(
         await p
