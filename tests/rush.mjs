@@ -13,6 +13,7 @@ import {
 } from "../dist/games/rot-puzzles.js";
 import { visualSet, prepareVisual } from "../dist/games/visual-puzzles.js";
 import { base } from "./browser-helpers.mjs";
+import { ciWidths } from "./ci-parts.mjs";
 
 const policy = JSON.parse(
   await fs.readFile(new URL("../ui-policy.json", import.meta.url)),
@@ -26,7 +27,10 @@ const lint = process.argv.includes("--ui"),
   reports = [];
 const browser = await chromium.launch();
 try {
-  for (const viewport of policy.viewports) {
+  const widths = ciWidths(policy.viewports.map((v) => v.width));
+  for (const viewport of policy.viewports.filter((v) =>
+    widths.includes(v.width),
+  )) {
     const { width } = viewport;
     const page = await browser.newPage({
       viewport,

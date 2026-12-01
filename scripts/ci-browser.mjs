@@ -43,6 +43,7 @@ if (actualWorld) {
   durationsMs[world.at(-1)] ??= 5000;
 }
 const split = {
+  "node tests/rush.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
   "node tests/cities-atlas.mjs": [390, 1440].flatMap((width) =>
     ["light", "dark"].map(
       (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
@@ -231,7 +232,7 @@ for (const command of commands.sort(
 }
 const shards = Array.from({ length: count }, (_, i) => {
   // The first lanes contain the heaviest commands. Interleave them across
-  // runners so three CPU-heavy browsers do not all contend on runner one.
+  // runners so the longest commands do not all contend on runner one.
   const workers = Array.from(
     { length: jobs },
     (_, lane) => lanes[lane * count + i],

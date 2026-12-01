@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -80,6 +80,7 @@ test("browser shards cover every package command once and preserve child failure
       "rot-games",
       "rare-bank-browser",
       "cities-atlas",
+      "rush",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
@@ -94,7 +95,7 @@ test("browser shards cover every package command once and preserve child failure
       assert.equal(
         spawnSync(
           process.execPath,
-          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=3"],
+          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=4"],
           { cwd: root },
         ).status,
         0,
@@ -121,6 +122,7 @@ test("browser shards cover every package command once and preserve child failure
             "rot-games",
             "rare-bank-browser",
             "cities-atlas",
+            "rush",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -176,7 +178,7 @@ test("browser shards cover every package command once and preserve child failure
       ].sort(),
       "Every playtest viewport and shared recovery journey must run exactly once",
     );
-    for (const name of ["board-directory"])
+    for (const name of ["board-directory", "rush"])
       assert.deepEqual(
         visited
           .filter((row) => row[0] === name)
@@ -255,7 +257,7 @@ test("browser shards cover every package command once and preserve child failure
         ).status,
         0,
       );
-    // Exercise the complete selector matrix with production's three workers.
+    // Exercise the complete selector matrix with production's four workers.
     // Queue mechanics use enough cheap commands to exceed every worker count,
     // without paying for the full selector cross-product again in each mode.
     const queued = Array.from({ length: 12 }, (_, index) => `queue-${index}`);
