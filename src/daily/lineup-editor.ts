@@ -78,7 +78,7 @@ export function openLineupEditor(
           render();
           (
             list.querySelectorAll<HTMLButtonElement>(
-              "button[data-action=remove]",
+              "button[data-action=remove]:enabled",
             )[Math.min(index, draft.length - 1)] ?? save
           ).focus();
         });

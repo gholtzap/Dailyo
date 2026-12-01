@@ -1358,7 +1358,11 @@ function draw() {
   } else {
     if (mode === "daily")
       actions.append(
-        button("Play practice", () => selectMode("practice"), "primary"),
+        button(
+          "Play practice",
+          () => selectMode("practice"),
+          inFeed ? "secondary" : "primary",
+        ),
       );
     else actions.append(button("New puzzle", newPuzzle, "primary"));
     actions.append(button("Copy results", copyResults));
@@ -1395,11 +1399,12 @@ function draw() {
       same ?? quiz.querySelector<HTMLElement>(".puzzle-cell:not(:disabled)")
     )?.focus({ preventScroll: true });
   }
-  reportDaily(
-    state.phase === "playing" ? "playing" : "complete",
-    state.phase === "playing" ? undefined : sharedResult(),
-    day,
-  );
+  if (mode === "daily")
+    reportDaily(
+      state.phase === "playing" ? "playing" : "complete",
+      state.phase === "playing" ? undefined : sharedResult(),
+      day,
+    );
   runClock();
 }
 // Balance shares its solve time with the outcome.
@@ -1409,6 +1414,11 @@ function sharedResult() {
     : result();
 }
 function selectMode(next: "daily" | "practice") {
+  // Practice has its own page and save; it cannot become a Daily feed round.
+  if (inFeed && next === "practice") {
+    window.top?.location.assign(`${location.pathname}?practice=1`);
+    return;
+  }
   stopClock();
   gesture = { state: "idle" };
   mode = next;
@@ -1572,8 +1582,7 @@ document.addEventListener("keydown", (e) => {
   if (target.closest("input, textarea, select, [contenteditable]")) return;
   const letter = e.key.toUpperCase();
   if (e.key === "Enter") {
-    const control = target.closest("button, a, summary");
-    if (control && (!draft || control.closest(".hive"))) return;
+    if (target.closest("button, a, summary")) return;
     e.preventDefault();
     submitHive();
   } else if (e.key === "Backspace") {
@@ -1604,10 +1613,8 @@ document.addEventListener("keydown", (e) => {
   const target = e.target as HTMLElement;
   if (target.closest("input, textarea, select, [contenteditable]")) return;
   if (e.key === "Enter") {
-    // With letters typed, Enter checks the word. Otherwise, and on the
-    // on-screen keys, it presses the focused control as usual.
-    const control = target.closest("button, a, summary");
-    if (control && (!draft || control.closest(".wordguess-keys"))) return;
+    // Focused controls keep their native activation, even with a draft.
+    if (target.closest("button, a, summary")) return;
     e.preventDefault();
     void submitGuess();
   } else if (e.key === "Backspace" || /^[a-zA-Z]$/.test(e.key)) {

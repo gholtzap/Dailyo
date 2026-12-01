@@ -4,6 +4,7 @@ import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { base, collectErrors } from "./browser-helpers.mjs";
 import { ciWidths } from "./ci-parts.mjs";
+import { makeBoard } from "../dist/games/board-factory.js";
 
 const out = "test-results/feed-personalization";
 await fs.mkdir(out, { recursive: true });
@@ -22,6 +23,15 @@ try {
         hasTouch: viewport.width === 390,
       });
       const page = await context.newPage();
+      await context.addInitScript(() => {
+        Object.defineProperty(navigator, "clipboard", {
+          value: {
+            writeText: async (text) => {
+              window.sharedResult = text;
+            },
+          },
+        });
+      });
       page.setDefaultTimeout(10000);
       const errors = collectErrors(page);
       await page.clock.setFixedTime(new Date("2026-11-30T17:00:00Z"));
@@ -43,6 +53,66 @@ try {
         "Groups",
         "Letter hive",
       ]);
+      // Removing the penultimate game must retain focus inside the modal.
+      for (const name of ["Word guess", "Groups"])
+        await editor
+          .getByRole("button", { name: `Remove ${name}`, exact: true })
+          .press("Enter");
+      assert.equal(
+        await editor
+          .getByRole("button", { name: "Remove Letter hive" })
+          .isDisabled(),
+        true,
+      );
+      assert.equal(
+        await editor
+          .getByRole("button", { name: "Save", exact: true })
+          .evaluate((n) => n === document.activeElement),
+        true,
+      );
+      const minimumReport = await checkPage(page, policy);
+      assert.deepEqual(minimumReport.findings, []);
+      await page.screenshot({
+        path: `${out}/${viewport.width}-${colorScheme}-minimum.png`,
+      });
+      await page.keyboard.press("Shift+Tab");
+      assert.equal(
+        await editor.evaluate((n) => n.contains(document.activeElement)),
+        true,
+      );
+      await editor
+        .getByRole("button", { name: "Save", exact: true })
+        .press("Enter");
+      await page
+        .frameLocator('iframe[title="hive"]')
+        .locator(".hive-cell")
+        .first()
+        .waitFor();
+      await page.reload();
+      await page
+        .frameLocator('iframe[title="hive"]')
+        .locator(".hive-cell")
+        .first()
+        .waitFor();
+      assert.deepEqual(
+        await page.evaluate(() =>
+          JSON.parse(localStorage.getItem("dailyo:feed:lineup")),
+        ),
+        ["hive"],
+      );
+      await page
+        .getByRole("button", { name: "Edit games", exact: true })
+        .press("Enter");
+      for (const name of ["Word guess", "Groups"])
+        await editor
+          .getByRole("button", { name: `Add ${name}`, exact: true })
+          .press("Enter");
+      await editor
+        .getByRole("button", { name: "Move Letter hive down", exact: true })
+        .press("Enter");
+      await editor
+        .getByRole("button", { name: "Move Letter hive down", exact: true })
+        .press("Enter");
       assert.deepEqual(
         (await editor.locator(".lineup-add button").allTextContents()).slice(
           0,
@@ -186,6 +256,139 @@ try {
       await page.screenshot({
         path: `${out}/${viewport.width}-${colorScheme}-resumed.png`,
       });
+
+      // A Practice win must leave the revealed Daily result intact, including
+      // the copied recap and the result restored after reloading the feed.
+      await page.evaluate(() => localStorage.clear());
+      await page.goto("about:blank");
+      await page.goto(base + "/daily/");
+      const wordguess = page.frameLocator('iframe[title="wordguess"]');
+      await wordguess.locator(".wordguess-key").first().waitFor();
+      await wordguess.locator(".puzzle-assistance summary").press("Enter");
+      await wordguess
+        .getByRole("button", { name: "Show answer", exact: true })
+        .press("Enter");
+      await page
+        .getByRole("button", { name: "Next game", exact: true })
+        .waitFor();
+      const dailyKey = "dailyo:wordguess:v1:daily:2026-11-30";
+      const dailySave = await page.evaluate(
+        (key) => localStorage.getItem(key),
+        dailyKey,
+      );
+      assert.equal(JSON.parse(dailySave).state.phase, "revealed");
+      assert.equal(
+        await wordguess
+          .getByRole("button", { name: "Play practice", exact: true })
+          .getAttribute("class"),
+        "secondary",
+      );
+      await page.screenshot({
+        path: `${out}/${viewport.width}-${colorScheme}-practice-entry.png`,
+      });
+      await wordguess
+        .getByRole("button", { name: "Play practice", exact: true })
+        [viewport.width === 390 ? "tap" : "click"]();
+      await page.waitForURL(
+        (url) =>
+          url.pathname === "/wordguess/" &&
+          url.searchParams.get("practice") === "1",
+      );
+      await page.locator(".wordguess-key").first().waitFor();
+      assert.equal(await page.locator("iframe").count(), 0);
+      assert.equal(
+        await page.locator("#practice").getAttribute("aria-pressed"),
+        "true",
+      );
+      const practiceSave = await page.evaluate(() =>
+        JSON.parse(localStorage.getItem("dailyo:wordguess:v1:practice")),
+      );
+      const practiceAnswer = makeBoard("wordguess", practiceSave.seed).answer;
+      for (const key of [...practiceAnswer, "Enter"])
+        await page
+          .locator(`[data-key="${key}"]`)
+          [viewport.width === 390 ? "tap" : "click"]();
+      await page
+        .locator("#puzzle-title")
+        .filter({ hasText: "Solved" })
+        .waitFor();
+      assert.equal(
+        await page.evaluate((key) => localStorage.getItem(key), dailyKey),
+        dailySave,
+      );
+      await page.goto(base + "/daily/");
+      await page
+        .frameLocator('iframe[title="groups"]')
+        .locator(".puzzle-grid")
+        .waitFor();
+      await page
+        .getByRole("button", { name: "Skip game", exact: true })
+        .press("Enter");
+      await page
+        .frameLocator('iframe[title="hive"]')
+        .locator(".hive-cell")
+        .first()
+        .waitFor();
+      await page
+        .getByRole("button", { name: "Skip game", exact: true })
+        .press("Enter");
+      await page.locator("#feed-recap").waitFor();
+      const result = page
+        .locator("#feed-results li")
+        .filter({ hasText: "Word guess" });
+      assert.equal(
+        await result.locator("span").last().innerText(),
+        "Answer shown",
+      );
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Edit games", exact: true })
+          .count(),
+        1,
+      );
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Undo skip", exact: true })
+          .isVisible(),
+        true,
+      );
+      const recapReport = await checkPage(page, policy);
+      assert.deepEqual(recapReport.findings, []);
+      await page.screenshot({
+        path: `${out}/${viewport.width}-${colorScheme}-recap.png`,
+      });
+      await page.locator("#feed-copy").press("Enter");
+      await page
+        .locator("#feed-copy-status")
+        .filter({ hasText: "Copied" })
+        .waitFor();
+      assert.match(
+        await page.evaluate(() => window.sharedResult),
+        /Word guess\s+Answer shown/,
+      );
+      await page
+        .getByRole("button", { name: "Edit games", exact: true })
+        .press("Enter");
+      await editor.waitFor();
+      await page.keyboard.press("Escape");
+      await page
+        .getByRole("button", { name: "Undo skip", exact: true })
+        .press("Enter");
+      await page
+        .frameLocator('iframe[title="hive"]')
+        .locator(".hive-cell")
+        .first()
+        .waitFor();
+      await page
+        .getByRole("button", { name: "Skip game", exact: true })
+        .press("Enter");
+      await page.locator("#feed-recap").waitFor();
+      await page.reload();
+      await page.locator("#feed-recap").waitFor();
+      assert.equal(
+        await result.locator("span").last().innerText(),
+        "Answer shown",
+      );
       assert.deepEqual(errors, []);
       receipts.push({
         viewport,
@@ -193,7 +396,9 @@ try {
         chosen,
         progress: "3 of 5",
         errors,
-        reports: [editorReport, resumed],
+        reports: [minimumReport, editorReport, resumed, recapReport],
+        practiceAnswer,
+        dailyResult: "Answer shown before and after Practice and reload",
       });
       await context.close();
     }

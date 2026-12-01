@@ -85,6 +85,20 @@ try {
     );
     await inspect("opening");
 
+    // Enter on Help opens Help instead of accepting the drafted word.
+    await page.keyboard.type(four.toLowerCase());
+    await page.locator("#help").press("Enter");
+    await page.getByRole("dialog").waitFor();
+    assert.equal(await entry.textContent(), four);
+    assert.equal(await page.locator(".hive-words li").count(), 0);
+    await inspect("help-with-draft");
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.activeElement?.id === "help");
+    assert.equal(await entry.textContent(), four);
+    for (const _ of four) await page.keyboard.press("Backspace");
+    // Return to the game before testing its global Enter shortcut.
+    await page.locator(".hive-entry").click();
+
     // Each rejection is short, inline, and keeps the score.
     const outer = puzzle.outer[0];
     for (const [word, notice] of [
