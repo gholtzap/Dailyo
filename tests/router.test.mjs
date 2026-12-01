@@ -373,3 +373,28 @@ test("indoor walking works at the start, end, and between rides and changes the 
     "unconnected stations cannot be reached on foot",
   );
 });
+
+test("cached station rides preserve route-specific choices, walks, and ties", () => {
+  const network = {
+    ...data,
+    walkingConnections: [{ from: "a", to: "b", seconds: 30 }],
+    patterns: [
+      ...data.patterns,
+      { route: "X", stations: ["a", "c", "d"], seconds: [80, 80] },
+    ],
+  };
+  for (const station of Object.keys(network.stations)) {
+    const warm = createRouter(network);
+    const all = warm.rides(station);
+    for (const route of ["L", "X", "Q", "missing"]) {
+      assert.deepEqual(
+        warm.rides(station, route),
+        createRouter(network).rides(station, route),
+      );
+      assert.deepEqual(
+        warm.rides(station, route),
+        all.filter((ride) => ride.route === route),
+      );
+    }
+  }
+});
