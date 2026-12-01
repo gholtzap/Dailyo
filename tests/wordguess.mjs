@@ -183,6 +183,7 @@ try {
       .getByRole("button", { name: "How to play", exact: true })
       .click();
     await page.getByRole("dialog").waitFor();
+    await inspect("help");
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.activeElement?.id === "help");
     await page.keyboard.type("reach");
@@ -282,7 +283,7 @@ try {
   );
 }
 assert.deepEqual(
-  reports.flatMap((r) => r.findings.filter((f) => f.status !== "unresolved")),
+  reports.flatMap((r) => r.findings),
   [],
 );
 console.log(

@@ -1,0 +1,41 @@
+diff --git a/axe.js b/axe.js
+index 51cb0ceeb79efca869563411531e1437f57ddd78..511b57e67e8929ad6bc50c6519e1cd9630b28914 100644
+--- a/axe.js
++++ b/axe.js
+@@ -20256,10 +20256,16 @@
+       var floorX = Math.floor(center.x);
+       var floorY = Math.floor(center.y);
+       var stack = gridCell.filter(function(gridCellNode) {
++        var clippingAncestors = get_overflow_hidden_ancestors_default(gridCellNode);
+         return gridCellNode.clientRects.some(function(clientRect) {
+-          var rectX = clientRect.left;
+-          var rectY = clientRect.top;
+-          return floorX < Math.floor(rectX + clientRect.width) && floorX >= Math.floor(rectX) && floorY < Math.floor(rectY + clientRect.height) && floorY >= Math.floor(rectY);
++          // Grid cells are coarse: retest the clipped bounds at the sample point.
++          var visibleRect = clippingAncestors.reduce(function(rect, ancestor) {
++            return rect && _getIntersectionRect(rect, ancestor.boundingClientRect);
++          }, clientRect);
++          if (!visibleRect) return false;
++          var rectX = visibleRect.left;
++          var rectY = visibleRect.top;
++          return floorX < Math.floor(rectX + visibleRect.width) && floorX >= Math.floor(rectX) && floorY < Math.floor(rectY + visibleRect.height) && floorY >= Math.floor(rectY);
+         });
+       });
+       var gridContainer = grid.container;
+@@ -31009,12 +31015,13 @@
+       if (!visibleText) {
+         return true;
+       }
+-      if (is_human_interpretable_default(accText) < 1 || is_human_interpretable_default(visibleText) < 1) {
+-        return void 0;
+-      }
++      // Exact word containment is conclusive even for a single-letter key.
+       if (isLabelContainedInName(visibleText, accText)) {
+         return true;
+       }
++      if (is_human_interpretable_default(accText) < 1 || is_human_interpretable_default(visibleText) < 1) {
++        return void 0;
++      }
+       var valueTextRoles = (_options$valueTextRol = options === null || options === void 0 ? void 0 : options.valueTextRoles) !== null && _options$valueTextRol !== void 0 ? _options$valueTextRol : [];
+       if (valueTextRoles.includes(get_role_default(virtualNode))) {
+         this.data({

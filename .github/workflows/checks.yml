@@ -27,7 +27,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: node_modules
-          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock', 'patches/**') }}
       - run: bun install --frozen-lockfile
       - name: Lint, typecheck, build and source tests in parallel
         env:
@@ -188,13 +188,13 @@ jobs:
             node_modules/lintapple
             node_modules/axe-core
             ~/.cache/ms-playwright
-          key: browser-runtime-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          key: browser-runtime-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'patches/**') }}
       - uses: actions/cache@v4
         if: steps.runtime.outputs.cache-hit != 'true'
         id: dependencies
         with:
           path: node_modules
-          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock', 'patches/**') }}
       - uses: oven-sh/setup-bun@v2
         if: steps.runtime.outputs.cache-hit != 'true' && steps.dependencies.outputs.cache-hit != 'true'
         with:
@@ -236,7 +236,7 @@ jobs:
         id: chromium
         with:
           path: ~/.cache/ms-playwright
-          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'patches/**') }}
       - if: steps.runtime.outputs.cache-hit != 'true' && steps.chromium.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
       - name: Run the recorded-time shard
@@ -308,7 +308,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: node_modules
-          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock', 'patches/**') }}
       - name: Require successful source snapshot
         run: *wait-tested-source
       - run: bun install --frozen-lockfile
@@ -319,7 +319,7 @@ jobs:
         id: api-chromium
         with:
           path: ~/.cache/ms-playwright
-          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'patches/**') }}
       - if: steps.api-chromium.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
       - env:

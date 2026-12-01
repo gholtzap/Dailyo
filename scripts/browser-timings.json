@@ -268,7 +268,8 @@
     "node tests/app-layout.mjs --ci-width=1440 --ci-game=zoomrot": 2213.383565,
     "node tests/app-layout.mjs --ci-width=320 --ci-game=flagrot": 1892.9523670000017,
     "node tests/board-failures.mjs --ci-shared": 34175.588963999995,
-    "node tests/rot-games.mjs --ci-shared": 18095.739321499997
+    "node tests/rot-games.mjs --ci-shared": 18095.739321499997,
+    "node tests/ui-checker.mjs": 2000
   },
   "additionalMeasurements": [
     {
