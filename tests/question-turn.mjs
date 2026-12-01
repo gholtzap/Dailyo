@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
+import { ciWidths } from "./ci-parts.mjs";
 import { base, collectErrors } from "./browser-helpers.mjs";
 const out = "test-results/question-turn";
 await fs.mkdir(out, { recursive: true });
@@ -12,11 +13,12 @@ const browser = await chromium.launch(
     : { channel: "chrome" },
 );
 const receipts = [];
+const widths = ciWidths([390, 1440]);
 try {
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 1440, height: 1000 },
-  ])
+  ].filter(({ width }) => widths.includes(width)))
     for (const reducedMotion of ["no-preference", "reduce"]) {
       const context = await browser.newContext({
         viewport,
@@ -79,7 +81,10 @@ try {
     }
 } finally {
   await browser.close();
-  await fs.writeFile(`${out}/receipts.json`, JSON.stringify(receipts, null, 2));
+  await fs.writeFile(
+    `${out}/receipts${widths.length === 1 ? `-${widths[0]}` : ""}.json`,
+    JSON.stringify(receipts, null, 2),
+  );
 }
 console.log(
   "Question turns: rapid activation advances one question, with normal/reduced motion on mobile/desktop.",

@@ -279,7 +279,7 @@ jobs:
       - id: node-runtime
         name: Use the installed Node 24 runtime
         run: &installed-node-24 |
-          for candidate in /opt/hostedtoolcache/node/24.*/x64/bin; do
+          for candidate in /opt/hostedtoolcache/node/24.*/"$(uname -m | sed -e s/x86_64/x64/ -e s/aarch64/arm64/)"/bin; do
             if [[ -x "$candidate/node" ]]; then
               echo "$candidate" >> "$GITHUB_PATH"
               echo 'available=true' >> "$GITHUB_OUTPUT"
@@ -412,12 +412,14 @@ jobs:
           node tests/wordguess.mjs & wordguess=$!
           node tests/dark-theme.mjs & dark=$!
           node tests/subway-layout.mjs & subway=$!
-          node tests/question-turn.mjs & motion=$!
+          node tests/question-turn.mjs --ci-width=390 & motion_mobile=$!
+          node tests/question-turn.mjs --ci-width=1440 & motion_desktop=$!
           status=0
           wait "$wordguess" || status=1
           wait "$dark" || status=1
           wait "$subway" || status=1
-          wait "$motion" || status=1
+          wait "$motion_mobile" || status=1
+          wait "$motion_desktop" || status=1
           exit "$status"
 
   api:
