@@ -188,7 +188,21 @@ test("browser shards cover every package command once and preserve child failure
         `${name} must run each viewport exactly once`,
       );
     for (const [name, expected] of [
-      ["board-failures", ["--ci-width=390", "--ci-width=1440", "--ci-shared"]],
+      [
+        "board-failures",
+        [
+          "--ci-width=390",
+          "--ci-width=1440",
+          ...[
+            "crossword",
+            "sudoku",
+            "crowns",
+            "path",
+            "wordgrid",
+            "groups",
+          ].map((game) => `--ci-shared --ci-game=${game}`),
+        ],
+      ],
       ["rot-games", ["--ci-width=390", "--ci-width=1440", "--ci-shared"]],
       [
         "rare-game",
