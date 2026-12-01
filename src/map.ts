@@ -188,9 +188,24 @@ export function createMap(
     home = [...view],
     shownNetwork = false,
     currentChallenge: Challenge | null = null;
-  function setView(next: number[]) {
+  let pendingLabels = 0;
+  function setView(next: number[], deferLabels = false) {
     view = next;
+    // Keep coordinate conversion current even when several inputs share a frame.
     svg.setAttribute("viewBox", view.join(" "));
+    if (deferLabels) {
+      if (!pendingLabels)
+        pendingLabels = requestAnimationFrame(() => {
+          pendingLabels = 0;
+          layoutLabels();
+        });
+    } else {
+      cancelAnimationFrame(pendingLabels);
+      pendingLabels = 0;
+      layoutLabels();
+    }
+  }
+  function layoutLabels() {
     const rect = svg.getBoundingClientRect(),
       scale = Math.min(rect.width / view[2], rect.height / view[3]);
     const pixel = ([x, y]: Coordinate) => [
@@ -219,16 +234,18 @@ export function createMap(
       node.style.left = x + "px";
       node.style.top = y + "px";
       node.hidden = false;
-      node.hidden =
-        !fits(node.getBoundingClientRect()) ||
-        obstructions.some((o) => overlaps(node.getBoundingClientRect(), o));
-      if (!node.hidden) occupied.push(node.getBoundingClientRect());
+    }
+    const markerBoxes = markers.map(({ node }) => node.getBoundingClientRect());
+    for (const [index, { node }] of markers.entries()) {
+      const box = markerBoxes[index];
+      node.hidden = !fits(box) || obstructions.some((o) => overlaps(box, o));
+      if (!node.hidden) occupied.push(box);
     }
     for (const { node, point } of markers) {
       const name = node.querySelector<HTMLElement>(".map-marker-name")!;
       name.hidden = true;
       if (node.hidden) continue;
-      const [x, y] = pixel(point),
+      const [x] = pixel(point),
         preferLeft = x > rect.width / 2;
       const sides = preferLeft ? ["left", "right"] : ["right", "left"];
       const placements = [
@@ -512,23 +529,33 @@ export function createMap(
     point: { x: number; y: number },
     v: number[],
     factor: number,
+    deferLabels = false,
   ) {
     const rect = svg.getBoundingClientRect();
     factor = Math.max(140 / v[2], Math.min(3000 / v[2], factor));
     const w = v[2] * factor,
       h = v[3] * factor,
       scale = Math.min(rect.width / w, rect.height / h);
-    setView([
-      anchor[0] - (point.x - rect.left - (rect.width - w * scale) / 2) / scale,
-      anchor[1] - (point.y - rect.top - (rect.height - h * scale) / 2) / scale,
-      w,
-      h,
-    ]);
+    setView(
+      [
+        anchor[0] -
+          (point.x - rect.left - (rect.width - w * scale) / 2) / scale,
+        anchor[1] -
+          (point.y - rect.top - (rect.height - h * scale) / 2) / scale,
+        w,
+        h,
+      ],
+      deferLabels,
+    );
   }
-  function zoom(factor: number, point?: { x: number; y: number }) {
+  function zoom(
+    factor: number,
+    point?: { x: number; y: number },
+    deferLabels = false,
+  ) {
     const rect = svg.getBoundingClientRect();
     point ??= { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-    place(worldAt(point), point, view, factor);
+    place(worldAt(point), point, view, factor, deferLabels);
     beginGesture();
   }
   svg.addEventListener("pointerdown", (event) => {
@@ -546,6 +573,7 @@ export function createMap(
       center,
       gesture.view,
       gesture.distance > 0 && distance > 0 ? gesture.distance / distance : 1,
+      true,
     );
   });
   function endPointer(event: Event) {
@@ -566,6 +594,7 @@ export function createMap(
           ),
         ),
         { x: event.clientX, y: event.clientY },
+        true,
       );
     },
     { passive: false },
