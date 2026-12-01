@@ -25,10 +25,11 @@ assert.equal(
   cities.length,
   "City slugs must be unique",
 );
-const groups = Array.from({ length: count }, () => []);
+const cityParts = Math.min(cities.length, count * 2);
+const groups = Array.from({ length: cityParts }, () => []);
 for (const [i, city] of cities.entries()) {
   assert.match(city.slug, /^[a-z0-9-]+$/);
-  groups[i % count].push(city.slug);
+  groups[i % cityParts].push(city.slug);
 }
 const actualWorld =
   scripts["test:e2e:world"] === "node tests/trainrot-world.mjs";
@@ -37,7 +38,7 @@ const world = groups.map(
     `${scripts["test:e2e:world"]} ${cities.join(" ")}${actualWorld ? " --ci-cities-only" : ""}`,
 );
 for (const command of world)
-  durationsMs[command] ??= durationsMs[scripts["test:e2e:world"]] / count;
+  durationsMs[command] ??= durationsMs[scripts["test:e2e:world"]] / cityParts;
 if (actualWorld) {
   world.push("node tests/trainrot-world.mjs --ci-shared");
   durationsMs[world.at(-1)] ??= 5000;
