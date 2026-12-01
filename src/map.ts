@@ -380,9 +380,10 @@ export function createMap(
         p.offsets[leg.end] + 1,
       );
       if (points.length < 2) continue;
+      const d = path(points);
       layer.append(
         el("path", {
-          d: path(points),
+          d,
           fill: "none",
           stroke: "var(--well)",
           "stroke-width": 8,
@@ -393,7 +394,7 @@ export function createMap(
       );
       layer.append(
         el("path", {
-          d: path(points),
+          d,
           fill: "none",
           stroke: color,
           "stroke-width": 4,
