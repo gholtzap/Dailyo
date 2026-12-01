@@ -16,13 +16,13 @@ test("permanent IDs cover the daily catalog and preserve published codes", () =>
   );
   assert.equal(encodeLineup(["wordguess"]), "A");
   assert.equal(encodeLineup(["groups"]), "B");
-  assert.equal(encodeLineup(["wordguess", "groups"]), "D");
-  assert.equal(encodeLineup(["groups", "wordguess"]), "C");
-  assert.equal(encodeLineup(["wordguess", "groups", "hive"]), "N");
-  assert.deepEqual(decodeLineup("N"), ["wordguess", "groups", "hive"]);
+  assert.equal(encodeLineup(["wordguess", "groups"]), "a");
+  assert.equal(encodeLineup(["groups", "wordguess"]), "z");
+  assert.equal(encodeLineup(["wordguess", "groups", "hive"]), "Kk");
+  assert.deepEqual(decodeLineup("Kk"), ["wordguess", "groups", "hive"]);
 });
 
-test("every queue over the first eight IDs has a distinct, contiguous rank", () => {
+test("every queue over the first eight IDs has a distinct rank", () => {
   const alphabet =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
   const ranks = new Set<number>();
@@ -45,8 +45,6 @@ test("every queue over the first eight IDs has a distinct, contiguous rank", () 
   }
   visit([], [...lineupLinkIds.slice(0, 8)]);
   assert.equal(ranks.size, 109600);
-  assert.equal(Math.min(...ranks), 0);
-  assert.equal(Math.max(...ranks), ranks.size - 1);
 });
 
 test("all games and large ranks round trip without Number precision loss", () => {
@@ -76,4 +74,35 @@ test("invalid codes and invalid queues cannot silently become another queue", ()
     assert.equal(decodeLineup(code), null);
   for (const queue of [[], ["missing"], ["groups", "groups"]])
     assert.throws(() => encodeLineup(queue));
+});
+
+// Short lineups must stay short even when they include the last catalog entry.
+// This also independently checks that the initial length blocks contain no gaps.
+test("all one-, two-, and three-game queues occupy consecutive short codes", () => {
+  const alphabet =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  const ranks = new Set<number>();
+  function visit(queue: string[], remaining: string[]) {
+    if (queue.length) {
+      const code = encodeLineup(queue);
+      assert.ok(code.length <= queue.length);
+      assert.deepEqual(decodeLineup(code), queue);
+      const rank = [...code].reduce(
+        (n, ch) => n * 64 + alphabet.indexOf(ch),
+        0,
+      );
+      assert.equal(ranks.has(rank), false);
+      ranks.add(rank);
+    }
+    if (queue.length === 3) return;
+    for (const id of remaining)
+      visit(
+        [...queue, id],
+        remaining.filter((other) => other !== id),
+      );
+  }
+  visit([], [...lineupLinkIds.slice(0, 26)]);
+  assert.equal(ranks.size, 16276);
+  assert.equal(Math.min(...ranks), 0);
+  assert.equal(Math.max(...ranks), ranks.size - 1);
 });

@@ -31,6 +31,9 @@ export const lineupLinkIds = [
 
 const alphabet =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+// Frozen first block: keep all short queues over the launch catalog short.
+// Never change this boundary when appending games to the registry.
+const initialCatalogSize = 26;
 // P(n,k) ordered selections and Q(n) all nonempty queues over n games.
 const permutations: bigint[][] = [[1n]];
 const queueCounts = [0n];
@@ -51,10 +54,10 @@ function base64(rank: bigint) {
 const maxCodeLength = base64(queueCounts.at(-1)! - 1n).length;
 
 /**
- * Rank by greatest wire ID, then length, then the greatest ID's position, then
- * the other games' permutation rank. Adding a game appends a new block; every
- * existing rank stays fixed. The ranks have no gaps, so the worst-case length
- * is minimal for a base-64 number without a database or a version prefix.
+ * The first 26 games use length, then permutation rank. Later games append
+ * blocks by greatest wire ID, length, that ID's position, and the remaining
+ * permutation. Existing ranks stay fixed. Ranks have no gaps, so the worst-
+ * case length is minimal for a base-64 number without a database/version prefix.
  */
 export function encodeLineup(ids: readonly string[]): string {
   const indices = ids.map((id) =>
@@ -67,20 +70,25 @@ export function encodeLineup(ids: readonly string[]): string {
   )
     throw new Error("A lineup must contain distinct known games.");
   const greatest = Math.max(...indices);
-  const remaining = Array.from({ length: greatest }, (_, i) => i);
+  const initial = greatest < initialCatalogSize;
+  const size = initial ? initialCatalogSize : greatest;
+  const remaining = Array.from({ length: size }, (_, i) => i);
   let rank = 0n;
   for (const index of indices) {
-    if (index === greatest) continue;
+    if (!initial && index === greatest) continue;
     const digit = remaining.indexOf(index);
     rank = rank * BigInt(remaining.length) + BigInt(digit);
     remaining.splice(digit, 1);
   }
-  rank +=
-    queueCounts[greatest] +
-    BigInt(indices.indexOf(greatest)) *
-      permutations[greatest][indices.length - 1];
+  if (!initial)
+    rank +=
+      queueCounts[greatest] +
+      BigInt(indices.indexOf(greatest)) *
+        permutations[greatest][indices.length - 1];
   for (let k = 1; k < indices.length; k++)
-    rank += BigInt(k) * permutations[greatest][k - 1];
+    rank += initial
+      ? permutations[size][k]
+      : BigInt(k) * permutations[size][k - 1];
   return base64(rank);
 }
 
@@ -99,25 +107,34 @@ export function decodeLineup(code: string): string[] | null {
     rank = rank * 64n + BigInt(digit);
   }
   if (rank >= queueCounts.at(-1)!) return null;
-  let greatest = 0;
-  while (rank >= queueCounts[greatest + 1]) greatest++;
-  rank -= queueCounts[greatest];
-  let length = 1;
-  while (rank >= BigInt(length) * permutations[greatest][length - 1]) {
-    rank -= BigInt(length) * permutations[greatest][length - 1];
-    length++;
+  let size = initialCatalogSize,
+    length = 1,
+    position: number | undefined;
+  if (rank < queueCounts[initialCatalogSize]) {
+    while (rank >= permutations[size][length]) {
+      rank -= permutations[size][length];
+      length++;
+    }
+  } else {
+    while (rank >= queueCounts[size + 1]) size++;
+    rank -= queueCounts[size];
+    while (rank >= BigInt(length) * permutations[size][length - 1]) {
+      rank -= BigInt(length) * permutations[size][length - 1];
+      length++;
+    }
+    const block = permutations[size][length - 1];
+    position = Number(rank / block);
+    rank %= block;
+    length--;
   }
-  const block = permutations[greatest][length - 1];
-  const position = Number(rank / block);
-  rank %= block;
-  const remaining = Array.from({ length: greatest }, (_, i) => i);
+  const remaining = Array.from({ length: size }, (_, i) => i);
   const indices: number[] = [];
-  for (let i = 0; i < length - 1; i++) {
-    const weight = permutations[greatest - i - 1][length - i - 2];
+  for (let i = 0; i < length; i++) {
+    const weight = permutations[size - i - 1][length - i - 1];
     const digit = Number(rank / weight);
     rank %= weight;
     indices.push(remaining.splice(digit, 1)[0]);
   }
-  indices.splice(position, 0, greatest);
+  if (position !== undefined) indices.splice(position, 0, size);
   return indices.map((i) => lineupLinkIds[i]);
 }
