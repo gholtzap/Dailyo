@@ -38,6 +38,21 @@ const ui = process.argv.includes("--ui"),
   errors = [];
 const out = new URL("../test-results/puzzle-pools/", import.meta.url);
 await fs.mkdir(out, { recursive: true });
+function seedPractice({ game, seed, difficulty, once }) {
+  if (once) {
+    if (sessionStorage.getItem("test:photo-pool:seeded")) return;
+    sessionStorage.setItem("test:photo-pool:seeded", "1");
+  }
+  localStorage.setItem(`dailyo:${game}:v1:mode`, JSON.stringify("practice"));
+  localStorage.setItem(
+    `dailyo:${game}:v1:difficulty`,
+    JSON.stringify(difficulty),
+  );
+  localStorage.setItem(
+    `dailyo:${game}:v1:practice${difficulty === "standard" ? "" : ":" + difficulty}`,
+    JSON.stringify({ seed }),
+  );
+}
 const browser = await chromium.launch();
 let currentPage;
 try {
@@ -83,14 +98,15 @@ try {
     currentPage = page;
     page.on("pageerror", (e) => errors.push(e.message));
     await page.clock.setFixedTime(new Date("2026-11-19T16:00:00Z"));
-    await page.goto(`${base}/rush/`);
     for (const game of ciGames(["skyrot", "skylinerot", "zoomrot"])) {
       const rows = await read(game),
         old = game === "zoomrot" ? 11 : 12,
-        seeds = new Map();
+        seeds = new Map(),
+        candidateSeeds = [];
       for (let i = 0; seeds.size < rows.length && i < 10000; i++) {
         const seed = `practice:expanded-${i}`,
           q = visualSet(game, rows, seed)[0];
+        candidateSeeds.push(seed);
         if (!seeds.has(q.item.id)) seeds.set(q.item.id, seed);
       }
       const wanted = rows.filter(
@@ -108,7 +124,9 @@ try {
         // Cover the complete catalog with real five-question practice games.
         // Assign each subject to one batch so screenshots and receipts stay unique.
         const remaining = new Set(wanted.map((row) => row.id));
-        const candidates = [...new Set(seeds.values())].map((seed) => ({
+        // Every seed was already scanned for opening-question reachability.
+        // Reuse all of them to cover more new subjects per complete game.
+        const candidates = candidateSeeds.map((seed) => ({
           seed,
           deck: visualSet(game, rows, seed, false, 0, difficulty),
         }));
@@ -149,23 +167,10 @@ try {
               await response.dispose();
             }),
           );
-          await page.evaluate(
-            ({ game, seed, difficulty }) => {
-              localStorage.setItem(
-                `dailyo:${game}:v1:mode`,
-                JSON.stringify("practice"),
-              );
-              localStorage.setItem(
-                `dailyo:${game}:v1:difficulty`,
-                JSON.stringify(difficulty),
-              );
-              localStorage.setItem(
-                `dailyo:${game}:v1:practice${difficulty === "standard" ? "" : ":" + difficulty}`,
-                JSON.stringify({ seed }),
-              );
-            },
-            { game, seed: batch.seed, difficulty },
-          );
+          const practice = { game, seed: batch.seed, difficulty };
+          if (page.url() === "about:blank")
+            await page.addInitScript(seedPractice, { ...practice, once: true });
+          else await page.evaluate(seedPractice, practice);
           await page.goto(`${base}/${game}/?practice=1`);
           await page.evaluate(() => document.fonts.ready);
           for (const [index, q] of batch.deck.entries()) {

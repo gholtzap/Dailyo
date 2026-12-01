@@ -56,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # Must equal the browser matrix size; ci-finish.mjs fails on a mismatch.
-          CI_BROWSER_SHARDS: 32
+          CI_BROWSER_SHARDS: 30
         run: node scripts/ci-finish.mjs
 
   proofs:
@@ -94,7 +94,9 @@ jobs:
         run: node scripts/verify.mjs --check
 
   browser:
-    runs-on: ubuntu-24.04
+    name: ${{ matrix.x64_ui && 'x64-ui' || format('browser ({0})', matrix.shard) }}
+    # Keep Ubuntu/Chromium coverage on ARM and the retained Chrome/UI cases on x64.
+    runs-on: ${{ matrix.runner || 'ubuntu-24.04-arm' }}
     timeout-minutes: 3
     strategy:
       fail-fast: false
@@ -131,9 +133,11 @@ jobs:
             28,
             29,
             30,
-            31,
-            32,
           ]
+        include:
+          - shard: 0
+            runner: ubuntu-24.04
+            x64_ui: true
     steps:
       - name: Start fetching the exact tested source snapshot
         id: tested-source
@@ -280,7 +284,7 @@ jobs:
       - id: node-runtime
         name: Use the installed Node 24 runtime
         run: &installed-node-24 |
-          for candidate in /opt/hostedtoolcache/node/24.*/x64/bin; do
+          for candidate in /opt/hostedtoolcache/node/24.*/"$(uname -m | sed -e s/x86_64/x64/ -e s/aarch64/arm64/)"/bin; do
             if [[ -x "$candidate/node" ]]; then
               echo "$candidate" >> "$GITHUB_PATH"
               echo 'available=true' >> "$GITHUB_OUTPUT"
@@ -339,12 +343,13 @@ jobs:
       - if: steps.runtime.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
       - name: Run the recorded-time shard
+        if: matrix.x64_ui != true
         env:
           TRAINROT_TEST_URL: http://127.0.0.1:4173
           CI_MEDIA_MANIFEST: ${{ runner.temp }}/trainrot-media.json
+          CI_STAGE_DATA: "1"
+          NODE_COMPILE_CACHE: ${{ runner.temp }}/trainrot-node-compile
         run: |
-          node --version
-          /usr/bin/time -f 'FIXTURE_CPU user=%U system=%S elapsed=%e' node scripts/stage-data.mjs
           python3 scripts/ci-static-server.py 4173 --directory dist > "$RUNNER_TEMP/trainrot-server.log" 2>&1 &
           trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
           for _attempt in {1..100}; do
@@ -357,7 +362,32 @@ jobs:
             sleep 0.1
           done
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
-          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=3
+          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/30 --jobs=5
+      - name: Verify affected UI and dark defaults on x64 Chromium
+        if: matrix.x64_ui == true
+        env:
+          TRAINROT_TEST_URL: http://127.0.0.1:4175
+          CI_MEDIA_MANIFEST: ${{ runner.temp }}/trainrot-media.json
+          NODE_COMPILE_CACHE: ${{ runner.temp }}/trainrot-node-compile
+        run: |
+          set -euo pipefail
+          node scripts/stage-data.mjs
+          python3 scripts/ci-static-server.py 4175 --directory dist > "$RUNNER_TEMP/x64-ui-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 0 --retry-max-time 10 "$TRAINROT_TEST_URL/wordguess/" > /dev/null
+          node tests/wordguess.mjs & wordguess=$!
+          node tests/dark-theme.mjs & dark=$!
+          node tests/subway-layout.mjs & subway=$!
+          node tests/question-turn.mjs --ci-width=390 & motion_mobile=$!
+          node tests/question-turn.mjs --ci-width=1440 & motion_desktop=$!
+          status=0
+          wait "$wordguess" || status=1
+          wait "$dark" || status=1
+          wait "$subway" || status=1
+          wait "$motion_mobile" || status=1
+          wait "$motion_desktop" || status=1
+          exit "$status"
       - uses: actions/cache/save@v4
         if: success() && steps.runtime.outputs.cache-hit != 'true'
         with:

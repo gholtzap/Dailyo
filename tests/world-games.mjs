@@ -145,9 +145,15 @@ try {
       const dots = page.locator(".daily-progress .progress-dot");
       const prompts = [];
       for (let i = 0; i < 5; i++) {
-        await other
-          .locator(`.daily-progress [aria-label="Question ${i + 1}: current"]`)
-          .waitFor();
+        await Promise.all(
+          [page, other].map((tab) =>
+            tab
+              .locator(
+                `.daily-progress [aria-label="Question ${i + 1}: current"]`,
+              )
+              .waitFor(),
+          ),
+        );
         assert.equal(await dots.count(), 5);
         assert.equal(
           await dots.nth(i).getAttribute("aria-label"),

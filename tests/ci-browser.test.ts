@@ -100,7 +100,7 @@ test("browser shards cover every package command once and preserve child failure
       assert.equal(
         spawnSync(
           process.execPath,
-          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=3"],
+          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=5"],
           { cwd: root },
         ).status,
         0,
@@ -348,7 +348,7 @@ test("browser shards cover every package command once and preserve child failure
         ).status,
         0,
       );
-    // Exercise the complete selector matrix with production's three workers.
+    // Exercise the complete selector matrix with production's five workers.
     // Queue mechanics use enough cheap commands to exceed every worker count,
     // without paying for the full selector cross-product again in each mode.
     const queued = Array.from({ length: 12 }, (_, index) => `queue-${index}`);
@@ -430,7 +430,13 @@ test("browser shards cover every package command once and preserve child failure
       "Spread the longest commands across runners instead of concentrating their CPU load",
     );
     await writeFile(join(root, "tests/a.mjs"), "process.exitCode=7;");
-    for (const mode of [[], ["--jobs=2"], ["--jobs=3"], ["--jobs=4"]]) {
+    for (const mode of [
+      [],
+      ["--jobs=2"],
+      ["--jobs=3"],
+      ["--jobs=4"],
+      ["--jobs=5"],
+    ]) {
       let failures = 0;
       for (let shard = 1; shard <= 3; shard++) {
         const result = spawnSync(
@@ -480,6 +486,29 @@ test("browser shards cover every package command once and preserve child failure
       drained.lanes.find((lane: string[]) => lane.includes("node tests/a.mjs")),
       ["node tests/a.mjs"],
       "Ready workers should drain short queued work while the slow child finishes",
+    );
+    await writeFile(
+      join(root, "scripts/stage-data.mjs"),
+      "throw new Error('fixture generation failed before browser dispatch');",
+    );
+    await rm(join(root, "visited"), { force: true });
+    const failedFixtures = spawnSync(
+      process.execPath,
+      ["scripts/ci-browser.mjs", "--shard=1/3", "--jobs=3"],
+      {
+        cwd: root,
+        env: { ...process.env, CI_STAGE_DATA: "1" },
+        encoding: "utf8",
+      },
+    );
+    assert.notEqual(failedFixtures.status, 0);
+    assert.match(
+      failedFixtures.stderr,
+      /fixture generation failed before browser dispatch/,
+    );
+    await assert.rejects(
+      readFile(join(root, "visited")),
+      "No browser child may run after fixture staging fails",
     );
   } finally {
     await rm(root, { recursive: true, force: true });
