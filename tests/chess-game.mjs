@@ -409,7 +409,8 @@ try {
       hasTouch: true,
     });
     const rushPage = await rush.newPage();
-    await rushPage.clock.setFixedTime(now);
+    await rushPage.clock.install({ time: now });
+    await rushPage.clock.pauseAt(new Date(+now + 1000));
     const rushErrors = collectErrors(rushPage);
     await rushPage.goto(`${base}/rush/chessrot/`);
     const frame = rushPage.frameLocator("iframe[title]:not([hidden])");
@@ -428,6 +429,7 @@ try {
     const mate = mates.find((uci) => uci !== roundOne.solution[0]) ?? mates[0];
     await tap(frame, mate);
     await frame.locator("#chess-feedback", { hasText: "Correct" }).waitFor();
+    await rushPage.clock.runFor(600);
     await rushPage
       .locator("iframe[title][src*='rush=1']:not([hidden])")
       .waitFor();
@@ -436,6 +438,10 @@ try {
     await next.locator(".chess-board").waitFor();
     await tap(next, wrongMove(roundTwo));
     await next.locator("#chess-feedback", { hasText: "Missed" }).waitFor();
+    await rushPage
+      .getByRole("button", { name: "Keep answer", exact: true })
+      .click();
+    await rushPage.clock.resume();
     await inspect(rushPage, `390-rush-missed`);
     assert.deepEqual(rushErrors, []);
     receipts.push({ rush: { seed, mate, listed: roundOne.solution[0] } });

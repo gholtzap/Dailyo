@@ -1,5 +1,5 @@
 import { assertEditorialUI } from "./editorial-helpers.mjs";
-import { ciWidths, ciShared } from "./ci-parts.mjs";
+import { ciWidths, ciShared, ciGames } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
@@ -43,7 +43,12 @@ assert.ok(
 const runShared = (name) => ciShared() && (!sharedCase || sharedCase === name);
 const browser = await chromium.launch();
 try {
-  for (const kind of ["flags", "languages", "vocabulary", "capitalrot"])
+  for (const kind of ciGames([
+    "flags",
+    "languages",
+    "vocabulary",
+    "capitalrot",
+  ]))
     for (const width of ciWidths([390, 1440])) {
       const ctx = await browser.newContext({
           viewport: { width, height: 844 },
@@ -427,7 +432,13 @@ try {
   }
   // With motion on, Next turns to the next question like a card and still
   // leaves the new question focused once the turn ends.
-  if (!sharedCase || sharedCase === "storage") {
+  const selectedGame = process.argv
+    .find((arg) => arg.startsWith("--ci-game="))
+    ?.split("=")[1];
+  if (
+    (!sharedCase || sharedCase === "storage") &&
+    (!selectedGame || selectedGame === "flags")
+  ) {
     const turning = await browser.newPage({
       viewport: { width: 390, height: 844 },
     });

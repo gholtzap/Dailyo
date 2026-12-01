@@ -147,14 +147,25 @@ const split = {
     (width) => `--ci-width=${width}`,
   ),
   "node tests/world-games.mjs": [
-    ...[390, 1440].map((width) => `--ci-width=${width}`),
+    ...[390, 1440].flatMap((width) =>
+      ["flags", "languages", "vocabulary", "capitalrot"].map(
+        (game) => `--ci-width=${width} --ci-game=${game}`,
+      ),
+    ),
     ...["storage", "flags", "midnight", "images"].map(
       (name) => `--ci-shared --ci-case=${name}`,
     ),
   ],
+  "node tests/dark-theme.mjs": [390, 1440].flatMap((width) =>
+    ["light", "dark"].map(
+      (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+    ),
+  ),
   "node tests/capitals.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
-  "node tests/photo-layout.mjs": [390, 1440].map(
-    (width) => `--ci-width=${width}`,
+  "node tests/photo-layout.mjs": [390, 1440].flatMap((width) =>
+    ["skyrot", "skylinerot", "zoomrot", "pricerot"].map(
+      (game) => `--ci-width=${width} --ci-game=${game}`,
+    ),
   ),
 };
 if (scripts["test:e2e"].includes("node tests/app-layout.mjs")) {

@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs && node tests/content-expansion.mjs && node tests/rare-calendar-browser.mjs && node tests/world-games.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs && node tests/content-expansion.mjs && node tests/rare-calendar-browser.mjs && node tests/world-games.mjs && node tests/dark-theme.mjs && node tests/photo-layout.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -84,6 +84,8 @@ test("browser shards cover every package command once and preserve child failure
       "content-expansion",
       "rare-calendar-browser",
       "world-games",
+      "dark-theme",
+      "photo-layout",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
@@ -98,7 +100,7 @@ test("browser shards cover every package command once and preserve child failure
       assert.equal(
         spawnSync(
           process.execPath,
-          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=3"],
+          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=4"],
           { cwd: root },
         ).status,
         0,
@@ -129,6 +131,8 @@ test("browser shards cover every package command once and preserve child failure
             "content-expansion",
             "rare-calendar-browser",
             "world-games",
+            "dark-theme",
+            "photo-layout",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -139,14 +143,43 @@ test("browser shards cover every package command once and preserve child failure
         .map((row) => row.slice(1).join(" "))
         .sort(),
       [
-        "--ci-width=390",
-        "--ci-width=1440",
+        ...[390, 1440].flatMap((width) =>
+          ["flags", "languages", "vocabulary", "capitalrot"].map(
+            (game) => `--ci-width=${width} --ci-game=${game}`,
+          ),
+        ),
         ...["storage", "flags", "midnight", "images"].map(
           (name) => `--ci-shared --ci-case=${name}`,
         ),
       ].sort(),
       "Every quiz viewport and independent shared case must run exactly once",
     );
+    for (const [name, selectors] of [
+      [
+        "dark-theme",
+        [390, 1440].flatMap((width) =>
+          ["light", "dark"].map(
+            (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+          ),
+        ),
+      ],
+      [
+        "photo-layout",
+        [390, 1440].flatMap((width) =>
+          ["skyrot", "skylinerot", "zoomrot", "pricerot"].map(
+            (game) => `--ci-width=${width} --ci-game=${game}`,
+          ),
+        ),
+      ],
+    ] as const)
+      assert.deepEqual(
+        visited
+          .filter((row) => row[0] === name)
+          .map((row) => row.slice(1).join(" "))
+          .sort(),
+        [...selectors].sort(),
+        `${name} contexts must remain covered once`,
+      );
     assert.deepEqual(
       visited
         .filter((row) => row[0] === "d")

@@ -5,6 +5,7 @@ import {
   mkdtemp,
   mkdir,
   readFile,
+  readdir,
   writeFile,
   rm,
   access,
@@ -122,7 +123,11 @@ try {
   for (const mode of [
     "success",
     "cache-success",
+    "cache-packed-success",
+    "cache-packed-corrupt",
     "cache-stale",
+    "cache-blob-http-error",
+    "cache-blob-tamper",
     "cache-corrupt",
     "cache-lock-mismatch",
     "data-failure",
@@ -159,6 +164,24 @@ try {
         ),
       );
       await writeFile(join(cwd, ".git/shallow"), sourceSha + "\n");
+      if (mode.startsWith("cache-packed-")) {
+        git("-C", cwd, "init", "--quiet");
+        git("-C", cwd, "update-ref", "--no-deref", "HEAD", sourceSha);
+        git("-C", cwd, "repack", "-ad", "--window=0");
+        git("-C", cwd, "prune-packed");
+        if (mode === "cache-packed-corrupt") {
+          const pack = (await readdir(join(cwd, ".git/objects/pack"))).find(
+            (name) => name.endsWith(".pack"),
+          );
+          const path = join(cwd, ".git/objects/pack", pack),
+            bytes = await readFile(path);
+          bytes[bytes.length - 1] ^= 1;
+          await chmod(path, 0o644);
+          await writeFile(path, bytes);
+        }
+        await rm(join(cwd, ".git/HEAD"));
+        await rm(join(cwd, ".git/config"));
+      }
       if (mode === "cache-corrupt")
         await chmod(
           join(cwd, ".git/objects", blob.slice(0, 2), blob.slice(2)),
@@ -171,7 +194,13 @@ try {
         );
     }
     let sha = sourceSha;
-    if (mode === "cache-stale") {
+    const changedCache = [
+      "cache-stale",
+      "cache-blob-http-error",
+      "cache-blob-tamper",
+    ].includes(mode);
+    if (changedCache) {
+      git("-C", repo, "config", "uploadpack.allowFilter", "true");
       await writeFile(join(repo, "source-marker"), "changed-source\n");
       git("-C", repo, "add", ".");
       git(
@@ -233,12 +262,32 @@ try {
         "--prefix=../fixture/",
         sourceSha,
       ]);
-    let archiveRequests = 0;
+    let archiveRequests = 0,
+      blobRequests = 0;
     const server = Bun.serve({
       hostname: "127.0.0.1",
       port: 0,
       fetch(request) {
         const path = new URL(request.url).pathname;
+        if (path.includes("/git/blobs/")) {
+          blobRequests++;
+          assert.equal(
+            request.headers.get("accept"),
+            "application/vnd.github.raw+json",
+          );
+          if (mode === "cache-blob-http-error")
+            return new Response("denied", { status: 403 });
+          if (mode === "cache-blob-tamper") return new Response("wrong blob");
+          return new Response(
+            execFileSync("git", [
+              "-C",
+              repo,
+              "cat-file",
+              "blob",
+              path.split("/").at(-1),
+            ]),
+          );
+        }
         if (path.includes("/tarball/")) {
           archiveRequests++;
           return new Response(archive);
@@ -313,10 +362,27 @@ try {
       const result = await completed;
       assert.equal(
         result.code === 0,
-        ["success", "cache-success", "cache-stale"].includes(mode),
+        [
+          "success",
+          "cache-success",
+          "cache-stale",
+          "cache-packed-success",
+        ].includes(mode),
         `${mode}: ${result.output}`,
       );
-      if (["success", "cache-success", "cache-stale"].includes(mode)) {
+      if (
+        [
+          "success",
+          "cache-success",
+          "cache-stale",
+          "cache-packed-success",
+        ].includes(mode)
+      ) {
+        if (mode === "cache-stale")
+          assert.ok(
+            blobRequests > 0,
+            "Stale cached objects must fetch and verify the changed blob",
+          );
         assert.deepEqual(
           new Uint8Array(await readFile(join(cwd, "photo.webp"))),
           media,
@@ -345,7 +411,14 @@ try {
           "100755",
         );
       }
-      if (!["success", "cache-success", "cache-stale"].includes(mode))
+      if (
+        ![
+          "success",
+          "cache-success",
+          "cache-stale",
+          "cache-packed-success",
+        ].includes(mode)
+      )
         await assert.rejects(
           access(join(cwd, "data-marker")),
           "Unverified source must not generate fixtures",
