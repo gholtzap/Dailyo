@@ -42,6 +42,10 @@ try {
           n.click();
           n.click();
         });
+        // Daily Flags takes its storage lock before starting the transition.
+        // Wait for the new question so an absent marker cannot pass too early.
+        if (game === "flags")
+          await page.locator(".daily-progress .current").waitFor();
         await page.waitForFunction(
           () => !document.documentElement.hasAttribute("data-turning"),
         );
