@@ -425,21 +425,12 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      # Git objects are content addressed and reverified against the tested tree.
-      # An older cache is safe: checkout fetches missing blobs from that commit.
-      - uses: actions/cache/restore@v4
-        id: source-objects
-        with:
-          path: |
-            .git/objects
-            .git/shallow
-          key: source-objects-v2-packed-${{ runner.os }}-${{ runner.arch }}
-          restore-keys: source-objects-v1-${{ runner.os }}-${{ runner.arch }}
       - name: Start fetching the exact tested source snapshot
         id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
-          CI_SOURCE_OBJECT_CACHE: ${{ steps.source-objects.outputs.cache-matched-key != '' }}
+          CI_SOURCE_OBJECT_CACHE: "false"
+          CI_STAGE_DATA: "1"
         run: *fetch-tested-source
       - id: api-node-runtime
         name: Use the installed Node 24 runtime
@@ -456,12 +447,9 @@ jobs:
           path: node_modules
           key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ steps.tested-source.outputs.setup-hash }}
           restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
-      - name: Require successful source snapshot
-        run: *wait-tested-source
+      # Package/patch setup is already pinned and available; prepare runtimes
+      # while the full source archive is verified and fixtures are generated.
       - run: bun install --frozen-lockfile
-      - run: node scripts/stage-data.mjs
-      - run: bun run build:api
-      - run: node tests/world-ranking.mjs
       - uses: actions/cache@v4
         id: api-chromium
         with:
@@ -470,20 +458,11 @@ jobs:
           restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
       - if: steps.api-chromium.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
+      - name: Require successful source snapshot
+        run: *wait-tested-source
+      - run: bun run build:api
+      - run: node tests/world-ranking.mjs
       - env:
           DATABASE_URL: postgres://dailyo:dailyo-test@127.0.0.1:5432/dailyo_test
           TRAINROT_TEST_URL: http://127.0.0.1:4174
         run: node scripts/test-score-api.mjs
-      - name: Pack the verified source object cache
-        if: success() && steps.source-objects.outputs.cache-hit != 'true'
-        run: |
-          GIT_NO_LAZY_FETCH=1 git repack -ad --window=0
-          git prune-packed
-          git fsck --full --strict --no-reflogs "$GITHUB_SHA"
-      - uses: actions/cache/save@v4
-        if: success() && steps.source-objects.outputs.cache-hit != 'true'
-        with:
-          path: |
-            .git/objects
-            .git/shallow
-          key: ${{ steps.source-objects.outputs.cache-primary-key }}
