@@ -2,13 +2,15 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { base } from "./browser-helpers.mjs";
+import { ciWidths } from "./ci-parts.mjs";
 const cities = JSON.parse(
   await fs.readFile("scripts/world-cities.json", "utf8"),
 );
 const b = await chromium.launch();
+const widths = ciWidths([390, 1440]);
 await fs.mkdir("test-results/world-map-context", { recursive: true });
 try {
-  for (const width of [390, 1440]) {
+  for (const width of widths) {
     const p = await b.newPage({ viewport: { width, height: 844 } });
     for (const city of cities) {
       if (city.slug === "nyc") continue;
@@ -28,4 +30,4 @@ try {
 } finally {
   await b.close();
 }
-console.log("Every world network has continuous context on phone and desktop.");
+console.log(`World network context passed at ${widths.join(", ")}px.`);

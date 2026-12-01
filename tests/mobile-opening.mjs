@@ -3,23 +3,25 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { base } from "./browser-helpers.mjs";
+import {
+  ciGames,
+  ciShared,
+  ciViewports,
+  mobileOpeningViewports,
+} from "./ci-parts.mjs";
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const output = "test-results/mobile-opening";
 await fs.mkdir(output, { recursive: true });
 const reports = [];
 const { rushGames } = await import("../dist/daily/rush-games.js");
+const selectedGames = ciGames(rushGames.map((game) => game.label));
 // Available page height excludes Safari's address bar and bottom toolbar.
 for (const engine of process.argv.includes("--webkit")
   ? [webkit]
   : [chromium]) {
   const browser = await engine.launch();
   try {
-    for (const viewport of [
-      { width: 390, height: 568 },
-      { width: 390, height: 620 },
-      { width: 320, height: 568 },
-      { width: 1440, height: 900 },
-    ]) {
+    for (const viewport of ciViewports(mobileOpeningViewports)) {
       const page = await browser.newPage({
         viewport,
         colorScheme: "light",
@@ -100,7 +102,9 @@ for (const engine of process.argv.includes("--webkit")
       await page.close();
     }
     // Every game eligible to appear first in mixed Rush must expose its controls.
-    for (const game of rushGames) {
+    for (const game of ciShared()
+      ? rushGames.filter((game) => selectedGames.includes(game.label))
+      : []) {
       console.log(engine.name(), game.label);
       const page = await browser.newPage({
         viewport: { width: 390, height: 568 },
@@ -194,9 +198,12 @@ for (const engine of process.argv.includes("--webkit")
   }
 }
 await fs.writeFile(
-  `${output}/${process.argv.includes("--webkit") ? "webkit" : "chromium"}-ui.json`,
+  `${output}/${process.argv.includes("--webkit") ? "webkit" : "chromium"}${process.argv
+    .filter((arg) => arg.startsWith("--ci-"))
+    .join("-")
+    .replaceAll("=", "-")}-ui.json`,
   JSON.stringify(reports, null, 2),
 );
 console.log(
-  "Opening layout and submission passed; 320px screens also verified with vertical scrolling.",
+  "Opening layout and submission passed for the selected viewports and Rush games.",
 );
