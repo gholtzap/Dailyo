@@ -343,7 +343,34 @@ export function createRouter(data: Network) {
             : "These trains do not connect in this order.",
     };
   }
+  // Network data is fixed for this router. Retain only recent guesses so UI
+  // feedback and rewards can reuse an assessment without retaining old sessions.
+  const assessments = new Map<string, Assessment>();
+  const copyAssessment = (
+    value: Assessment,
+    draft: DraftLeg[],
+  ): Assessment => ({
+    ...value,
+    draft,
+    legs: [...value.legs],
+    points: value.points.map((point) => ({ ...point })),
+  });
   function assess(from: string, to: string, draft: DraftLeg[]): Assessment {
+    const key = JSON.stringify([from, to, draft]);
+    let result = assessments.get(key);
+    if (!result) {
+      result = calculateAssessment(from, to, draft);
+      if (assessments.size >= 16)
+        assessments.delete(assessments.keys().next().value!);
+      assessments.set(key, result);
+    }
+    return copyAssessment(result, draft);
+  }
+  function calculateAssessment(
+    from: string,
+    to: string,
+    draft: DraftLeg[],
+  ): Assessment {
     if (sequenceDraft(draft)) return assessSequence(from, to, draft);
     const result = evaluate(from, to, draft);
     if (

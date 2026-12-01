@@ -398,3 +398,22 @@ test("cached station rides preserve route-specific choices, walks, and ties", ()
     }
   }
 });
+
+test("repeated assessments keep caller drafts and point arrays independent", () => {
+  const router = createRouter(data);
+  const draft = [{ route: "L" }];
+  const first = router.assess("a", "e", draft);
+  const expected = createRouter(data).assess("a", "e", [{ route: "L" }]);
+  draft[0].route = "Q";
+  first.points[0].points = -100;
+  first.legs.length = 0;
+  const fresh = [{ route: "L" }];
+  const second = router.assess("a", "e", fresh);
+  assert.deepEqual(second, expected);
+  assert.equal(second.draft, fresh);
+  assert.deepEqual(
+    router.assess("a", "d", fresh),
+    createRouter(data).assess("a", "d", fresh),
+  );
+  assert.deepEqual(router.grade("a", "e", [fresh]), expected);
+});
