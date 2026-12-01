@@ -103,6 +103,36 @@ try {
       forId("covered").some((f) => f.rule === "text-contrast"),
       "Real coverage remains a finding",
     );
+    if (width === 390) {
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.goto(`${base}/rush/trainrot/`);
+      await page
+        .getByRole("button", { name: "How to play", exact: true })
+        .waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      const narrowReport = await checkPage(page, policy);
+      reports.push({ width: 320, state: "wordmark", ...narrowReport });
+      const brandReadings = await page.evaluate(
+        (findings) =>
+          findings.filter(
+            (finding) =>
+              document.querySelector(finding.selector) ===
+              document.querySelector(".site-brand"),
+          ),
+        narrowReport.findings,
+      );
+      assert.ok(
+        brandReadings.some(
+          (f) => f.rule === "label-consistency" && f.status === "unresolved",
+        ),
+        "A partial reading of the small full wordmark retains manual review",
+      );
+      assert.ok(brandReadings.every((f) => f.status !== "failed"));
+      await page.screenshot({
+        path: `${out}/320-wordmark.png`,
+        fullPage: true,
+      });
+    }
     await page.close();
   }
 } finally {

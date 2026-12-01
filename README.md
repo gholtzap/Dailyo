@@ -91,7 +91,7 @@ bun run build
 bunx playwright install chromium
 ```
 
-With the local server running in another terminal, run `bun run test:e2e` for desktop and mobile browser checks. Use `bun run lint:ui` for Subway. Use `bun run lint:ui:feed` for the Daily Feed. Reports go in `test-results/`. Lintapple uses Axe 4.14.1, with a checked-in patch that respects clipped paint bounds when testing overlaps and accepts exact label containment for letter keys. `tests/ui-checker.mjs` protects those cases alongside mismatched names, low contrast, and genuinely covered text. Cache keys include the patch files so CI cannot reuse a stale engine. Daily Feed and Rush browser suites cover game loading, progression, restoration, and recaps.
+With the local server running in another terminal, run `bun run test:e2e` for desktop and mobile browser checks. Use `bun run lint:ui` for Subway. Use `bun run lint:ui:feed` for the Daily Feed. Reports go in `test-results/`. Lintapple uses Axe 4.14.1, with a checked-in patch that respects clipped paint bounds when testing overlaps and accepts exact label containment for controls whose complete text is one letter. Partial readings of multi-letter labels retain manual review. `tests/ui-checker.mjs` protects those cases alongside mismatched names, low contrast, and genuinely covered text. Cache keys include the patch files so CI cannot reuse a stale engine. Daily Feed and Rush browser suites cover game loading, progression, restoration, and recaps.
 
 `bun run data:demo` creates the fictional stations, line geometry, and puzzles in `dist/data/`. Local builds, local dev, and GitHub CI generate this dataset. The build independently checks all shortest routes before adding the license and notices to the static site output.
 

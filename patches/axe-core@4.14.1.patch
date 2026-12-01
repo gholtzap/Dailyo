@@ -22,14 +22,15 @@ index 51cb0ceeb79efca869563411531e1437f57ddd78..14e8d5692c6277d9fa5ea4ab827a9573
          });
        });
        var gridContainer = grid.container;
-@@ -31009,7 +31015,10 @@
+@@ -31009,7 +31015,11 @@
        if (!visibleText) {
          return true;
        }
 -      if (is_human_interpretable_default(accText) < 1 || is_human_interpretable_default(visibleText) < 1) {
 +      // A literal letter is meaningful on keys and route selectors. Symbols
 +      // and other uninterpretable strings retain the engine's review result.
-+      var literalLetter = /^\p{L}$/u.test(visibleText);
++      var literalLetter = /^\p{L}$/u.test(visibleText) &&
++        sanitize_default(node.textContent || '').toLowerCase() === visibleText;
 +      if ((is_human_interpretable_default(accText) < 1 || is_human_interpretable_default(visibleText) < 1) && !literalLetter) {
          return void 0;
        }
