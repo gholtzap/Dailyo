@@ -377,6 +377,52 @@ jobs:
           path: test-results/ci-browser-*.json
           retention-days: 7
 
+  x64-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          filter: blob:none
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock', 'patches/**') }}
+          restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
+      - run: bun install --frozen-lockfile
+      - run: node scripts/stage-data.mjs
+      - uses: actions/cache@v4
+        id: ui-chromium
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'patches/**') }}
+          restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
+      - if: steps.ui-chromium.outputs.cache-hit != 'true'
+        run: node node_modules/playwright/cli.js install --only-shell chromium
+      - name: Verify affected UI and dark defaults on x64 Chromium
+        env:
+          TRAINROT_TEST_URL: http://127.0.0.1:4175
+        run: |
+          set -euo pipefail
+          python3 scripts/ci-static-server.py 4175 --directory dist > "$RUNNER_TEMP/x64-ui-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 0 --retry-max-time 10 "$TRAINROT_TEST_URL/wordguess/" > /dev/null
+          node tests/wordguess.mjs & wordguess=$!
+          node tests/dark-theme.mjs & dark=$!
+          node tests/subway-layout.mjs & subway=$!
+          node tests/question-turn.mjs & motion=$!
+          status=0
+          wait "$wordguess" || status=1
+          wait "$dark" || status=1
+          wait "$subway" || status=1
+          wait "$motion" || status=1
+          exit "$status"
+
   api:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
@@ -444,25 +490,6 @@ jobs:
           DATABASE_URL: postgres://dailyo:dailyo-test@127.0.0.1:5432/dailyo_test
           TRAINROT_TEST_URL: http://127.0.0.1:4174
         run: node scripts/test-score-api.mjs
-      - name: Verify affected UI and dark defaults on x64 Chromium
-        env:
-          TRAINROT_TEST_URL: http://127.0.0.1:4175
-        run: |
-          set -euo pipefail
-          python3 scripts/ci-static-server.py 4175 --directory dist > "$RUNNER_TEMP/x64-ui-server.log" 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 0 --retry-max-time 10 "$TRAINROT_TEST_URL/wordguess/" > /dev/null
-          node tests/wordguess.mjs & wordguess=$!
-          node tests/dark-theme.mjs & dark=$!
-          node tests/subway-layout.mjs & subway=$!
-          node tests/question-turn.mjs & motion=$!
-          status=0
-          wait "$wordguess" || status=1
-          wait "$dark" || status=1
-          wait "$subway" || status=1
-          wait "$motion" || status=1
-          exit "$status"
       - name: Pack the verified source object cache
         if: success() && steps.source-objects.outputs.cache-hit != 'true'
         run: |

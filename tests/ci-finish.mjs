@@ -19,7 +19,7 @@ const server = createServer((req, res) => {
   }
   if (req.url.includes("/jobs?")) {
     calls++;
-    const jobs = ["proofs", "api", "browser (1)"].map((name) => ({
+    const jobs = ["proofs", "api", "x64-ui", "browser (1)"].map((name) => ({
       name,
       run_attempt: mode.startsWith("rerun-")
         ? 2
@@ -34,7 +34,10 @@ const server = createServer((req, res) => {
     }));
     res.end(
       JSON.stringify({
-        jobs: mode === "missing-then-success" && calls === 1 ? [] : jobs,
+        jobs:
+          mode === "missing-then-success" && calls === 1
+            ? jobs.filter((job) => job.name !== "x64-ui")
+            : jobs,
       }),
     );
   } else

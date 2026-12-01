@@ -33,6 +33,7 @@ if (!Number.isInteger(count) || count < 1 || count > 98)
 const required = [
   "proofs",
   "api",
+  "x64-ui",
   ...Array.from({ length: count }, (_, i) => `browser (${i + 1})`),
 ];
 // The verify job timeout in checks.yml must exceed this wait plus setup and build.
