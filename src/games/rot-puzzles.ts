@@ -251,6 +251,14 @@ export function makeSet(
       (index) =>
         deck[(offset + questions.length + index) % deck.length] as YearEvent,
     );
+    const available =
+      difficulty === "standard"
+        ? []
+        : uniqueYears(data.items as YearEvent[])
+            .filter(
+              (row) => !(questions as YearEvent[]).some((q) => q[0] === row[0]),
+            )
+            .sort((a, b) => a[0] - b[0]);
     return (questions as YearEvent[]).map((event, index) => {
       const previous = (questions as YearEvent[]).slice(0, index);
       if (difficulty === "standard")
@@ -258,11 +266,6 @@ export function makeSet(
           event,
           timeline: [...anchors, ...previous].sort((a, b) => a[0] - b[0]),
         };
-      const available = uniqueYears(data.items as YearEvent[])
-        .filter(
-          (row) => !(questions as YearEvent[]).some((q) => q[0] === row[0]),
-        )
-        .sort((a, b) => a[0] - b[0]);
       let selected: YearEvent[];
       if (difficulty === "easy") {
         selected = [
