@@ -1,6 +1,6 @@
 {
   "sourceSha": "e5ef21be6baed659e730e0dbab1466db582f998e",
-  "measurement": "GitHub Ubuntu 24.04 run 46552931830, 24 four-core runners with four workers each; all correctness checks passed, 61,678ms before the unchanged 4,000ms finalization reserve. These are measured scheduling weights, not claims about the new topology. The same 96 workers now use 32 standard runners with three workers each to reduce CPU contention. Cities atlas divides its measured parent among all four viewport/system-preference cases. Keep older estimates for unmeasured commands and the unchanged 60,000ms budget.",
+  "measurement": "GitHub Ubuntu 24.04 run 46552931830, 24 four-core runners with four workers each; all correctness checks passed, 61,678ms before the unchanged 4,000ms finalization reserve. These are measured scheduling weights, not claims about the new topology. The same 96 workers now use 32 standard runners with three workers each to reduce CPU contention. Cities atlas divides its measured parent among all four viewport/system-preference cases. Keep older estimates for unmeasured commands and the unchanged 60,000ms budget. Calendar checks: 14 new calendar1 partitions measured locally on the Mac mini with three concurrent Chromium processes; all passed. Those local scheduling weights are not GitHub latency measurements.",
   "durationsMs": {
     "node tests/puzzle-pools-browser.mjs": 113231.803143,
     "node tests/second-playtest.mjs": 28391.858299,
@@ -284,7 +284,21 @@
     "node tests/rare-game.mjs --ci-width=390 --ci-color-scheme=dark": 13191.650547,
     "node tests/rare-game.mjs --ci-width=1440 --ci-color-scheme=light": 13177.093703999999,
     "node tests/rare-bank-browser.mjs --ci-width=1440": 29673.994191,
-    "node tests/rare-bank-browser.mjs --ci-width=390": 18907.06361
+    "node tests/rare-bank-browser.mjs --ci-width=390": 18907.06361,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=1": 4800.406,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=2": 4931.692,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=0": 4958.232,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=3": 4855.201,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=4": 4789.887,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=5": 4869.147,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=0": 2820.114,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=1": 2843.731,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=2": 2825.603,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=3": 2788.48,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=4": 2683.059,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=5": 2689.681,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-history": 17211.564,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-history": 17073.91
   },
   "additionalMeasurements": [
     {

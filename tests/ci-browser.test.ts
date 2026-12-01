@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rare-calendar-browser.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -60,6 +60,7 @@ test("browser shards cover every package command once and preserve child failure
           "node tests/rot-games.mjs": 12,
           "node tests/rare-bank-browser.mjs": 12,
           "node tests/cities-atlas.mjs": 12,
+          "node tests/rare-calendar-browser.mjs": 12,
         },
       }),
     );
@@ -80,6 +81,7 @@ test("browser shards cover every package command once and preserve child failure
       "rot-games",
       "rare-bank-browser",
       "cities-atlas",
+      "rare-calendar-browser",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
@@ -121,6 +123,7 @@ test("browser shards cover every package command once and preserve child failure
             "rot-games",
             "rare-bank-browser",
             "cities-atlas",
+            "rare-calendar-browser",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -206,6 +209,16 @@ test("browser shards cover every package command once and preserve child failure
             (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
           ),
         ),
+      ],
+      [
+        "rare-calendar-browser",
+        [390, 1440].flatMap((width) => [
+          ...Array.from(
+            { length: 6 },
+            (_, part) => `--ci-width=${width} --ci-calendar=${part}`,
+          ),
+          `--ci-width=${width} --ci-history`,
+        ]),
       ],
       [
         "gesture-inputs",

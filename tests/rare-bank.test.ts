@@ -109,3 +109,159 @@ test("matching accepts everyday language and safe typos without guessing ambiguo
   };
   assert.equal(gradeRare(ambiguous, "stade"), undefined);
 });
+
+// New edition risks: an incomplete calendar, related/repeated adjacent questions,
+// changed issued puzzles, conflicting aliases, and history affecting a saved dive.
+// Exhaustive data/calendar coverage complements the real-browser journeys.
+import {
+  rareCalendar,
+  rareCalendarCategories,
+  rareCalendarDeck,
+  rarePracticeDeck,
+  restoreRarePracticeDeck,
+  rememberRarePractice,
+} from "../src/games/rare-calendar.js";
+test("calendar edition has 210 distinct questions and complete, unambiguous answer sets", () => {
+  assert.equal(rareCalendarCategories.length, 210);
+  assert.equal(new Set(rareCalendarCategories.map((c) => c.id)).size, 210);
+  assert.equal(
+    rareCalendarCategories.filter((c) => c.group === "everyday").length,
+    120,
+  );
+  for (const group of ["nature", "entertainment", "wildcard"])
+    assert.equal(
+      rareCalendarCategories.filter((c) => c.group === group).length,
+      30,
+    );
+  for (const c of rareCalendarCategories) {
+    assert.ok(c.answers.length >= 30, c.id);
+    assert.equal(
+      new Set(c.answers.map((a) => a.name)).size,
+      c.answers.length,
+      `duplicate answer: ${c.id}`,
+    );
+    assert.deepEqual(
+      new Set(c.answers.map((a) => a.points)),
+      new Set([25, 50, 75, 100]),
+      c.id,
+    );
+    for (const answer of c.answers)
+      for (const form of rareAnswerForms(c, answer))
+        assert.equal(gradeRare(c, form)?.name, answer.name, `${c.id}: ${form}`);
+  }
+});
+test("every rolling 30-day calendar window uses all questions once and separates adjacent everyday topics", () => {
+  assert.equal(rareCalendar.length, 30);
+  for (let day = 0; day < 365; day++) {
+    const date = new Date(Date.UTC(2026, 11, 3 + day))
+      .toISOString()
+      .slice(0, 10);
+    const deck = rareCalendarDeck(date);
+    assert.deepEqual(deck, rareCalendarDeck(date));
+    assert.equal(deck.length, 7);
+    assert.equal(deck[0].group, "everyday");
+    assert.equal(deck.filter((c) => c.group === "everyday").length, 4);
+    for (const group of ["nature", "entertainment", "wildcard"])
+      assert.equal(deck.filter((c) => c.group === group).length, 1);
+    assert.equal(
+      new Set(deck.filter((c) => c.group === "everyday").map((c) => c.topic))
+        .size,
+      4,
+    );
+    const window = Array.from({ length: 30 }, (_, i) =>
+      rareCalendarDeck(
+        new Date(Date.UTC(2026, 11, 3 + day + i)).toISOString().slice(0, 10),
+      ),
+    ).flat();
+    assert.equal(new Set(window.map((c) => c.id)).size, 210, date);
+    const next = rareCalendarDeck(
+      new Date(Date.UTC(2026, 11, 4 + day)).toISOString().slice(0, 10),
+    );
+    const topics = new Set(
+      deck.filter((c) => c.group === "everyday").map((c) => c.topic),
+    );
+    assert.ok(
+      next
+        .filter((c) => c.group === "everyday")
+        .every((c) => !topics.has(c.topic)),
+      date,
+    );
+    const families = new Set(
+      deck.filter((c) => c.group !== "everyday").map((c) => c.family),
+    );
+    assert.ok(
+      next
+        .filter((c) => c.group !== "everyday")
+        .every((c) => !families.has(c.family)),
+      `related adjacent topics: ${date}`,
+    );
+  }
+});
+test("new practice avoids the last 29 dives and pins a restorable question set", () => {
+  let history: unknown = [];
+  const sets: string[][] = [];
+  for (let n = 0; n < 65; n++) {
+    const deck = rarePracticeDeck(`practice:calendar1-${n}`, history);
+    assert.equal(deck.length, 7);
+    const ids = deck.map((c) => c.id);
+    assert.deepEqual(
+      restoreRarePracticeDeck(ids)?.map((c) => c.id),
+      ids,
+    );
+    assert.ok(
+      !sets
+        .slice(-29)
+        .flat()
+        .some((id) => ids.includes(id)),
+    );
+    history = rememberRarePractice(history, deck);
+    assert.ok(Array.isArray(history) && history.length <= 203);
+    sets.push(ids);
+  }
+  assert.deepEqual(
+    rarePracticeDeck("practice:calendar1-safe", { broken: true }),
+    rarePracticeDeck("practice:calendar1-safe", []),
+  );
+  assert.equal(restoreRarePracticeDeck(["not-a-question"]), undefined);
+  assert.equal(restoreRarePracticeDeck(Array(7).fill("fruit")), undefined);
+  assert.equal(
+    restoreRarePracticeDeck(
+      rareCalendarCategories
+        .filter((c) => c.group === "everyday")
+        .slice(0, 7)
+        .map((c) => c.id),
+    ),
+    undefined,
+  );
+});
+test("the 40-question edition remains fixed after introducing the calendar", () => {
+  assert.deepEqual(
+    rareDeck("2026-12-01").map((c) => c.id),
+    [
+      "vegetables",
+      "mammals",
+      "sports",
+      "instruments",
+      "clothing",
+      "pairs",
+      "wheels",
+    ],
+  );
+  assert.deepEqual(
+    rareDeck("practice:everyday1-keep-my-dive").map((c) => c.id),
+    [
+      "toys",
+      "mammals",
+      "vegetables",
+      "fictional-animals",
+      "clothing",
+      "pairs",
+      "sports",
+    ],
+  );
+  assert.equal(
+    gradeRare(rareDeck("practice:everyday1-keep-my-dive")[0], "Cup and ball")
+      ?.points,
+    100,
+  );
+});

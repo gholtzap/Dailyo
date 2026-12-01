@@ -113,7 +113,7 @@ try {
       await page.evaluate(
         () => JSON.parse(localStorage.getItem("dailyo:rare:v1:practice")).seed,
       ),
-      /^practice:expanded1-/,
+      /^practice:calendar1-/,
     );
     const seen = new Set();
     for (const seed of seeds) {
@@ -121,14 +121,23 @@ try {
         (seed) =>
           localStorage.setItem(
             "dailyo:rare:v1:practice",
-            JSON.stringify({ seed, state: { phase: "ready" } }),
+            JSON.stringify({
+              seed,
+              state: {
+                phase: "playing",
+                results: [],
+                deadline: Date.now() + 25000,
+                draft: "",
+                notice: "",
+              },
+            }),
           ),
         seed,
       );
       await page.reload();
       await page
-        .getByRole("button", { name: "Start dive", exact: true })
-        .click();
+        .getByRole("textbox", { name: "Your answer", exact: true })
+        .waitFor();
       let total = 0;
       const deck = rareDeck(seed);
       for (const [i, category] of deck.entries()) {

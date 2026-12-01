@@ -6,6 +6,7 @@ export type RareCategory = {
   id: string;
   group?: "everyday" | "nature" | "entertainment" | "wildcard";
   topic?: string;
+  edition?: "calendar1";
   prompt: string;
   source: { name: string; url: string };
   answers: RareAnswer[];

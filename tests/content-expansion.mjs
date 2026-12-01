@@ -113,7 +113,20 @@ try {
                 (difficulty === "standard"
                   ? "practice"
                   : `practice:${difficulty}`),
-              JSON.stringify({ seed }),
+              JSON.stringify({
+                seed,
+                ...(game === "rare"
+                  ? {
+                      state: {
+                        phase: "playing",
+                        results: [],
+                        deadline: Date.now() + 25000,
+                        draft: "",
+                        notice: "",
+                      },
+                    }
+                  : {}),
+              }),
             );
           },
           { game, seed, difficulty, board },
@@ -278,8 +291,8 @@ try {
       rare.seed = rare.seed.replace("practice:", rareExpandedPracticePrefix);
       await practice("rare", rare.seed);
       await page
-        .getByRole("button", { name: "Start dive", exact: true })
-        .click();
+        .getByRole("textbox", { name: "Your answer", exact: true })
+        .waitFor();
       await inspect("rare", "playing", true);
       let total = 0;
       for (const [index, category] of rare.puzzle.entries()) {

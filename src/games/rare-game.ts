@@ -9,8 +9,6 @@ import {
 import {
   rareDeck,
   newRarePracticeSeed,
-  rareConsumerPracticePrefix,
-  rareExpandedPracticePrefix,
   rareMaximum,
   rareRounds,
   rareSeconds,
@@ -25,6 +23,13 @@ import "./help.js";
 import { RareSea } from "./rare-sea.js";
 import { reducedMotion } from "../design.js";
 
+import {
+  rareCalendarPracticePrefix,
+  rarePracticeDeck,
+  restoreRarePracticeDeck,
+  rememberRarePractice,
+} from "./rare-calendar.js";
+const practiceHistoryKey = "dailyo:rare:calendar1:recent";
 const quiz = required("#quiz");
 const stage = el("div", undefined, "rare-stage");
 quiz.before(stage);
@@ -69,7 +74,16 @@ const slot = () =>
   `dailyo:rare:v1:${mode === "daily" ? `daily:${day}` : "practice"}`;
 function save() {
   try {
-    localStorage.setItem(slot(), JSON.stringify({ seed, state }));
+    localStorage.setItem(
+      slot(),
+      JSON.stringify({
+        seed,
+        state,
+        ...(mode === "practice" && seed.startsWith(rareCalendarPracticePrefix)
+          ? { questions: deck.map((c) => c.id) }
+          : {}),
+      }),
+    );
   } catch {}
 }
 function load(fresh = false) {
@@ -81,18 +95,28 @@ function load(fresh = false) {
           /^practice:[\w-]{1,100}$/.test(saved.seed)
         ? saved.seed
         : newRarePracticeSeed();
-  deck = rareDeck(seed);
-  state = restoreRare(deck, saved?.state, Date.now());
+  const calendarPractice =
+    mode === "practice" && seed.startsWith(rareCalendarPracticePrefix);
+  const pinned = calendarPractice
+    ? restoreRarePracticeDeck(saved?.questions)
+    : undefined;
+  deck = calendarPractice
+    ? (pinned ?? rarePracticeDeck(seed, read(practiceHistoryKey)))
+    : rareDeck(seed);
+  state = restoreRare(
+    deck,
+    calendarPractice && saved && !pinned ? undefined : saved?.state,
+    Date.now(),
+  );
   // Only validated, unstarted practice screens move to the current edition.
   // Issued questions, drafts and completed scores stay on their original bank.
   if (
     mode === "practice" &&
     state.phase === "ready" &&
-    !seed.startsWith(rareConsumerPracticePrefix) &&
-    !seed.startsWith(rareExpandedPracticePrefix)
+    !seed.startsWith(rareCalendarPracticePrefix)
   ) {
     seed = newRarePracticeSeed();
-    deck = rareDeck(seed);
+    deck = rarePracticeDeck(seed, read(practiceHistoryKey));
   }
   save();
 }
@@ -106,6 +130,18 @@ function act(event: RareEvent, focus = true) {
   const next = stepRare(deck, state, event);
   if (next === state) return;
   const reveal = state.phase === "playing" && next.phase === "feedback";
+  if (
+    state.phase === "ready" &&
+    next.phase === "playing" &&
+    deck[0]?.edition === "calendar1"
+  ) {
+    try {
+      localStorage.setItem(
+        practiceHistoryKey,
+        JSON.stringify(rememberRarePractice(read(practiceHistoryKey), deck)),
+      );
+    } catch {}
+  }
   state = next;
   save();
   if (event.type === "draft" && next.phase === "playing") {

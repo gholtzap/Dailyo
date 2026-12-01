@@ -48,6 +48,13 @@ const split = {
       (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
     ),
   ),
+  "node tests/rare-calendar-browser.mjs": [390, 1440].flatMap((width) => [
+    ...Array.from(
+      { length: 6 },
+      (_, part) => `--ci-width=${width} --ci-calendar=${part}`,
+    ),
+    `--ci-width=${width} --ci-history`,
+  ]),
   "node tests/cities-atlas.mjs": [390, 1440].flatMap((width) =>
     ["light", "dark"].map(
       (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
