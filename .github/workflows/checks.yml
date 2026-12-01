@@ -46,7 +46,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # Must equal the browser matrix size; ci-finish.mjs fails on a mismatch.
-          CI_BROWSER_SHARDS: 37
+          CI_BROWSER_SHARDS: 36
         run: node scripts/ci-finish.mjs
 
   proofs:
@@ -127,13 +127,22 @@ jobs:
             34,
             35,
             36,
-            37,
           ]
     steps:
+      # Git objects are content addressed and reverified against the tested tree.
+      # An older cache is safe: checkout fetches missing blobs from that commit.
+      - uses: actions/cache/restore@v4
+        id: source-objects
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+          key: source-objects-v1-${{ runner.os }}-${{ runner.arch }}
       - name: Start fetching the exact tested source snapshot
         id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
+          CI_SOURCE_OBJECT_CACHE: ${{ steps.source-objects.outputs.cache-hit }}
           CI_STAGE_DATA: "1"
         run: &fetch-tested-source |
           set -euo pipefail
@@ -188,41 +197,49 @@ jobs:
             if kind!='blob' or mode not in ('100644','100755') or path.is_absolute() or '..' in path.parts or '.git' in path.parts:
               raise RuntimeError('Unsupported source entry: '+name)
             expected[name]=(mode,oid)
-          class SafeRedirect(urllib.request.HTTPRedirectHandler):
-            def redirect_request(self,request,fp,code,msg,headers,url):
-              redirected=super().redirect_request(request,fp,code,msg,headers,url)
-              if urllib.parse.urlparse(url).netloc!=urllib.parse.urlparse(request.full_url).netloc:
-                if urllib.parse.urlparse(url).scheme!='https': raise RuntimeError('Unsafe archive redirect')
-                redirected.remove_header('Authorization')
-              return redirected
-          request=urllib.request.Request(os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']+'/tarball/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']})
-          seen=set(); prefix=None
-          with urllib.request.build_opener(SafeRedirect).open(request,timeout=30) as response, tarfile.open(fileobj=response,mode='r|gz') as archive:
-            for member in archive:
-              path=pathlib.PurePosixPath(member.name)
-              if path.is_absolute() or '..' in path.parts or '.git' in path.parts: raise RuntimeError('Unsafe archive path')
-              if not path.parts: raise RuntimeError('Empty archive path')
-              prefix=prefix or path.parts[0]
-              if path.parts[0]!=prefix: raise RuntimeError('Multiple archive roots')
-              name='/'.join(path.parts[1:])
-              if member.isdir(): continue
-              if not member.isfile() or name not in expected or name in seen: raise RuntimeError('Unexpected archive entry: '+name)
-              mode,oid=expected[name]
-              if bool(member.mode & 0o111)!=(mode=='100755'): raise RuntimeError('Archive mode mismatch: '+name)
-              data=archive.extractfile(member).read()
-              payload=b'blob '+str(len(data)).encode()+b'\0'+data
-              if hashlib.sha1(payload).hexdigest()!=oid: raise RuntimeError('Archive blob mismatch: '+name)
-              obj=pathlib.Path('.git/objects')/oid[:2]/oid[2:]
-              obj.parent.mkdir(parents=True,exist_ok=True)
-              # Encoded media are already compressed; these local objects are verification scratch.
-              level=0 if pathlib.Path(name).suffix.lower() in {'.webp','.png','.jpg','.jpeg','.woff2','.gif','.ico'} else 1
-              if not obj.exists(): obj.write_bytes(zlib.compress(payload,level))
-              target=pathlib.Path(name); target.parent.mkdir(parents=True,exist_ok=True)
-              target.write_bytes(data); target.chmod(int(mode,8) & 0o777)
-              seen.add(name)
-          if seen!=set(expected): raise RuntimeError('Archive omitted source files')
+          cached=os.environ.get('CI_SOURCE_OBJECT_CACHE')=='true'
+          if cached:
+            git('checkout','--quiet','--detach','--force',sha)
+          else:
+            class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,request,fp,code,msg,headers,url):
+                redirected=super().redirect_request(request,fp,code,msg,headers,url)
+                if urllib.parse.urlparse(url).netloc!=urllib.parse.urlparse(request.full_url).netloc:
+                  if urllib.parse.urlparse(url).scheme!='https': raise RuntimeError('Unsafe archive redirect')
+                  redirected.remove_header('Authorization')
+                return redirected
+            request=urllib.request.Request(os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']+'/tarball/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']})
+            seen=set(); prefix=None
+            with urllib.request.build_opener(SafeRedirect).open(request,timeout=30) as response, tarfile.open(fileobj=response,mode='r|gz') as archive:
+              for member in archive:
+                path=pathlib.PurePosixPath(member.name)
+                if path.is_absolute() or '..' in path.parts or '.git' in path.parts: raise RuntimeError('Unsafe archive path')
+                if not path.parts: raise RuntimeError('Empty archive path')
+                prefix=prefix or path.parts[0]
+                if path.parts[0]!=prefix: raise RuntimeError('Multiple archive roots')
+                name='/'.join(path.parts[1:])
+                if member.isdir(): continue
+                if not member.isfile() or name not in expected or name in seen: raise RuntimeError('Unexpected archive entry: '+name)
+                mode,oid=expected[name]
+                if bool(member.mode & 0o111)!=(mode=='100755'): raise RuntimeError('Archive mode mismatch: '+name)
+                data=archive.extractfile(member).read()
+                payload=b'blob '+str(len(data)).encode()+b'\0'+data
+                if hashlib.sha1(payload).hexdigest()!=oid: raise RuntimeError('Archive blob mismatch: '+name)
+                obj=pathlib.Path('.git/objects')/oid[:2]/oid[2:]
+                obj.parent.mkdir(parents=True,exist_ok=True)
+                # Encoded media are already compressed; these local objects are verification scratch.
+                level=0 if pathlib.Path(name).suffix.lower() in {'.webp','.png','.jpg','.jpeg','.woff2','.gif','.ico'} else 1
+                if not obj.exists(): obj.write_bytes(zlib.compress(payload,level))
+                target=pathlib.Path(name); target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes(data); target.chmod(int(mode,8) & 0o777)
+                seen.add(name)
+            if seen!=set(expected): raise RuntimeError('Archive omitted source files')
           for name,digest in json.loads((runtime/'trainrot-source-setup.json').read_text()).items():
             if hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()!=digest: raise RuntimeError('Source setup input changed: '+name)
+          # Promisor repositories allow absent blobs; require every tested-tree
+          # blob locally before the same full strict integrity check in both paths.
+          presence=subprocess.run(['git','cat-file','--batch-check'],input='\n'.join(oid for mode,oid in expected.values())+'\n',env={**env,'GIT_NO_LAZY_FETCH':'1'},check=True,text=True,stdout=subprocess.PIPE).stdout.splitlines()
+          if len(presence)!=len(expected) or any(len(row.split())!=3 or row.split()[1]!='blob' for row in presence): raise RuntimeError('Missing source blob')
           git('fsck','--full','--strict','--no-reflogs',sha)
           git('update-ref','--no-deref','HEAD',sha)
           git('read-tree',sha)
@@ -310,6 +327,13 @@ jobs:
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
           node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=3
       - uses: actions/cache/save@v4
+        if: success() && matrix.shard == 1 && steps.source-objects.outputs.cache-hit != 'true'
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+          key: ${{ steps.source-objects.outputs.cache-primary-key }}
+      - uses: actions/cache/save@v4
         if: success() && steps.runtime.outputs.cache-hit != 'true'
         with:
           path: |
@@ -344,10 +368,20 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
+      # Git objects are content addressed and reverified against the tested tree.
+      # An older cache is safe: checkout fetches missing blobs from that commit.
+      - uses: actions/cache/restore@v4
+        id: source-objects
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+          key: source-objects-v1-${{ runner.os }}-${{ runner.arch }}
       - name: Start fetching the exact tested source snapshot
         id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
+          CI_SOURCE_OBJECT_CACHE: ${{ steps.source-objects.outputs.cache-hit }}
         run: *fetch-tested-source
       - id: api-node-runtime
         name: Use the installed Node 24 runtime

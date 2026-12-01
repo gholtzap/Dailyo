@@ -86,6 +86,20 @@ try {
     "-m",
     "fixture",
   );
+  const ancestorSha = git("-C", original, "rev-parse", "HEAD");
+  git(
+    "-C",
+    original,
+    "-c",
+    "user.name=Fixture",
+    "-c",
+    "user.email=fixture@example.invalid",
+    "commit",
+    "--quiet",
+    "--allow-empty",
+    "-m",
+    "shallow boundary",
+  );
   const sourceSha = git("-C", original, "rev-parse", "HEAD"),
     blob = git("-C", original, "rev-parse", "HEAD:source-marker");
   const sourceArchive = execFileSync("git", [
@@ -107,6 +121,10 @@ try {
   await chmod(join(bin, "git"), 0o755);
   for (const mode of [
     "success",
+    "cache-success",
+    "cache-stale",
+    "cache-corrupt",
+    "cache-lock-mismatch",
     "data-failure",
     "patch-mismatch",
     "archive-tamper",
@@ -126,7 +144,50 @@ try {
       repo = join(remotes, "fixture/repo.git");
     await mkdir(runtime, { recursive: true });
     await cp(original, repo, { recursive: true });
+    const cached = mode.startsWith("cache-");
+    if (cached) {
+      await cp(join(original, ".git/objects"), join(cwd, ".git/objects"), {
+        recursive: true,
+      });
+      // Reuse a real depth-one boundary whose older commit is absent locally.
+      await rm(
+        join(
+          cwd,
+          ".git/objects",
+          ancestorSha.slice(0, 2),
+          ancestorSha.slice(2),
+        ),
+      );
+      await writeFile(join(cwd, ".git/shallow"), sourceSha + "\n");
+      if (mode === "cache-corrupt")
+        await chmod(
+          join(cwd, ".git/objects", blob.slice(0, 2), blob.slice(2)),
+          0o644,
+        );
+      if (mode === "cache-corrupt")
+        await writeFile(
+          join(cwd, ".git/objects", blob.slice(0, 2), blob.slice(2)),
+          "not-a-git-object",
+        );
+    }
     let sha = sourceSha;
+    if (mode === "cache-stale") {
+      await writeFile(join(repo, "source-marker"), "changed-source\n");
+      git("-C", repo, "add", ".");
+      git(
+        "-C",
+        repo,
+        "-c",
+        "user.name=Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "commit",
+        "--quiet",
+        "-m",
+        "changed source",
+      );
+      sha = git("-C", repo, "rev-parse", "HEAD");
+    }
     const object = join(repo, ".git/objects", blob.slice(0, 2), blob.slice(2));
     if (mode === "corrupt-object") {
       await chmod(object, 0o644);
@@ -190,7 +251,9 @@ try {
           );
         if (new URL(request.url).pathname.includes("/contents/bun.lock"))
           return new Response(
-            mode === "lock-mismatch" ? "wrong-lock\n" : "frozen-lock\n",
+            ["lock-mismatch", "cache-lock-mismatch"].includes(mode)
+              ? "wrong-lock\n"
+              : "frozen-lock\n",
             { status: mode === "lock-http-error" ? 403 : 200 },
           );
         return new Response("missing", { status: 404 });
@@ -202,6 +265,7 @@ try {
         PATH: `${bin}:${process.env.PATH}`,
         GH_TOKEN: "local-test",
         CI_STAGE_DATA: "1",
+        CI_SOURCE_OBJECT_CACHE: cached ? "true" : "false",
         FAIL_DATA: mode === "data-failure" ? "1" : "",
         GITHUB_API_URL: `http://127.0.0.1:${server.port}`,
         GITHUB_SERVER_URL: `file://${mode === "source-unavailable" ? join(root, "absent") : remotes}`,
@@ -225,7 +289,9 @@ try {
       );
       const setupHash = createHash("sha256");
       for (const bytes of [
-        mode === "lock-mismatch" ? "wrong-lock\n" : "frozen-lock\n",
+        ["lock-mismatch", "cache-lock-mismatch"].includes(mode)
+          ? "wrong-lock\n"
+          : "frozen-lock\n",
         mode === "patch-mismatch" ? "wrong-patch\n" : "exact-patch\n",
       ])
         setupHash.update(createHash("sha256").update(bytes).digest());
@@ -247,18 +313,18 @@ try {
       const result = await completed;
       assert.equal(
         result.code === 0,
-        mode === "success",
+        ["success", "cache-success", "cache-stale"].includes(mode),
         `${mode}: ${result.output}`,
       );
-      if (mode === "success") {
+      if (["success", "cache-success", "cache-stale"].includes(mode)) {
         assert.deepEqual(
           new Uint8Array(await readFile(join(cwd, "photo.webp"))),
           media,
         );
         assert.equal(
           archiveRequests,
-          1,
-          "Source blobs must come from the independently verified archive",
+          cached ? 0 : 1,
+          "Cached checkout must fetch Git objects without an archive; cold sources verify the archive",
         );
         assert.equal(
           await readFile(join(cwd, "data-marker"), "utf8"),
@@ -267,7 +333,7 @@ try {
         );
         assert.equal(
           await readFile(join(cwd, "source-marker"), "utf8"),
-          "exact-source\n",
+          mode === "cache-stale" ? "changed-source\n" : "exact-source\n",
         );
         assert.equal(
           (await readFile(join(runtime, "trainrot-source.sha"), "utf8")).trim(),
@@ -279,6 +345,11 @@ try {
           "100755",
         );
       }
+      if (!["success", "cache-success", "cache-stale"].includes(mode))
+        await assert.rejects(
+          access(join(cwd, "data-marker")),
+          "Unverified source must not generate fixtures",
+        );
       console.log(`Source snapshot: ${mode} enforced`);
     } finally {
       server.stop(true);

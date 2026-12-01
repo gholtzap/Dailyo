@@ -49,9 +49,15 @@ try {
       colorScheme: "dark",
       reducedMotion: "reduce",
     });
-    await context.route("**/api/daily-score", (r) =>
-      r.fulfill({ status: 404 }),
-    );
+    const practiceSubmissions = [];
+    let dailyScoreMock = false;
+    context.on("request", (request) => {
+      if (
+        !dailyScoreMock &&
+        new URL(request.url()).pathname === "/api/daily-score"
+      )
+        practiceSubmissions.push(request.url());
+    });
     const page = await context.newPage();
     currentPage = page;
     page.on("pageerror", (e) => errors.push(e.message));
@@ -240,6 +246,12 @@ try {
         );
       }
       if (part === 1) {
+        // Routing disables the entire browser cache. Practice never submits a
+        // Daily score; intercept only the Daily journey that needs this mock.
+        dailyScoreMock = true;
+        await context.route("**/api/daily-score", (route) =>
+          route.fulfill({ status: 404 }),
+        );
         // A complete expanded Daily set exercises future selection, scoring and saved recap.
         await page.evaluate((game) => {
           localStorage.setItem(
@@ -249,6 +261,7 @@ try {
         }, game);
         await page.goto(`${base}/${game}/`);
         await page.locator("#question-title").waitFor();
+        const scoreResponse = page.waitForResponse("**/api/daily-score");
         for (const [i, q] of visualSet(game, rows, "2026-11-19").entries()) {
           await page
             .getByRole("button", { name: q.item.name, exact: true })
@@ -267,10 +280,16 @@ try {
         await page
           .getByRole("heading", { name: "500 / 500 points", exact: true })
           .waitFor();
+        assert.equal((await scoreResponse).status(), 404);
+        const restoredScoreResponse =
+          page.waitForResponse("**/api/daily-score");
         await page.reload();
         await page
           .getByRole("heading", { name: "500 / 500 points", exact: true })
           .waitFor();
+        assert.equal((await restoredScoreResponse).status(), 404);
+        await context.unroute("**/api/daily-score");
+        dailyScoreMock = false;
       }
     }
     console.log(
@@ -317,6 +336,11 @@ try {
         });
       }
     }
+    assert.deepEqual(
+      practiceSubmissions,
+      [],
+      "Practice must not submit Daily scores",
+    );
     await context.close();
   }
   assert.deepEqual(errors, []);
