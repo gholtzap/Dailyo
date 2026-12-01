@@ -137,22 +137,24 @@ jobs:
           path: |
             .git/objects
             .git/shallow
-          key: source-objects-v1-${{ runner.os }}-${{ runner.arch }}
+          key: source-objects-v2-packed-${{ runner.os }}-${{ runner.arch }}
+          restore-keys: source-objects-v1-${{ runner.os }}-${{ runner.arch }}
       - name: Start fetching the exact tested source snapshot
         id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
-          CI_SOURCE_OBJECT_CACHE: ${{ steps.source-objects.outputs.cache-hit }}
+          CI_SOURCE_OBJECT_CACHE: ${{ steps.source-objects.outputs.cache-matched-key != '' }}
           CI_STAGE_DATA: "1"
         run: &fetch-tested-source |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib, json, os, pathlib, re, urllib.request
+          import concurrent.futures, hashlib, json, os, pathlib, re, urllib.request
           base=os.environ['GITHUB_API_URL']; repo=os.environ['GITHUB_REPOSITORY']; sha=os.environ['GITHUB_SHA']
           def content(path):
             request=urllib.request.Request(f'{base}/repos/{repo}/contents/{path}?ref={sha}',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github.raw+json'})
             with urllib.request.urlopen(request,timeout=30) as response: return response.read()
-          setup={'bun.lock':content('bun.lock'),'package.json':content('package.json')}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            setup=dict(zip(['bun.lock','package.json'],pool.map(content,['bun.lock','package.json'])))
           for path in json.loads(setup['package.json']).get('patchedDependencies',{}).values():
             if not re.fullmatch(r'patches/[\w@.+-]+\.patch',path): raise RuntimeError('Unsupported dependency patch path')
             setup[path]=content(path)
@@ -204,6 +206,7 @@ jobs:
                 if urllib.parse.urlparse(url).scheme!='https': raise RuntimeError('Unsafe archive redirect')
                 redirected.remove_header('Authorization')
               return redirected
+          print(f'Source tree verified after {time.monotonic()-started:.2f}s',flush=True)
           cached=os.environ.get('CI_SOURCE_OBJECT_CACHE')=='true'
           if cached:
             oids=sorted({oid for mode,oid in expected.values()})
@@ -251,6 +254,7 @@ jobs:
                 target.write_bytes(data); target.chmod(int(mode,8) & 0o777)
                 seen.add(name)
             if seen!=set(expected): raise RuntimeError('Archive omitted source files')
+          print(f'Source files materialized after {time.monotonic()-started:.2f}s',flush=True)
           for name,digest in json.loads((runtime/'trainrot-source-setup.json').read_text()).items():
             if hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()!=digest: raise RuntimeError('Source setup input changed: '+name)
           # Promisor repositories allow absent blobs; require every tested-tree
@@ -343,6 +347,12 @@ jobs:
           done
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
           node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=4
+      - name: Pack the verified source object cache
+        if: success() && matrix.shard == 1 && steps.source-objects.outputs.cache-hit != 'true'
+        run: |
+          git repack -ad --window=0
+          git prune-packed
+          git fsck --full --strict --no-reflogs "$GITHUB_SHA"
       - uses: actions/cache/save@v4
         if: success() && matrix.shard == 1 && steps.source-objects.outputs.cache-hit != 'true'
         with:
@@ -393,12 +403,13 @@ jobs:
           path: |
             .git/objects
             .git/shallow
-          key: source-objects-v1-${{ runner.os }}-${{ runner.arch }}
+          key: source-objects-v2-packed-${{ runner.os }}-${{ runner.arch }}
+          restore-keys: source-objects-v1-${{ runner.os }}-${{ runner.arch }}
       - name: Start fetching the exact tested source snapshot
         id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
-          CI_SOURCE_OBJECT_CACHE: ${{ steps.source-objects.outputs.cache-hit }}
+          CI_SOURCE_OBJECT_CACHE: ${{ steps.source-objects.outputs.cache-matched-key != '' }}
         run: *fetch-tested-source
       - id: api-node-runtime
         name: Use the installed Node 24 runtime

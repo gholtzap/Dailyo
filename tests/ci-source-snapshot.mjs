@@ -5,6 +5,7 @@ import {
   mkdtemp,
   mkdir,
   readFile,
+  readdir,
   writeFile,
   rm,
   access,
@@ -122,6 +123,8 @@ try {
   for (const mode of [
     "success",
     "cache-success",
+    "cache-packed-success",
+    "cache-packed-corrupt",
     "cache-stale",
     "cache-blob-http-error",
     "cache-blob-tamper",
@@ -161,6 +164,24 @@ try {
         ),
       );
       await writeFile(join(cwd, ".git/shallow"), sourceSha + "\n");
+      if (mode.startsWith("cache-packed-")) {
+        git("-C", cwd, "init", "--quiet");
+        git("-C", cwd, "update-ref", "--no-deref", "HEAD", sourceSha);
+        git("-C", cwd, "repack", "-ad", "--window=0");
+        git("-C", cwd, "prune-packed");
+        if (mode === "cache-packed-corrupt") {
+          const pack = (await readdir(join(cwd, ".git/objects/pack"))).find(
+            (name) => name.endsWith(".pack"),
+          );
+          const path = join(cwd, ".git/objects/pack", pack),
+            bytes = await readFile(path);
+          bytes[bytes.length - 1] ^= 1;
+          await chmod(path, 0o644);
+          await writeFile(path, bytes);
+        }
+        await rm(join(cwd, ".git/HEAD"));
+        await rm(join(cwd, ".git/config"));
+      }
       if (mode === "cache-corrupt")
         await chmod(
           join(cwd, ".git/objects", blob.slice(0, 2), blob.slice(2)),
@@ -341,10 +362,22 @@ try {
       const result = await completed;
       assert.equal(
         result.code === 0,
-        ["success", "cache-success", "cache-stale"].includes(mode),
+        [
+          "success",
+          "cache-success",
+          "cache-stale",
+          "cache-packed-success",
+        ].includes(mode),
         `${mode}: ${result.output}`,
       );
-      if (["success", "cache-success", "cache-stale"].includes(mode)) {
+      if (
+        [
+          "success",
+          "cache-success",
+          "cache-stale",
+          "cache-packed-success",
+        ].includes(mode)
+      ) {
         if (mode === "cache-stale")
           assert.ok(
             blobRequests > 0,
@@ -378,7 +411,14 @@ try {
           "100755",
         );
       }
-      if (!["success", "cache-success", "cache-stale"].includes(mode))
+      if (
+        ![
+          "success",
+          "cache-success",
+          "cache-stale",
+          "cache-packed-success",
+        ].includes(mode)
+      )
         await assert.rejects(
           access(join(cwd, "data-marker")),
           "Unverified source must not generate fixtures",
