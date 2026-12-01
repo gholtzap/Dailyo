@@ -9,6 +9,47 @@ const browser = await chromium.launch();
 const receipts = [];
 const day = "2026-11-26";
 try {
+  // A failed deferred generator cannot accept mode changes until Reload succeeds.
+  for (const width of ciWidths([390, 1440])) {
+    const page = await browser.newPage({
+      viewport: { width, height: 1000 },
+      colorScheme: "light",
+    });
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.route("**/games/boards/word-grid.js", (route) =>
+      route.fulfill({ status: 503, body: "Unavailable" }),
+    );
+    await page.goto(`${base}/wordgrid/`);
+    await page
+      .getByRole("button", { name: "Reload game", exact: true })
+      .waitFor();
+    assert.equal(
+      await page.locator(".modes").isVisible(),
+      false,
+      "Unavailable generators do not expose mode actions",
+    );
+    await page.screenshot({
+      path: `test-results/board-games/startup-failure-${width}.png`,
+    });
+    await page.unroute("**/games/boards/word-grid.js");
+    await page
+      .getByRole("button", { name: "Reload game", exact: true })
+      .click();
+    await page.locator(".puzzle-grid").waitFor();
+    assert.equal(await page.locator(".modes").isVisible(), true);
+    await page.getByRole("button", { name: "Practice", exact: true }).click();
+    assert.equal(
+      await page.locator("#practice").getAttribute("aria-pressed"),
+      "true",
+    );
+    assert.deepEqual(errors, []);
+    receipts.push({
+      width,
+      checks: ["deferred generator failure and reload recovery"],
+    });
+    await page.close();
+  }
   for (const width of ciWidths([390, 1440])) {
     const page = await browser.newPage({
       viewport: { width, height: 1000 },
