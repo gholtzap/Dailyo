@@ -276,7 +276,8 @@
     "node tests/rot-games.mjs --ci-width=390": 7513.817134000001,
     "node tests/gesture-inputs.mjs --ci-width=390 --ci-color-scheme=dark": 5948.836257999999,
     "node tests/board-failures.mjs --ci-width=1440": 5516.5977269999985,
-    "node tests/rot-games.mjs --ci-width=1440": 8176.659895000001
+    "node tests/rot-games.mjs --ci-width=1440": 8176.659895000001,
+    "node tests/rare-bank-browser.mjs": 10000
   },
   "additionalMeasurements": [
     {
