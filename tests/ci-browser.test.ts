@@ -100,7 +100,7 @@ test("browser shards cover every package command once and preserve child failure
       assert.equal(
         spawnSync(
           process.execPath,
-          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=4"],
+          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=3"],
           { cwd: root },
         ).status,
         0,
@@ -274,7 +274,7 @@ test("browser shards cover every package command once and preserve child failure
       [
         "rare-bank-browser",
         [390, 1440].flatMap((width) =>
-          [1, 2].map((part) => `--ci-width=${width} --ci-part=${part}/2`),
+          [1, 2, 3, 4].map((part) => `--ci-width=${width} --ci-part=${part}/4`),
         ),
       ],
       [
@@ -383,7 +383,7 @@ test("browser shards cover every package command once and preserve child failure
       ...queued.map((value) => ["b", value]),
       ...visited.filter((row) => row[0] === "d"),
     ].sort();
-    for (const jobs of [1, 2, 3, 4]) {
+    for (const jobs of [1, 2, 3, 4, 6, 8]) {
       await rm(join(root, "visited"));
       for (let shard = 1; shard <= 3; shard++)
         assert.equal(

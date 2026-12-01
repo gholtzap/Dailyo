@@ -60,6 +60,12 @@ try {
   await writeFile(join(original, "source-marker"), "exact-source\n");
   const media = new Uint8Array([0, 255, 1, 128, 99]);
   await writeFile(join(original, "photo.webp"), media);
+  await mkdir(join(original, "dist/games/media"), { recursive: true });
+  const deferredMedia = new Uint8Array([4, 6, 8, 10, 12]);
+  await writeFile(
+    join(original, "dist/games/media/deferred.webp"),
+    deferredMedia,
+  );
   const manifest = JSON.stringify({
     type: "module",
     patchedDependencies: { "engine@1": "patches/engine.patch" },
@@ -122,6 +128,8 @@ try {
   await chmod(join(bin, "git"), 0o755);
   for (const mode of [
     "success",
+    "sparse-cold",
+    "sparse-cache",
     "cache-success",
     "cache-packed-success",
     "cache-packed-corrupt",
@@ -149,7 +157,9 @@ try {
       repo = join(remotes, "fixture/repo.git");
     await mkdir(runtime, { recursive: true });
     await cp(original, repo, { recursive: true });
-    const cached = mode.startsWith("cache-");
+    const sparse = mode.startsWith("sparse-");
+    const cached = mode.startsWith("cache-") || mode === "sparse-cache";
+    if (sparse) git("-C", repo, "config", "uploadpack.allowFilter", "true");
     if (cached) {
       await cp(join(original, ".git/objects"), join(cwd, ".git/objects"), {
         recursive: true,
@@ -315,6 +325,7 @@ try {
         GH_TOKEN: "local-test",
         CI_STAGE_DATA: "1",
         CI_SOURCE_OBJECT_CACHE: cached ? "true" : "false",
+        CI_SPARSE_MEDIA: sparse ? "1" : "",
         FAIL_DATA: mode === "data-failure" ? "1" : "",
         GITHUB_API_URL: `http://127.0.0.1:${server.port}`,
         GITHUB_SERVER_URL: `file://${mode === "source-unavailable" ? join(root, "absent") : remotes}`,
@@ -367,6 +378,8 @@ try {
           "cache-success",
           "cache-stale",
           "cache-packed-success",
+          "sparse-cold",
+          "sparse-cache",
         ].includes(mode),
         `${mode}: ${result.output}`,
       );
@@ -376,8 +389,68 @@ try {
           "cache-success",
           "cache-stale",
           "cache-packed-success",
+          "sparse-cold",
+          "sparse-cache",
         ].includes(mode)
       ) {
+        if (mode === "success" || mode === "sparse-cold") {
+          const fullCheck = workflow.jobs.verify.steps.find(
+            (step) =>
+              step.name === "Verify the complete tested source object tree",
+          ).run;
+          const check = await run(fullCheck, cwd, env);
+          assert.equal(
+            check.code === 0,
+            mode === "success",
+            "The complete-tree gate must reject deferred blobs while accepting the complete archive",
+          );
+        }
+        if (sparse) {
+          await assert.rejects(
+            access(join(cwd, "dist/games/media/deferred.webp")),
+            "Deferred media must not be downloaded before a browser requests it",
+          );
+          const manifest = JSON.parse(
+            await readFile(join(runtime, "trainrot-media.json"), "utf8"),
+          );
+          assert.equal(
+            manifest.objects["/games/media/deferred.webp"],
+            git(
+              "-C",
+              original,
+              "rev-parse",
+              "HEAD:dist/games/media/deferred.webp",
+            ),
+          );
+        }
+        if (mode === "sparse-cold") {
+          const packed = await run(
+            "GIT_NO_LAZY_FETCH=1 git repack -ad --window=0 && git prune-packed",
+            cwd,
+            env,
+          );
+          assert.equal(packed.code, 0, packed.output);
+          const oid = git(
+            "-C",
+            original,
+            "rev-parse",
+            "HEAD:dist/games/media/deferred.webp",
+          );
+          const missing = execFileSync(
+            "git",
+            ["-C", cwd, "cat-file", "--batch-check"],
+            {
+              input: oid + "\n",
+              encoding: "utf8",
+              env: { ...process.env, GIT_NO_LAZY_FETCH: "1" },
+            },
+          );
+          assert.match(
+            missing,
+            / missing\n$/,
+            "Packing a sparse cache must not fetch deferred media",
+          );
+        }
         if (mode === "cache-stale")
           assert.ok(
             blobRequests > 0,
@@ -389,7 +462,7 @@ try {
         );
         assert.equal(
           archiveRequests,
-          cached ? 0 : 1,
+          cached || sparse ? 0 : 1,
           "Cached checkout must fetch Git objects without an archive; cold sources verify the archive",
         );
         assert.equal(
@@ -417,6 +490,8 @@ try {
           "cache-success",
           "cache-stale",
           "cache-packed-success",
+          "sparse-cold",
+          "sparse-cache",
         ].includes(mode)
       )
         await assert.rejects(
