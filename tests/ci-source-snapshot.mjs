@@ -123,6 +123,8 @@ try {
     "success",
     "cache-success",
     "cache-stale",
+    "cache-blob-http-error",
+    "cache-blob-tamper",
     "cache-corrupt",
     "cache-lock-mismatch",
     "data-failure",
@@ -171,7 +173,13 @@ try {
         );
     }
     let sha = sourceSha;
-    if (mode === "cache-stale") {
+    const changedCache = [
+      "cache-stale",
+      "cache-blob-http-error",
+      "cache-blob-tamper",
+    ].includes(mode);
+    if (changedCache) {
+      git("-C", repo, "config", "uploadpack.allowFilter", "true");
       await writeFile(join(repo, "source-marker"), "changed-source\n");
       git("-C", repo, "add", ".");
       git(
@@ -233,12 +241,32 @@ try {
         "--prefix=../fixture/",
         sourceSha,
       ]);
-    let archiveRequests = 0;
+    let archiveRequests = 0,
+      blobRequests = 0;
     const server = Bun.serve({
       hostname: "127.0.0.1",
       port: 0,
       fetch(request) {
         const path = new URL(request.url).pathname;
+        if (path.includes("/git/blobs/")) {
+          blobRequests++;
+          assert.equal(
+            request.headers.get("accept"),
+            "application/vnd.github.raw+json",
+          );
+          if (mode === "cache-blob-http-error")
+            return new Response("denied", { status: 403 });
+          if (mode === "cache-blob-tamper") return new Response("wrong blob");
+          return new Response(
+            execFileSync("git", [
+              "-C",
+              repo,
+              "cat-file",
+              "blob",
+              path.split("/").at(-1),
+            ]),
+          );
+        }
         if (path.includes("/tarball/")) {
           archiveRequests++;
           return new Response(archive);
@@ -317,6 +345,11 @@ try {
         `${mode}: ${result.output}`,
       );
       if (["success", "cache-success", "cache-stale"].includes(mode)) {
+        if (mode === "cache-stale")
+          assert.ok(
+            blobRequests > 0,
+            "Stale cached objects must fetch and verify the changed blob",
+          );
         assert.deepEqual(
           new Uint8Array(await readFile(join(cwd, "photo.webp"))),
           media,

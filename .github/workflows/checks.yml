@@ -171,7 +171,7 @@ jobs:
           (
             trap 'echo $? > "$RUNNER_TEMP/trainrot-source.exit"' EXIT
             python3 - <<'PY'
-          import base64, hashlib, json, os, pathlib, re, subprocess, tarfile, time, urllib.request, urllib.parse, zlib
+          import base64, concurrent.futures, hashlib, json, os, pathlib, re, subprocess, tarfile, time, urllib.request, urllib.parse, zlib
           started=time.monotonic()
           sha=os.environ['GITHUB_SHA']; runtime=pathlib.Path(os.environ['RUNNER_TEMP'])
           if not re.fullmatch('[0-9a-f]{40}',sha): raise RuntimeError('Invalid source SHA')
@@ -197,17 +197,34 @@ jobs:
             if kind!='blob' or mode not in ('100644','100755') or path.is_absolute() or '..' in path.parts or '.git' in path.parts:
               raise RuntimeError('Unsupported source entry: '+name)
             expected[name]=(mode,oid)
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self,request,fp,code,msg,headers,url):
+              redirected=super().redirect_request(request,fp,code,msg,headers,url)
+              if urllib.parse.urlparse(url).netloc!=urllib.parse.urlparse(request.full_url).netloc:
+                if urllib.parse.urlparse(url).scheme!='https': raise RuntimeError('Unsafe archive redirect')
+                redirected.remove_header('Authorization')
+              return redirected
           cached=os.environ.get('CI_SOURCE_OBJECT_CACHE')=='true'
           if cached:
+            oids=sorted({oid for mode,oid in expected.values()})
+            cached_read=subprocess.run(['git','cat-file','--batch-check'],input='\n'.join(oids)+'\n',env={**env,'GIT_NO_LAZY_FETCH':'1'},check=True,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+            if cached_read.stderr: raise RuntimeError('Invalid cached source object: '+cached_read.stderr)
+            existing=cached_read.stdout.splitlines()
+            missing=[row.split()[0] for row in existing if row.endswith(' missing')]
+            def fetch_blob(oid):
+              request=urllib.request.Request(os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs/'+oid,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github.raw+json'})
+              with urllib.request.build_opener(SafeRedirect).open(request,timeout=30) as response: data=response.read()
+              payload=b'blob '+str(len(data)).encode()+b'\0'+data
+              if hashlib.sha1(payload).hexdigest()!=oid: raise RuntimeError('Cached source blob mismatch: '+oid)
+              obj=pathlib.Path('.git/objects')/oid[:2]/oid[2:]
+              obj.parent.mkdir(parents=True,exist_ok=True); obj.write_bytes(zlib.compress(payload,1))
+            # Bound API fan-out across the runner matrix; never retry or replace
+            # corrupt objects. Every fetched payload must match its tree hash.
+            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              list(pool.map(fetch_blob,missing))
+            print(f'Fetched {len(missing)} missing source blobs by tree hash')
             git('checkout','--quiet','--detach','--force',sha)
           else:
-            class SafeRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self,request,fp,code,msg,headers,url):
-                redirected=super().redirect_request(request,fp,code,msg,headers,url)
-                if urllib.parse.urlparse(url).netloc!=urllib.parse.urlparse(request.full_url).netloc:
-                  if urllib.parse.urlparse(url).scheme!='https': raise RuntimeError('Unsafe archive redirect')
-                  redirected.remove_header('Authorization')
-                return redirected
             request=urllib.request.Request(os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']+'/tarball/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']})
             seen=set(); prefix=None
             with urllib.request.build_opener(SafeRedirect).open(request,timeout=30) as response, tarfile.open(fileobj=response,mode='r|gz') as archive:
