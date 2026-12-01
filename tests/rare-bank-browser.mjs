@@ -320,5 +320,5 @@ try {
   );
 }
 console.log(
-  `${receipts.length} consumer question/answer checks passed; old Daily and Practice saves restored.`,
+  `${receipts.length} consumer question/answer checks passed${part === 1 ? "; old Daily and Practice saves restored" : ""}.`,
 );
