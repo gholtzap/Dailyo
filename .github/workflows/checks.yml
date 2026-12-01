@@ -34,7 +34,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: node_modules
           key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock', 'patches/**') }}
@@ -76,14 +76,14 @@ jobs:
           PROOF_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci-proofs.mjs
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         if: steps.proof-inputs.outputs.reuse != 'true'
         with:
           path: .cache
           key: proof-tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('verification/toolchain.json') }}
       # Bend keys its compiled Lean kernel by the pinned Lean version and kernel
       # source hash. Cache the checker binary, never a proof result.
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         if: steps.proof-inputs.outputs.reuse != 'true'
         with:
           path: ~/.bend/bendtt
@@ -299,7 +299,7 @@ jobs:
         if: steps.node-runtime.outputs.available != 'true'
         with:
           node-version: "24"
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         id: runtime
         with:
           path: |
@@ -312,7 +312,7 @@ jobs:
           restore-keys: |
             browser-runtime-v2-${{ runner.os }}-${{ runner.arch }}-
             browser-runtime-v1-${{ runner.os }}-${{ runner.arch }}-
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         if: steps.runtime.outputs.cache-hit != 'true'
         id: dependencies
         with:
@@ -337,7 +337,7 @@ jobs:
           exit 1
       - if: steps.runtime.outputs.cache-hit != 'true'
         run: bun install --frozen-lockfile
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         if: steps.runtime.outputs.cache-matched-key == ''
         id: chromium
         with:
@@ -394,7 +394,7 @@ jobs:
           wait "$motion_mobile" || status=1
           wait "$motion_desktop" || status=1
           exit "$status"
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         if: success() && steps.runtime.outputs.cache-hit != 'true'
         with:
           path: |
@@ -446,7 +446,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: node_modules
           key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ steps.tested-source.outputs.setup-hash }}
@@ -454,7 +454,7 @@ jobs:
       # Package/patch setup is already pinned and available; prepare runtimes
       # while the full source archive is verified and fixtures are generated.
       - run: bun install --frozen-lockfile
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         id: api-chromium
         with:
           path: ~/.cache/ms-playwright
