@@ -313,7 +313,7 @@ jobs:
           key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ steps.tested-source.outputs.setup-hash }}
           restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
       - uses: oven-sh/setup-bun@v2
-        if: steps.runtime.outputs.cache-hit != 'true' && steps.dependencies.outputs.cache-hit != 'true'
+        if: steps.runtime.outputs.cache-hit != 'true'
         with:
           bun-version: 1.4.5
       - name: Require successful source snapshot
