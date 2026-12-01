@@ -88,6 +88,7 @@ function saveSkips() {
   } catch {}
 }
 function renderActions() {
+  $("#feed-edit").hidden = phase === "recap";
   undo.parentElement!.hidden = lastSkip === undefined;
   actions.hidden =
     lastSkip === undefined && !["playing", "complete", "error"].includes(phase);
@@ -153,13 +154,12 @@ function showGame(position: number) {
     departing = frame;
   } else frame?.remove();
   index = position;
-  phase = "loading";
-  renderActions();
   const game = games[index];
+  phase = game ? "loading" : "recap";
+  renderActions();
   recap.hidden = Boolean(game);
   gamePanel.hidden = !game;
   if (!game) {
-    phase = "recap";
     dropDeparting();
     frame = null;
     clearPreload();

@@ -178,7 +178,7 @@ try {
     assert.deepEqual(await marks(page, 1), Array(5).fill(""));
     assert.equal(await key("E").getAttribute("data-mark"), "hit");
 
-    // After How to play closes on its button, typing a word and Enter still checks it.
+    // Help keeps its native Enter action even with an unsubmitted word.
     await page
       .getByRole("button", { name: "How to play", exact: true })
       .click();
@@ -188,6 +188,13 @@ try {
     await page.waitForFunction(() => document.activeElement?.id === "help");
     await page.keyboard.type("reach");
     await page.keyboard.press("Enter");
+    await page.getByRole("dialog").waitFor();
+    assert.equal(await progress(), "5 tries left");
+    assert.equal((await draftText()).replace(/\s/g, ""), "REACH");
+    await inspect("help-with-draft");
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.activeElement?.id === "help");
+    await press("Enter");
     await page.locator("#puzzle-title").filter({ hasText: "Solved" }).waitFor();
     assert.equal(await page.getByRole("dialog").isVisible(), false);
     assert.equal(
