@@ -28,6 +28,7 @@ jobs:
         with:
           path: node_modules
           key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
       - run: bun install --frozen-lockfile
       - name: Lint, typecheck, build and source tests in parallel
         env:
@@ -202,6 +203,7 @@ jobs:
         with:
           path: node_modules
           key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
       - uses: oven-sh/setup-bun@v2
         if: steps.runtime.outputs.cache-hit != 'true' && steps.dependencies.outputs.cache-hit != 'true'
         with:
@@ -226,6 +228,7 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
       - if: steps.runtime.outputs.cache-hit != 'true' && steps.chromium.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
       - name: Run the recorded-time shard
@@ -298,6 +301,7 @@ jobs:
         with:
           path: node_modules
           key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
       - name: Require successful source snapshot
         run: *wait-tested-source
       - run: bun install --frozen-lockfile
@@ -309,6 +313,7 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
       - if: steps.api-chromium.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
       - env:
