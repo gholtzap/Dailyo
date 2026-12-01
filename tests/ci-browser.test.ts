@@ -357,6 +357,33 @@ test("browser shards cover every package command once and preserve child failure
       }
       assert.equal(failures, 1);
     }
+    // A slow child must not strand queued work behind its predicted lane.
+    await writeFile(
+      join(root, "tests/a.mjs"),
+      "await new Promise(r=>setTimeout(r,400));",
+    );
+    for (const command of Object.keys(weights.durationsMs))
+      weights.durationsMs[command] = 5;
+    await writeFile(
+      join(root, "scripts/browser-timings.json"),
+      JSON.stringify(weights),
+    );
+    assert.equal(
+      spawnSync(
+        process.execPath,
+        ["scripts/ci-browser.mjs", "--shard=1/1", "--jobs=3"],
+        { cwd: root },
+      ).status,
+      0,
+    );
+    const drained = JSON.parse(
+      await readFile(join(root, "test-results/ci-browser-1.json"), "utf8"),
+    );
+    assert.deepEqual(
+      drained.lanes.find((lane: string[]) => lane.includes("node tests/a.mjs")),
+      ["node tests/a.mjs"],
+      "Ready workers should drain short queued work while the slow child finishes",
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }

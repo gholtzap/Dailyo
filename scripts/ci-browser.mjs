@@ -250,10 +250,20 @@ const receipt = {
   cpus: availableParallelism(),
   memoryBytes: totalmem(),
   ...shards[index - 1],
+  plannedLanes: shards[index - 1].lanes,
+  lanes: Array.from({ length: jobs }, () => []),
   results: [],
 };
-async function worker(queue) {
-  for (const command of queue) {
+// Predictions choose the runner; ready workers share its remaining commands.
+// A slower-than-recorded child must not strand short work behind it.
+const queue = [...receipt.commands].sort(
+  (a, b) => duration(b) - duration(a) || a.localeCompare(b),
+);
+async function worker(workerIndex) {
+  for (;;) {
+    const command = queue.shift();
+    if (!command) return;
+    receipt.lanes[workerIndex].push(command);
     const [program, file, ...args] = command.split(" ");
     assert.equal(program, "node");
     assert.match(file, /^tests\/[\w-]+\.mjs$/);
@@ -280,6 +290,6 @@ async function worker(queue) {
     if (result.status !== 0) process.exitCode = result.status ?? 1;
   }
 }
-await Promise.all(receipt.lanes.map(worker));
+await Promise.all(receipt.lanes.map((_, i) => worker(i)));
 
 console.log("CI_BROWSER_RECEIPT " + JSON.stringify(receipt));
