@@ -1,6 +1,6 @@
 {
   "sourceSha": "296ec26aa434e397d3dc72270e511cef73930987",
-  "measurement": "GitHub Ubuntu 24.04 PR run 46557459033: 28 standard four-core runners, three browser workers each. All correctness checks passed, including all six motion partitions and the corrected Word grid journey. Runner allocation waited about 20 seconds while the superseded matrix shut down; full CI reached 82,165ms before its unchanged reserve. Refresh successful commands from all 28 receipts, replacing motion-partition estimates (Word grid measured 12,915ms rather than its initial one-sixth estimate). Keep this topology and measure the next complete run without an overlapping matrix. Budgets, journeys and failure conditions are unchanged.",
+  "measurement": "GitHub Ubuntu 24.04 PR run 46557459033: 28 standard four-core runners, three browser workers each. All correctness checks passed, including all six motion partitions and the corrected Word grid journey. Runner allocation waited about 20 seconds while the superseded matrix shut down; full CI reached 82,165ms before its unchanged reserve. Refresh successful commands from all 28 receipts, replacing motion-partition estimates (Word grid measured 12,915ms rather than its initial one-sixth estimate). Keep this topology and measure the next complete run without an overlapping matrix. Budgets, journeys and failure conditions are unchanged. Main 18a167ec adds content-expansion journeys. Their twelve width/preference/content-group commands initially use an explicit 10-second estimate each; these are estimates, not hosted measurements.",
   "durationsMs": {
     "node tests/puzzle-pools-browser.mjs": 113231.803143,
     "node tests/second-playtest.mjs": 28391.858299,
@@ -390,7 +390,8 @@
     "node tests/trainrot-world.mjs atlanta toulouse stockholm delhi --ci-cities-only": 14074.839916,
     "node tests/trainrot-world.mjs montreal bilbao adelaide --ci-cities-only": 11849.550608,
     "node tests/trainrot-world.mjs pittsburgh munich basel buenos-aires --ci-cities-only": 15534.192257,
-    "node tests/trainrot-world.mjs ottawa porto wellington --ci-cities-only": 11012.648322
+    "node tests/trainrot-world.mjs ottawa porto wellington --ci-cities-only": 11012.648322,
+    "node tests/content-expansion.mjs": 120000
   },
   "additionalMeasurements": [
     {

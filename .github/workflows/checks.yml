@@ -143,9 +143,11 @@ jobs:
             target=pathlib.Path(path); target.parent.mkdir(parents=True,exist_ok=True); target.write_bytes(data)
             fingerprints[path]=hashlib.sha256(data).hexdigest()
           (pathlib.Path(os.environ['RUNNER_TEMP'])/'trainrot-source-setup.json').write_text(json.dumps(fingerprints))
-          identity={path:digest for path,digest in fingerprints.items() if path!='package.json'}
+          identity=hashlib.sha256()
+          for path in sorted(fingerprints):
+            if path!='package.json': identity.update(bytes.fromhex(fingerprints[path]))
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
-            output.write('setup-hash='+hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()+'\n')
+            output.write('setup-hash='+identity.hexdigest()+'\n')
           PY
           rm -f "$RUNNER_TEMP/trainrot-source.exit"
           (
