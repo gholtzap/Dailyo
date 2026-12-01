@@ -1138,5 +1138,3587 @@
       50,
       55
     ]
+  },
+  {
+    "id": "aarhus",
+    "name": "Aarhus",
+    "source": "https://commons.wikimedia.org/wiki/File:Your_rainbow_panorama_p%C3%A5_taget_af_ARoS_Aarhus_Kunstmuseum.jpg",
+    "credit": "Ssjensby",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Copenhagen",
+      "Oslo",
+      "Stockholm"
+    ],
+    "image": "/games/media/skylinerot-aarhus.webp",
+    "detailFocus": [
+      50,
+      60
+    ]
+  },
+  {
+    "id": "abidjan",
+    "name": "Abidjan",
+    "source": "https://commons.wikimedia.org/wiki/File:Abidjan_Skyline_-_2.jpg",
+    "credit": "Fawaz.tairou",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Douala",
+      "Lagos",
+      "Libreville"
+    ],
+    "image": "/games/media/skylinerot-abidjan.webp",
+    "detailFocus": [
+      50,
+      84
+    ]
+  },
+  {
+    "id": "adelaide",
+    "name": "Adelaide",
+    "source": "https://commons.wikimedia.org/wiki/File:Adelaide_skyline,_December_2022.jpg",
+    "credit": "Ardash Muradian from Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Brisbane",
+      "Canberra",
+      "Darwin"
+    ],
+    "image": "/games/media/skylinerot-adelaide.webp",
+    "detailFocus": [
+      50,
+      24
+    ]
+  },
+  {
+    "id": "agadir",
+    "name": "Agadir",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Marina_Agadir_2020.jpg",
+    "credit": "Abdeaitali",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Benghazi",
+      "Tripoli",
+      "Tunis"
+    ],
+    "image": "/games/media/skylinerot-agadir.webp",
+    "detailFocus": [
+      50,
+      63
+    ]
+  },
+  {
+    "id": "antananarivo",
+    "name": "Antananarivo",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Antananarivo_(3953594664).jpg",
+    "credit": "Antony Stanley from Gloucester, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Maputo",
+      "Port Louis",
+      "Durban"
+    ],
+    "image": "/games/media/skylinerot-antananarivo.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "antwerp",
+    "name": "Antwerp",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama-view-Antwerp.jpg",
+    "credit": "Acediscovery",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Bruges",
+      "Brussels",
+      "Ghent"
+    ],
+    "image": "/games/media/skylinerot-antwerp.webp",
+    "detailFocus": [
+      50,
+      100
+    ]
+  },
+  {
+    "id": "arequipa",
+    "name": "Arequipa",
+    "source": "https://commons.wikimedia.org/wiki/File:Arequipa_Panorama_Cityscape.jpg",
+    "credit": "Thomas S.",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Cusco",
+      "Bogotá",
+      "Cali"
+    ],
+    "image": "/games/media/skylinerot-arequipa.webp",
+    "detailFocus": [
+      50,
+      97
+    ]
+  },
+  {
+    "id": "asuncion",
+    "name": "Asunción",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_nuevo_centro_de_Asunci%C3%B3n.png",
+    "credit": "Overkill53",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Montevideo",
+      "Rosario, Argentina",
+      "Córdoba, Argentina"
+    ],
+    "image": "/games/media/skylinerot-asuncion.webp",
+    "detailFocus": [
+      50,
+      41
+    ]
+  },
+  {
+    "id": "aswan",
+    "name": "Aswan",
+    "source": "https://commons.wikimedia.org/wiki/File:Aswan_Nile_Panorama_R02.jpg",
+    "credit": "Marc Ryckaert",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Cairo",
+      "Luxor",
+      "Alexandria"
+    ],
+    "image": "/games/media/skylinerot-aswan.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "baku",
+    "name": "Baku",
+    "source": "https://commons.wikimedia.org/wiki/File:Baku_Skyline_(221090125).jpeg",
+    "credit": "Francisco Anzola",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Yerevan",
+      "Tbilisi",
+      "Tashkent"
+    ],
+    "image": "/games/media/skylinerot-baku.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "baltimore",
+    "name": "Baltimore",
+    "source": "https://commons.wikimedia.org/wiki/File:Baltimore_Inner_Harbor_Skyline_Night_Panorama.jpg",
+    "credit": "Joe Ravi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Hartford",
+      "Norfolk, Virginia",
+      "Philadelphia"
+    ],
+    "image": "/games/media/skylinerot-baltimore.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "bandung",
+    "name": "Bandung",
+    "source": "https://commons.wikimedia.org/wiki/File:Bandung_Pasupati_Skyline.jpg",
+    "credit": "Prayudi Setiadharma",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Cebu City",
+      "Da Nang",
+      "Hue"
+    ],
+    "image": "/games/media/skylinerot-bandung.webp",
+    "detailFocus": [
+      50,
+      100
+    ]
+  },
+  {
+    "id": "beirut",
+    "name": "Beirut",
+    "source": "https://commons.wikimedia.org/wiki/File:Beirut_skyline,_Beirut,_Lebanon.jpg",
+    "credit": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Damascus",
+      "Jerusalem",
+      "Aleppo"
+    ],
+    "image": "/games/media/skylinerot-beirut.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "belem",
+    "name": "Belém",
+    "source": "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_Brazil_panorama_01.jpg",
+    "credit": "Cayambe",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Belo Horizonte",
+      "Brasilia",
+      "Curitiba"
+    ],
+    "image": "/games/media/skylinerot-belem.webp",
+    "detailFocus": [
+      50,
+      16
+    ]
+  },
+  {
+    "id": "belo-horizonte",
+    "name": "Belo Horizonte",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_de_Belo_Horizonte_2.0.jpg",
+    "credit": "Girlfromrio891",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Brasilia",
+      "Curitiba",
+      "Fortaleza"
+    ],
+    "image": "/games/media/skylinerot-belo-horizonte.webp",
+    "detailFocus": [
+      50,
+      7
+    ]
+  },
+  {
+    "id": "bergen",
+    "name": "Bergen",
+    "source": "https://commons.wikimedia.org/wiki/File:Bergen_city_centre_and_surroundings_Panorama_edited.jpg",
+    "credit": "Aqwis",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Trondheim",
+      "Tampere",
+      "Helsinki"
+    ],
+    "image": "/games/media/skylinerot-bergen.webp",
+    "detailFocus": [
+      50,
+      63
+    ]
+  },
+  {
+    "id": "bhopal",
+    "name": "Bhopal",
+    "source": "https://commons.wikimedia.org/wiki/File:Katara_Hills,_Suburbs_of_Bhopal,_India_6.jpg",
+    "credit": "Suyash.dwivedi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Lucknow",
+      "Mumbai",
+      "Delhi"
+    ],
+    "image": "/games/media/skylinerot-bhopal.webp",
+    "detailFocus": [
+      90,
+      63
+    ]
+  },
+  {
+    "id": "bilbao",
+    "name": "Bilbao",
+    "source": "https://commons.wikimedia.org/wiki/File:Mirando_Hacia_Bilbao_(241189283).jpeg",
+    "credit": "Alejandra Torres",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Granada",
+      "Málaga",
+      "Valencia"
+    ],
+    "image": "/games/media/skylinerot-bilbao.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "birmingham",
+    "name": "Birmingham",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Birmingham.jpg",
+    "credit": "Smileyface",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Bristol",
+      "Cardiff",
+      "Cork"
+    ],
+    "image": "/games/media/skylinerot-birmingham.webp",
+    "detailFocus": [
+      50,
+      65
+    ]
+  },
+  {
+    "id": "bishkek",
+    "name": "Bishkek",
+    "source": "https://commons.wikimedia.org/wiki/File:Bishkek_City.jpg",
+    "credit": "Gislus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Sofia",
+      "Skopje",
+      "Sarajevo"
+    ],
+    "image": "/games/media/skylinerot-bishkek.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "bologna",
+    "name": "Bologna",
+    "source": "https://commons.wikimedia.org/wiki/File:Bologna,_panorama_(W).jpg",
+    "credit": "Armin Kleiner",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Como, Italy",
+      "Florence",
+      "Genoa"
+    ],
+    "image": "/games/media/skylinerot-bologna.webp",
+    "detailFocus": [
+      50,
+      33
+    ]
+  },
+  {
+    "id": "bristol",
+    "name": "Bristol",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Bristol_(cropped).jpg",
+    "credit": "Klafubra",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Cardiff",
+      "Cork",
+      "Dublin"
+    ],
+    "image": "/games/media/skylinerot-bristol.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "bruges",
+    "name": "Bruges",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama-view-Bruges.jpg",
+    "credit": "Acediscovery",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Brussels",
+      "Ghent",
+      "Utrecht"
+    ],
+    "image": "/games/media/skylinerot-bruges.webp",
+    "detailFocus": [
+      50,
+      93
+    ]
+  },
+  {
+    "id": "brussels",
+    "name": "Brussels",
+    "source": "https://commons.wikimedia.org/wiki/File:Brussels_panorama_(9376295145).jpg",
+    "credit": "Francisco Anzola",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Ghent",
+      "Utrecht",
+      "The Hague"
+    ],
+    "image": "/games/media/skylinerot-brussels.webp",
+    "detailFocus": [
+      50,
+      63
+    ]
+  },
+  {
+    "id": "bucharest",
+    "name": "Bucharest",
+    "source": "https://commons.wikimedia.org/wiki/File:Bucharest_-_view_from_Hotel_Epoque_pano_01.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Belgrade",
+      "Bishkek",
+      "Sofia"
+    ],
+    "image": "/games/media/skylinerot-bucharest.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "busan",
+    "name": "Busan",
+    "source": "https://commons.wikimedia.org/wiki/File:Gwangandaegyo_Bridge_in_Busan,_South_Korea_(iau2207b).tiff",
+    "credit": "Busan Tourism Organization",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Daegu",
+      "Daejeon",
+      "Gwangju"
+    ],
+    "image": "/games/media/skylinerot-busan.webp",
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "calgary",
+    "name": "Calgary",
+    "source": "https://commons.wikimedia.org/wiki/File:Calgary_Skyline_Panorama_Sunset_From_Nose_Hill_(Oct-27-2018).jpg",
+    "credit": "Guillaume Pelletier",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Edmonton",
+      "Halifax",
+      "London, Ontario"
+    ],
+    "image": "/games/media/skylinerot-calgary.webp",
+    "detailFocus": [
+      50,
+      50
+    ]
+  },
+  {
+    "id": "cali",
+    "name": "Cali",
+    "source": "https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_Cali_-Panorama-.JPG",
+    "credit": "Hernán Ordóñez Valverde",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Guayaquil",
+      "La Paz",
+      "Lima"
+    ],
+    "image": "/games/media/skylinerot-cali.webp",
+    "detailFocus": [
+      50,
+      40
+    ]
+  },
+  {
+    "id": "caracas",
+    "name": "Caracas",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Caracas_night.jpg",
+    "credit": "Wilfredor",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "/games/media/skylinerot-caracas.webp",
+    "lookalikes": [
+      "Bogotá",
+      "Medellín",
+      "Quito"
+    ],
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "cebu-city",
+    "name": "Cebu City",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama-Cebu-City.jpg",
+    "credit": "Peter Binter",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Da Nang",
+      "Hue",
+      "Kota Kinabalu"
+    ],
+    "image": "/games/media/skylinerot-cebu-city.webp",
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "chennai",
+    "name": "Chennai",
+    "source": "https://commons.wikimedia.org/wiki/File:Chennai_Skyline_Anna_Salai.jpg",
+    "credit": "VtTN",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Kochi",
+      "Kolkata",
+      "Hyderabad, India"
+    ],
+    "image": "/games/media/skylinerot-chennai.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "chittagong",
+    "name": "Chittagong",
+    "source": "https://commons.wikimedia.org/wiki/File:Jamboree_Park_with_Agrabad_commercial_area_in_background_Chittagong_panorama_1.jpg",
+    "credit": "AlbeitPK",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Kathmandu",
+      "Colombo",
+      "Dhaka"
+    ],
+    "image": "/games/media/skylinerot-chittagong.webp",
+    "detailFocus": [
+      50,
+      97
+    ]
+  },
+  {
+    "id": "christchurch",
+    "name": "Christchurch",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_northern_parts_of_Christchurch_Central_City,_New_Zealand.jpg",
+    "credit": "Michal Klajban",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Dunedin",
+      "Queenstown",
+      "Wellington"
+    ],
+    "image": "/games/media/skylinerot-christchurch.webp",
+    "detailFocus": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": "coimbra",
+    "name": "Coimbra",
+    "source": "https://commons.wikimedia.org/wiki/File:Coimbra_November_2012-1.jpg",
+    "credit": "Alvesgaspar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Lisbon",
+      "Faro",
+      "Porto"
+    ],
+    "image": "/games/media/skylinerot-coimbra.webp",
+    "detailFocus": [
+      50,
+      37
+    ]
+  },
+  {
+    "id": "colombo",
+    "name": "Colombo",
+    "source": "https://commons.wikimedia.org/wiki/File:Colombo_aerial_Pano_(30073905755).jpg",
+    "credit": "dronepicr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Dhaka",
+      "Chittagong",
+      "Kathmandu"
+    ],
+    "image": "/games/media/skylinerot-colombo.webp",
+    "detailFocus": [
+      50,
+      84
+    ]
+  },
+  {
+    "id": "rosario-argentina",
+    "name": "Rosario, Argentina",
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_a_la_Bandera_Argentina_y_panorama_de_Rosario_2009-11-04.jpg",
+    "credit": "https://www.flickr.com/photos/jmage/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Córdoba, Argentina",
+      "Mendoza",
+      "Buenos Aires"
+    ],
+    "image": "/games/media/skylinerot-rosario-argentina.webp",
+    "detailFocus": [
+      50,
+      3
+    ]
+  },
+  {
+    "id": "cordoba-argentina",
+    "name": "Córdoba, Argentina",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Nueva_Cordoba_neighborhood_Cordoba_city,_Argentina_2013-02-24.jpg",
+    "credit": "Pablo Gonzalez",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Mendoza",
+      "Buenos Aires",
+      "Asunción"
+    ],
+    "image": "/games/media/skylinerot-cordoba-argentina.webp",
+    "detailFocus": [
+      50,
+      100
+    ]
+  },
+  {
+    "id": "cork",
+    "name": "Cork",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Cork_City_from_Bell%27s_Field,_September_2025_02.jpg",
+    "credit": "William Murphy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Dublin",
+      "Edinburgh",
+      "Glasgow"
+    ],
+    "image": "/games/media/skylinerot-cork.webp",
+    "detailFocus": [
+      50,
+      93
+    ]
+  },
+  {
+    "id": "curitiba",
+    "name": "Curitiba",
+    "source": "https://commons.wikimedia.org/wiki/File:Curitiba_skyline_(Nov_28,_2005).jpg",
+    "credit": "henribergius",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Fortaleza",
+      "Maceió",
+      "Manaus"
+    ],
+    "image": "/games/media/skylinerot-curitiba.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "cusco",
+    "name": "Cusco",
+    "source": "https://commons.wikimedia.org/wiki/File:Cusco_skyline_-_October_2025.jpg",
+    "credit": "WMrapids",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Bogotá",
+      "Cali",
+      "Guayaquil"
+    ],
+    "image": "/games/media/skylinerot-cusco.webp",
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "da-nang",
+    "name": "Da Nang",
+    "source": "https://commons.wikimedia.org/wiki/File:Bright_Da_Nang_skyline_(Unsplash).jpg",
+    "credit": "NGO TUNG thanhtungo",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Hue",
+      "Kota Kinabalu",
+      "Kuching"
+    ],
+    "image": "/games/media/skylinerot-da-nang.webp",
+    "detailFocus": [
+      50,
+      76
+    ]
+  },
+  {
+    "id": "daegu",
+    "name": "Daegu",
+    "source": "https://commons.wikimedia.org/wiki/File:Daegu_Apartments_Panorama.jpg",
+    "credit": "Er-Jin Jang",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Daejeon",
+      "Gwangju",
+      "Seoul"
+    ],
+    "image": "/games/media/skylinerot-daegu.webp",
+    "detailFocus": [
+      50,
+      16
+    ]
+  },
+  {
+    "id": "dakar",
+    "name": "Dakar",
+    "source": "https://commons.wikimedia.org/wiki/File:Dakar_-_Panorama_urbain.jpg",
+    "credit": "Initsogan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Abidjan",
+      "Douala",
+      "Lagos"
+    ],
+    "image": "/games/media/skylinerot-dakar.webp",
+    "detailFocus": [
+      50,
+      37
+    ]
+  },
+  {
+    "id": "dallas",
+    "name": "Dallas",
+    "source": "https://commons.wikimedia.org/wiki/File:Dallas_Skyline_at_Dusk.jpg",
+    "credit": "Matthew T Rader",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "El Paso",
+      "Fort Worth",
+      "Houston"
+    ],
+    "image": "/games/media/skylinerot-dallas.webp",
+    "detailFocus": [
+      50,
+      71
+    ]
+  },
+  {
+    "id": "damascus",
+    "name": "Damascus",
+    "source": "https://commons.wikimedia.org/wiki/File:Syria,_Panorama_of_Damascus_at_sunset.jpg",
+    "credit": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Jerusalem",
+      "Aleppo",
+      "Amman"
+    ],
+    "image": "/games/media/skylinerot-damascus.webp",
+    "detailFocus": [
+      50,
+      100
+    ]
+  },
+  {
+    "id": "detroit",
+    "name": "Detroit",
+    "source": "https://commons.wikimedia.org/wiki/File:Detroit_Skyline_Panorama_from_Riverwalk_2026-04-28_1251.jpg",
+    "credit": "TheWxResearcher",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Indianapolis",
+      "Jacksonville",
+      "Kansas City"
+    ],
+    "image": "/games/media/skylinerot-detroit.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "dortmund",
+    "name": "Dortmund",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Skyline_Dortmund.jpg",
+    "credit": "Lucas Kaufmann",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Dresden",
+      "Düsseldorf",
+      "Stuttgart"
+    ],
+    "image": "/games/media/skylinerot-dortmund.webp",
+    "detailFocus": [
+      50,
+      0
+    ]
+  },
+  {
+    "id": "douala",
+    "name": "Douala",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama-Douala-20141203_154218-PANO.jpg",
+    "credit": "Guaka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Lagos",
+      "Libreville",
+      "Luanda"
+    ],
+    "image": "/games/media/skylinerot-douala.webp",
+    "detailFocus": [
+      50,
+      41
+    ]
+  },
+  {
+    "id": "dublin",
+    "name": "Dublin",
+    "source": "https://commons.wikimedia.org/wiki/File:Cityscape_At_Sunset_Dublin_Ireland_Cityscape_Photography_(179394129).jpeg",
+    "credit": "Giuseppe Milo",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Edinburgh",
+      "Glasgow",
+      "Leeds"
+    ],
+    "image": "/games/media/skylinerot-dublin.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "dunedin",
+    "name": "Dunedin",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunedin_cbd_skyline.jpg",
+    "credit": "elysia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Queenstown",
+      "Wellington",
+      "Auckland"
+    ],
+    "image": "/games/media/skylinerot-dunedin.webp",
+    "detailFocus": [
+      50,
+      76
+    ]
+  },
+  {
+    "id": "dushanbe",
+    "name": "Dushanbe",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Dushanbe.jpg",
+    "credit": "Adam Harangozó",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Baku",
+      "Yerevan",
+      "Tbilisi"
+    ],
+    "image": "/games/media/skylinerot-dushanbe.webp",
+    "detailFocus": [
+      50,
+      41
+    ]
+  },
+  {
+    "id": "dusseldorf",
+    "name": "Düsseldorf",
+    "source": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Medienhafen_--_2015_--_8143-7.jpg",
+    "credit": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Stuttgart",
+      "Frankfurt",
+      "Hamburg"
+    ],
+    "image": "/games/media/skylinerot-dusseldorf.webp",
+    "detailFocus": [
+      50,
+      37
+    ]
+  },
+  {
+    "id": "edmonton",
+    "name": "Edmonton",
+    "source": "https://commons.wikimedia.org/wiki/File:Walterdale_Bridge_into_downtown_Edmonton,_Alberta,_2026-09-26.jpg",
+    "credit": "Chris Woodrich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Halifax",
+      "London, Ontario",
+      "Ottawa"
+    ],
+    "image": "/games/media/skylinerot-edmonton.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "el-paso",
+    "name": "El Paso",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_Ju%C3%A1rez-El_Paso.jpg",
+    "credit": "Rosalesmx",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Fort Worth",
+      "Houston",
+      "San Antonio"
+    ],
+    "image": "/games/media/skylinerot-el-paso.webp",
+    "detailFocus": [
+      50,
+      40
+    ]
+  },
+  {
+    "id": "erbil",
+    "name": "Erbil",
+    "source": "https://commons.wikimedia.org/wiki/File:Citadel_of_Erbil_-_panorama_(2).jpg",
+    "credit": "Hardscarf",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Isfahan",
+      "Mashhad",
+      "Mecca"
+    ],
+    "image": "/games/media/skylinerot-erbil.webp",
+    "detailFocus": [
+      50,
+      46
+    ]
+  },
+  {
+    "id": "como-italy",
+    "name": "Como, Italy",
+    "source": "https://commons.wikimedia.org/wiki/File:Brunate_-_Panorama_dal_Faro_Voltiano.jpg",
+    "credit": "SteTaglia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Florence",
+      "Genoa",
+      "Milan"
+    ],
+    "image": "/games/media/skylinerot-como-italy.webp",
+    "detailFocus": [
+      50,
+      100
+    ]
+  },
+  {
+    "id": "geneva",
+    "name": "Geneva",
+    "source": "https://commons.wikimedia.org/wiki/File:Geneva_from_Mount_Sal%C3%A8ve.jpg",
+    "credit": "Yann ( talk )",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Prague",
+      "Vienna",
+      "Zurich"
+    ],
+    "image": "/games/media/skylinerot-geneva.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "genoa",
+    "name": "Genoa",
+    "source": "https://commons.wikimedia.org/wiki/File:Genoa_-_panorama_2.jpg",
+    "credit": "Tiia Monto",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Milan",
+      "Naples",
+      "Palermo"
+    ],
+    "image": "/games/media/skylinerot-genoa.webp",
+    "detailFocus": [
+      50,
+      76
+    ]
+  },
+  {
+    "id": "ghent",
+    "name": "Ghent",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Ghent,_Belgium.jpg",
+    "credit": "Michael Schmalenstroer",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Utrecht",
+      "The Hague",
+      "Rotterdam"
+    ],
+    "image": "/games/media/skylinerot-ghent.webp",
+    "detailFocus": [
+      50,
+      76
+    ]
+  },
+  {
+    "id": "glasgow",
+    "name": "Glasgow",
+    "source": "https://commons.wikimedia.org/wiki/File:Glasgow_-_aerial_-_panorama_-_2025-04-17_04.jpg",
+    "credit": "瑞丽江的河水",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Leeds",
+      "Limerick",
+      "Liverpool"
+    ],
+    "image": "/games/media/skylinerot-glasgow.webp",
+    "detailFocus": [
+      50,
+      63
+    ]
+  },
+  {
+    "id": "gold-coast",
+    "name": "Gold Coast",
+    "source": "https://commons.wikimedia.org/wiki/File:The_southwards_panorama_of_Gold_Coast_taken_from_Q1_Skypoint_onMar_13,_2019.jpeg",
+    "credit": "Harveychl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Sydney",
+      "Melbourne",
+      "Adelaide"
+    ],
+    "image": "/games/media/skylinerot-gold-coast.webp",
+    "detailFocus": [
+      50,
+      63
+    ]
+  },
+  {
+    "id": "granada",
+    "name": "Granada",
+    "source": "https://commons.wikimedia.org/wiki/File:Night_panorama_of_Granada.jpg",
+    "credit": "José Sáez",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Málaga",
+      "Valencia",
+      "Seville"
+    ],
+    "image": "/games/media/skylinerot-granada.webp",
+    "detailFocus": [
+      50,
+      93
+    ]
+  },
+  {
+    "id": "groningen",
+    "name": "Groningen",
+    "source": "https://commons.wikimedia.org/wiki/File:Groningen_skyline.jpg",
+    "credit": "Laurensvanheerde",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "/games/media/skylinerot-groningen.webp",
+    "lookalikes": [
+      "Leeuwarden",
+      "Assen",
+      "Zwolle"
+    ],
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "guangzhou",
+    "name": "Guangzhou",
+    "source": "https://commons.wikimedia.org/wiki/File:Guangzhou_dusk_panorama.jpg",
+    "credit": "chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Hangzhou",
+      "Macau",
+      "Nanjing"
+    ],
+    "image": "/games/media/skylinerot-guangzhou.webp",
+    "detailFocus": [
+      88,
+      35
+    ]
+  },
+  {
+    "id": "guayaquil",
+    "name": "Guayaquil",
+    "source": "https://commons.wikimedia.org/wiki/File:Guayaquil_Panorama_(6719953183).jpg",
+    "credit": "Nestor Lacle from Seoul, South Korea",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "La Paz",
+      "Lima",
+      "Medellín"
+    ],
+    "detailFocus": [
+      75,
+      55
+    ],
+    "image": "/games/media/skylinerot-guayaquil.webp"
+  },
+  {
+    "id": "gwangju",
+    "name": "Gwangju",
+    "source": "https://commons.wikimedia.org/wiki/File:Gwangju_city_-_view_apts.jpg",
+    "credit": "No machine-readable author provided. Nesnad assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Seoul",
+      "Incheon",
+      "Busan"
+    ],
+    "image": "/games/media/skylinerot-gwangju.webp",
+    "detailFocus": [
+      50,
+      93
+    ]
+  },
+  {
+    "id": "halifax",
+    "name": "Halifax",
+    "source": "https://commons.wikimedia.org/wiki/File:2022-08-15_01_Wide_angle_view_of_Halifax_skyline,_Nova_Scotia,_Canada.jpg",
+    "credit": "Gordon Leggett",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "London, Ontario",
+      "Ottawa",
+      "Québec City"
+    ],
+    "image": "/games/media/skylinerot-halifax.webp",
+    "detailFocus": [
+      50,
+      50
+    ]
+  },
+  {
+    "id": "hartford",
+    "name": "Hartford",
+    "source": "https://commons.wikimedia.org/wiki/File:Hartford_Winter_Panorama_(5383570658).jpg",
+    "credit": "Dave Ginsberg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Norfolk, Virginia",
+      "Philadelphia",
+      "Portsmouth, Virginia"
+    ],
+    "image": "/games/media/skylinerot-hartford.webp",
+    "detailFocus": [
+      0,
+      80
+    ]
+  },
+  {
+    "id": "helsinki",
+    "name": "Helsinki",
+    "source": "https://commons.wikimedia.org/wiki/File:Finland,_Uusimaa,_Helsinki_-_Basin_of_Hietalahti_WMID4792869.jpg",
+    "credit": "tyyytty",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Aarhus",
+      "Copenhagen",
+      "Oslo"
+    ],
+    "image": "/games/media/skylinerot-helsinki.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "hobart",
+    "name": "Hobart",
+    "source": "https://commons.wikimedia.org/wiki/File:Hobart_from_Mount_Wellington_Panorama_1.jpg",
+    "credit": "JJ Harrison ( https://www.jjharrison.com.au/ )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Perth",
+      "Gold Coast",
+      "Sydney"
+    ],
+    "image": "/games/media/skylinerot-hobart.webp",
+    "detailFocus": [
+      50,
+      97
+    ]
+  },
+  {
+    "id": "honolulu",
+    "name": "Honolulu",
+    "source": "https://commons.wikimedia.org/wiki/File:Waikiki,_Honolulu_Panorama_(16191692896).jpg",
+    "credit": "Edmund Garman from Salem, Oregon, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Suva",
+      "Papeete",
+      "Nouméa"
+    ],
+    "image": "/games/media/skylinerot-honolulu.webp",
+    "detailFocus": [
+      50,
+      41
+    ]
+  },
+  {
+    "id": "houston",
+    "name": "Houston",
+    "source": "https://commons.wikimedia.org/wiki/File:Houston_skyline_panorama.jpg",
+    "credit": "Hequals2henry",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "San Antonio",
+      "Austin",
+      "Dallas"
+    ],
+    "image": "/games/media/skylinerot-houston.webp",
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "jacksonville",
+    "name": "Jacksonville",
+    "source": "https://commons.wikimedia.org/wiki/File:Jacksonville_Skyline_Night_Panorama_Digon3.jpg",
+    "credit": "“Jonathan Zander ( Digon3 )”",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Kansas City",
+      "Madison",
+      "Memphis"
+    ],
+    "image": "/games/media/skylinerot-jacksonville.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "jeddah",
+    "name": "Jeddah",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeddah_North_Skyline.png",
+    "credit": "Farhan Khurram",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Sharjah",
+      "Erbil",
+      "Isfahan"
+    ],
+    "image": "/games/media/skylinerot-jeddah.webp",
+    "detailFocus": [
+      50,
+      84
+    ]
+  },
+  {
+    "id": "juneau",
+    "name": "Juneau",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Juneau,_Alaska_at_night.jpg",
+    "credit": "Joseph",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Seattle",
+      "Portland, Oregon",
+      "Anchorage"
+    ],
+    "detailFocus": [
+      50,
+      70
+    ],
+    "image": "/games/media/skylinerot-juneau.webp"
+  },
+  {
+    "id": "kabul",
+    "name": "Kabul",
+    "source": "https://commons.wikimedia.org/wiki/File:Kabul-Pano_By_Dani.jpg",
+    "credit": "Danial",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Karachi",
+      "Lahore",
+      "Rawalpindi"
+    ],
+    "image": "/games/media/skylinerot-kabul.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "kampala",
+    "name": "Kampala",
+    "source": "https://commons.wikimedia.org/wiki/File:Kampala_sunset_20221101.jpg",
+    "credit": "Isac Fridlund",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Khartoum",
+      "Kigali",
+      "Lusaka"
+    ],
+    "image": "/games/media/skylinerot-kampala.webp",
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "kaohsiung",
+    "name": "Kaohsiung",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaohsiung,_Taiwan_night_cityscape_panorama_2016.jpg",
+    "credit": "Joe",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Taichung",
+      "Tainan",
+      "Taipei"
+    ],
+    "image": "/games/media/skylinerot-kaohsiung.webp",
+    "detailFocus": [
+      50,
+      100
+    ]
+  },
+  {
+    "id": "kobe",
+    "name": "Kobe",
+    "source": "https://commons.wikimedia.org/wiki/File:Views_from_Venus_Bridge_in_Kobe_002.jpg",
+    "credit": "Naokijp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Kyoto",
+      "Nagasaki",
+      "Nagoya"
+    ],
+    "image": "/games/media/skylinerot-kobe.webp",
+    "detailFocus": [
+      50,
+      97
+    ]
+  },
+  {
+    "id": "kochi",
+    "name": "Kochi",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_MG_Road_near_Kochi_Shipyard.jpg",
+    "credit": "IM3847",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Kolkata",
+      "Hyderabad, India",
+      "Bhopal"
+    ],
+    "image": "/games/media/skylinerot-kochi.webp",
+    "detailFocus": [
+      100,
+      55
+    ]
+  },
+  {
+    "id": "kolkata",
+    "name": "Kolkata",
+    "source": "https://commons.wikimedia.org/wiki/File:Kolkata_skyline_from_Howrah_cropped.jpg",
+    "credit": "Rangan Datta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Hyderabad, India",
+      "Bhopal",
+      "Lucknow"
+    ],
+    "image": "/games/media/skylinerot-kolkata.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "kota-kinabalu",
+    "name": "Kota Kinabalu",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Greater_Kota_Kinabalu.jpg",
+    "credit": "Jason Thien",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Kuching",
+      "Luang Prabang",
+      "Phnom Penh"
+    ],
+    "image": "/games/media/skylinerot-kota-kinabalu.webp",
+    "detailFocus": [
+      50,
+      71
+    ]
+  },
+  {
+    "id": "krakow",
+    "name": "Kraków",
+    "source": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_skyline_at_dusk_with_sightseeing_balloon_(2024).jpg",
+    "credit": "Paul Colin Hennig firstdorsal.eu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Łódź",
+      "Poznań",
+      "Warsaw"
+    ],
+    "image": "/games/media/skylinerot-krakow.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "kuching",
+    "name": "Kuching",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Kuching.jpg",
+    "credit": "chipmunk_1",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Luang Prabang",
+      "Phnom Penh",
+      "Semarang"
+    ],
+    "image": "/games/media/skylinerot-kuching.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "kuwait-city",
+    "name": "Kuwait City",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuwait_City_skyline_(39710595225).jpg",
+    "credit": "Francisco Anzola from United States",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Manama",
+      "Dammam",
+      "Basra"
+    ],
+    "image": "/games/media/skylinerot-kuwait-city.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "la-paz",
+    "name": "La Paz",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_La_Paz,_Bolivia_(24473584779).jpg",
+    "credit": "Murray Foubister",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Lima",
+      "Medellín",
+      "Quito"
+    ],
+    "image": "/games/media/skylinerot-la-paz.webp",
+    "detailFocus": [
+      50,
+      50
+    ]
+  },
+  {
+    "id": "lagos",
+    "name": "Lagos",
+    "source": "https://commons.wikimedia.org/wiki/File:Lagos_skyline_with_marina.jpg",
+    "credit": "kopee15",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Libreville",
+      "Luanda",
+      "Yaoundé"
+    ],
+    "image": "/games/media/skylinerot-lagos.webp",
+    "detailFocus": [
+      50,
+      93
+    ]
+  },
+  {
+    "id": "leeds",
+    "name": "Leeds",
+    "source": "https://commons.wikimedia.org/wiki/File:New_Station_Street_Panorama,_Leeds_-_geograph.org.uk_-_1365747.jpg",
+    "credit": "Stanley Walker",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Limerick",
+      "Liverpool",
+      "Manchester"
+    ],
+    "image": "/games/media/skylinerot-leeds.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "limerick",
+    "name": "Limerick",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Georgian_Architecture_-_Limerick_-_Ireland_(29681690638).jpg",
+    "credit": "Adam Jones from Kelowna, BC, Canada",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Liverpool",
+      "Manchester",
+      "Newcastle upon Tyne"
+    ],
+    "image": "/games/media/skylinerot-limerick.webp",
+    "detailFocus": [
+      50,
+      40
+    ]
+  },
+  {
+    "id": "liverpool",
+    "name": "Liverpool",
+    "source": "https://commons.wikimedia.org/wiki/File:Liverpool_Waterfront_Sunrise.jpg",
+    "credit": "Scouserdave at English Wikipedia",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Manchester",
+      "Newcastle upon Tyne",
+      "Oxford"
+    ],
+    "image": "/games/media/skylinerot-liverpool.webp",
+    "detailFocus": [
+      50,
+      50
+    ]
+  },
+  {
+    "id": "ljubljana",
+    "name": "Ljubljana",
+    "source": "https://commons.wikimedia.org/wiki/File:Ljubljana_-_night_skyline.jpg",
+    "credit": "Smihael",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Bucharest",
+      "Belgrade",
+      "Bishkek"
+    ],
+    "image": "/games/media/skylinerot-ljubljana.webp",
+    "detailFocus": [
+      50,
+      20
+    ]
+  },
+  {
+    "id": "london-ontario",
+    "name": "London, Ontario",
+    "source": "https://commons.wikimedia.org/wiki/File:London_Ontario_Skyline_Panorama.jpg",
+    "credit": "'Bolognium'",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Ottawa",
+      "Québec City",
+      "Winnipeg"
+    ],
+    "image": "/games/media/skylinerot-london-ontario.webp",
+    "detailFocus": [
+      50,
+      76
+    ]
+  },
+  {
+    "id": "luanda",
+    "name": "Luanda",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_baixa_Luanda.JPG",
+    "credit": "Fabio Vanin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Yaoundé",
+      "Accra",
+      "Dakar"
+    ],
+    "image": "/games/media/skylinerot-luanda.webp",
+    "detailFocus": [
+      50,
+      84
+    ]
+  },
+  {
+    "id": "luang-prabang",
+    "name": "Luang Prabang",
+    "source": "https://commons.wikimedia.org/wiki/File:Luang_Prabang_pano_Wikimedia_Commons.jpg",
+    "credit": "Benh LIEU SONG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Phnom Penh",
+      "Semarang",
+      "Surabaya"
+    ],
+    "image": "/games/media/skylinerot-luang-prabang.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "luxembourg-city",
+    "name": "Luxembourg City",
+    "source": "https://commons.wikimedia.org/wiki/File:Luxembourg_City_Landscape_Cityscape_Panorama.jpg",
+    "credit": "djedj",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Geneva",
+      "Prague",
+      "Vienna"
+    ],
+    "image": "/games/media/skylinerot-luxembourg-city.webp",
+    "detailFocus": [
+      50,
+      50
+    ]
+  },
+  {
+    "id": "lyon",
+    "name": "Lyon",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_Lyon.jpg",
+    "credit": "Prométhée",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Marseille",
+      "Nantes",
+      "Strasbourg"
+    ],
+    "image": "/games/media/skylinerot-lyon.webp",
+    "detailFocus": [
+      50,
+      35
+    ]
+  },
+  {
+    "id": "macau",
+    "name": "Macau",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Macau_Peninsula2021.jpg",
+    "credit": "Charlie fong",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Nanjing",
+      "Qingdao",
+      "Shenzhen"
+    ],
+    "image": "/games/media/skylinerot-macau.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "madison",
+    "name": "Madison",
+    "source": "https://commons.wikimedia.org/wiki/File:Madison,_WI_skyline_panorama_from_WI_capitol.jpg",
+    "credit": "Alex Cohn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Memphis",
+      "Milwaukee",
+      "Minneapolis"
+    ],
+    "image": "/games/media/skylinerot-madison.webp",
+    "detailFocus": [
+      80,
+      55
+    ]
+  },
+  {
+    "id": "malaga",
+    "name": "Málaga",
+    "source": "https://commons.wikimedia.org/wiki/File:Malaga_Night_Panorama.jpg",
+    "credit": "Akatkoff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Valencia",
+      "Seville",
+      "Barcelona"
+    ],
+    "image": "/games/media/skylinerot-malaga.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "manama",
+    "name": "Manama",
+    "source": "https://commons.wikimedia.org/wiki/File:Manama_Manama_Skyline_13.jpg",
+    "credit": "Zairon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Dammam",
+      "Basra",
+      "Baghdad"
+    ],
+    "image": "/games/media/skylinerot-manama.webp",
+    "detailFocus": [
+      50,
+      60
+    ]
+  },
+  {
+    "id": "manaus",
+    "name": "Manaus",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_Manaus_City.jpg",
+    "credit": "Naldo Arruda",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Porto Alegre",
+      "Recife",
+      "São Paulo"
+    ],
+    "image": "/games/media/skylinerot-manaus.webp",
+    "detailFocus": [
+      50,
+      37
+    ]
+  },
+  {
+    "id": "marseille",
+    "name": "Marseille",
+    "source": "https://commons.wikimedia.org/wiki/File:Marseille_Vieux_Port_Night.jpg",
+    "credit": "Benh LIEU SONG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Nantes",
+      "Strasbourg",
+      "Toulouse"
+    ],
+    "image": "/games/media/skylinerot-marseille.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "hyderabad-india",
+    "name": "Hyderabad, India",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_Mecca_Masjid.jpg",
+    "credit": "Nishitesh",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Bhopal",
+      "Lucknow",
+      "Mumbai"
+    ],
+    "image": "/games/media/skylinerot-hyderabad-india.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "medellin",
+    "name": "Medellín",
+    "source": "https://commons.wikimedia.org/wiki/File:Medellin_Panorama.jpg",
+    "credit": "Hanumann",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Quito",
+      "Arequipa",
+      "Cusco"
+    ],
+    "image": "/games/media/skylinerot-medellin.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "memphis",
+    "name": "Memphis",
+    "source": "https://commons.wikimedia.org/wiki/File:Memphis_skyline_from_the_air.jpg",
+    "credit": "Leonard23 at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Milwaukee",
+      "Minneapolis",
+      "Nashville"
+    ],
+    "image": "/games/media/skylinerot-memphis.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "mendoza",
+    "name": "Mendoza",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_del_microcentro_de_Mendoza.jpg",
+    "credit": "Federico Gómez Aghetta",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Buenos Aires",
+      "Asunción",
+      "Montevideo"
+    ],
+    "image": "/games/media/skylinerot-mendoza.webp",
+    "detailFocus": [
+      50,
+      40
+    ]
+  },
+  {
+    "id": "milan",
+    "name": "Milan",
+    "source": "https://commons.wikimedia.org/wiki/File:Milan_skyline_skyscrapers_of_Porta_Nuova_business_district_(cropped).jpg",
+    "credit": "https://www.pexels.com/u/ghostpresenter/",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Naples",
+      "Palermo",
+      "Trieste"
+    ],
+    "image": "/games/media/skylinerot-milan.webp",
+    "detailFocus": [
+      50,
+      84
+    ]
+  },
+  {
+    "id": "milwaukee",
+    "name": "Milwaukee",
+    "source": "https://commons.wikimedia.org/wiki/File:Milwaukee_Wisconsin_pano.jpg",
+    "credit": "Dori",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Minneapolis",
+      "Nashville",
+      "Oklahoma City"
+    ],
+    "image": "/games/media/skylinerot-milwaukee.webp",
+    "detailFocus": [
+      50,
+      71
+    ]
+  },
+  {
+    "id": "monterrey",
+    "name": "Monterrey",
+    "source": "https://commons.wikimedia.org/wiki/File:Monterrey_pano_campestre_(18135627388).jpg",
+    "credit": "Rick González from San Pedro Garza García, México",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Tijuana",
+      "Mexico City",
+      "Puebla"
+    ],
+    "image": "/games/media/skylinerot-monterrey.webp",
+    "detailFocus": [
+      77,
+      77
+    ]
+  },
+  {
+    "id": "nagasaki",
+    "name": "Nagasaki",
+    "source": "https://commons.wikimedia.org/wiki/File:Nagasaki_night_pano_from_Glover_Garden.jpg",
+    "credit": "Photos of Japan",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Nagoya",
+      "Sendai",
+      "Tokyo"
+    ],
+    "image": "/games/media/skylinerot-nagasaki.webp",
+    "detailFocus": [
+      50,
+      63
+    ]
+  },
+  {
+    "id": "nagoya",
+    "name": "Nagoya",
+    "source": "https://commons.wikimedia.org/wiki/File:Nagoya_Night_View.jpg",
+    "credit": "Nryate",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Sendai",
+      "Tokyo",
+      "Osaka"
+    ],
+    "image": "/games/media/skylinerot-nagoya.webp",
+    "detailFocus": [
+      50,
+      84
+    ]
+  },
+  {
+    "id": "nanjing",
+    "name": "Nanjing",
+    "source": "https://commons.wikimedia.org/wiki/File:Nanjing_Panorama.jpg",
+    "credit": "Skywalkerb",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Qingdao",
+      "Shenzhen",
+      "Tianjin"
+    ],
+    "image": "/games/media/skylinerot-nanjing.webp",
+    "detailFocus": [
+      50,
+      71
+    ]
+  },
+  {
+    "id": "nantes",
+    "name": "Nantes",
+    "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Nantes_inondation_2026_-_panorama_-_03.jpg",
+    "credit": "François de Dijon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Strasbourg",
+      "Toulouse",
+      "Paris"
+    ],
+    "image": "/games/media/skylinerot-nantes.webp",
+    "detailFocus": [
+      50,
+      30
+    ]
+  },
+  {
+    "id": "naples",
+    "name": "Naples",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_view_of_bay_and_the_city_Naples,_Campania,_Italy,_May_2005_(52104979928).jpg",
+    "credit": "Sergei Gussev",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Palermo",
+      "Trieste",
+      "Turin"
+    ],
+    "image": "/games/media/skylinerot-naples.webp",
+    "detailFocus": [
+      50,
+      37
+    ]
+  },
+  {
+    "id": "nashville",
+    "name": "Nashville",
+    "source": "https://commons.wikimedia.org/wiki/File:Nashville_pano_Opry_Broadway.jpg",
+    "credit": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Oklahoma City",
+      "Orlando",
+      "St. Louis"
+    ],
+    "image": "/games/media/skylinerot-nashville.webp",
+    "detailFocus": [
+      50,
+      40
+    ]
+  },
+  {
+    "id": "newcastle-upon-tyne",
+    "name": "Newcastle upon Tyne",
+    "source": "https://commons.wikimedia.org/wiki/File:Newcastle-upon-Tyne-bridges-and-skyline_panorama.jpg",
+    "credit": "JimmyGuano",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Oxford",
+      "Birmingham",
+      "Bristol"
+    ],
+    "image": "/games/media/skylinerot-newcastle-upon-tyne.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "nicosia",
+    "name": "Nicosia",
+    "source": "https://commons.wikimedia.org/wiki/File:Nicosia_panorama_in_evening.JPG",
+    "credit": "NicosiaSkylines",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Valletta",
+      "Riga",
+      "Reykjavík"
+    ],
+    "image": "/games/media/skylinerot-nicosia.webp",
+    "detailFocus": [
+      50,
+      29
+    ]
+  },
+  {
+    "id": "orlando",
+    "name": "Orlando",
+    "source": "https://commons.wikimedia.org/wiki/File:Orlando_Panorama.jpg",
+    "credit": "Andresdewet",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "St. Louis",
+      "Tampa",
+      "Tulsa"
+    ],
+    "image": "/games/media/skylinerot-orlando.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "oxford",
+    "name": "Oxford",
+    "source": "https://commons.wikimedia.org/wiki/File:Oxford_Skyline_Panorama_from_St_Mary%27s_Church_-_Oct_2006_(banner_esVoy).jpg",
+    "credit": "Diliff",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "lookalikes": [
+      "Birmingham",
+      "Bristol",
+      "Cardiff"
+    ],
+    "image": "/games/media/skylinerot-oxford.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "palermo",
+    "name": "Palermo",
+    "source": "https://commons.wikimedia.org/wiki/File:Palermo_square_%E2%80%93_Panorama_(Andreas_Mischok_via_Poly_Haven).jpg",
+    "credit": "Andreas Mischok",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Trieste",
+      "Turin",
+      "Verona"
+    ],
+    "image": "/games/media/skylinerot-palermo.webp",
+    "detailFocus": [
+      50,
+      33
+    ]
+  },
+  {
+    "id": "panama-city",
+    "name": "Panama City",
+    "source": "https://commons.wikimedia.org/wiki/File:Panama_City_Skyline_180107.jpg",
+    "credit": "Eric Titcombe",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Paramaribo",
+      "Port of Spain",
+      "San Juan, Puerto Rico"
+    ],
+    "image": "/games/media/skylinerot-panama-city.webp",
+    "detailFocus": [
+      50,
+      55
+    ]
+  },
+  {
+    "id": "philadelphia",
+    "name": "Philadelphia",
+    "source": "https://commons.wikimedia.org/wiki/File:Philadelphia_from_South_Street_Bridge_July_2016_panorama_2.jpg",
+    "credit": "King of Hearts",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Portsmouth, Virginia",
+      "Richmond, Virginia",
+      "Rochester, New York"
+    ],
+    "image": "/games/media/skylinerot-philadelphia.webp",
+    "detailFocus": [
+      50,
+      33
+    ]
+  },
+  {
+    "id": "phnom-penh",
+    "name": "Phnom Penh",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Phnom_Penh.jpg",
+    "credit": "Mao Piseth",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Semarang",
+      "Surabaya",
+      "Bandung"
+    ],
+    "image": "/games/media/skylinerot-phnom-penh.webp",
+    "detailFocus": [
+      50,
+      50
+    ]
+  },
+  {
+    "id": "pittsburgh",
+    "name": "Pittsburgh",
+    "source": "https://commons.wikimedia.org/wiki/File:Pittsburgh_skyline_panorama_daytime.jpg",
+    "credit": "Dllu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Atlanta",
+      "Charleston, West Virginia",
+      "Cleveland"
+    ],
+    "image": "/games/media/skylinerot-pittsburgh.webp",
+    "detailFocus": [
+      50,
+      41
+    ]
+  },
+  {
+    "id": "port-louis",
+    "name": "Port Louis",
+    "source": "https://commons.wikimedia.org/wiki/File:Port_Louis_Waterfront_Panorama_(4920283511).jpg",
+    "credit": "carrotmadman6 from Mauritius",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Durban",
+      "Antananarivo",
+      "Maputo"
+    ],
+    "image": "/games/media/skylinerot-port-louis.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "port-of-spain",
+    "name": "Port of Spain",
+    "source": "https://commons.wikimedia.org/wiki/File:Port_of_Spain_with_Queen%27s_Park_Savannah_panorama.jpg",
+    "credit": "Christian Welsh at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "San Juan, Puerto Rico",
+      "San José, Costa Rica",
+      "Santo Domingo"
+    ],
+    "image": "/games/media/skylinerot-port-of-spain.webp",
+    "detailFocus": [
+      50,
+      50
+    ]
+  },
+  {
+    "id": "qingdao",
+    "name": "Qingdao",
+    "source": "https://commons.wikimedia.org/wiki/File:Qingdao_Cityscape.jpg",
+    "credit": "Leeyj0401",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Shenzhen",
+      "Tianjin",
+      "Xiamen"
+    ],
+    "image": "/games/media/skylinerot-qingdao.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "quebec-city",
+    "name": "Québec City",
+    "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_after_a_freezing_rain_day_in_Quebec_city.jpg",
+    "credit": "Wilfredor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Winnipeg",
+      "Montreal",
+      "Toronto"
+    ],
+    "image": "/games/media/skylinerot-quebec-city.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "reykjavik",
+    "name": "Reykjavík",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Reykjav%C3%ADk_and_Hallgr%C3%ADmskirkja.jpg",
+    "credit": "Steinninn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Tallinn",
+      "Vilnius",
+      "Nicosia"
+    ],
+    "image": "/games/media/skylinerot-reykjavik.webp",
+    "detailFocus": [
+      50,
+      37
+    ]
+  },
+  {
+    "id": "richmond-virginia",
+    "name": "Richmond, Virginia",
+    "source": "https://commons.wikimedia.org/wiki/File:Richmond_Virginia_Skyline_(3160434684).jpg",
+    "credit": "Jim from Richmond, VA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Rochester, New York",
+      "Boston",
+      "New York"
+    ],
+    "image": "/games/media/skylinerot-richmond-virginia.webp",
+    "detailFocus": [
+      50,
+      40
+    ]
+  },
+  {
+    "id": "salt-lake-city",
+    "name": "Salt Lake City",
+    "source": "https://commons.wikimedia.org/wiki/File:Salt_Lake_City_Panorama.jpg",
+    "credit": "GyozaDumpling",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Albuquerque",
+      "Phoenix",
+      "Tucson"
+    ],
+    "image": "/games/media/skylinerot-salt-lake-city.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "san-diego",
+    "name": "San Diego",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Diego_Reflecting_Pond.jpg",
+    "credit": "Rufustelestrat",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "lookalikes": [
+      "Fresno",
+      "Santa Barbara",
+      "Sacramento"
+    ],
+    "image": "/games/media/skylinerot-san-diego.webp",
+    "detailFocus": [
+      50,
+      50
+    ]
+  },
+  {
+    "id": "san-juan-puerto-rico",
+    "name": "San Juan, Puerto Rico",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_San_Juan,_Puerto_Rico_(2016).jpg",
+    "credit": "Moebiusuibeom-en",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "San José, Costa Rica",
+      "Santo Domingo",
+      "Managua"
+    ],
+    "image": "/games/media/skylinerot-san-juan-puerto-rico.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "sao-paulo",
+    "name": "São Paulo",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Ibirapuera_Park,_S%C3%A3o_Paulo,_Brazil.jpg",
+    "credit": "Wilfredor",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Belém",
+      "Belo Horizonte",
+      "Brasilia"
+    ],
+    "image": "/games/media/skylinerot-sao-paulo.webp",
+    "detailFocus": [
+      50,
+      97
+    ]
+  },
+  {
+    "id": "sendai",
+    "name": "Sendai",
+    "source": "https://commons.wikimedia.org/wiki/File:Sendai_City_Panorama_from_Atago_Shrine_2010-06-06.jpg",
+    "credit": "Enirac Sum",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tokyo",
+      "Osaka",
+      "Hiroshima"
+    ],
+    "image": "/games/media/skylinerot-sendai.webp",
+    "detailFocus": [
+      50,
+      97
+    ]
+  },
+  {
+    "id": "sharjah",
+    "name": "Sharjah",
+    "source": "https://commons.wikimedia.org/wiki/File:Sharjah_Skyline_on_Noor_Mosque_road.jpg",
+    "credit": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Erbil",
+      "Isfahan",
+      "Mashhad"
+    ],
+    "image": "/games/media/skylinerot-sharjah.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "shenzhen",
+    "name": "Shenzhen",
+    "source": "https://commons.wikimedia.org/wiki/File:The_panorama_of_Futian_Shenzhen.jpg",
+    "credit": "Charlie fong",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Tianjin",
+      "Xiamen",
+      "Xi’an"
+    ],
+    "image": "/games/media/skylinerot-shenzhen.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "skopje",
+    "name": "Skopje",
+    "source": "https://commons.wikimedia.org/wiki/File:Skopje_panorama_2.jpg",
+    "credit": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Sarajevo",
+      "Tirana",
+      "Zagreb"
+    ],
+    "image": "/games/media/skylinerot-skopje.webp",
+    "detailFocus": [
+      50,
+      71
+    ]
+  },
+  {
+    "id": "stuttgart",
+    "name": "Stuttgart",
+    "source": "https://commons.wikimedia.org/wiki/File:Stuttgart_Panorama_Pragsattel.jpg",
+    "credit": "RudolfSimon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Frankfurt",
+      "Hamburg",
+      "Munich"
+    ],
+    "image": "/games/media/skylinerot-stuttgart.webp",
+    "detailFocus": [
+      50,
+      16
+    ]
+  },
+  {
+    "id": "sucre",
+    "name": "Sucre",
+    "source": "https://commons.wikimedia.org/wiki/File:20170805_Bolivia_1128%2B31_Pano_crop_Sucre_sRGB_(37926300676).jpg",
+    "credit": "Dan Lundberg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image": "/games/media/skylinerot-sucre.webp",
+    "lookalikes": [
+      "Cochabamba",
+      "Potosí",
+      "La Paz"
+    ],
+    "detailFocus": [
+      93,
+      7
+    ]
+  },
+  {
+    "id": "tabriz",
+    "name": "Tabriz",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Tabriz.jpg",
+    "credit": "Hoseinb007",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "image": "/games/media/skylinerot-tabriz.webp",
+    "lookalikes": [
+      "Tehran",
+      "Isfahan",
+      "Shiraz"
+    ],
+    "detailFocus": [
+      50,
+      50
+    ]
+  },
+  {
+    "id": "tainan",
+    "name": "Tainan",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Day_Tainan.jpg",
+    "credit": "SHCat",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Taipei",
+      "Kaohsiung",
+      "Taichung"
+    ],
+    "image": "/games/media/skylinerot-tainan.webp",
+    "detailFocus": [
+      50,
+      97
+    ]
+  },
+  {
+    "id": "tallinn",
+    "name": "Tallinn",
+    "source": "https://commons.wikimedia.org/wiki/File:Tallinn-panorama-2011.jpg",
+    "credit": "acediscovery",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Vilnius",
+      "Nicosia",
+      "Valletta"
+    ],
+    "image": "/games/media/skylinerot-tallinn.webp",
+    "detailFocus": [
+      50,
+      63
+    ]
+  },
+  {
+    "id": "tampa",
+    "name": "Tampa",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Bull_Flugtag_near_downtown_Tampa,_Florida_on_July_19,_2008_(panorama).jpg",
+    "credit": "Christopher Hollis",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tulsa",
+      "Pittsburgh",
+      "Atlanta"
+    ],
+    "image": "/games/media/skylinerot-tampa.webp",
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "tampere",
+    "name": "Tampere",
+    "source": "https://commons.wikimedia.org/wiki/File:Tampere_savupiiput_panorama_150616.png",
+    "credit": "Drefer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Helsinki",
+      "Aarhus",
+      "Copenhagen"
+    ],
+    "image": "/games/media/skylinerot-tampere.webp",
+    "detailFocus": [
+      50,
+      63
+    ]
+  },
+  {
+    "id": "tegucigalpa",
+    "name": "Tegucigalpa",
+    "source": "https://commons.wikimedia.org/wiki/File:A_panorama_of_Tegucigalpa,_Honduras.jpg",
+    "credit": "madmack66",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Guatemala City",
+      "Havana",
+      "Kingston, Jamaica"
+    ],
+    "image": "/games/media/skylinerot-tegucigalpa.webp",
+    "detailFocus": [
+      50,
+      100
+    ]
+  },
+  {
+    "id": "tehran",
+    "name": "Tehran",
+    "source": "https://commons.wikimedia.org/wiki/File:Tehran_in_a_clean_day.jpg",
+    "credit": "Amir Pashaei",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Riyadh",
+      "Jeddah",
+      "Sharjah"
+    ],
+    "image": "/games/media/skylinerot-tehran.webp",
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "tianjin",
+    "name": "Tianjin",
+    "source": "https://commons.wikimedia.org/wiki/File:Tianjin_city_panorama-20150523-RM-100530.jpg",
+    "credit": "Ermell",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Xiamen",
+      "Xi’an",
+      "Beijing"
+    ],
+    "image": "/games/media/skylinerot-tianjin.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "toulouse",
+    "name": "Toulouse",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_from_pont_Saint-Pierre_in_Toulouse_-_2012-08-31.jpg",
+    "credit": "PierreSelim",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Paris",
+      "Bordeaux",
+      "Lille"
+    ],
+    "image": "/games/media/skylinerot-toulouse.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "trieste",
+    "name": "Trieste",
+    "source": "https://commons.wikimedia.org/wiki/File:Trieste,_veduta_da_nord_03.jpg",
+    "credit": "Marchetto da Trieste",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Turin",
+      "Verona",
+      "Bologna"
+    ],
+    "image": "/games/media/skylinerot-trieste.webp",
+    "detailFocus": [
+      76,
+      67
+    ]
+  },
+  {
+    "id": "trondheim",
+    "name": "Trondheim",
+    "source": "https://commons.wikimedia.org/wiki/File:Trondheim,_panorama_fra_By%C3%A5sen.jpg",
+    "credit": "Jan Frode Haugseth ( Jafro )",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tampere",
+      "Helsinki",
+      "Aarhus"
+    ],
+    "image": "/games/media/skylinerot-trondheim.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "turin",
+    "name": "Turin",
+    "source": "https://commons.wikimedia.org/wiki/File:Turin_banner1.jpg",
+    "credit": "Turin_monte_cappuccini.jpg : Hpnx9420 derivative work: Massimo Telò",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Verona",
+      "Bologna",
+      "Como, Italy"
+    ],
+    "image": "/games/media/skylinerot-turin.webp",
+    "detailFocus": [
+      50,
+      100
+    ]
+  },
+  {
+    "id": "ulaanbaatar",
+    "name": "Ulaanbaatar",
+    "source": "https://commons.wikimedia.org/wiki/File:New_Ulaanbaatar_skyline_(7341288738).jpg",
+    "credit": "Francisco Anzola",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Astana",
+      "Almaty",
+      "Bishkek"
+    ],
+    "image": "/games/media/skylinerot-ulaanbaatar.webp",
+    "detailFocus": [
+      50,
+      71
+    ]
+  },
+  {
+    "id": "valletta",
+    "name": "Valletta",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Valletta.jpg",
+    "credit": "Olga Prystai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Riga",
+      "Reykjavík",
+      "Tallinn"
+    ],
+    "image": "/games/media/skylinerot-valletta.webp",
+    "detailFocus": [
+      50,
+      76
+    ]
+  },
+  {
+    "id": "varanasi",
+    "name": "Varanasi",
+    "source": "https://commons.wikimedia.org/wiki/File:Varanasi,_panorama_m%C4%9Bsta.jpg",
+    "credit": "I would appreciate being notified if you use my work outside Wikimedia. More of my work can be found in my personal gallery .",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "/games/media/skylinerot-varanasi.webp",
+    "lookalikes": [
+      "Lucknow",
+      "Prayagraj",
+      "Patna"
+    ],
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "verona",
+    "name": "Verona",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Verona_di_notte.jpg",
+    "credit": "Coaterflagman",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Bologna",
+      "Como, Italy",
+      "Florence"
+    ],
+    "image": "/games/media/skylinerot-verona.webp",
+    "detailFocus": [
+      50,
+      93
+    ]
+  },
+  {
+    "id": "vilnius",
+    "name": "Vilnius",
+    "source": "https://commons.wikimedia.org/wiki/File:Vilnius_-_Panorama_02.jpg",
+    "credit": "Lestat (Jan Mehlich)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Nicosia",
+      "Valletta",
+      "Riga"
+    ],
+    "image": "/games/media/skylinerot-vilnius.webp",
+    "detailFocus": [
+      50,
+      76
+    ]
+  },
+  {
+    "id": "xiamen",
+    "name": "Xiamen",
+    "source": "https://commons.wikimedia.org/wiki/File:Xiamen_night_cityscape_2018_-_Flickr_-_Jaykhuang.jpg",
+    "credit": "Jay Huang from Pleasanton, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Xi’an",
+      "Beijing",
+      "Shanghai"
+    ],
+    "image": "/games/media/skylinerot-xiamen.webp",
+    "detailFocus": [
+      50,
+      97
+    ]
+  },
+  {
+    "id": "xian",
+    "name": "Xi’an",
+    "source": "https://commons.wikimedia.org/wiki/File:51514-Xian-Pano_(27759087230).jpg",
+    "credit": "xiquinhosilva",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Beijing",
+      "Shanghai",
+      "Dalian"
+    ],
+    "image": "/games/media/skylinerot-xian.webp",
+    "detailFocus": [
+      50,
+      3
+    ]
+  },
+  {
+    "id": "yaounde",
+    "name": "Yaoundé",
+    "source": "https://commons.wikimedia.org/wiki/File:Vue_sur_Yaound%C3%A9_depuis_le_mont_F%C3%A9b%C3%A9_en_octobre_1972.jpg",
+    "credit": "Jean-Louis Heckly",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Accra",
+      "Dakar",
+      "Abidjan"
+    ],
+    "image": "/games/media/skylinerot-yaounde.webp",
+    "detailFocus": [
+      50,
+      60
+    ]
+  },
+  {
+    "id": "yerevan",
+    "name": "Yerevan",
+    "source": "https://commons.wikimedia.org/wiki/File:Mount_Ararat_and_the_Yerevan_skyline.jpg",
+    "credit": "Սէրուժ Ուրիշեան (Serouj Ourishian)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Tbilisi",
+      "Tashkent",
+      "Samarkand"
+    ],
+    "image": "/games/media/skylinerot-yerevan.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "zagreb",
+    "name": "Zagreb",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Zagreb_Rakete.JPG",
+    "credit": "Qpiangquaong 3",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Ljubljana",
+      "Bucharest",
+      "Belgrade"
+    ],
+    "image": "/games/media/skylinerot-zagreb.webp",
+    "detailFocus": [
+      0,
+      41
+    ]
+  },
+  {
+    "id": "atlanta",
+    "name": "Atlanta",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_the_Atlanta_skyline_viewed_from_the_Jackson_Street_Bridge,_June_2015.jpg",
+    "credit": "Marc Merlin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Charleston, West Virginia",
+      "Cleveland",
+      "Columbus, Ohio"
+    ],
+    "image": "/games/media/skylinerot-atlanta.webp",
+    "detailFocus": [
+      16,
+      28
+    ]
+  },
+  {
+    "id": "cardiff",
+    "name": "Cardiff",
+    "source": "https://commons.wikimedia.org/wiki/File:Cardiff_Panorama.jpg",
+    "credit": "Seth Whales",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Cork",
+      "Dublin",
+      "Edinburgh"
+    ],
+    "image": "/games/media/skylinerot-cardiff.webp",
+    "detailFocus": [
+      50,
+      71
+    ]
+  },
+  {
+    "id": "cleveland",
+    "name": "Cleveland",
+    "source": "https://commons.wikimedia.org/wiki/File:Cleveland_Skyline_(27346820161).jpg",
+    "credit": "Erik Drost",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Columbus, Ohio",
+      "Detroit",
+      "Indianapolis"
+    ],
+    "image": "/games/media/skylinerot-cleveland.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "daejeon",
+    "name": "Daejeon",
+    "source": "https://commons.wikimedia.org/wiki/File:Cityscape_of_Daejeon_from_Gyejoksan.jpg",
+    "credit": "Yoo Chung",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Gwangju",
+      "Seoul",
+      "Incheon"
+    ],
+    "image": "/games/media/skylinerot-daejeon.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "denver",
+    "name": "Denver",
+    "source": "https://commons.wikimedia.org/wiki/File:Denver_Skyline_Panorama_from_Barnum_Park.jpg",
+    "credit": "Ryanmoritz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Santa Fe",
+      "Salt Lake City",
+      "Albuquerque"
+    ],
+    "image": "/games/media/skylinerot-denver.webp",
+    "detailFocus": [
+      50,
+      40
+    ]
+  },
+  {
+    "id": "dhaka",
+    "name": "Dhaka",
+    "source": "https://commons.wikimedia.org/wiki/File:Cityscape_of_Dhaka.PANO.jpg",
+    "credit": "ComradePS2",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Chittagong",
+      "Kathmandu",
+      "Colombo"
+    ],
+    "image": "/games/media/skylinerot-dhaka.webp",
+    "detailFocus": [
+      33,
+      59
+    ]
+  },
+  {
+    "id": "fes",
+    "name": "Fez",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Fes_(5364676502).jpg",
+    "credit": "Michal Osmenda from Brussels, Belgium",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Agadir",
+      "Benghazi",
+      "Tripoli"
+    ],
+    "image": "/games/media/skylinerot-fes.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "florence",
+    "name": "Florence",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_the_Florence_skyline_at_sunset.jpg",
+    "credit": "Bely Medved",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Genoa",
+      "Milan",
+      "Naples"
+    ],
+    "image": "/games/media/skylinerot-florence.webp",
+    "detailFocus": [
+      50,
+      76
+    ]
+  },
+  {
+    "id": "fresno",
+    "name": "Fresno",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Fresno_(2).JPG",
+    "credit": "Gemini2525",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Santa Barbara",
+      "Sacramento",
+      "Los Angeles"
+    ],
+    "image": "/games/media/skylinerot-fresno.webp",
+    "detailFocus": [
+      50,
+      50
+    ]
+  },
+  {
+    "id": "hiroshima",
+    "name": "Hiroshima",
+    "source": "https://commons.wikimedia.org/wiki/File:Hiroshima_Castle_panorama_view.jpg",
+    "credit": "by Reggaeman",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Kobe",
+      "Kyoto",
+      "Nagasaki"
+    ],
+    "image": "/games/media/skylinerot-hiroshima.webp",
+    "detailFocus": [
+      85,
+      0
+    ]
+  },
+  {
+    "id": "indianapolis",
+    "name": "Indianapolis",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_downtown_Indianapolis_skyline,_looking_northeast.jpg",
+    "credit": "Momoneymoproblemz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Jacksonville",
+      "Kansas City",
+      "Madison"
+    ],
+    "image": "/games/media/skylinerot-indianapolis.webp",
+    "detailFocus": [
+      50,
+      41
+    ]
+  },
+  {
+    "id": "kathmandu",
+    "name": "Kathmandu",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathmandu_valley_Horizon_view.jpg",
+    "credit": "Nishant9851177412",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Colombo",
+      "Dhaka",
+      "Chittagong"
+    ],
+    "image": "/games/media/skylinerot-kathmandu.webp",
+    "detailFocus": [
+      50,
+      100
+    ]
+  },
+  {
+    "id": "lahore",
+    "name": "Lahore",
+    "source": "https://commons.wikimedia.org/wiki/File:Wazir_Khan_Mosque_panorama_-_Lahore_2016.jpg",
+    "credit": "Paul Keller",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Rawalpindi",
+      "Islamabad",
+      "Kabul"
+    ],
+    "image": "/games/media/skylinerot-lahore.webp",
+    "detailFocus": [
+      50,
+      84
+    ]
+  },
+  {
+    "id": "lodz",
+    "name": "Łódź",
+    "source": "https://commons.wikimedia.org/wiki/File:Lodz_panorama-srodmiescie.jpg",
+    "credit": "Akapit",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Poznań",
+      "Warsaw",
+      "Gdansk"
+    ],
+    "image": "/games/media/skylinerot-lodz.webp",
+    "detailFocus": [
+      50,
+      54
+    ]
+  },
+  {
+    "id": "norfolk-virginia",
+    "name": "Norfolk, Virginia",
+    "source": "https://commons.wikimedia.org/wiki/File:Norfolk,_Virginia_skyline.jpg",
+    "credit": "Gabor Eszes ( UED77 )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Philadelphia",
+      "Portsmouth, Virginia",
+      "Richmond, Virginia"
+    ],
+    "image": "/games/media/skylinerot-norfolk-virginia.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "ottawa",
+    "name": "Ottawa",
+    "source": "https://commons.wikimedia.org/wiki/File:Ottawa_Parliament_Panorama.jpg",
+    "credit": "Tjmhay",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Québec City",
+      "Winnipeg",
+      "Montreal"
+    ],
+    "image": "/games/media/skylinerot-ottawa.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "perth",
+    "name": "Perth",
+    "source": "https://commons.wikimedia.org/wiki/File:Perth_(AU),_View_from_Kings_Park_--_2019_--_0525-30.jpg",
+    "credit": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Gold Coast",
+      "Sydney",
+      "Melbourne"
+    ],
+    "image": "/games/media/skylinerot-perth.webp",
+    "detailFocus": [
+      50,
+      100
+    ]
+  },
+  {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "source": "https://commons.wikimedia.org/wiki/File:Phoenix_Skyline.110701.jpg",
+    "credit": "Alan Stark",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Tucson",
+      "Denver",
+      "Santa Fe"
+    ],
+    "image": "/games/media/skylinerot-phoenix.webp",
+    "detailFocus": [
+      50,
+      97
+    ]
+  },
+  {
+    "id": "portland-oregon",
+    "name": "Portland, Oregon",
+    "source": "https://commons.wikimedia.org/wiki/File:Portland,_Oregon_skyline_Pano_2006_-_Flickr_Dawn_Patrol.jpg",
+    "credit": "Stuart Seeger",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Anchorage",
+      "Juneau",
+      "Seattle"
+    ],
+    "image": "/games/media/skylinerot-portland-oregon.webp",
+    "detailFocus": [
+      50,
+      41
+    ]
+  },
+  {
+    "id": "poznan",
+    "name": "Poznań",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Pozna%C5%84_%C5%81azarz_3.jpg",
+    "credit": "Bedipoz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Warsaw",
+      "Gdansk",
+      "Wroclaw"
+    ],
+    "image": "/games/media/skylinerot-poznan.webp",
+    "detailFocus": [
+      50,
+      93
+    ]
+  },
+  {
+    "id": "queenstown",
+    "name": "Queenstown",
+    "source": "https://commons.wikimedia.org/wiki/File:Queenstown_Panorama_02.jpg",
+    "credit": "William Stewart",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Wellington",
+      "Auckland",
+      "Christchurch"
+    ],
+    "image": "/games/media/skylinerot-queenstown.webp",
+    "detailFocus": [
+      0,
+      100
+    ]
+  },
+  {
+    "id": "quito",
+    "name": "Quito",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_de_Quito_desde_El_Panecillo,_Ecuador,_2015-07-22,_DD_25-29_PAN.JPG",
+    "credit": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Arequipa",
+      "Cusco",
+      "Bogotá"
+    ],
+    "image": "/games/media/skylinerot-quito.webp",
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "riga",
+    "name": "Riga",
+    "source": "https://commons.wikimedia.org/wiki/File:Riga_Skyline_Panorama,_Latvia_-_Diliff.jpg",
+    "credit": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Reykjavík",
+      "Tallinn",
+      "Vilnius"
+    ],
+    "image": "/games/media/skylinerot-riga.webp",
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "rochester-new-york",
+    "name": "Rochester, New York",
+    "source": "https://commons.wikimedia.org/wiki/File:High_Falls_of_the_Genesee_panorama,_Rochester,_New_York_-_20190331.jpg",
+    "credit": "Andre Carrotflower",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Boston",
+      "New York",
+      "Baltimore"
+    ],
+    "image": "/games/media/skylinerot-rochester-new-york.webp",
+    "detailFocus": [
+      50,
+      46
+    ]
+  },
+  {
+    "id": "sacramento",
+    "name": "Sacramento",
+    "source": "https://commons.wikimedia.org/wiki/File:Sacramento_River_Docks_Panorama_(26069889862).jpg",
+    "credit": "Tony Webster from Minneapolis, Minnesota, United States",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Los Angeles",
+      "San Francisco",
+      "San Diego"
+    ],
+    "image": "/games/media/skylinerot-sacramento.webp",
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "san-antonio",
+    "name": "San Antonio",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_San_Antonio_Skyline_Panorama.jpg",
+    "credit": "Nan Palmero",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Austin",
+      "Dallas",
+      "El Paso"
+    ],
+    "image": "/games/media/skylinerot-san-antonio.webp",
+    "detailFocus": [
+      50,
+      89
+    ]
+  },
+  {
+    "id": "san-salvador",
+    "name": "San Salvador",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Salvador_Panorama_2013.jpg",
+    "credit": "Paul Kurzweil",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Tegucigalpa",
+      "Guatemala City",
+      "Havana"
+    ],
+    "image": "/games/media/skylinerot-san-salvador.webp",
+    "detailFocus": [
+      50,
+      59
+    ]
+  },
+  {
+    "id": "semarang",
+    "name": "Semarang",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_kota_Semarang.jpg",
+    "credit": "Sabung.hamster aka Everyone Sinks Starco aka BxHxTxCx",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Surabaya",
+      "Bandung",
+      "Cebu City"
+    ],
+    "image": "/games/media/skylinerot-semarang.webp",
+    "detailFocus": [
+      80,
+      60
+    ]
+  },
+  {
+    "id": "seville",
+    "name": "Seville",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_at_the_Plaza_de_Espa%C3%B1a_in_Seville,_Spain.jpg",
+    "credit": "Randomsaucepan",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Barcelona",
+      "Bilbao",
+      "Granada"
+    ],
+    "image": "/games/media/skylinerot-seville.webp",
+    "detailFocus": [
+      50,
+      76
+    ]
+  },
+  {
+    "id": "strasbourg",
+    "name": "Strasbourg",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama,_Strasbourg.jpg",
+    "credit": "Fg67",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Toulouse",
+      "Paris",
+      "Bordeaux"
+    ],
+    "image": "/games/media/skylinerot-strasbourg.webp",
+    "detailFocus": [
+      50,
+      41
+    ]
+  },
+  {
+    "id": "surabaya",
+    "name": "Surabaya",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Sawah_dan_Surabaya_Barat.jpg",
+    "credit": "Ya, saya inBaliTimur",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Bandung",
+      "Cebu City",
+      "Da Nang"
+    ],
+    "image": "/games/media/skylinerot-surabaya.webp",
+    "detailFocus": [
+      0,
+      50
+    ]
+  },
+  {
+    "id": "the-hague",
+    "name": "The Hague",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Hague_Skyline_Part_I.jpg",
+    "credit": "Christopher A. Dominic",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Rotterdam",
+      "Antwerp",
+      "Bruges"
+    ],
+    "image": "/games/media/skylinerot-the-hague.webp",
+    "detailFocus": [
+      50,
+      84
+    ]
+  },
+  {
+    "id": "ushuaia",
+    "name": "Ushuaia",
+    "source": "https://commons.wikimedia.org/wiki/File:AR-Ushuaia-pano-2.jpg",
+    "credit": "Balou46",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "/games/media/skylinerot-ushuaia.webp",
+    "lookalikes": [
+      "Punta Arenas",
+      "Puerto Montt",
+      "Valparaíso"
+    ],
+    "detailFocus": [
+      50,
+      67
+    ]
+  },
+  {
+    "id": "utrecht",
+    "name": "Utrecht",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Utrecht.jpeg",
+    "credit": "User:ter-burg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "The Hague",
+      "Rotterdam",
+      "Antwerp"
+    ],
+    "image": "/games/media/skylinerot-utrecht.webp",
+    "detailFocus": [
+      50,
+      93
+    ]
+  },
+  {
+    "id": "valparaiso",
+    "name": "Valparaíso",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Valparaiso_from_Alegre_Hill_(West_view_Panorama_01_-_Flat_projection).jpg",
+    "credit": "3BRBS",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "/games/media/skylinerot-valparaiso.webp",
+    "lookalikes": [
+      "Viña del Mar",
+      "Concepción",
+      "Puerto Montt"
+    ],
+    "detailFocus": [
+      50,
+      80
+    ]
+  },
+  {
+    "id": "windhoek",
+    "name": "Windhoek",
+    "source": "https://commons.wikimedia.org/wiki/File:Windhoek_Panorama_Three_Circles_20190518.jpg",
+    "credit": "Daniel Kraft",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Harare",
+      "Pretoria",
+      "Gaborone"
+    ],
+    "image": "/games/media/skylinerot-windhoek.webp",
+    "detailFocus": [
+      50,
+      76
+    ]
+  },
+  {
+    "id": "winnipeg",
+    "name": "Winnipeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Winnipeg_panorama_skyline.jpg",
+    "credit": "Jd.101",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Montreal",
+      "Toronto",
+      "Vancouver"
+    ],
+    "image": "/games/media/skylinerot-winnipeg.webp",
+    "detailFocus": [
+      50,
+      63
+    ]
   }
 ]

@@ -1412,5 +1412,4487 @@
       "Cheese slicer",
       "Bottle opener"
     ]
+  },
+  {
+    "id": "accordion",
+    "name": "Accordion",
+    "source": "https://commons.wikimedia.org/wiki/File:A_converter_free-bass_piano-accordion_and_a_Russian_bayan.jpg",
+    "credit": "Necz0r",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "detailFocus": [
+      24,
+      20
+    ],
+    "lookalikes": [
+      "Concertina",
+      "Bandoneon",
+      "Melodica"
+    ],
+    "image": "/games/media/zoomrot-accordion.webp"
+  },
+  {
+    "id": "adjustable-spanner",
+    "name": "Adjustable spanner",
+    "source": "https://commons.wikimedia.org/wiki/File:Adjustablewrenches.jpg",
+    "credit": "Theresemk",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Socket wrench",
+      "Combination spanners",
+      "Locking pliers"
+    ],
+    "image": "/games/media/zoomrot-adjustable-spanner.webp"
+  },
+  {
+    "id": "almond",
+    "name": "Almond",
+    "source": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+    "credit": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Brazil nut",
+      "Macadamia nut",
+      "Pistachio"
+    ],
+    "image": "/games/media/zoomrot-almond.webp"
+  },
+  {
+    "id": "aloe-vera",
+    "name": "Aloe vera",
+    "source": "https://commons.wikimedia.org/wiki/File:Aloe_vera_flower_inset.png",
+    "credit": "Collage by en:User:MidgleyDJ , original images from Wikimedia commons ( Image:Aloe_vera_offsets.jpg and Image:Aloe_vera_C.jpg )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Agave",
+      "Haworthia",
+      "Gasteria"
+    ],
+    "image": "/games/media/zoomrot-aloe-vera.webp"
+  },
+  {
+    "id": "amethyst",
+    "name": "Amethyst",
+    "source": "https://commons.wikimedia.org/wiki/File:Amatista_Laye_2.jpg",
+    "credit": "Gonzalo Devia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Quartz",
+      "Fluorite",
+      "Calcite"
+    ],
+    "image": "/games/media/zoomrot-amethyst.webp"
+  },
+  {
+    "id": "anchor",
+    "name": "Anchor",
+    "source": "https://commons.wikimedia.org/wiki/File:Kotwica_SS_Pozna%C5%84.JPG",
+    "credit": "Radomil",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Grappling hook",
+      "Mooring cleat",
+      "Bollard"
+    ],
+    "image": "/games/media/zoomrot-anchor.webp"
+  },
+  {
+    "id": "ant",
+    "name": "Ant",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Ant_-_March_2025.jpg",
+    "credit": "Samantha Henneke from Seagrove, North Carolina, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Termite",
+      "Aphid",
+      "Flea"
+    ],
+    "image": "/games/media/zoomrot-ant.webp"
+  },
+  {
+    "id": "artichoke",
+    "name": "Artichoke",
+    "source": "https://commons.wikimedia.org/wiki/File:Artichoke_J1.jpg",
+    "credit": "Jamain",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Brussels sprout",
+      "Romanesco broccoli",
+      "Broccoli"
+    ],
+    "image": "/games/media/zoomrot-artichoke.webp"
+  },
+  {
+    "id": "aubergine",
+    "name": "Aubergine",
+    "source": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
+    "credit": "Joydeep",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Zucchini",
+      "Cucumber",
+      "Bottle gourd"
+    ],
+    "image": "/games/media/zoomrot-aubergine.webp"
+  },
+  {
+    "id": "bagel",
+    "name": "Bagel",
+    "source": "https://commons.wikimedia.org/wiki/File:Bagel_with_sesame_3.jpg",
+    "credit": "Shisma",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Pretzel",
+      "Doughnut",
+      "Brioche"
+    ],
+    "image": "/games/media/zoomrot-bagel.webp"
+  },
+  {
+    "id": "baguette",
+    "name": "Baguette",
+    "source": "https://commons.wikimedia.org/wiki/File:Baguettes,_Paris,_France_-_panoramio.jpg",
+    "credit": "Nick Thweatt",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Ciabatta",
+      "Sourdough loaf",
+      "Breadstick"
+    ],
+    "image": "/games/media/zoomrot-baguette.webp"
+  },
+  {
+    "id": "ballpoint-pen",
+    "name": "Ballpoint pen",
+    "source": "https://commons.wikimedia.org/wiki/File:03-BICcristal2008-03-26.jpg",
+    "credit": "Trounce",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Fountain pen",
+      "Rollerball pen",
+      "Fineliner"
+    ],
+    "image": "/games/media/zoomrot-ballpoint-pen.webp"
+  },
+  {
+    "id": "bark",
+    "name": "Bark",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%BB%91%E6%9D%BE_Pinus_thunbergii_20211007185113_01.jpg",
+    "credit": "Ping an Chang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Cork",
+      "Petrified wood",
+      "Driftwood"
+    ],
+    "image": "/games/media/zoomrot-bark.webp"
+  },
+  {
+    "id": "barley",
+    "name": "Barley",
+    "source": "https://commons.wikimedia.org/wiki/File:Barley_(Hordeum_vulgare)_-_United_States_National_Arboretum_-_24_May_2009.jpg",
+    "credit": "Cliff from Arlington, Virginia, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Oat",
+      "Rye",
+      "Wheat"
+    ],
+    "image": "/games/media/zoomrot-barley.webp"
+  },
+  {
+    "id": "basil",
+    "name": "Basil",
+    "source": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_8zz.jpg",
+    "credit": "Photo by David J. Stang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Oregano",
+      "Mint",
+      "Sage"
+    ],
+    "image": "/games/media/zoomrot-basil.webp"
+  },
+  {
+    "id": "bay-leaf",
+    "name": "Bay leaf",
+    "source": "https://commons.wikimedia.org/wiki/File:Bay_Leaves.JPG",
+    "credit": "Miansari66",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Kaffir lime leaf",
+      "Curry leaf",
+      "Eucalyptus leaf"
+    ],
+    "image": "/games/media/zoomrot-bay-leaf.webp"
+  },
+  {
+    "id": "beetroot",
+    "name": "Beetroot",
+    "source": "https://commons.wikimedia.org/wiki/File:Detroitdarkredbeets.png",
+    "credit": "BriannaWalther",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Turnip",
+      "Radish",
+      "Parsnip"
+    ],
+    "image": "/games/media/zoomrot-beetroot.webp"
+  },
+  {
+    "id": "belt",
+    "name": "Belt",
+    "source": "https://commons.wikimedia.org/wiki/File:Germany_Belt-and-Buckle-02.jpg",
+    "credit": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Strap",
+      "Harness",
+      "Lanyard"
+    ],
+    "image": "/games/media/zoomrot-belt.webp"
+  },
+  {
+    "id": "bicycle-bell",
+    "name": "Bicycle bell",
+    "source": "https://commons.wikimedia.org/wiki/File:Silver_Bicycle_bell_on_bicycle.jpg",
+    "credit": "Peachyeung316",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Bicycle horn",
+      "Bike light",
+      "Bicycle reflector"
+    ],
+    "image": "/games/media/zoomrot-bicycle-bell.webp"
+  },
+  {
+    "id": "bicycle-pedal",
+    "name": "Bicycle pedal",
+    "source": "https://commons.wikimedia.org/wiki/File:13-01-06-fahrradkram-05.jpg",
+    "credit": "Ralf Roletschek ( talk ) - Infos über Fahrräder auf fahrradmonteur.de",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Foot peg",
+      "Crank arm",
+      "Pedal cleat"
+    ],
+    "image": "/games/media/zoomrot-bicycle-pedal.webp"
+  },
+  {
+    "id": "bicycle-pump",
+    "name": "Bicycle pump",
+    "source": "https://commons.wikimedia.org/wiki/File:Bike_pump.jpg",
+    "credit": "User Ewok Slayer on en.wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Air compressor",
+      "Ball pump",
+      "Grease gun"
+    ],
+    "image": "/games/media/zoomrot-bicycle-pump.webp"
+  },
+  {
+    "id": "binoculars",
+    "name": "Binoculars",
+    "source": "https://commons.wikimedia.org/wiki/File:Binocular_with_8x_magnification_and_42_mm_lens_diameter.jpg",
+    "credit": "Andreas Klehr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Monocular",
+      "Opera glasses",
+      "Rangefinder"
+    ],
+    "image": "/games/media/zoomrot-binoculars.webp"
+  },
+  {
+    "id": "blackberry",
+    "name": "Blackberry",
+    "source": "https://commons.wikimedia.org/wiki/File:Ripe,_ripening,_and_green_blackberries.jpg",
+    "credit": "Ragesoss",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Raspberry",
+      "Blackcurrant",
+      "Blueberry"
+    ],
+    "image": "/games/media/zoomrot-blackberry.webp"
+  },
+  {
+    "id": "blackcurrant",
+    "name": "Blackcurrant",
+    "source": "https://commons.wikimedia.org/wiki/File:Ribes_nigrum_a1.JPG",
+    "credit": "Jerzy Opioła",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Blackberry",
+      "Raspberry",
+      "Blueberry"
+    ],
+    "image": "/games/media/zoomrot-blackcurrant.webp"
+  },
+  {
+    "id": "blueberry",
+    "name": "Blueberry",
+    "source": "https://commons.wikimedia.org/wiki/File:Blueberries.jpg",
+    "credit": "The original Uploader was Oven Fresh at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Blackberry",
+      "Raspberry",
+      "Blackcurrant"
+    ],
+    "image": "/games/media/zoomrot-blueberry.webp"
+  },
+  {
+    "id": "bolt",
+    "name": "Bolt",
+    "source": "https://commons.wikimedia.org/wiki/File:Bolt-with-nut.jpg",
+    "credit": "Pavel Krok",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Screw",
+      "Rivet",
+      "Nail"
+    ],
+    "image": "/games/media/zoomrot-bolt.webp"
+  },
+  {
+    "id": "bottle-cap",
+    "name": "Bottle cap",
+    "source": "https://commons.wikimedia.org/wiki/File:Kronenkorken_01_KMJ.jpg",
+    "credit": "KMJ Original uploader was KMJ at de.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Jar lid",
+      "Cork",
+      "Stopper"
+    ],
+    "image": "/games/media/zoomrot-bottle-cap.webp"
+  },
+  {
+    "id": "bow-tie",
+    "name": "Bow tie",
+    "source": "https://commons.wikimedia.org/wiki/File:Bow-tie-colour-isolated.jpg",
+    "credit": "Striped_bow_tie.jpg : Pete derivative work: Themightyquill",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Necktie",
+      "Cravat",
+      "Ascot tie"
+    ],
+    "image": "/games/media/zoomrot-bow-tie.webp"
+  },
+  {
+    "id": "broom",
+    "name": "Broom",
+    "source": "https://commons.wikimedia.org/wiki/File:BroomsforSale.jpg",
+    "credit": "Edal Anton Lefterov",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Mop",
+      "Squeegee",
+      "Feather duster"
+    ],
+    "image": "/games/media/zoomrot-broom.webp"
+  },
+  {
+    "id": "brussels-sprout",
+    "name": "Brussels sprout",
+    "source": "https://commons.wikimedia.org/wiki/File:Brussels_sprout_closeup.jpg",
+    "credit": "Eric Hunt",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "lookalikes": [
+      "Artichoke",
+      "Romanesco broccoli",
+      "Broccoli"
+    ],
+    "image": "/games/media/zoomrot-brussels-sprout.webp"
+  },
+  {
+    "id": "bumblebee",
+    "name": "Bumblebee",
+    "source": "https://commons.wikimedia.org/wiki/File:Bombus_lapidarius_-_Melilotus_officinalis_-_Tallinn.jpg",
+    "credit": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Honey bee",
+      "Hoverfly",
+      "Wasp"
+    ],
+    "image": "/games/media/zoomrot-bumblebee.webp"
+  },
+  {
+    "id": "butternut-squash",
+    "name": "Butternut squash",
+    "source": "https://commons.wikimedia.org/wiki/File:Cucurbita_moschata_Butternut_2012_G2.jpg",
+    "credit": "George Chernilevsky",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Pumpkin",
+      "Acorn squash",
+      "Spaghetti squash"
+    ],
+    "image": "/games/media/zoomrot-butternut-squash.webp"
+  },
+  {
+    "id": "c-clamp",
+    "name": "C clamp",
+    "source": "https://commons.wikimedia.org/wiki/File:G-clamp.jpg",
+    "credit": "DineshAdv at en.wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Bench vise",
+      "Spring clamp",
+      "Bar clamp"
+    ],
+    "image": "/games/media/zoomrot-c-clamp.webp"
+  },
+  {
+    "id": "calculator",
+    "name": "Calculator",
+    "source": "https://commons.wikimedia.org/wiki/File:Casio_calculator_JS-20WK_in_201901_002.jpg",
+    "credit": "Mc681",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Remote control",
+      "Mobile phone",
+      "Game controller"
+    ],
+    "image": "/games/media/zoomrot-calculator.webp"
+  },
+  {
+    "id": "camera-lens",
+    "name": "Camera lens",
+    "source": "https://commons.wikimedia.org/wiki/File:Photographic_lenses_front_view.jpg",
+    "credit": "Bill Ebbesen",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Magnifying glass",
+      "Lens adapter",
+      "Filter ring"
+    ],
+    "image": "/games/media/zoomrot-camera-lens.webp"
+  },
+  {
+    "id": "can-opener",
+    "name": "Can opener",
+    "source": "https://commons.wikimedia.org/wiki/File:Kitchen-Modern-Can-Opener.jpg",
+    "credit": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Bottle opener",
+      "Tin snips",
+      "Corkscrew"
+    ],
+    "image": "/games/media/zoomrot-can-opener.webp"
+  },
+  {
+    "id": "candle",
+    "name": "Candle",
+    "source": "https://commons.wikimedia.org/wiki/File:LA2_Skultuna_kontorsljusstake.jpg",
+    "credit": "LA2",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Incense stick",
+      "Wax seal",
+      "Oil lamp"
+    ],
+    "image": "/games/media/zoomrot-candle.webp"
+  },
+  {
+    "id": "capacitor",
+    "name": "Capacitor",
+    "source": "https://commons.wikimedia.org/wiki/File:Capacitors_(7189597135).jpg",
+    "credit": "Eric Schrader from San Francisco, CA, United States",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Resistor",
+      "Inductor",
+      "Thermistor"
+    ],
+    "image": "/games/media/zoomrot-capacitor.webp"
+  },
+  {
+    "id": "carabiner",
+    "name": "Carabiner",
+    "source": "https://commons.wikimedia.org/wiki/File:Assorted_Biners.jpg",
+    "credit": "Zakabog",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Maillon",
+      "Shackle",
+      "Buckle"
+    ],
+    "image": "/games/media/zoomrot-carabiner.webp"
+  },
+  {
+    "id": "cardamom",
+    "name": "Cardamom",
+    "source": "https://commons.wikimedia.org/wiki/File:02017_0119_Kardamom,_Winter_in_den_Beskiden.jpg",
+    "credit": "Silar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Nutmeg",
+      "Clove",
+      "Allspice"
+    ],
+    "image": "/games/media/zoomrot-cardamom.webp"
+  },
+  {
+    "id": "cashew-fruit",
+    "name": "Cashew fruit",
+    "source": "https://commons.wikimedia.org/wiki/File:Cashew_apples.jpg",
+    "credit": "Abhishek Jacob",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "detailFocus": [
+      49,
+      40
+    ],
+    "lookalikes": [
+      "Rose apple",
+      "Quince",
+      "Loquat"
+    ],
+    "image": "/games/media/zoomrot-cashew-fruit.webp"
+  },
+  {
+    "id": "casserole",
+    "name": "Macaroni casserole",
+    "source": "https://commons.wikimedia.org/wiki/File:Makaronilaatikko.jpg",
+    "credit": "Suvi Korhonen",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "lookalikes": [
+      "Lasagna",
+      "Shepherd’s pie",
+      "Potato gratin"
+    ],
+    "image": "/games/media/zoomrot-casserole.webp"
+  },
+  {
+    "id": "cassette-tape",
+    "name": "Cassette tape",
+    "source": "https://commons.wikimedia.org/wiki/File:Compactcassette.jpg",
+    "credit": "Thegreenj",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Microcassette",
+      "Digital audio tape",
+      "8-track cartridge"
+    ],
+    "image": "/games/media/zoomrot-cassette-tape.webp"
+  },
+  {
+    "id": "castanets",
+    "name": "Castanets",
+    "source": "https://commons.wikimedia.org/wiki/File:Castagnetten,_BK-NM-11430-78.jpg",
+    "credit": "Rijksmuseum",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Maraca",
+      "Cymbal",
+      "Triangle instrument"
+    ],
+    "image": "/games/media/zoomrot-castanets.webp"
+  },
+  {
+    "id": "celery",
+    "name": "Celery",
+    "source": "https://commons.wikimedia.org/wiki/File:Celery_1.jpg",
+    "credit": "Lombroso",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Leek",
+      "Spring onion",
+      "Asparagus"
+    ],
+    "image": "/games/media/zoomrot-celery.webp"
+  },
+  {
+    "id": "centipede",
+    "name": "Centipede",
+    "source": "https://commons.wikimedia.org/wiki/File:Chilopoda_collage.png",
+    "credit": "Thomas Brown AfroBrazilian Warut Siriwut, Gregory D. Edgecombe, Chirasak Sutcharit, Piyoros Tongkerd, Somsak Panha Katja Schulz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "detailFocus": [
+      25,
+      30
+    ],
+    "lookalikes": [
+      "Millipede",
+      "Velvet worm",
+      "Bristle worm"
+    ],
+    "image": "/games/media/zoomrot-centipede.webp"
+  },
+  {
+    "id": "chain",
+    "name": "Chain",
+    "source": "https://commons.wikimedia.org/wiki/File:Broad_chain_closeup.jpg",
+    "credit": "Toni Lozano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Cable",
+      "Wire rope",
+      "Link belt"
+    ],
+    "image": "/games/media/zoomrot-chain.webp"
+  },
+  {
+    "id": "charcoal",
+    "name": "Charcoal",
+    "source": "https://commons.wikimedia.org/wiki/File:Charcoal_8.jpg",
+    "credit": "Dati Bendo, European Commission",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Coal",
+      "Pumice",
+      "Scoria"
+    ],
+    "image": "/games/media/zoomrot-charcoal.webp"
+  },
+  {
+    "id": "cherry",
+    "name": "Cherry",
+    "source": "https://commons.wikimedia.org/wiki/File:Cherry_season_(48216568227).jpg",
+    "credit": "spurekar",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Grape",
+      "Gooseberry",
+      "Redcurrant"
+    ],
+    "image": "/games/media/zoomrot-cherry.webp"
+  },
+  {
+    "id": "chess-bishop",
+    "name": "Chess bishop",
+    "source": "https://commons.wikimedia.org/wiki/File:Chess_piece_-_White_bishop.JPG",
+    "credit": "MichaelMaggs",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Chess king",
+      "Chess knight",
+      "Chess pawn"
+    ],
+    "image": "/games/media/zoomrot-chess-bishop.webp"
+  },
+  {
+    "id": "chess-king",
+    "name": "Chess king",
+    "source": "https://commons.wikimedia.org/wiki/File:Chess_piece_-_White_king.jpg",
+    "credit": "MichaelMaggs",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Chess bishop",
+      "Chess knight",
+      "Chess pawn"
+    ],
+    "image": "/games/media/zoomrot-chess-king.webp"
+  },
+  {
+    "id": "chess-knight",
+    "name": "Chess knight",
+    "source": "https://commons.wikimedia.org/wiki/File:Chess_piece_-_White_knight.JPG",
+    "credit": "MichaelMaggs",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Chess bishop",
+      "Chess king",
+      "Chess pawn"
+    ],
+    "image": "/games/media/zoomrot-chess-knight.webp"
+  },
+  {
+    "id": "chess-pawn",
+    "name": "Chess pawn",
+    "source": "https://commons.wikimedia.org/wiki/File:Chess_piece_-_White_pawn.JPG",
+    "credit": "MichaelMaggs",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Chess bishop",
+      "Chess king",
+      "Chess knight"
+    ],
+    "image": "/games/media/zoomrot-chess-pawn.webp"
+  },
+  {
+    "id": "chess-queen",
+    "name": "Chess queen",
+    "source": "https://commons.wikimedia.org/wiki/File:Chess_piece_-_White_queen.jpg",
+    "credit": "MichaelMaggs",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Chess bishop",
+      "Chess king",
+      "Chess knight"
+    ],
+    "image": "/games/media/zoomrot-chess-queen.webp"
+  },
+  {
+    "id": "chess-rook",
+    "name": "Chess rook",
+    "source": "https://commons.wikimedia.org/wiki/File:Chess_piece_-_White_rook.JPG",
+    "credit": "MichaelMaggs",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Chess bishop",
+      "Chess king",
+      "Chess knight"
+    ],
+    "image": "/games/media/zoomrot-chess-rook.webp"
+  },
+  {
+    "id": "chocolate-bar",
+    "name": "Chocolate bar",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg",
+    "credit": "Mx. Granger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Wafer biscuit",
+      "Brownie",
+      "Fudge"
+    ],
+    "image": "/games/media/zoomrot-chocolate-bar.webp"
+  },
+  {
+    "id": "chopsticks",
+    "name": "Chopsticks",
+    "source": "https://commons.wikimedia.org/wiki/File:Many-chopsticks.jpg",
+    "credit": "FiveRings at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Skewers",
+      "Fondue forks",
+      "Knitting needles"
+    ],
+    "image": "/games/media/zoomrot-chopsticks.webp"
+  },
+  {
+    "id": "cicada",
+    "name": "Cicada",
+    "source": "https://commons.wikimedia.org/wiki/File:Cicada_-_Neotibicen_linnei,_Woodbridge,_Virginia.jpg",
+    "credit": "Judy Gallagher",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Leafhopper",
+      "Froghopper",
+      "Treehopper"
+    ],
+    "image": "/games/media/zoomrot-cicada.webp"
+  },
+  {
+    "id": "citrus-reamer",
+    "name": "Citrus reamer",
+    "source": "https://commons.wikimedia.org/wiki/File:2022-12-15-Zitronenpresse-3452.jpg",
+    "credit": "Superbass",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Funnel",
+      "Filter holder",
+      "Piping nozzle"
+    ],
+    "image": "/games/media/zoomrot-citrus-reamer.webp"
+  },
+  {
+    "id": "clarinet",
+    "name": "Clarinet",
+    "source": "https://commons.wikimedia.org/wiki/File:Leitner%2BKraus_410_320.png",
+    "credit": "Leitner & Kraus GmbH, Neustadt/Aisch, Editor/Bearbeiter User:Gisbert K",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Oboe",
+      "Recorder",
+      "Bassoon"
+    ],
+    "image": "/games/media/zoomrot-clarinet.webp"
+  },
+  {
+    "id": "clipboard",
+    "name": "Clipboard",
+    "source": "https://commons.wikimedia.org/wiki/File:Wood-clipboard.jpg",
+    "credit": "Evan-amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Writing board",
+      "Document holder",
+      "Drawing board"
+    ],
+    "image": "/games/media/zoomrot-clipboard.webp"
+  },
+  {
+    "id": "clog",
+    "name": "Clog",
+    "source": "https://commons.wikimedia.org/wiki/File:Klompen_(Dutch_Clogs),_Wooden_Shoes_Museum_in_Drenthe.jpg",
+    "credit": "OXLAEY.com",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Wellington boot",
+      "Espadrille",
+      "Moccasin"
+    ],
+    "image": "/games/media/zoomrot-clog.webp"
+  },
+  {
+    "id": "coal",
+    "name": "Coal",
+    "source": "https://commons.wikimedia.org/wiki/File:Bituminous_Coal.JPG",
+    "credit": "Amcyrus2012",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Graphite",
+      "Shale",
+      "Jet"
+    ],
+    "image": "/games/media/zoomrot-coal.webp"
+  },
+  {
+    "id": "coffee-grinder",
+    "name": "Coffee grinder",
+    "source": "https://commons.wikimedia.org/wiki/File:Poppy_seed_grinder_Jupiter_560.jpg",
+    "credit": "SKopp",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Pepper mill",
+      "Food processor",
+      "Blender"
+    ],
+    "image": "/games/media/zoomrot-coffee-grinder.webp"
+  },
+  {
+    "id": "compass",
+    "name": "Compass",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Busola.JPG",
+    "credit": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Barometer",
+      "Altimeter",
+      "Clinometer"
+    ],
+    "image": "/games/media/zoomrot-compass.webp"
+  },
+  {
+    "id": "copper-wire",
+    "name": "Copper wire",
+    "source": "https://commons.wikimedia.org/wiki/File:Lautsprecherkabel_Makro_nah.jpg",
+    "credit": "RobertKuhlmann",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Magnet wire",
+      "Steel wire",
+      "Aluminum wire"
+    ],
+    "image": "/games/media/zoomrot-copper-wire.webp"
+  },
+  {
+    "id": "coral",
+    "name": "Coral",
+    "source": "https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg",
+    "credit": "Toby Hudson",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Bryozoan",
+      "Calcareous sponge",
+      "Hydrocoral"
+    ],
+    "image": "/games/media/zoomrot-coral.webp"
+  },
+  {
+    "id": "cotton-swab",
+    "name": "Cotton swab",
+    "source": "https://commons.wikimedia.org/wiki/File:White_menbo.jpg",
+    "credit": "Aney",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Ear curette",
+      "Applicator brush",
+      "Foam swab"
+    ],
+    "image": "/games/media/zoomrot-cotton-swab.webp"
+  },
+  {
+    "id": "couscous",
+    "name": "Couscous",
+    "source": "https://commons.wikimedia.org/wiki/File:Moroccan_cuscus,_from_Casablanca,_September_2018.jpg",
+    "credit": "Lmmima",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Bulgur",
+      "Millet",
+      "Semolina"
+    ],
+    "image": "/games/media/zoomrot-couscous.webp"
+  },
+  {
+    "id": "cranberry",
+    "name": "Cranberry",
+    "source": "https://commons.wikimedia.org/wiki/File:Cranberry_bog.jpg",
+    "credit": "Photo by Keith Weller",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Blackberry",
+      "Raspberry",
+      "Blackcurrant"
+    ],
+    "image": "/games/media/zoomrot-cranberry.webp"
+  },
+  {
+    "id": "croissant",
+    "name": "Croissant",
+    "source": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg",
+    "credit": "Petr Kratochvil",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Pain au chocolat",
+      "Palmier",
+      "Danish pastry"
+    ],
+    "image": "/games/media/zoomrot-croissant.webp"
+  },
+  {
+    "id": "cucumber",
+    "name": "Cucumber",
+    "source": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg",
+    "credit": "Stephen Ausmus, USDA ARS",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Aubergine",
+      "Zucchini",
+      "Bottle gourd"
+    ],
+    "image": "/games/media/zoomrot-cucumber.webp"
+  },
+  {
+    "id": "cymbal",
+    "name": "Cymbal",
+    "source": "https://commons.wikimedia.org/wiki/File:ZildjianCustomRide.jpg",
+    "credit": "Jdpaschal",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Castanets",
+      "Maraca",
+      "Triangle instrument"
+    ],
+    "image": "/games/media/zoomrot-cymbal.webp"
+  },
+  {
+    "id": "dandelion-flower",
+    "name": "Dandelion flower",
+    "source": "https://commons.wikimedia.org/wiki/File:DandelionFlower.jpg",
+    "credit": "Greg Hume",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Daisy",
+      "Cat's ear flower",
+      "Hawkbit"
+    ],
+    "image": "/games/media/zoomrot-dandelion-flower.webp"
+  },
+  {
+    "id": "dart",
+    "name": "Dart",
+    "source": "https://commons.wikimedia.org/wiki/File:Darts_in_a_dartboard.jpg",
+    "credit": "PeterPan23",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Crossbow bolt",
+      "Arrow",
+      "Blowgun dart"
+    ],
+    "image": "/games/media/zoomrot-dart.webp"
+  },
+  {
+    "id": "date-fruit",
+    "name": "Date fruit",
+    "source": "https://commons.wikimedia.org/wiki/File:Dates005.jpg",
+    "credit": "Nepenthes",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Dried fig",
+      "Prune",
+      "Raisin"
+    ],
+    "image": "/games/media/zoomrot-date-fruit.webp"
+  },
+  {
+    "id": "diode",
+    "name": "Diode",
+    "source": "https://commons.wikimedia.org/wiki/File:Diode-closeup.jpg",
+    "credit": "John Maushammer; The original uploader was Morcheeba at English Wikipedia .",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Transistor",
+      "Resistor",
+      "Fuse"
+    ],
+    "image": "/games/media/zoomrot-diode.webp"
+  },
+  {
+    "id": "dragonfly",
+    "name": "Dragonfly",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_grasshawk_(Neurothemis_fluctuans)_male_Phuket_2.jpg",
+    "credit": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Damselfly",
+      "Lacewing",
+      "Dobsonfly"
+    ],
+    "image": "/games/media/zoomrot-dragonfly.webp"
+  },
+  {
+    "id": "drill-bit",
+    "name": "Drill bit",
+    "source": "https://commons.wikimedia.org/wiki/File:Drillbits.jpg",
+    "credit": "Sonett72 at English Wikipedia /",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Router bit",
+      "Countersink",
+      "Reamer"
+    ],
+    "image": "/games/media/zoomrot-drill-bit.webp"
+  },
+  {
+    "id": "drinking-straw",
+    "name": "Drinking straw",
+    "source": "https://commons.wikimedia.org/wiki/File:Eight_drinking_straws_(4273846588).jpg",
+    "credit": "Horia Varlan from Bucharest, Romania",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Pipette",
+      "Glass stirring rod",
+      "Cocktail stirrer"
+    ],
+    "image": "/games/media/zoomrot-drinking-straw.webp"
+  },
+  {
+    "id": "durian",
+    "name": "Durian",
+    "source": "https://commons.wikimedia.org/wiki/File:Durian_in_black.jpg",
+    "credit": "مانفی",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Mango",
+      "Papaya",
+      "Jackfruit"
+    ],
+    "image": "/games/media/zoomrot-durian.webp"
+  },
+  {
+    "id": "dustpan",
+    "name": "Dustpan",
+    "source": "https://commons.wikimedia.org/wiki/File:Stofferenblik.jpg",
+    "credit": "M.Minderhoud",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Crumb tray",
+      "Ash shovel",
+      "Hand shovel"
+    ],
+    "image": "/games/media/zoomrot-dustpan.webp"
+  },
+  {
+    "id": "earthworm",
+    "name": "Earthworm",
+    "source": "https://commons.wikimedia.org/wiki/File:Eisenia_foetida_R.H._(8).JPG",
+    "credit": "Rob Hille",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Leech",
+      "Roundworm",
+      "Ribbon worm"
+    ],
+    "image": "/games/media/zoomrot-earthworm.webp"
+  },
+  {
+    "id": "egg-slicer",
+    "name": "Egg slicer",
+    "source": "https://commons.wikimedia.org/wiki/File:Eierschneider.jpg",
+    "credit": "de:user:Rainer Zenz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Avocado slicer",
+      "Cheese slicer",
+      "Mandoline"
+    ],
+    "image": "/games/media/zoomrot-egg-slicer.webp"
+  },
+  {
+    "id": "electric-motor",
+    "name": "Electric motor",
+    "source": "https://commons.wikimedia.org/wiki/File:VEM_motor_Wernigerode.png",
+    "credit": "VEM motors GmbH",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Dynamo",
+      "Alternator",
+      "Transformer"
+    ],
+    "image": "/games/media/zoomrot-electric-motor.webp"
+  },
+  {
+    "id": "electrical-socket",
+    "name": "Electrical socket",
+    "source": "https://commons.wikimedia.org/wiki/File:French-power-socket.jpg",
+    "credit": "Etienne Rastoul ( User:FF7Sephiroth )",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Electrical switch",
+      "Network outlet",
+      "USB wall outlet"
+    ],
+    "image": "/games/media/zoomrot-electrical-socket.webp"
+  },
+  {
+    "id": "embroidery-hoop",
+    "name": "Embroidery hoop",
+    "source": "https://commons.wikimedia.org/wiki/File:Borduurring.jpg",
+    "credit": "Teunie at Dutch Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Quilting hoop",
+      "Loom",
+      "Embroidery frame"
+    ],
+    "image": "/games/media/zoomrot-embroidery-hoop.webp"
+  },
+  {
+    "id": "erlenmeyer-flask",
+    "name": "Erlenmeyer flask",
+    "source": "https://commons.wikimedia.org/wiki/File:250_mL_Erlenmeyer_flask.jpg",
+    "credit": "Pilarbini",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Florence flask",
+      "Volumetric flask",
+      "Beaker"
+    ],
+    "image": "/games/media/zoomrot-erlenmeyer-flask.webp"
+  },
+  {
+    "id": "espadrille",
+    "name": "Espadrille",
+    "source": "https://commons.wikimedia.org/wiki/File:Alpargatas_oliva.jpg",
+    "credit": "Cantabrucu",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Clog",
+      "Wellington boot",
+      "Moccasin"
+    ],
+    "image": "/games/media/zoomrot-espadrille.webp"
+  },
+  {
+    "id": "ethernet-cable",
+    "name": "Ethernet cable",
+    "source": "https://commons.wikimedia.org/wiki/File:Ethernet_connector.webp",
+    "credit": "Wikideas1",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Telephone cable",
+      "USB cable",
+      "Console cable"
+    ],
+    "image": "/games/media/zoomrot-ethernet-cable.webp"
+  },
+  {
+    "id": "eyelash-curler",
+    "name": "Eyelash curler",
+    "source": "https://commons.wikimedia.org/wiki/File:Wimpernzange.jpg",
+    "credit": "Macador at German Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Tweezers",
+      "Cuticle scissors",
+      "Brow trimmer"
+    ],
+    "image": "/games/media/zoomrot-eyelash-curler.webp"
+  },
+  {
+    "id": "farfalle",
+    "name": "Farfalle",
+    "source": "https://commons.wikimedia.org/wiki/File:Farfalle_Pasta.JPG",
+    "credit": "Liveon001 © Travis K. Witt",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Penne",
+      "Fusilli",
+      "Rigatoni"
+    ],
+    "image": "/games/media/zoomrot-farfalle.webp"
+  },
+  {
+    "id": "fedora",
+    "name": "Fedora",
+    "source": "https://commons.wikimedia.org/wiki/File:A_fedora_hat,_made_by_Borsalino.jpg",
+    "credit": "Kjetil Ree",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "lookalikes": [
+      "Homburg",
+      "Bowler hat",
+      "Pork pie hat"
+    ],
+    "image": "/games/media/zoomrot-fedora.webp"
+  },
+  {
+    "id": "fennel-plant",
+    "name": "Fennel plant",
+    "source": "https://commons.wikimedia.org/wiki/File:Foeniculum_July_2011-1a.jpg",
+    "credit": "Alvesgaspar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Dill plant",
+      "Caraway plant",
+      "Cumin plant"
+    ],
+    "image": "/games/media/zoomrot-fennel-plant.webp"
+  },
+  {
+    "id": "file-tool",
+    "name": "File tool",
+    "source": "https://commons.wikimedia.org/wiki/File:File_(tool).jpg",
+    "credit": "Blind cyclist",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Rasp",
+      "Chisel",
+      "Surform"
+    ],
+    "image": "/games/media/zoomrot-file-tool.webp"
+  },
+  {
+    "id": "film-roll",
+    "name": "Film roll",
+    "source": "https://commons.wikimedia.org/wiki/File:Undeveloped_35_mm_film.jpg",
+    "credit": "Unknown author Unknown author",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Microfilm reel",
+      "Magnetic tape reel",
+      "Cinema film reel"
+    ],
+    "image": "/games/media/zoomrot-film-roll.webp"
+  },
+  {
+    "id": "flask",
+    "name": "Hip flask",
+    "source": "https://commons.wikimedia.org/wiki/File:Hip_Flask_7985.jpg",
+    "credit": "Ashley Pomeroy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Canteen",
+      "Perfume bottle",
+      "Cigarette case"
+    ],
+    "image": "/games/media/zoomrot-flask.webp"
+  },
+  {
+    "id": "floppy-disk",
+    "name": "Floppy disk",
+    "source": "https://commons.wikimedia.org/wiki/File:Floppy_disk_2009_G1.jpg",
+    "credit": "George Chernilevsky",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Zip disk",
+      "MiniDisc",
+      "Data cartridge"
+    ],
+    "image": "/games/media/zoomrot-floppy-disk.webp"
+  },
+  {
+    "id": "hoverfly",
+    "name": "Hoverfly",
+    "source": "https://commons.wikimedia.org/wiki/File:Bessenbandzweefvlieg_Vrouwtje_(2).JPG",
+    "credit": "Sjonnoh",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Bumblebee",
+      "Honey bee",
+      "Wasp"
+    ],
+    "image": "/games/media/zoomrot-hoverfly.webp"
+  },
+  {
+    "id": "football-ball",
+    "name": "Soccer ball",
+    "source": "https://commons.wikimedia.org/wiki/File:Adidas_Trionda_ball.jpg",
+    "credit": "OhanaUnited Talk page",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Rugby ball",
+      "Basketball",
+      "Volleyball"
+    ],
+    "image": "/games/media/zoomrot-football-ball.webp"
+  },
+  {
+    "id": "fortune-cookie",
+    "name": "Fortune cookie",
+    "source": "https://commons.wikimedia.org/wiki/File:Fortune_cookies.jpg",
+    "credit": "Ksayer1",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Tuile",
+      "Macaron",
+      "Madeleine"
+    ],
+    "image": "/games/media/zoomrot-fortune-cookie.webp"
+  },
+  {
+    "id": "fountain-pen",
+    "name": "Fountain pen",
+    "source": "https://commons.wikimedia.org/wiki/File:Fountain_pen_writing_(literacy).jpg",
+    "credit": "Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Ballpoint pen",
+      "Rollerball pen",
+      "Fineliner"
+    ],
+    "image": "/games/media/zoomrot-fountain-pen.webp"
+  },
+  {
+    "id": "french-horn",
+    "name": "French horn",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Horn_YHR-667V.tif",
+    "credit": "Yamaha Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Trumpet",
+      "Trombone",
+      "Tuba"
+    ],
+    "image": "/games/media/zoomrot-french-horn.webp"
+  },
+  {
+    "id": "french-press",
+    "name": "French press",
+    "source": "https://commons.wikimedia.org/wiki/File:French_press_2020.jpg",
+    "credit": "KoeppiK",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Moka pot",
+      "Percolator",
+      "Drip coffee maker"
+    ],
+    "image": "/games/media/zoomrot-french-press.webp"
+  },
+  {
+    "id": "frisbee",
+    "name": "Frisbee",
+    "source": "https://commons.wikimedia.org/wiki/File:Frisbee_090719.jpg",
+    "credit": "Petey21",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Aerobie",
+      "Flying ring",
+      "Disc golf disc"
+    ],
+    "image": "/games/media/zoomrot-frisbee.webp"
+  },
+  {
+    "id": "funnel",
+    "name": "Funnel",
+    "source": "https://commons.wikimedia.org/wiki/File:Kitchen_Funnel.jpg",
+    "credit": "Donovan Govan.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Measuring cup",
+      "Pastry nozzle",
+      "Citrus reamer"
+    ],
+    "image": "/games/media/zoomrot-funnel.webp"
+  },
+  {
+    "id": "game-controller",
+    "name": "Game controller",
+    "source": "https://commons.wikimedia.org/wiki/File:SNES-Controller-in-Hand.jpg",
+    "credit": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Remote control",
+      "Calculator",
+      "Mobile phone"
+    ],
+    "image": "/games/media/zoomrot-game-controller.webp"
+  },
+  {
+    "id": "garlic-press",
+    "name": "Garlic press",
+    "source": "https://commons.wikimedia.org/wiki/File:Garlic_Press_and_Garlic.jpg",
+    "credit": "Lee Kindness",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "lookalikes": [
+      "Nutcracker",
+      "Potato ricer",
+      "Lime squeezer"
+    ],
+    "image": "/games/media/zoomrot-garlic-press.webp"
+  },
+  {
+    "id": "gauze",
+    "name": "Gauze",
+    "source": "https://commons.wikimedia.org/wiki/File:Sad_Arcadia_Child_Under_Veil.jpg",
+    "credit": "D. Sharon Pruitt from Hill Air Force Base, Utah, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Adhesive bandage",
+      "Medical tape",
+      "Wound dressing"
+    ],
+    "image": "/games/media/zoomrot-gauze.webp"
+  },
+  {
+    "id": "gloves",
+    "name": "Gloves",
+    "source": "https://commons.wikimedia.org/wiki/File:Centre_de_Documentaci%C3%B3_Museu_T%C3%A8xtil_de_Terrassa-_Reserves-_Teixits-_Guants002.JPG",
+    "credit": "Kippelboy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Mittens",
+      "Oven mitts",
+      "Boxing gloves"
+    ],
+    "image": "/games/media/zoomrot-gloves.webp"
+  },
+  {
+    "id": "golf-ball",
+    "name": "Golf ball",
+    "source": "https://commons.wikimedia.org/wiki/File:Golfball.jpg",
+    "credit": "Lotus Head from Johannesburg, Gauteng, South Africa",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Table tennis ball",
+      "Tennis ball",
+      "Billiard ball"
+    ],
+    "image": "/games/media/zoomrot-golf-ball.webp"
+  },
+  {
+    "id": "graduated-cylinder",
+    "name": "Graduated cylinder",
+    "source": "https://commons.wikimedia.org/wiki/File:Different_types_of_graduated_cylinder-_10ml,_25ml,_50ml_and_100_ml_graduated_cylinder.jpg",
+    "credit": "Praphai Donphaimueang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Syringe",
+      "Pipette",
+      "Dropper"
+    ],
+    "image": "/games/media/zoomrot-graduated-cylinder.webp"
+  },
+  {
+    "id": "granite",
+    "name": "Granite",
+    "source": "https://commons.wikimedia.org/wiki/File:Bianco_Sardo_Granit_mit_polierter_Oberfl%C3%A4che.jpg",
+    "credit": "The stone gate",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Obsidian",
+      "Slate",
+      "Basalt"
+    ],
+    "image": "/games/media/zoomrot-granite.webp"
+  },
+  {
+    "id": "grape",
+    "name": "Grape",
+    "source": "https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg",
+    "credit": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Cherry",
+      "Gooseberry",
+      "Redcurrant"
+    ],
+    "image": "/games/media/zoomrot-grape.webp"
+  },
+  {
+    "id": "grapefruit",
+    "name": "Grapefruit",
+    "source": "https://commons.wikimedia.org/wiki/File:Grapefruits_-_whole-halved-segments.jpg",
+    "credit": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Orange",
+      "Pomelo",
+      "Lemon"
+    ],
+    "image": "/games/media/zoomrot-grapefruit.webp"
+  },
+  {
+    "id": "graphite",
+    "name": "Graphite",
+    "source": "https://commons.wikimedia.org/wiki/File:Graphite-233436.jpg",
+    "credit": "Robert M. Lavinsky",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Coal",
+      "Shale",
+      "Jet"
+    ],
+    "image": "/games/media/zoomrot-graphite.webp"
+  },
+  {
+    "id": "grasshopper",
+    "name": "Grasshopper",
+    "source": "https://commons.wikimedia.org/wiki/File:American_Bird_Grasshopper.jpg",
+    "credit": "http://www.birdphotos.com",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Praying mantis",
+      "Stick insect",
+      "Katydid"
+    ],
+    "image": "/games/media/zoomrot-grasshopper.webp"
+  },
+  {
+    "id": "guava",
+    "name": "Guava",
+    "source": "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg",
+    "credit": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Apple",
+      "Pear",
+      "Plum"
+    ],
+    "image": "/games/media/zoomrot-guava.webp"
+  },
+  {
+    "id": "gummy-bear",
+    "name": "Gummy bear",
+    "source": "https://commons.wikimedia.org/wiki/File:Oursons_g%C3%A9latine_march%C3%A9_Rouffignac.jpg",
+    "credit": "Jebulon",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Marshmallow",
+      "Jelly bean",
+      "Sugar cube"
+    ],
+    "image": "/games/media/zoomrot-gummy-bear.webp"
+  },
+  {
+    "id": "hdmi-connector",
+    "name": "HDMI connector",
+    "source": "https://commons.wikimedia.org/wiki/File:HDMI-Connector.jpg",
+    "credit": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "DisplayPort connector",
+      "USB connector",
+      "DVI connector"
+    ],
+    "image": "/games/media/zoomrot-hdmi-connector.webp"
+  },
+  {
+    "id": "hair-clip",
+    "name": "Hair clip",
+    "source": "https://commons.wikimedia.org/wiki/File:Haarspangen.jpg",
+    "credit": "Gerd Fahrenhorst",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Safety pin",
+      "Hairbrush",
+      "Bow tie"
+    ],
+    "image": "/games/media/zoomrot-hair-clip.webp"
+  },
+  {
+    "id": "handsaw",
+    "name": "Handsaw",
+    "source": "https://commons.wikimedia.org/wiki/File:Pily_platnice.jpg",
+    "credit": "Mnemosine",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Hacksaw",
+      "Backsaw",
+      "Coping saw"
+    ],
+    "image": "/games/media/zoomrot-handsaw.webp"
+  },
+  {
+    "id": "harmonica",
+    "name": "Harmonica",
+    "source": "https://commons.wikimedia.org/wiki/File:16-hole_chrom_10-hole_diatonic.jpg",
+    "credit": "George Leung",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Melodica",
+      "Ocarina",
+      "Panpipes"
+    ],
+    "image": "/games/media/zoomrot-harmonica.webp"
+  },
+  {
+    "id": "over-ear-headphones",
+    "name": "Over-ear headphones",
+    "source": "https://commons.wikimedia.org/wiki/File:S%C5%82uchawki_referencyjne_K-701_firmy_AKG.jpg",
+    "credit": "http://muzyczny.pl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "On-ear headphones",
+      "Ear defenders",
+      "Audio headset"
+    ],
+    "image": "/games/media/zoomrot-over-ear-headphones.webp"
+  },
+  {
+    "id": "hex-key",
+    "name": "Hex key",
+    "source": "https://commons.wikimedia.org/wiki/File:Set_of_eight_hex_allen_keys_on_ring_on_table.jpg",
+    "credit": "Leon Brooks",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Torx key",
+      "Screwdriver",
+      "Socket wrench"
+    ],
+    "image": "/games/media/zoomrot-hex-key.webp"
+  },
+  {
+    "id": "hinge",
+    "name": "Hinge",
+    "source": "https://commons.wikimedia.org/wiki/File:Carrollton_New_Orleans_hinge_brass_inside.jpg",
+    "credit": "Infrogmation of New Orleans",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Bracket",
+      "Hasp",
+      "Latch"
+    ],
+    "image": "/games/media/zoomrot-hinge.webp"
+  },
+  {
+    "id": "hockey-puck",
+    "name": "Hockey puck",
+    "source": "https://commons.wikimedia.org/wiki/File:Ice_hockey_puck_-_2.jpg",
+    "credit": "Matt Boulton derivative work: MrPanyGoff",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Poker chip",
+      "Tiddlywink",
+      "Coaster"
+    ],
+    "image": "/games/media/zoomrot-hockey-puck.webp"
+  },
+  {
+    "id": "hole-punch",
+    "name": "Hole punch",
+    "source": "https://commons.wikimedia.org/wiki/File:3_perforators.jpg",
+    "credit": "Flominator",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Stapler",
+      "Eyelet setter",
+      "Paper drill"
+    ],
+    "image": "/games/media/zoomrot-hole-punch.webp"
+  },
+  {
+    "id": "honey-bee",
+    "name": "Honey bee",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Lone_Pollinator.jpg",
+    "credit": "Tanner Smida",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Bumblebee",
+      "Hoverfly",
+      "Wasp"
+    ],
+    "image": "/games/media/zoomrot-honey-bee.webp"
+  },
+  {
+    "id": "honeycomb",
+    "name": "Honeycomb",
+    "source": "https://commons.wikimedia.org/wiki/File:Honey_comb.jpg",
+    "credit": "Merdal at Turkish Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Pumice",
+      "Coral",
+      "Paper wasp nest"
+    ],
+    "image": "/games/media/zoomrot-honeycomb.webp"
+  },
+  {
+    "id": "honeydew-melon",
+    "name": "Honeydew melon",
+    "source": "https://commons.wikimedia.org/wiki/File:Honeydew.jpg",
+    "credit": "Yotoen",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Cantaloupe",
+      "Galia melon",
+      "Watermelon"
+    ],
+    "image": "/games/media/zoomrot-honeydew-melon.webp"
+  },
+  {
+    "id": "hook-and-eye-closure",
+    "name": "Hook and eye closure",
+    "source": "https://commons.wikimedia.org/wiki/File:Hook_and_eye_clasp.JPG",
+    "credit": "Eitan Ferman",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Snap fastener",
+      "Button",
+      "Zipper"
+    ],
+    "image": "/games/media/zoomrot-hook-and-eye-closure.webp"
+  },
+  {
+    "id": "ice-cream-cone",
+    "name": "Ice cream cone",
+    "source": "https://commons.wikimedia.org/wiki/File:Strawberry_ice_cream_cone_(5076899310).jpg",
+    "credit": "TheCulinaryGeek from Chicago, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Waffle cone",
+      "Pastry horn",
+      "Cannoli"
+    ],
+    "image": "/games/media/zoomrot-ice-cream-cone.webp"
+  },
+  {
+    "id": "ice-cubes",
+    "name": "Ice cubes",
+    "source": "https://commons.wikimedia.org/wiki/File:Ice_cubes_openphoto.jpg",
+    "credit": "Darren Hester",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Rock salt",
+      "Clear quartz",
+      "Glass fragments"
+    ],
+    "image": "/games/media/zoomrot-ice-cubes.webp"
+  },
+  {
+    "id": "iris-flower",
+    "name": "Iris flower",
+    "source": "https://commons.wikimedia.org/wiki/File:Iris_sanguinea_cultivar,_Wakehurst_Place,_UK_-_Diliff.jpg",
+    "credit": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Lily",
+      "Gladiolus",
+      "Daylily"
+    ],
+    "image": "/games/media/zoomrot-iris-flower.webp"
+  },
+  {
+    "id": "jackfruit",
+    "name": "Jackfruit",
+    "source": "https://commons.wikimedia.org/wiki/File:The_jackfruit_is_holding_on_to_the_tree.jpg",
+    "credit": "This work was made by Tushar Hossain and released under the license(s) stated below. Please feel free to use it for any purpose as long as you credit Tushar Hossain as author and follow the terms of the chosen license. If you use this work outside of the Wikimedia projects, I would very much like to get a note from you. Thanks!",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Mango",
+      "Papaya",
+      "Durian"
+    ],
+    "image": "/games/media/zoomrot-jackfruit.webp"
+  },
+  {
+    "id": "jelly-bean",
+    "name": "Jelly bean",
+    "source": "https://commons.wikimedia.org/wiki/File:JellyBellyPile.JPG",
+    "credit": "The original uploader was Brandon Dilbeck at English Wikipedia .",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Marshmallow",
+      "Gummy bear",
+      "Sugar cube"
+    ],
+    "image": "/games/media/zoomrot-jelly-bean.webp"
+  },
+  {
+    "id": "jigsaw-puzzle",
+    "name": "Jigsaw puzzle",
+    "source": "https://commons.wikimedia.org/wiki/File:Jigsaw_puzzle_01_by_Scouten.jpg",
+    "credit": "Scouten",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Rubik cube",
+      "Sliding puzzle",
+      "Puzzle box"
+    ],
+    "image": "/games/media/zoomrot-jigsaw-puzzle.webp"
+  },
+  {
+    "id": "kale",
+    "name": "Kale",
+    "source": "https://commons.wikimedia.org/wiki/File:Boerenkool.jpg",
+    "credit": "Rasbak",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Lettuce",
+      "Spinach",
+      "Red cabbage"
+    ],
+    "image": "/games/media/zoomrot-kale.webp"
+  },
+  {
+    "id": "kettle",
+    "name": "Kettle",
+    "source": "https://commons.wikimedia.org/wiki/File:Bernadotte_Wasserkessel.jpg",
+    "credit": "Holger Ellgaard",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Teapot",
+      "Coffee pot",
+      "Samovar"
+    ],
+    "image": "/games/media/zoomrot-kettle.webp"
+  },
+  {
+    "id": "knitting-needle",
+    "name": "Knitting needle",
+    "source": "https://commons.wikimedia.org/wiki/File:Knitting_needles_2.jpg",
+    "credit": "redjar (Jared C. Benedict.)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Crochet hook",
+      "Cable needle",
+      "Tatting shuttle"
+    ],
+    "image": "/games/media/zoomrot-knitting-needle.webp"
+  },
+  {
+    "id": "led",
+    "name": "LED",
+    "source": "https://commons.wikimedia.org/wiki/File:RBG-LED.jpg",
+    "credit": "PiccoloNamek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Photodiode",
+      "Phototransistor",
+      "Indicator lamp"
+    ],
+    "image": "/games/media/zoomrot-led.webp"
+  },
+  {
+    "id": "ladybird",
+    "name": "Ladybird",
+    "source": "https://commons.wikimedia.org/wiki/File:Coccinella-septempunctata-15-fws.jpg",
+    "credit": "Francisco Welter-Schultes",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Leaf beetle",
+      "Shield bug",
+      "Carpet beetle"
+    ],
+    "image": "/games/media/zoomrot-ladybird.webp"
+  },
+  {
+    "id": "leek",
+    "name": "Leek",
+    "source": "https://commons.wikimedia.org/wiki/File:Leek_on_white_background_-_0947.jpg",
+    "credit": "Amada44",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Celery",
+      "Spring onion",
+      "Asparagus"
+    ],
+    "image": "/games/media/zoomrot-leek.webp"
+  },
+  {
+    "id": "lentil",
+    "name": "Lentil",
+    "source": "https://commons.wikimedia.org/wiki/File:3_types_of_lentil.png",
+    "credit": "User:Justinc",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Pea",
+      "Pinto bean",
+      "Kidney bean"
+    ],
+    "image": "/games/media/zoomrot-lentil.webp"
+  },
+  {
+    "id": "lettuce",
+    "name": "Lettuce",
+    "source": "https://commons.wikimedia.org/wiki/File:Iceberg_lettuce_in_SB.jpg",
+    "credit": "en:User:Geographer",
+    "license": "CC BY 1.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/1.0",
+    "lookalikes": [
+      "Kale",
+      "Spinach",
+      "Red cabbage"
+    ],
+    "image": "/games/media/zoomrot-lettuce.webp"
+  },
+  {
+    "id": "lichen",
+    "name": "Lichen",
+    "source": "https://commons.wikimedia.org/wiki/File:Letharia_vulpina_JHollinger_crop.jpg",
+    "credit": "Jason Hollinger",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Moss",
+      "Liverwort",
+      "Algae"
+    ],
+    "image": "/games/media/zoomrot-lichen.webp"
+  },
+  {
+    "id": "lily",
+    "name": "Lily",
+    "source": "https://commons.wikimedia.org/wiki/File:Lilium_candidum_1.jpg",
+    "credit": "Stan Shebs",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Iris flower",
+      "Gladiolus",
+      "Daylily"
+    ],
+    "image": "/games/media/zoomrot-lily.webp"
+  },
+  {
+    "id": "lollipop",
+    "name": "Lollipop",
+    "source": "https://commons.wikimedia.org/wiki/File:Farbenfrohe_Lollipops,_Austria.jpg",
+    "credit": "Naturpuur",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Cake pop",
+      "Candy cane",
+      "Toffee apple"
+    ],
+    "image": "/games/media/zoomrot-lollipop.webp"
+  },
+  {
+    "id": "lotus",
+    "name": "Lotus",
+    "source": "https://commons.wikimedia.org/wiki/File:Sacred_lotus_Nelumbo_nucifera.jpg",
+    "credit": "T.Voekler",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Water lily",
+      "Water poppy",
+      "Spatterdock"
+    ],
+    "image": "/games/media/zoomrot-lotus.webp"
+  },
+  {
+    "id": "lychee",
+    "name": "Lychee",
+    "source": "https://commons.wikimedia.org/wiki/File:Litchi_chinensis_fruits.JPG",
+    "credit": "B.navez",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Rambutan",
+      "Longan",
+      "Mangosteen"
+    ],
+    "image": "/games/media/zoomrot-lychee.webp"
+  },
+  {
+    "id": "macadamia-nut",
+    "name": "Macadamia nut",
+    "source": "https://commons.wikimedia.org/wiki/File:Macadamia_nuts_on_tree.JPG",
+    "credit": "MorePix",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Almond",
+      "Brazil nut",
+      "Pistachio"
+    ],
+    "image": "/games/media/zoomrot-macadamia-nut.webp"
+  },
+  {
+    "id": "mandolin",
+    "name": "Mandolin",
+    "source": "https://commons.wikimedia.org/wiki/File:Mandolin_MET_DP169023_(2).jpg",
+    "credit": "Angelo Mannello",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Ukulele",
+      "Banjo",
+      "Lute"
+    ],
+    "image": "/games/media/zoomrot-mandolin.webp"
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "source": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
+    "credit": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Papaya",
+      "Durian",
+      "Jackfruit"
+    ],
+    "image": "/games/media/zoomrot-mango.webp"
+  },
+  {
+    "id": "maple-leaf",
+    "name": "Maple leaf",
+    "source": "https://commons.wikimedia.org/wiki/File:Acer_pseudoplatanus_002.jpg",
+    "credit": "Willow",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Sycamore leaf",
+      "Sweetgum leaf",
+      "Plane leaf"
+    ],
+    "image": "/games/media/zoomrot-maple-leaf.webp"
+  },
+  {
+    "id": "maraca",
+    "name": "Maraca",
+    "source": "https://commons.wikimedia.org/wiki/File:Maracas.jpg",
+    "credit": "Axel Heymann",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Castanets",
+      "Cymbal",
+      "Triangle instrument"
+    ],
+    "image": "/games/media/zoomrot-maraca.webp"
+  },
+  {
+    "id": "marigold",
+    "name": "Marigold",
+    "source": "https://commons.wikimedia.org/wiki/File:Tagetes_erecta_chendumalli_chedi.jpg",
+    "credit": "Ezhuttukari",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Chrysanthemum",
+      "Calendula",
+      "Dahlia"
+    ],
+    "image": "/games/media/zoomrot-marigold.webp"
+  },
+  {
+    "id": "marshmallow",
+    "name": "Marshmallow",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Marshmallows.jpg",
+    "credit": "John Morgan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Jelly bean",
+      "Gummy bear",
+      "Sugar cube"
+    ],
+    "image": "/games/media/zoomrot-marshmallow.webp"
+  },
+  {
+    "id": "match",
+    "name": "Match",
+    "source": "https://commons.wikimedia.org/wiki/File:Friction_d%27une_allumette.jpg",
+    "credit": "Yann SEGALEN",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Toothpick",
+      "Incense stick",
+      "Cotton swab"
+    ],
+    "image": "/games/media/zoomrot-match.webp"
+  },
+  {
+    "id": "measuring-cup",
+    "name": "Measuring cup",
+    "source": "https://commons.wikimedia.org/wiki/File:Simple_Measuring_Cup.jpg",
+    "credit": "No machine-readable author provided. Batty~commonswiki assumed (based on copyright claims).",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Measuring jug",
+      "Beaker",
+      "Measuring cylinder"
+    ],
+    "image": "/games/media/zoomrot-measuring-cup.webp"
+  },
+  {
+    "id": "microphone",
+    "name": "Microphone",
+    "source": "https://commons.wikimedia.org/wiki/File:Shure_mikrofon_55S.jpg",
+    "credit": "Holger.Ellgaard",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Loudspeaker",
+      "Webcam",
+      "Voice recorder"
+    ],
+    "image": "/games/media/zoomrot-microphone.webp"
+  },
+  {
+    "id": "microscope-slide",
+    "name": "Microscope slide",
+    "source": "https://commons.wikimedia.org/wiki/File:MicroscopeSlides.jpg",
+    "credit": "Zephyris",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Petri dish",
+      "Cuvette",
+      "Glass prism"
+    ],
+    "image": "/games/media/zoomrot-microscope-slide.webp"
+  },
+  {
+    "id": "millipede",
+    "name": "Millipede",
+    "source": "https://commons.wikimedia.org/wiki/File:Millipede_collage.jpg",
+    "credit": "Golovatch, S.; Mikhaljova, E.; Chang, H. Hedin, Marshal Ioannou, N. VandenSpiegel, D., Golovatch, S. Chen, C.; Golovatch, S.; Chang, H. Joydeep Stoev, P.; Akkari, N.; Enghoff, H. Akkari, N. USGS Native Bee Inventory and Monitoring Laboratory Collage created by Animalparty",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "detailFocus": [
+      35,
+      55
+    ],
+    "lookalikes": [
+      "Centipede",
+      "Velvet worm",
+      "Bristle worm"
+    ],
+    "image": "/games/media/zoomrot-millipede.webp"
+  },
+  {
+    "id": "mittens",
+    "name": "Mittens",
+    "source": "https://commons.wikimedia.org/wiki/File:Southern_Sami_Mittens_Norway.JPG",
+    "credit": "Thorguds",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Oven mitts",
+      "Hand warmers",
+      "Boxing gloves"
+    ],
+    "image": "/games/media/zoomrot-mittens.webp"
+  },
+  {
+    "id": "moka-pot",
+    "name": "Moka pot",
+    "source": "https://commons.wikimedia.org/wiki/File:Moka_Express_Bialetti.png",
+    "credit": "Bialetti Industrie",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "French press",
+      "Percolator",
+      "Drip coffee maker"
+    ],
+    "image": "/games/media/zoomrot-moka-pot.webp"
+  },
+  {
+    "id": "mop",
+    "name": "Mop",
+    "source": "https://commons.wikimedia.org/wiki/File:Mop,_three_different_mop_handles.jpg",
+    "credit": "Bjornwireen",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Broom",
+      "Squeegee",
+      "Floor brush"
+    ],
+    "image": "/games/media/zoomrot-mop.webp"
+  },
+  {
+    "id": "mortar-and-pestle",
+    "name": "Mortar and pestle",
+    "source": "https://commons.wikimedia.org/wiki/File:White-Mortar-and-Pestle.jpg",
+    "credit": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Grinding bowl",
+      "Spice mill",
+      "Mixing bowl"
+    ],
+    "image": "/games/media/zoomrot-mortar-and-pestle.webp"
+  },
+  {
+    "id": "moss",
+    "name": "Moss",
+    "source": "https://commons.wikimedia.org/wiki/File:Tionesta-ac-moss2.jpg",
+    "credit": "IvoShandor",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "detailFocus": [
+      40,
+      75
+    ],
+    "lookalikes": [
+      "Lichen",
+      "Liverwort",
+      "Algae"
+    ],
+    "image": "/games/media/zoomrot-moss.webp"
+  },
+  {
+    "id": "moth",
+    "name": "Moth",
+    "source": "https://commons.wikimedia.org/wiki/File:Autographa_gamma_en_Trachelospermum_jasminoides_-_02.jpg",
+    "credit": "Carlos Delgado",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Butterfly",
+      "Skipper butterfly",
+      "Caddisfly"
+    ],
+    "image": "/games/media/zoomrot-moth.webp"
+  },
+  {
+    "id": "mustard-seed",
+    "name": "Mustard seed",
+    "source": "https://commons.wikimedia.org/wiki/File:Mustard.png",
+    "credit": "Novalis at en.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Poppy seed",
+      "Sesame",
+      "Coriander seed"
+    ],
+    "image": "/games/media/zoomrot-mustard-seed.webp"
+  },
+  {
+    "id": "nail-clipper",
+    "name": "Nail clipper",
+    "source": "https://commons.wikimedia.org/wiki/File:Nail-clippers-variety.jpg",
+    "credit": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Cuticle nipper",
+      "Toenail scissors",
+      "Pliers"
+    ],
+    "image": "/games/media/zoomrot-nail-clipper.webp"
+  },
+  {
+    "id": "nautilus",
+    "name": "Nautilus",
+    "source": "https://commons.wikimedia.org/wiki/File:Nautilus_pompilius_(detail).jpg",
+    "credit": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Cuttlefish",
+      "Chambered ammonite",
+      "Ram's horn squid"
+    ],
+    "image": "/games/media/zoomrot-nautilus.webp"
+  },
+  {
+    "id": "necktie",
+    "name": "Necktie",
+    "source": "https://commons.wikimedia.org/wiki/File:Memphis_tie_1A.JPG",
+    "credit": "Affärside",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "detailFocus": [
+      50,
+      45
+    ],
+    "lookalikes": [
+      "Bow tie",
+      "Cravat",
+      "Ascot tie"
+    ],
+    "image": "/games/media/zoomrot-necktie.webp"
+  },
+  {
+    "id": "notebook",
+    "name": "Notebook",
+    "source": "https://commons.wikimedia.org/wiki/File:Notebooks.jpg",
+    "credit": "L.Marie",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Ring binder",
+      "Photo album",
+      "Calendar"
+    ],
+    "image": "/games/media/zoomrot-notebook.webp"
+  },
+  {
+    "id": "nutmeg",
+    "name": "Nutmeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Biji_Pala_Bubuk.jpg",
+    "credit": "Herusutimbul",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "detailFocus": [
+      45,
+      30
+    ],
+    "lookalikes": [
+      "Cardamom",
+      "Clove",
+      "Allspice"
+    ],
+    "image": "/games/media/zoomrot-nutmeg.webp"
+  },
+  {
+    "id": "oat",
+    "name": "Oat",
+    "source": "https://commons.wikimedia.org/wiki/File:AvenaSativa3.jpg",
+    "credit": "Christian Fischer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Barley",
+      "Rye",
+      "Wheat"
+    ],
+    "image": "/games/media/zoomrot-oat.webp"
+  },
+  {
+    "id": "oboe",
+    "name": "Oboe",
+    "source": "https://commons.wikimedia.org/wiki/File:Oboe_Patricola_Artista_PT1.jpg",
+    "credit": "Fratelli Patricola, Editor/Bearbeiter User:Gisbert K",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Clarinet",
+      "Recorder",
+      "Bassoon"
+    ],
+    "image": "/games/media/zoomrot-oboe.webp"
+  },
+  {
+    "id": "obsidian",
+    "name": "Obsidian",
+    "source": "https://commons.wikimedia.org/wiki/File:Lipari-Obsidienne_(5).jpg",
+    "credit": "Ji-Elle It feels nice and warm It feels like a love storm",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Granite",
+      "Slate",
+      "Basalt"
+    ],
+    "image": "/games/media/zoomrot-obsidian.webp"
+  },
+  {
+    "id": "okra",
+    "name": "Okra",
+    "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG",
+    "credit": "Earth100",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Green bean",
+      "Sugar snap pea",
+      "Chili pepper"
+    ],
+    "image": "/games/media/zoomrot-okra.webp"
+  },
+  {
+    "id": "orchid",
+    "name": "Orchid",
+    "source": "https://commons.wikimedia.org/wiki/File:Plant_Orchid_Cymbidium_aloifolium_P1110661_05_-_cropped.jpg",
+    "credit": "Rohit Naniwadekar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Snapdragon",
+      "Foxglove",
+      "Hellebore"
+    ],
+    "image": "/games/media/zoomrot-orchid.webp"
+  },
+  {
+    "id": "oregano",
+    "name": "Oregano",
+    "source": "https://commons.wikimedia.org/wiki/File:Origanum_vulgare_-_harilik_pune.jpg",
+    "credit": "Ivar Leidus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Basil",
+      "Mint",
+      "Sage"
+    ],
+    "image": "/games/media/zoomrot-oregano.webp"
+  },
+  {
+    "id": "paint-roller",
+    "name": "Paint roller",
+    "source": "https://commons.wikimedia.org/wiki/File:Farbroller.jpg",
+    "credit": "Photocapy",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Paintbrush",
+      "Wallpaper roller",
+      "Bristle brush"
+    ],
+    "image": "/games/media/zoomrot-paint-roller.webp"
+  },
+  {
+    "id": "pancake",
+    "name": "Pancake",
+    "source": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
+    "credit": "Mae Mu",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Waffle",
+      "Crêpe",
+      "Crumpet"
+    ],
+    "image": "/games/media/zoomrot-pancake.webp"
+  },
+  {
+    "id": "passion-flower",
+    "name": "Passion flower",
+    "source": "https://commons.wikimedia.org/wiki/File:Passiflora_edulis_forma_flavicarpa.jpg",
+    "credit": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Clematis",
+      "Nigella",
+      "Spider flower"
+    ],
+    "image": "/games/media/zoomrot-passion-flower.webp"
+  },
+  {
+    "id": "pea",
+    "name": "Pea",
+    "source": "https://commons.wikimedia.org/wiki/File:Doperwt_rijserwt_peulen_Pisum_sativum.jpg",
+    "credit": "Rasbak",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Pinto bean",
+      "Lentil",
+      "Kidney bean"
+    ],
+    "image": "/games/media/zoomrot-pea.webp"
+  },
+  {
+    "id": "pecan-tree",
+    "name": "Pecan tree",
+    "source": "https://commons.wikimedia.org/wiki/File:Carya_illinoinensis.jpg",
+    "credit": "Bruce Marlin",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Walnut tree",
+      "Hickory tree",
+      "Chestnut tree"
+    ],
+    "image": "/games/media/zoomrot-pecan-tree.webp"
+  },
+  {
+    "id": "penne",
+    "name": "Penne",
+    "source": "https://commons.wikimedia.org/wiki/File:Pennelisce_closeup.png",
+    "credit": "Popo le Chien",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Farfalle",
+      "Fusilli",
+      "Rigatoni"
+    ],
+    "image": "/games/media/zoomrot-penne.webp"
+  },
+  {
+    "id": "persimmon",
+    "name": "Persimmon",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuyu_persimmon_fruits,_one_cut_open.jpg",
+    "credit": "Frank Schulenburg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Apple",
+      "Pear",
+      "Plum"
+    ],
+    "image": "/games/media/zoomrot-persimmon.webp"
+  },
+  {
+    "id": "petri-dish",
+    "name": "Petri dish",
+    "source": "https://commons.wikimedia.org/wiki/File:Antonio_e_Biagio_e_Cesare_Arrigo_Petri_dish.jpg",
+    "credit": "Ufficio Comunicazione, Azienda Ospedaliera SS. Antonio e Biagio e Cesare Arrigo, Alessandria and Biblioteca Biomedica Centro di Documentazione",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Watch glass",
+      "Evaporating dish",
+      "Crystallizing dish"
+    ],
+    "image": "/games/media/zoomrot-petri-dish.webp"
+  },
+  {
+    "id": "pincushion",
+    "name": "Pincushion",
+    "source": "https://commons.wikimedia.org/wiki/File:Klettnadelkissen.jpg",
+    "credit": "SteveK",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Needle holder",
+      "Wrist rest",
+      "Pin dish"
+    ],
+    "image": "/games/media/zoomrot-pincushion.webp"
+  },
+  {
+    "id": "pine-tree",
+    "name": "Pine tree",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinus_jeffreyi_at_Lassen_Volcanic_National_Park.jpg",
+    "credit": "Vlad & Marina Butsky on Flickr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Spruce tree",
+      "Fir tree",
+      "Cedar tree"
+    ],
+    "image": "/games/media/zoomrot-pine-tree.webp"
+  },
+  {
+    "id": "pinto-bean",
+    "name": "Pinto bean",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinto_Beans_Seeds.jpg",
+    "credit": "Sanjay Acharya",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Pea",
+      "Lentil",
+      "Kidney bean"
+    ],
+    "image": "/games/media/zoomrot-pinto-bean.webp"
+  },
+  {
+    "id": "pipette",
+    "name": "Pipette",
+    "source": "https://commons.wikimedia.org/wiki/File:Pipette_gallery.jpg",
+    "credit": "User:Squidonius , myself, and User:Beliason (assumed).",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "detailFocus": [
+      23,
+      45
+    ],
+    "lookalikes": [
+      "Burette",
+      "Hypodermic syringe",
+      "Hydrometer"
+    ],
+    "image": "/games/media/zoomrot-pipette.webp"
+  },
+  {
+    "id": "pistachio",
+    "name": "Pistachio",
+    "source": "https://commons.wikimedia.org/wiki/File:Pistachio_vera.jpg",
+    "credit": "THOR",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Almond",
+      "Brazil nut",
+      "Macadamia nut"
+    ],
+    "image": "/games/media/zoomrot-pistachio.webp"
+  },
+  {
+    "id": "pizza-cutter",
+    "name": "Pizza cutter",
+    "source": "https://commons.wikimedia.org/wiki/File:Pizza-slicer.jpg",
+    "credit": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Pastry wheel",
+      "Rotary cutter",
+      "Glass cutter"
+    ],
+    "image": "/games/media/zoomrot-pizza-cutter.webp"
+  },
+  {
+    "id": "playing-card",
+    "name": "Playing card",
+    "source": "https://commons.wikimedia.org/wiki/File:AcetoFive.JPG",
+    "credit": "Ron Maijen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Tarot card",
+      "Domino",
+      "Mahjong tile"
+    ],
+    "image": "/games/media/zoomrot-playing-card.webp"
+  },
+  {
+    "id": "plum",
+    "name": "Plum",
+    "source": "https://commons.wikimedia.org/wiki/File:Plums_African_Rose_-_whole,_halved_and_slice.jpg",
+    "credit": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Apple",
+      "Pear",
+      "Apricot"
+    ],
+    "image": "/games/media/zoomrot-plum.webp"
+  },
+  {
+    "id": "plumb-bob",
+    "name": "Plumb bob",
+    "source": "https://commons.wikimedia.org/wiki/File:Plumb_bob.jpg",
+    "credit": "Jim Thomas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Spirit level",
+      "Laser level",
+      "Straightedge"
+    ],
+    "image": "/games/media/zoomrot-plumb-bob.webp"
+  },
+  {
+    "id": "plunger",
+    "name": "Plunger",
+    "source": "https://commons.wikimedia.org/wiki/File:Plopper.jpg",
+    "credit": "M.Minderhoud",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Sink stopper",
+      "Toilet brush",
+      "Suction cup"
+    ],
+    "image": "/games/media/zoomrot-plunger.webp"
+  },
+  {
+    "id": "pocket-watch",
+    "name": "Pocket watch",
+    "source": "https://commons.wikimedia.org/wiki/File:Pocket_Watch_(Savonette).jpg",
+    "credit": "ElooKoN",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Stopwatch",
+      "Fob compass",
+      "Pendant watch"
+    ],
+    "image": "/games/media/zoomrot-pocket-watch.webp"
+  },
+  {
+    "id": "poker-chip",
+    "name": "Poker chip",
+    "source": "https://commons.wikimedia.org/wiki/File:IsthmusCityChips.jpg",
+    "credit": "Podknox , User:AlanM1",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Hockey puck",
+      "Tiddlywink",
+      "Coaster"
+    ],
+    "image": "/games/media/zoomrot-poker-chip.webp"
+  },
+  {
+    "id": "popcorn-kernels",
+    "name": "Popcorn kernels",
+    "source": "https://commons.wikimedia.org/wiki/File:Popcorn_-_Studio_-_2011.jpg",
+    "credit": "Bill Ebbesen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Dried peas",
+      "Chickpeas",
+      "Pearl barley"
+    ],
+    "image": "/games/media/zoomrot-popcorn-kernels.webp"
+  },
+  {
+    "id": "poppy",
+    "name": "Poppy",
+    "source": "https://commons.wikimedia.org/wiki/File:Poppies_in_the_Sunset_on_Lake_Geneva.jpg",
+    "credit": "Eric Hill from Boston, MA, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Anemone",
+      "Cosmos",
+      "Buttercup"
+    ],
+    "image": "/games/media/zoomrot-poppy.webp"
+  },
+  {
+    "id": "poppy-seed",
+    "name": "Poppy seed",
+    "source": "https://commons.wikimedia.org/wiki/File:Poppy_seeds.jpg",
+    "credit": "Odedr",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Mustard seed",
+      "Sesame",
+      "Coriander seed"
+    ],
+    "image": "/games/media/zoomrot-poppy-seed.webp"
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "source": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+    "credit": "Scott Bauer, USDA ARS",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Sweet potato",
+      "Yam",
+      "Taro"
+    ],
+    "image": "/games/media/zoomrot-potato.webp"
+  },
+  {
+    "id": "potato-chip",
+    "name": "Potato chip",
+    "source": "https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg",
+    "credit": "Evan-Amos for those who dont know, this guy wrote this",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tortilla chip",
+      "Prawn cracker",
+      "Plantain chip"
+    ],
+    "image": "/games/media/zoomrot-potato-chip.webp"
+  },
+  {
+    "id": "praying-mantis",
+    "name": "Praying mantis",
+    "source": "https://commons.wikimedia.org/wiki/File:Mantis_(European).jpg",
+    "credit": "Mihai C. Popa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Stick insect",
+      "Katydid",
+      "Grasshopper"
+    ],
+    "image": "/games/media/zoomrot-praying-mantis.webp"
+  },
+  {
+    "id": "pretzel",
+    "name": "Pretzel",
+    "source": "https://commons.wikimedia.org/wiki/File:BrezelnSalz02_(cropped).JPG",
+    "credit": "Sundar1",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Bagel",
+      "Doughnut",
+      "Brioche"
+    ],
+    "image": "/games/media/zoomrot-pretzel.webp"
+  },
+  {
+    "id": "pulley",
+    "name": "Pulley",
+    "source": "https://commons.wikimedia.org/wiki/File:PulleyShip.JPG",
+    "credit": "GK Bloemsma",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Gear",
+      "Sprocket",
+      "Flywheel"
+    ],
+    "image": "/games/media/zoomrot-pulley.webp"
+  },
+  {
+    "id": "pumpkin",
+    "name": "Pumpkin",
+    "source": "https://commons.wikimedia.org/wiki/File:FrenchMarketPumpkinsB.jpg",
+    "credit": "Infrogmation of New Orleans",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Butternut squash",
+      "Acorn squash",
+      "Spaghetti squash"
+    ],
+    "image": "/games/media/zoomrot-pumpkin.webp"
+  },
+  {
+    "id": "pyrite",
+    "name": "Pyrite",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyrite_-_Huanzala_mine,_Huallanca,_Bolognesi,_Ancash,_Peru.jpg",
+    "credit": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Chalcopyrite",
+      "Marcasite",
+      "Galena"
+    ],
+    "image": "/games/media/zoomrot-pyrite.webp"
+  },
+  {
+    "id": "quartz",
+    "name": "Quartz",
+    "source": "https://commons.wikimedia.org/wiki/File:Quartz_Br%C3%A9sil.jpg",
+    "credit": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Amethyst",
+      "Fluorite",
+      "Calcite"
+    ],
+    "image": "/games/media/zoomrot-quartz.webp"
+  },
+  {
+    "id": "quinoa-plant",
+    "name": "Quinoa plant",
+    "source": "https://commons.wikimedia.org/wiki/File:Reismelde.jpg",
+    "credit": "User:MarkusHagenlocher",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Barley",
+      "Oat",
+      "Rye"
+    ],
+    "image": "/games/media/zoomrot-quinoa-plant.webp"
+  },
+  {
+    "id": "radish",
+    "name": "Radish",
+    "source": "https://commons.wikimedia.org/wiki/File:Radish_3371103037_4ab07db0bf_o.jpg",
+    "credit": "Self, en:User:Jengod",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Beetroot",
+      "Turnip",
+      "Parsnip"
+    ],
+    "image": "/games/media/zoomrot-radish.webp"
+  },
+  {
+    "id": "raspberry",
+    "name": "Raspberry",
+    "source": "https://commons.wikimedia.org/wiki/File:Raspberries_(Rubus_idaeus).jpg",
+    "credit": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Blackberry",
+      "Blackcurrant",
+      "Blueberry"
+    ],
+    "image": "/games/media/zoomrot-raspberry.webp"
+  },
+  {
+    "id": "razor",
+    "name": "Razor",
+    "source": "https://commons.wikimedia.org/wiki/File:Quattro_Titanium_Energy.jpg",
+    "credit": "Marcus Wengenroth",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Hair clipper",
+      "Trimmer",
+      "Electric shaver"
+    ],
+    "image": "/games/media/zoomrot-razor.webp"
+  },
+  {
+    "id": "recorder",
+    "name": "Recorder",
+    "source": "https://commons.wikimedia.org/wiki/File:VariousRecorderFlutes.jpg",
+    "credit": "Mussklprozz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Clarinet",
+      "Oboe",
+      "Bassoon"
+    ],
+    "image": "/games/media/zoomrot-recorder.webp"
+  },
+  {
+    "id": "red-cabbage",
+    "name": "Red cabbage",
+    "source": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var_capitata_Rubyball.jpg",
+    "credit": "KENPEI",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Kale",
+      "Lettuce",
+      "Spinach"
+    ],
+    "image": "/games/media/zoomrot-red-cabbage.webp"
+  },
+  {
+    "id": "remote-control",
+    "name": "Remote control",
+    "source": "https://commons.wikimedia.org/wiki/File:Nuon-N2000-Remote-Control.jpg",
+    "credit": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Calculator",
+      "Mobile phone",
+      "Game controller"
+    ],
+    "image": "/games/media/zoomrot-remote-control.webp"
+  },
+  {
+    "id": "resistor",
+    "name": "Resistor",
+    "source": "https://commons.wikimedia.org/wiki/File:Electronic-Axial-Lead-Resistors-Array.png",
+    "credit": "User:Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Capacitor",
+      "Inductor",
+      "Thermistor"
+    ],
+    "image": "/games/media/zoomrot-resistor.webp"
+  },
+  {
+    "id": "rice-plant",
+    "name": "Rice plant",
+    "source": "https://commons.wikimedia.org/wiki/File:20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg",
+    "credit": "China News Service",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Barley",
+      "Oat",
+      "Rye"
+    ],
+    "image": "/games/media/zoomrot-rice-plant.webp"
+  },
+  {
+    "id": "rope",
+    "name": "Rope",
+    "source": "https://commons.wikimedia.org/wiki/File:Cordage_en_chanvre.jpg",
+    "credit": "Ji-Elle",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Chain",
+      "Bungee cord",
+      "Wire cable"
+    ],
+    "image": "/games/media/zoomrot-rope.webp"
+  },
+  {
+    "id": "rose",
+    "name": "Rose",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosa_rubiginosa_1.jpg",
+    "credit": "Stan Shebs",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Peony",
+      "Camellia",
+      "Ranunculus"
+    ],
+    "image": "/games/media/zoomrot-rose.webp"
+  },
+  {
+    "id": "rosemary",
+    "name": "Rosemary",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosemary_in_bloom.JPG",
+    "credit": "Margalob",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Thyme",
+      "Tarragon",
+      "Savory"
+    ],
+    "image": "/games/media/zoomrot-rosemary.webp"
+  },
+  {
+    "id": "rubber-band",
+    "name": "Rubber band",
+    "source": "https://commons.wikimedia.org/wiki/File:Rubber_bands.jpg",
+    "credit": "FML",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "O-ring",
+      "Coiled spring",
+      "Elastic cord"
+    ],
+    "image": "/games/media/zoomrot-rubber-band.webp"
+  },
+  {
+    "id": "rubber-stamp",
+    "name": "Rubber stamp",
+    "source": "https://commons.wikimedia.org/wiki/File:Censored_stamp.jpg",
+    "credit": "Piotr VaGla Waglowski, http://www.vagla.pl",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Embossing stamp",
+      "Wax seal",
+      "Label maker"
+    ],
+    "image": "/games/media/zoomrot-rubber-stamp.webp"
+  },
+  {
+    "id": "rubik-cube",
+    "name": "Rubik cube",
+    "source": "https://commons.wikimedia.org/wiki/File:Rubiks_cube_solved.jpg",
+    "credit": "Mike Gonzalez ( TheCoffee )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Jigsaw puzzle",
+      "Sliding puzzle",
+      "Puzzle box"
+    ],
+    "image": "/games/media/zoomrot-rubik-cube.webp"
+  },
+  {
+    "id": "rye",
+    "name": "Rye",
+    "source": "https://commons.wikimedia.org/wiki/File:Ear_of_rye.jpg",
+    "credit": "LSDSL",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Barley",
+      "Oat",
+      "Wheat"
+    ],
+    "image": "/games/media/zoomrot-rye.webp"
+  },
+  {
+    "id": "sim-card",
+    "name": "SIM card",
+    "source": "https://commons.wikimedia.org/wiki/File:SIM-Karte_von_Telef%C3%B3nica_O2_Europe_-_Standard_und_Micro.jpg",
+    "credit": "Telefónica O₂ Europe Scan by User:Mattes",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "MicroSD card",
+      "Smart card",
+      "RFID tag"
+    ],
+    "image": "/games/media/zoomrot-sim-card.webp"
+  },
+  {
+    "id": "saffron",
+    "name": "Saffron",
+    "source": "https://commons.wikimedia.org/wiki/File:Saffron_-_premium_spice.jpg",
+    "credit": "Shaharbano",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Dried chili threads",
+      "Safflower",
+      "Paprika"
+    ],
+    "image": "/games/media/zoomrot-saffron.webp"
+  },
+  {
+    "id": "rock-salt",
+    "name": "Rock salt",
+    "source": "https://commons.wikimedia.org/wiki/File:Rock_salt_(halitite)_(Billianwala_Salt_Member,_Salt_Range_Formation,_Ediacaran_to_Lower_Cambrian;_Khewra_Salt_Mine,_Salt_Range,_Pakistan)_14.jpg",
+    "credit": "James St. John",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Gypsum",
+      "Calcite",
+      "Quartz"
+    ],
+    "image": "/games/media/zoomrot-rock-salt.webp"
+  },
+  {
+    "id": "sand-dollar",
+    "name": "Sand dollar",
+    "source": "https://commons.wikimedia.org/wiki/File:Clypeaster_reticulatus.jpg",
+    "credit": "Frédéric Ducarme",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Limpet shell",
+      "Scallop shell",
+      "Biscuit star"
+    ],
+    "image": "/games/media/zoomrot-sand-dollar.webp"
+  },
+  {
+    "id": "sandpaper",
+    "name": "Sandpaper",
+    "source": "https://commons.wikimedia.org/wiki/File:Schleifpapier_verschiedene_Sorten.jpg",
+    "credit": "Simon Eugster – Simon / ?! 12:43, 14 May 2008 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Emery cloth",
+      "Abrasive mesh",
+      "Scouring pad"
+    ],
+    "image": "/games/media/zoomrot-sandpaper.webp"
+  },
+  {
+    "id": "saxophone",
+    "name": "Saxophone",
+    "source": "https://commons.wikimedia.org/wiki/File:Eight_saxophone_sizes_smaller.png",
+    "credit": "Jonathanischoice",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Bass clarinet",
+      "Sarrusophone",
+      "Contrabassoon"
+    ],
+    "image": "/games/media/zoomrot-saxophone.webp"
+  },
+  {
+    "id": "scarf",
+    "name": "Scarf",
+    "source": "https://commons.wikimedia.org/wiki/File:100%25_Kaschmir_Wolle_vonk_kaschmirprodukte.de.jpg",
+    "credit": "https://www.kaschmirprodukte.de",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Shawl",
+      "Stole",
+      "Bandana"
+    ],
+    "image": "/games/media/zoomrot-scarf.webp"
+  },
+  {
+    "id": "scorpion",
+    "name": "Scorpion",
+    "source": "https://commons.wikimedia.org/wiki/File:Scorpion_Photograph_By_Shantanu_Kuveskar.jpg",
+    "credit": "Shantanu Kuveskar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Spider",
+      "Harvestman",
+      "Whip scorpion"
+    ],
+    "image": "/games/media/zoomrot-scorpion.webp"
+  },
+  {
+    "id": "sea-sponge",
+    "name": "Sea sponge",
+    "source": "https://commons.wikimedia.org/wiki/File:Sponges_in_Caribbean_Sea,_Cayman_Islands.jpg",
+    "credit": "Twilight Zone Expedition Team 2007, NOAA-OE",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Sea squirt",
+      "Sea anemone",
+      "Bryozoan"
+    ],
+    "image": "/games/media/zoomrot-sea-sponge.webp"
+  },
+  {
+    "id": "sea-urchin",
+    "name": "Sea urchin",
+    "source": "https://commons.wikimedia.org/wiki/File:Tripneustes_ventricosus_(West_Indian_Sea_Egg-top)_and_Echinometra_viridis_(Reef_Urchin_-_bottom).jpg",
+    "credit": "Nhobgood ( talk ) Nick Hobgood",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "detailFocus": [
+      35,
+      45
+    ],
+    "lookalikes": [
+      "Sand dollar",
+      "Sea cucumber",
+      "Sea biscuit"
+    ],
+    "image": "/games/media/zoomrot-sea-urchin.webp"
+  },
+  {
+    "id": "shoelace",
+    "name": "Shoelace",
+    "source": "https://commons.wikimedia.org/wiki/File:Shoelaces_20050719_001.jpg",
+    "credit": "Jonas Bergsten",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Drawstring",
+      "Cord",
+      "Ribbon"
+    ],
+    "image": "/games/media/zoomrot-shoelace.webp"
+  },
+  {
+    "id": "shuttlecock",
+    "name": "Shuttlecock",
+    "source": "https://commons.wikimedia.org/wiki/File:Shuttlecocks_Yonex_Aerosensa_20.jpg",
+    "credit": "Arne Nordmann ( user:norro ), Germany",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Badminton racket",
+      "Tennis shuttle",
+      "Jianzi"
+    ],
+    "image": "/games/media/zoomrot-shuttlecock.webp"
+  },
+  {
+    "id": "sieve",
+    "name": "Sieve",
+    "source": "https://commons.wikimedia.org/wiki/File:Laboratory_sieves_BMK.jpg",
+    "credit": "User:BMK",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Colander",
+      "Food mill",
+      "Flour sifter"
+    ],
+    "image": "/games/media/zoomrot-sieve.webp"
+  },
+  {
+    "id": "sitar",
+    "name": "Sitar",
+    "source": "https://commons.wikimedia.org/wiki/File:Sitar,_late_19th_Century.jpg",
+    "credit": "unknown, MET museum",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Tanpura",
+      "Sarod",
+      "Veena"
+    ],
+    "image": "/games/media/zoomrot-sitar.webp"
+  },
+  {
+    "id": "slate",
+    "name": "Slate",
+    "source": "https://commons.wikimedia.org/wiki/File:Slate_(Knife_Lake_Formation,_metamorphism_at_2.7_Ga,_Neoarchean;_Rt._135_roadcut,_Gilbert,_Minnesota,_USA)_3_(23140002749).jpg",
+    "credit": "James St. John",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Obsidian",
+      "Granite",
+      "Basalt"
+    ],
+    "image": "/games/media/zoomrot-slate.webp"
+  },
+  {
+    "id": "snap-fastener",
+    "name": "Snap fastener",
+    "source": "https://commons.wikimedia.org/wiki/File:Druckknopf.jpg",
+    "credit": "Grkauls",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Hook and eye closure",
+      "Button",
+      "Buckle"
+    ],
+    "image": "/games/media/zoomrot-snap-fastener.webp"
+  },
+  {
+    "id": "snowflake",
+    "name": "Snowflake",
+    "source": "https://commons.wikimedia.org/wiki/File:Snowflake_(lumehelves).jpg",
+    "credit": "Janek Lass",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Frost crystal",
+      "Ice needle",
+      "Hailstone"
+    ],
+    "image": "/games/media/zoomrot-snowflake.webp"
+  },
+  {
+    "id": "soap",
+    "name": "Soap",
+    "source": "https://commons.wikimedia.org/wiki/File:Handmade_soap_cropped_and_simplified.jpg",
+    "credit": "Malene Thyssen , simplified by HLHJ",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "lookalikes": [
+      "Wax block",
+      "Bath bomb",
+      "Shampoo bar"
+    ],
+    "image": "/games/media/zoomrot-soap.webp"
+  },
+  {
+    "id": "sock",
+    "name": "Sock",
+    "source": "https://commons.wikimedia.org/wiki/File:HandKnittedWhiteLaceSock.jpg",
+    "credit": "Loggie-log",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Stocking",
+      "Leg warmer",
+      "Ankle sleeve"
+    ],
+    "image": "/games/media/zoomrot-sock.webp"
+  },
+  {
+    "id": "socket-wrench",
+    "name": "Socket wrench",
+    "source": "https://commons.wikimedia.org/wiki/File:Socket_wrench_and_sockets.JPG",
+    "credit": "Kae",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Adjustable spanner",
+      "Combination spanners",
+      "Locking pliers"
+    ],
+    "image": "/games/media/zoomrot-socket-wrench.webp"
+  },
+  {
+    "id": "spaghetti",
+    "name": "Spaghetti",
+    "source": "https://commons.wikimedia.org/wiki/File:Spaghettoni.jpg",
+    "credit": "Nnaluci",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Linguine",
+      "Vermicelli",
+      "Bucatini"
+    ],
+    "image": "/games/media/zoomrot-spaghetti.webp"
+  },
+  {
+    "id": "spider",
+    "name": "Spider",
+    "source": "https://commons.wikimedia.org/wiki/File:Araneus_diadematus_(Clerck,_1757).JPG",
+    "credit": "Michael Gäbler",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Scorpion",
+      "Harvestman",
+      "Whip scorpion"
+    ],
+    "image": "/games/media/zoomrot-spider.webp"
+  },
+  {
+    "id": "spinach",
+    "name": "Spinach",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_Spinazie_bloeiend.jpg",
+    "credit": "Rasbak",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Kale",
+      "Lettuce",
+      "Red cabbage"
+    ],
+    "image": "/games/media/zoomrot-spinach.webp"
+  },
+  {
+    "id": "spinning-top",
+    "name": "Spinning top",
+    "source": "https://commons.wikimedia.org/wiki/File:A_tough_gang_of_Spinning_Tops_(cropped).jpg",
+    "credit": "Davidturnswood",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Yo-yo",
+      "Diabolo",
+      "Kendama"
+    ],
+    "image": "/games/media/zoomrot-spinning-top.webp"
+  },
+  {
+    "id": "spirit-level",
+    "name": "Spirit level",
+    "source": "https://commons.wikimedia.org/wiki/File:DetalleNivelDeBurbuja.jpg",
+    "credit": "aTarom",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Plumb bob",
+      "Laser level",
+      "Straightedge"
+    ],
+    "image": "/games/media/zoomrot-spirit-level.webp"
+  },
+  {
+    "id": "spoon",
+    "name": "Spoon",
+    "source": "https://commons.wikimedia.org/wiki/File:Soup_Spoon.jpg",
+    "credit": "Donovan Govan.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Spork",
+      "Ladle",
+      "Measuring spoon"
+    ],
+    "image": "/games/media/zoomrot-spoon.webp"
+  },
+  {
+    "id": "squeegee",
+    "name": "Squeegee",
+    "source": "https://commons.wikimedia.org/wiki/File:2005_squeegee_sponge_chalk.jpg",
+    "credit": "No machine-readable author provided. Rl assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Broom",
+      "Mop",
+      "Floor brush"
+    ],
+    "image": "/games/media/zoomrot-squeegee.webp"
+  },
+  {
+    "id": "starfish",
+    "name": "Starfish",
+    "source": "https://commons.wikimedia.org/wiki/File:Starfish_montage.png",
+    "credit": "Top left: Klaus Rassinger (Museum Wiesbaden) Top right: Katie Ahlfeld Bottom right: Jon Zander (Digon3) Bottom left: Espen Rekdal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "detailFocus": [
+      75,
+      25
+    ],
+    "lookalikes": [
+      "Brittle star",
+      "Basket star",
+      "Sun star"
+    ],
+    "image": "/games/media/zoomrot-starfish.webp"
+  },
+  {
+    "id": "stethoscope",
+    "name": "Stethoscope",
+    "source": "https://commons.wikimedia.org/wiki/File:Stethoscope-2.png",
+    "credit": "this version: Sonarpulse . origenal: Huji",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Otoscope",
+      "Sphygmomanometer",
+      "Reflex hammer"
+    ],
+    "image": "/games/media/zoomrot-stethoscope.webp"
+  },
+  {
+    "id": "stopwatch",
+    "name": "Stopwatch",
+    "source": "https://commons.wikimedia.org/wiki/File:Stoppuhr_digital_noBG.jpg",
+    "credit": "https://commons.wikimedia.org/wiki/User:Lesselich",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Pocket watch",
+      "Fob compass",
+      "Pendant watch"
+    ],
+    "image": "/games/media/zoomrot-stopwatch.webp"
+  },
+  {
+    "id": "suction-cup",
+    "name": "Suction cup",
+    "source": "https://commons.wikimedia.org/wiki/File:Suction_cup_1.jpg",
+    "credit": "Couch-scratching-cats",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Plunger",
+      "Drain unblocker",
+      "Sink stopper"
+    ],
+    "image": "/games/media/zoomrot-suction-cup.webp"
+  },
+  {
+    "id": "sugar-cube",
+    "name": "Sugar cube",
+    "source": "https://commons.wikimedia.org/wiki/File:W%C3%BCrfelzucker_--_2018_--_3582.jpg",
+    "credit": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Marshmallow",
+      "Jelly bean",
+      "Gummy bear"
+    ],
+    "image": "/games/media/zoomrot-sugar-cube.webp"
+  },
+  {
+    "id": "sulfur",
+    "name": "Sulfur",
+    "source": "https://commons.wikimedia.org/wiki/File:Sulfur_-_El_Desierto_mine,_San_Pablo_de_Napa,_Daniel_Campos_Province,_Potos%C3%AD,_Bolivia.jpg",
+    "credit": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Orpiment",
+      "Realgar",
+      "Yellow calcite"
+    ],
+    "image": "/games/media/zoomrot-sulfur.webp"
+  },
+  {
+    "id": "sundial",
+    "name": "Sundial",
+    "source": "https://commons.wikimedia.org/wiki/File:MootHallSundial.JPG",
+    "credit": "Wilson44691",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Astrolabe",
+      "Sextant",
+      "Armillary sphere"
+    ],
+    "image": "/games/media/zoomrot-sundial.webp"
+  },
+  {
+    "id": "sweet-potato",
+    "name": "Sweet potato",
+    "source": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+    "credit": "Llez",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Potato",
+      "Yam",
+      "Taro"
+    ],
+    "image": "/games/media/zoomrot-sweet-potato.webp"
+  },
+  {
+    "id": "syringe",
+    "name": "Syringe",
+    "source": "https://commons.wikimedia.org/wiki/File:Syringe2.jpg",
+    "credit": "No machine-readable author provided. Biggishben~commonswiki assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Pipette",
+      "Graduated cylinder",
+      "Dropper"
+    ],
+    "image": "/games/media/zoomrot-syringe.webp"
+  },
+  {
+    "id": "tape-dispenser",
+    "name": "Tape dispenser",
+    "source": "https://commons.wikimedia.org/wiki/File:Tesaabroller.JPG",
+    "credit": "muellercrtp",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Adhesive roller",
+      "Correction tape",
+      "Label dispenser"
+    ],
+    "image": "/games/media/zoomrot-tape-dispenser.webp"
+  },
+  {
+    "id": "teabag",
+    "name": "Teabag",
+    "source": "https://commons.wikimedia.org/wiki/File:Tea_bags.jpg",
+    "credit": "André Karwath aka Aka",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Coffee pod",
+      "Tea infuser",
+      "Spice sachet"
+    ],
+    "image": "/games/media/zoomrot-teabag.webp"
+  },
+  {
+    "id": "teapot",
+    "name": "Teapot",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_tea_pot_cropped.jpg",
+    "credit": "Mendhak",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Kettle",
+      "Coffee pot",
+      "Samovar"
+    ],
+    "image": "/games/media/zoomrot-teapot.webp"
+  },
+  {
+    "id": "telescope",
+    "name": "Telescope",
+    "source": "https://commons.wikimedia.org/wiki/File:100inchHooker.jpg",
+    "credit": "Andrew Dunn",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Spotting scope",
+      "Microscope",
+      "Telephoto lens"
+    ],
+    "image": "/games/media/zoomrot-telescope.webp"
+  },
+  {
+    "id": "test-tube",
+    "name": "Test tube",
+    "source": "https://commons.wikimedia.org/wiki/File:Two_small_test_tubes_held_in_spring_clamps.jpg",
+    "credit": "Amitchell125 at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Centrifuge tube",
+      "Culture tube",
+      "Boiling tube"
+    ],
+    "image": "/games/media/zoomrot-test-tube.webp"
+  },
+  {
+    "id": "thermometer",
+    "name": "Thermometer",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercury_Thermometer.jpg",
+    "credit": "Anonimski",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Hydrometer",
+      "Barometer",
+      "Hygrometer"
+    ],
+    "image": "/games/media/zoomrot-thermometer.webp"
+  },
+  {
+    "id": "thermos",
+    "name": "Thermos",
+    "source": "https://commons.wikimedia.org/wiki/File:Thermos.JPG",
+    "credit": "Denae Bedard",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Hip flask",
+      "Watering can",
+      "Coffee pot"
+    ],
+    "image": "/games/media/zoomrot-thermos.webp"
+  },
+  {
+    "id": "thyme",
+    "name": "Thyme",
+    "source": "https://commons.wikimedia.org/wiki/File:Thyme-Bundle.jpg",
+    "credit": "Evan-Amos",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Rosemary",
+      "Tarragon",
+      "Savory"
+    ],
+    "image": "/games/media/zoomrot-thyme.webp"
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "source": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+    "credit": "Softeis",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Tamarillo",
+      "Persimmon",
+      "Bell pepper"
+    ],
+    "image": "/games/media/zoomrot-tomato.webp"
+  },
+  {
+    "id": "tongs",
+    "name": "Tongs",
+    "source": "https://commons.wikimedia.org/wiki/File:Kitchen-tongs.png",
+    "credit": "Sac86738 at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Pliers",
+      "Tweezers",
+      "Salad servers"
+    ],
+    "image": "/games/media/zoomrot-tongs.webp"
+  },
+  {
+    "id": "transistor",
+    "name": "Transistor",
+    "source": "https://commons.wikimedia.org/wiki/File:Transbauformen.jpg",
+    "credit": "Ulfbastel",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "detailFocus": [
+      48,
+      30
+    ],
+    "lookalikes": [
+      "Diode",
+      "Resistor",
+      "Fuse"
+    ],
+    "image": "/games/media/zoomrot-transistor.webp"
+  },
+  {
+    "id": "triangle-instrument",
+    "name": "Triangle instrument",
+    "source": "https://commons.wikimedia.org/wiki/File:Triangle_001.jpg",
+    "credit": "Anonymous Unknown author",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Castanets",
+      "Maraca",
+      "Cymbal"
+    ],
+    "image": "/games/media/zoomrot-triangle-instrument.webp"
+  },
+  {
+    "id": "trombone",
+    "name": "Trombone",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Tenor_trombone_YSL-891Z_(re-crop).jpg",
+    "credit": "Yamaha Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "French horn",
+      "Trumpet",
+      "Tuba"
+    ],
+    "image": "/games/media/zoomrot-trombone.webp"
+  },
+  {
+    "id": "trowel",
+    "name": "Trowel",
+    "source": "https://commons.wikimedia.org/wiki/File:Masons_trowel.jpg",
+    "credit": "Mike Lupinacci",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Garden fork",
+      "Putty knife",
+      "Weeding knife"
+    ],
+    "image": "/games/media/zoomrot-trowel.webp"
+  },
+  {
+    "id": "trumpet",
+    "name": "Trumpet",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Trumpet_YTR-8335LA_crop.jpg",
+    "credit": "Yamaha Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "French horn",
+      "Trombone",
+      "Tuba"
+    ],
+    "image": "/games/media/zoomrot-trumpet.webp"
+  },
+  {
+    "id": "tuba",
+    "name": "Tuba",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Bass_tuba_YFB-822.tif",
+    "credit": "Yamaha Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "French horn",
+      "Trumpet",
+      "Trombone"
+    ],
+    "image": "/games/media/zoomrot-tuba.webp"
+  },
+  {
+    "id": "tulip",
+    "name": "Tulip",
+    "source": "https://commons.wikimedia.org/wiki/File:%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG",
+    "credit": "Dina L",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Crocus",
+      "Daffodil",
+      "Magnolia flower"
+    ],
+    "image": "/games/media/zoomrot-tulip.webp"
+  },
+  {
+    "id": "turmeric-flower",
+    "name": "Turmeric flower",
+    "source": "https://commons.wikimedia.org/wiki/File:Turmeric_inflorescence.jpg",
+    "credit": "SKsiddhartthan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Ginger flower",
+      "Canna flower",
+      "Heliconia"
+    ],
+    "image": "/games/media/zoomrot-turmeric-flower.webp"
+  },
+  {
+    "id": "turnip",
+    "name": "Turnip",
+    "source": "https://commons.wikimedia.org/wiki/File:Turnip_2622027.jpg",
+    "credit": "thebittenword.com",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Beetroot",
+      "Radish",
+      "Parsnip"
+    ],
+    "image": "/games/media/zoomrot-turnip.webp"
+  },
+  {
+    "id": "tweezers",
+    "name": "Tweezers",
+    "source": "https://commons.wikimedia.org/wiki/File:Tweezers_made_of_martensitic_stainless_steel_JIS_SUS410.jpg",
+    "credit": "Yapparina",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Eyelash curler",
+      "Cuticle scissors",
+      "Brow trimmer"
+    ],
+    "image": "/games/media/zoomrot-tweezers.webp"
+  },
+  {
+    "id": "umbrella",
+    "name": "Umbrella",
+    "source": "https://commons.wikimedia.org/wiki/File:M0354_000727-005_1.jpg",
+    "credit": "MONNIN Jacques",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Parasol",
+      "Rain canopy",
+      "Sunshade"
+    ],
+    "image": "/games/media/zoomrot-umbrella.webp"
+  },
+  {
+    "id": "venus-flytrap",
+    "name": "Venus flytrap",
+    "source": "https://commons.wikimedia.org/wiki/File:Venus_Flytrap_showing_trigger_hairs.jpg",
+    "credit": "Noah Elhardt",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "lookalikes": [
+      "Sundew",
+      "Pitcher plant",
+      "Butterwort"
+    ],
+    "image": "/games/media/zoomrot-venus-flytrap.webp"
+  },
+  {
+    "id": "vinyl-record",
+    "name": "Vinyl record",
+    "source": "https://commons.wikimedia.org/wiki/File:Vinilos_distintos_tama%C3%B1os.jpg",
+    "credit": "Banfield",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Compact disc",
+      "LaserDisc",
+      "Acetate disc"
+    ],
+    "image": "/games/media/zoomrot-vinyl-record.webp"
+  },
+  {
+    "id": "waffle",
+    "name": "Waffle",
+    "source": "https://commons.wikimedia.org/wiki/File:Waffles_with_Strawberries.jpg",
+    "credit": "Parkerman & Christie from San Diego, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Pancake",
+      "Crêpe",
+      "Crumpet"
+    ],
+    "image": "/games/media/zoomrot-waffle.webp"
+  },
+  {
+    "id": "wall-plug",
+    "name": "Wall plug",
+    "source": "https://commons.wikimedia.org/wiki/File:Wall_plugs_plastic_(cropped).jpg",
+    "credit": "Rawlplug/Joanna Korzeniewska-Wieczorek",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Sleeve anchor",
+      "Drywall anchor",
+      "Expansion bolt"
+    ],
+    "image": "/games/media/zoomrot-wall-plug.webp"
+  },
+  {
+    "id": "wash-bottle",
+    "name": "Wash bottle",
+    "source": "https://commons.wikimedia.org/wiki/File:Lab_wash-bottles_water_EtOH.jpg",
+    "credit": "Masur",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Reagent bottle",
+      "Dropper bottle",
+      "Squeeze bottle"
+    ],
+    "image": "/games/media/zoomrot-wash-bottle.webp"
+  },
+  {
+    "id": "metal-washers",
+    "name": "Metal washers",
+    "source": "https://commons.wikimedia.org/wiki/File:Washers.agr.jpg",
+    "credit": "agr",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Spacers",
+      "Grommets",
+      "O-rings"
+    ],
+    "image": "/games/media/zoomrot-metal-washers.webp"
+  },
+  {
+    "id": "wristwatch",
+    "name": "Wristwatch",
+    "source": "https://commons.wikimedia.org/wiki/File:Rolex_Oyster_Perpetual_with_a_%22Jubliee%22_dial.jpg",
+    "credit": "Camwolf12",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Fitness tracker",
+      "Bracelet",
+      "Smartwatch"
+    ],
+    "image": "/games/media/zoomrot-wristwatch.webp"
+  },
+  {
+    "id": "water-lily",
+    "name": "Water lily",
+    "source": "https://commons.wikimedia.org/wiki/File:Nymphaea_nouchali5.JPG",
+    "credit": "TC Tao",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Lotus",
+      "Water poppy",
+      "Spatterdock"
+    ],
+    "image": "/games/media/zoomrot-water-lily.webp"
+  },
+  {
+    "id": "wax-crayon",
+    "name": "Wax crayon",
+    "source": "https://commons.wikimedia.org/wiki/File:Crayones_cera.jpg",
+    "credit": "Jorge Barrios",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Oil pastel",
+      "Chalk pastel",
+      "Colored pencil"
+    ],
+    "image": "/games/media/zoomrot-wax-crayon.webp"
+  },
+  {
+    "id": "wellington-boot",
+    "name": "Wellington boot",
+    "source": "https://commons.wikimedia.org/wiki/File:Sievi_Boots_(2).jpg",
+    "credit": "Abc10",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Clog",
+      "Espadrille",
+      "Moccasin"
+    ],
+    "image": "/games/media/zoomrot-wellington-boot.webp"
+  },
+  {
+    "id": "wheat",
+    "name": "Wheat",
+    "source": "https://commons.wikimedia.org/wiki/File:Vehn%C3%A4pelto_6.jpg",
+    "credit": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Barley",
+      "Oat",
+      "Rye"
+    ],
+    "image": "/games/media/zoomrot-wheat.webp"
+  },
+  {
+    "id": "whisk",
+    "name": "Whisk",
+    "source": "https://commons.wikimedia.org/wiki/File:Schneebesen1.JPG",
+    "credit": "No machine-readable author provided. Peng assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "lookalikes": [
+      "Potato masher",
+      "Milk frother",
+      "Dough hook"
+    ],
+    "image": "/games/media/zoomrot-whisk.webp"
+  },
+  {
+    "id": "wine-glass",
+    "name": "Wine glass",
+    "source": "https://commons.wikimedia.org/wiki/File:Twisted_stem_glass.JPG",
+    "credit": "User:Theroadislong",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Goblet",
+      "Champagne flute",
+      "Brandy snifter"
+    ],
+    "image": "/games/media/zoomrot-wine-glass.webp"
+  },
+  {
+    "id": "wire-brush",
+    "name": "Wire brush",
+    "source": "https://commons.wikimedia.org/wiki/File:Staalbostels_Roterend.JPG",
+    "credit": "Martink",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Toothbrush",
+      "Paintbrush",
+      "Steel wool"
+    ],
+    "image": "/games/media/zoomrot-wire-brush.webp"
+  },
+  {
+    "id": "wok",
+    "name": "Wok",
+    "source": "https://commons.wikimedia.org/wiki/File:Wok_cooking.jpg",
+    "credit": "Wok to Walk International, S.L.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Frying pan",
+      "Sauté pan",
+      "Paella pan"
+    ],
+    "image": "/games/media/zoomrot-wok.webp"
+  },
+  {
+    "id": "wood-plane",
+    "name": "Wood plane",
+    "source": "https://commons.wikimedia.org/wiki/File:JackPlane3.jpg",
+    "credit": "Jameslwoodward",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Spokeshave",
+      "Scraper",
+      "Hand sander"
+    ],
+    "image": "/games/media/zoomrot-wood-plane.webp"
+  },
+  {
+    "id": "combination-spanners",
+    "name": "Combination spanners",
+    "source": "https://commons.wikimedia.org/wiki/File:Gedore_No._7_combination_wrenches_6%E2%80%9319_mm.jpg",
+    "credit": "Lucasbosch",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Adjustable spanner",
+      "Socket wrench",
+      "Locking pliers"
+    ],
+    "image": "/games/media/zoomrot-combination-spanners.webp"
+  },
+  {
+    "id": "yarn",
+    "name": "Yarn",
+    "source": "https://commons.wikimedia.org/wiki/File:Yarn_at_Folklife_-_Stierch.jpg",
+    "credit": "Sarah Stierch",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Twine",
+      "Embroidery floss",
+      "Wool roving"
+    ],
+    "image": "/games/media/zoomrot-yarn.webp"
+  },
+  {
+    "id": "yo-yo",
+    "name": "Yo-yo",
+    "source": "https://commons.wikimedia.org/wiki/File:Yo-Yo-Plastic-Toy-Green.jpg",
+    "credit": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Spinning top",
+      "Diabolo",
+      "Kendama"
+    ],
+    "image": "/games/media/zoomrot-yo-yo.webp"
+  },
+  {
+    "id": "zucchini",
+    "name": "Zucchini",
+    "source": "https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg",
+    "credit": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Aubergine",
+      "Cucumber",
+      "Bottle gourd"
+    ],
+    "image": "/games/media/zoomrot-zucchini.webp"
+  },
+  {
+    "id": "adhesive-bandage",
+    "name": "Adhesive bandage",
+    "source": "https://commons.wikimedia.org/wiki/File:Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg",
+    "credit": "Foto: Jonn Leffmann",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Gauze",
+      "Medical tape",
+      "Wound dressing"
+    ],
+    "image": "/games/media/zoomrot-adhesive-bandage.webp"
+  },
+  {
+    "id": "baseball",
+    "name": "Baseball",
+    "source": "https://commons.wikimedia.org/wiki/File:Minnesota_Twins%27s_baseball_ball.jpg",
+    "credit": "Cody escadron delta",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Cricket ball",
+      "Softball",
+      "Rounders ball"
+    ],
+    "image": "/games/media/zoomrot-baseball.webp"
+  },
+  {
+    "id": "beanie",
+    "name": "Beanie",
+    "source": "https://commons.wikimedia.org/wiki/File:Beanie_hat_by_Polo_Ralph_Lauren.jpg",
+    "credit": "Menswear Market",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Beret",
+      "Fedora",
+      "Balaclava"
+    ],
+    "image": "/games/media/zoomrot-beanie.webp"
+  },
+  {
+    "id": "billiard-ball",
+    "name": "Billiard ball",
+    "source": "https://commons.wikimedia.org/wiki/File:Billiard_ball_(26035208723).jpg",
+    "credit": "Carlos Gracia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Golf ball",
+      "Table tennis ball",
+      "Tennis ball"
+    ],
+    "image": "/games/media/zoomrot-billiard-ball.webp"
+  },
+  {
+    "id": "brazil-nut",
+    "name": "Brazil nut",
+    "source": "https://commons.wikimedia.org/wiki/File:Brazil_nut.Israel.jpg",
+    "credit": "יעל י",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Almond",
+      "Macadamia nut",
+      "Pistachio"
+    ],
+    "image": "/games/media/zoomrot-brazil-nut.webp"
+  },
+  {
+    "id": "coil-spring",
+    "name": "Coil spring",
+    "source": "https://commons.wikimedia.org/wiki/File:Coil_Spring.JPG",
+    "credit": "กะเรียนเหล็ก",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Torsion spring",
+      "Leaf spring",
+      "Wave spring"
+    ],
+    "image": "/games/media/zoomrot-coil-spring.webp"
+  },
+  {
+    "id": "correction-tape",
+    "name": "Correction tape",
+    "source": "https://commons.wikimedia.org/wiki/File:Correction_tape_by_Jinuo_20230316_191713.jpg",
+    "credit": "Wiki Farazi",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "lookalikes": [
+      "Tape dispenser",
+      "Adhesive roller",
+      "Label dispenser"
+    ],
+    "image": "/games/media/zoomrot-correction-tape.webp"
+  },
+  {
+    "id": "crochet-hook",
+    "name": "Crochet hook",
+    "source": "https://commons.wikimedia.org/wiki/File:Wave_Crochet_Hook.jpg",
+    "credit": "Shalni verma",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Knitting needle",
+      "Cable needle",
+      "Tatting shuttle"
+    ],
+    "image": "/games/media/zoomrot-crochet-hook.webp"
+  },
+  {
+    "id": "door-handle",
+    "name": "Door handle",
+    "source": "https://commons.wikimedia.org/wiki/File:Door_Handle_7.jpg",
+    "credit": "Margeorge",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Door knocker",
+      "Deadbolt",
+      "Letterbox"
+    ],
+    "image": "/games/media/zoomrot-door-handle.webp"
+  },
+  {
+    "id": "door-knocker",
+    "name": "Door knocker",
+    "source": "https://commons.wikimedia.org/wiki/File:Door_Knocker,Udaipur_City_Palace,_Rajasthan.jpg",
+    "credit": "Sujay25",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Doorbell",
+      "Letterbox",
+      "Escutcheon"
+    ],
+    "image": "/games/media/zoomrot-door-knocker.webp"
+  },
+  {
+    "id": "dragon-fruit",
+    "name": "Dragon fruit",
+    "source": "https://commons.wikimedia.org/wiki/File:Dragon_fruit_in_Bangladesh.jpg",
+    "credit": "Ahp101",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Passion fruit",
+      "Horned melon",
+      "Guava"
+    ],
+    "image": "/games/media/zoomrot-dragon-fruit.webp"
+  },
+  {
+    "id": "earbuds",
+    "name": "Earbuds",
+    "source": "https://commons.wikimedia.org/wiki/File:Sennheiser_earphones.jpg",
+    "credit": "Gpkp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Hearing aids",
+      "Earplugs",
+      "In-ear monitors"
+    ],
+    "image": "/games/media/zoomrot-earbuds.webp"
   }
 ]

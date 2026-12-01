@@ -1,5 +1,9 @@
-"""Rebuild the curated, licensed photo decks; gameplay makes no external requests."""
+"""Rebuild the curated, licensed photo decks; gameplay makes no external requests.
+
+uv run --with pillow==13.0.0 python scripts/fetch-visual-assets.py
+"""
 import html
+import io
 import json
 import re
 import time
@@ -27,7 +31,7 @@ def get(url):
 
 
 def clean(value):
-    return html.unescape(re.sub('<[^>]+>', '', value)).strip()
+    return ' '.join(html.unescape(re.sub('<[^>]+>', ' ', value)).split())
 
 
 previous = {game: {row['id']: row for row in json.loads((ROOT / f'dist/games/data/{game}.json').read_text())}
@@ -36,13 +40,15 @@ pending = [row for game, deck in DECKS.items() for row in deck
            if row['id'] not in previous[game] or not (ROOT / 'dist' / previous[game][row['id']]['image'].lstrip('/')).exists()]
 infos = {}
 # Commons accepts at most 50 titles; smaller batches also keep request URLs short.
-for start in range(0, len(pending), 20):
-    query = urllib.parse.urlencode(dict(action='query', format='json',
-        titles='|'.join('File:' + row['file'] for row in pending[start:start + 20]),
-        prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=1000))
-    response = json.loads(get('https://commons.wikimedia.org/w/api.php?' + query))
-    infos.update({page['title'].removeprefix('File:'): page['imageinfo'][0]
-                  for page in response['query']['pages'].values() if 'imageinfo' in page})
+for width in sorted({row.get('thumbnailWidth', 1000) for row in pending}):
+    matching = [row for row in pending if row.get('thumbnailWidth', 1000) == width]
+    for start in range(0, len(matching), 20):
+        query = urllib.parse.urlencode(dict(action='query', format='json',
+            titles='|'.join('File:' + row['file'] for row in matching[start:start + 20]),
+            prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=width))
+        response = json.loads(get('https://commons.wikimedia.org/w/api.php?' + query))
+        infos.update({page['title'].removeprefix('File:').replace('_', ' '): page['imageinfo'][0]
+                      for page in response['query']['pages'].values() if 'imageinfo' in page})
 
 media = ROOT / 'dist/games/media'
 media.mkdir(parents=True, exist_ok=True)
@@ -55,7 +61,7 @@ for game, deck in DECKS.items():
         if old and (ROOT / 'dist' / old['image'].lstrip('/')).exists():
             row = dict(old)
         else:
-            info = infos[source['file']]
+            info = infos[source['file'].replace('_', ' ')]
             meta = info['extmetadata']
             license_name = clean(meta.get('LicenseShortName', {}).get('value', ''))
             if not any(term in license_name.lower() for term in ['public domain', 'cc0', 'cc by', 'cc-by']):
@@ -64,6 +70,16 @@ for game, deck in DECKS.items():
             ext = 'jpg' if content.startswith(b'\xff\xd8') else 'png' if content.startswith(b'\x89PNG') else 'webp' if content[8:12] == b'WEBP' else None
             if not ext:
                 raise ValueError('Not a raster photo: ' + source['file'])
+            if source.get('format') == 'webp':
+                from PIL import Image, ImageOps
+                with Image.open(io.BytesIO(content)) as image:
+                    image = ImageOps.exif_transpose(image).convert('RGB')
+                    width = source.get('thumbnailWidth', 1000)
+                    image.thumbnail((width, width))
+                    output = io.BytesIO()
+                    image.save(output, 'WEBP', quality=source.get('webpQuality', 85), method=4)
+                    content = output.getvalue()
+                    ext = 'webp'
             filename = f'{game}-{identity}.{ext}'
             (media / filename).write_bytes(content)
             row = dict(id=identity, name=source['name'], image='/games/media/' + filename,

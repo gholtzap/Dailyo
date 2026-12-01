@@ -44,6 +44,11 @@ if (actualWorld) {
 }
 const split = {
   "node tests/rush.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
+  "node tests/content-expansion.mjs": [390, 1440].flatMap((width) =>
+    ["light", "dark"].map(
+      (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+    ),
+  ),
   "node tests/cities-atlas.mjs": [390, 1440].flatMap((width) =>
     ["light", "dark"].map(
       (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,

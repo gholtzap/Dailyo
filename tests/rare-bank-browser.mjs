@@ -130,7 +130,7 @@ try {
           () =>
             JSON.parse(localStorage.getItem("dailyo:rare:v1:practice")).seed,
         ),
-        /^practice:everyday1-/,
+        /^practice:expanded1-/,
       );
     }
     const seen = new Set();

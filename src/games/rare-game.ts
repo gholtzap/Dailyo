@@ -10,6 +10,7 @@ import {
   rareDeck,
   newRarePracticeSeed,
   rareConsumerPracticePrefix,
+  rareExpandedPracticePrefix,
   rareMaximum,
   rareRounds,
   rareSeconds,
@@ -87,7 +88,8 @@ function load(fresh = false) {
   if (
     mode === "practice" &&
     state.phase === "ready" &&
-    !seed.startsWith(rareConsumerPracticePrefix)
+    !seed.startsWith(rareConsumerPracticePrefix) &&
+    !seed.startsWith(rareExpandedPracticePrefix)
   ) {
     seed = newRarePracticeSeed();
     deck = rareDeck(seed);

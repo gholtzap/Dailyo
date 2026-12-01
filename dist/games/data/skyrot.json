@@ -1046,5 +1046,2161 @@
       "madrid",
       "barcelona"
     ]
+  },
+  {
+    "id": "adelaide",
+    "name": "Adelaide",
+    "source": "https://commons.wikimedia.org/wiki/File:Adelaide_Metropol.png",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Brisbane",
+      "Canberra",
+      "Darwin"
+    ],
+    "image": "/games/media/skyrot-adelaide.webp"
+  },
+  {
+    "id": "albuquerque",
+    "name": "Albuquerque",
+    "source": "https://commons.wikimedia.org/wiki/File:Albuquerque_1974.jpg",
+    "credit": "USGS Landsat",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Phoenix",
+      "Tucson",
+      "Denver"
+    ],
+    "image": "/games/media/skyrot-albuquerque.webp"
+  },
+  {
+    "id": "amman",
+    "name": "Amman",
+    "source": "https://commons.wikimedia.org/wiki/File:Satellite_image_of_Amman,_Jordan.jpg",
+    "credit": "NASA Earth Observatory image created by Jesse Allen, using Landsat data provided by the United States Geological Survey. Caption by Michon Scott.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Beirut",
+      "Damascus",
+      "Jerusalem"
+    ],
+    "image": "/games/media/skyrot-amman.webp"
+  },
+  {
+    "id": "anchorage",
+    "name": "Anchorage",
+    "source": "https://commons.wikimedia.org/wiki/File:Anchorage,_Alaska_(MODIS_2019-02-17).jpg",
+    "credit": "MODIS Land Rapid Response Team, NASA GSFC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Juneau",
+      "Seattle",
+      "Portland, Oregon"
+    ],
+    "image": "/games/media/skyrot-anchorage.webp"
+  },
+  {
+    "id": "arequipa",
+    "name": "Arequipa",
+    "source": "https://commons.wikimedia.org/wiki/File:El_Misti_Volcano_and_Arequipa,_Peru.jpg",
+    "credit": "This image was taken by the NASA Expedition 21 crew",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Cusco",
+      "Bogotá",
+      "Cali"
+    ],
+    "image": "/games/media/skyrot-arequipa.webp"
+  },
+  {
+    "id": "asuncion",
+    "name": "Asunción",
+    "source": "https://commons.wikimedia.org/wiki/File:Asuncion,_Paraguay.JPG",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Montevideo",
+      "Rosario, Argentina",
+      "Córdoba, Argentina"
+    ],
+    "image": "/games/media/skyrot-asuncion.webp"
+  },
+  {
+    "id": "atlanta",
+    "name": "Atlanta",
+    "source": "https://commons.wikimedia.org/wiki/File:Landsat_1_Atlanta_Metropolitan_Region.jpg",
+    "credit": "NASA/Earth Observatory",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Charleston, West Virginia",
+      "Cleveland",
+      "Columbus, Ohio"
+    ],
+    "image": "/games/media/skyrot-atlanta.webp"
+  },
+  {
+    "id": "austin",
+    "name": "Austin",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-46_Austin_Texas.jpg",
+    "credit": "NASA/Tim Kopra",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Dallas",
+      "El Paso",
+      "Fort Worth"
+    ],
+    "image": "/games/media/skyrot-austin.webp"
+  },
+  {
+    "id": "baku",
+    "name": "Baku",
+    "source": "https://commons.wikimedia.org/wiki/File:Baku,_Azerbaijan,_satellite_image,_LandSat-5,_2010-09-06.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Yerevan",
+      "Tbilisi",
+      "Tashkent"
+    ],
+    "image": "/games/media/skyrot-baku.webp"
+  },
+  {
+    "id": "baltimore",
+    "name": "Baltimore",
+    "source": "https://commons.wikimedia.org/wiki/File:Baltimore,_MD_(ASTER).jpg",
+    "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Hartford",
+      "Norfolk, Virginia",
+      "Philadelphia"
+    ],
+    "image": "/games/media/skyrot-baltimore.webp"
+  },
+  {
+    "id": "basra",
+    "name": "Basra",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS059-E-113878_-_View_of_Iran_and_Iraq,_Shatt_al-Arab,_Basra,_Abadan_Island,_Persian_Gulf,_Karun_river,_Ahwaz_(cropped).jpg",
+    "credit": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Baghdad",
+      "Kuwait City",
+      "Manama"
+    ],
+    "image": "/games/media/skyrot-basra.webp"
+  },
+  {
+    "id": "beirut",
+    "name": "Beirut",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-65_Beirut_Rafic_Hariri_International_Airport,_Lebanon.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Damascus",
+      "Jerusalem",
+      "Aleppo"
+    ],
+    "image": "/games/media/skyrot-beirut.webp"
+  },
+  {
+    "id": "belgrade",
+    "name": "Belgrade",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-34_Belgrade,_Republic_of_Serbia.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Bishkek",
+      "Sofia",
+      "Skopje"
+    ],
+    "image": "/games/media/skyrot-belgrade.webp"
+  },
+  {
+    "id": "belo-horizonte",
+    "name": "Belo Horizonte",
+    "source": "https://commons.wikimedia.org/wiki/File:Belo_Horizonte,_Minas_Gerais,_Brazil_satellite_shot.JPG",
+    "credit": "Expedition 1 crew member",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Brasilia",
+      "Curitiba",
+      "Fortaleza"
+    ],
+    "image": "/games/media/skyrot-belo-horizonte.webp"
+  },
+  {
+    "id": "benghazi",
+    "name": "Benghazi",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-47_Benghazi,_Libya.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tripoli",
+      "Tunis",
+      "Algiers"
+    ],
+    "image": "/games/media/skyrot-benghazi.webp"
+  },
+  {
+    "id": "bilbao",
+    "name": "Bilbao",
+    "source": "https://commons.wikimedia.org/wiki/File:Bilbao_Spain_13Mar2018_SkySat.jpg",
+    "credit": "Planet Labs, Inc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Granada",
+      "Málaga",
+      "Valencia"
+    ],
+    "image": "/games/media/skyrot-bilbao.webp"
+  },
+  {
+    "id": "bogota",
+    "name": "Bogotá",
+    "source": "https://commons.wikimedia.org/wiki/File:Bogota,_Colombia.jpg",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Cali",
+      "Guayaquil",
+      "La Paz"
+    ],
+    "image": "/games/media/skyrot-bogota.webp"
+  },
+  {
+    "id": "bonn",
+    "name": "Bonn",
+    "source": "https://commons.wikimedia.org/wiki/File:Region_Bonn.JPG",
+    "credit": "NASA World Wind",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Dortmund",
+      "Dresden",
+      "Düsseldorf"
+    ],
+    "image": "/games/media/skyrot-bonn.webp"
+  },
+  {
+    "id": "brasilia",
+    "name": "Brasilia",
+    "source": "https://commons.wikimedia.org/wiki/File:Partial_view_of_Bras%C3%ADlia,_Brazil.jpg",
+    "credit": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Curitiba",
+      "Fortaleza",
+      "Maceió"
+    ],
+    "image": "/games/media/skyrot-brasilia.webp"
+  },
+  {
+    "id": "brisbane",
+    "name": "Brisbane",
+    "source": "https://commons.wikimedia.org/wiki/File:2011_Flooding_in_Brisbane_Suburbs.JPG",
+    "credit": "ISS Expedition 26 crew",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Canberra",
+      "Darwin",
+      "Hobart"
+    ],
+    "image": "/games/media/skyrot-brisbane.webp"
+  },
+  {
+    "id": "bucharest",
+    "name": "Bucharest",
+    "source": "https://commons.wikimedia.org/wiki/File:Bucharest_night_from_the_International_Space_Station.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Belgrade",
+      "Bishkek",
+      "Sofia"
+    ],
+    "image": "/games/media/skyrot-bucharest.webp"
+  },
+  {
+    "id": "canberra",
+    "name": "Canberra",
+    "source": "https://commons.wikimedia.org/wiki/File:149.13791E_35_canberra.JPG",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Darwin",
+      "Hobart",
+      "Perth"
+    ],
+    "image": "/games/media/skyrot-canberra.webp"
+  },
+  {
+    "id": "cancun",
+    "name": "Cancún",
+    "source": "https://commons.wikimedia.org/wiki/File:Landsat_Cancun_Mexico.jpg",
+    "credit": "user:Tom",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Guadalajara",
+      "Monterrey",
+      "Tijuana"
+    ],
+    "image": "/games/media/skyrot-cancun.webp"
+  },
+  {
+    "id": "cardiff",
+    "name": "Cardiff",
+    "source": "https://commons.wikimedia.org/wiki/File:Cardiff_from_the_International_Space_Station_2013-03-16.jpg",
+    "credit": "NASA/Chris Hadfield",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Cork",
+      "Dublin",
+      "Edinburgh"
+    ],
+    "image": "/games/media/skyrot-cardiff.webp"
+  },
+  {
+    "id": "charleston-west-virginia",
+    "name": "Charleston, West Virginia",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-062-E-124061_(Charleston).jpg",
+    "credit": "Astronaut photograph ISS062-E-124061 was acquired on April 3, 2020, with a Nikon D5 digital camera using a 290 millimeter lens and is provided by the ISS Crew Earth Observations Facility and the Earth Science and Remote Sensing Unit, Johnson Space Center. The image was taken by a member of the Expedition 62 crew. The image has been cropped and enhanced to improve contrast, and lens artifacts have been removed. Caption by Sara Schmidt, GeoControl Systems, JETS Contract at NASA-JSC.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Cleveland",
+      "Columbus, Ohio",
+      "Detroit"
+    ],
+    "image": "/games/media/skyrot-charleston-west-virginia.webp"
+  },
+  {
+    "id": "chennai",
+    "name": "Chennai",
+    "source": "https://commons.wikimedia.org/wiki/File:Chennai,_on_India%27s_southern_coast_along_the_Bay_of_Bengal_(iss074e0543247).jpg",
+    "credit": "NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Kochi",
+      "Kolkata",
+      "Hyderabad, India"
+    ],
+    "image": "/games/media/skyrot-chennai.webp"
+  },
+  {
+    "id": "christchurch",
+    "name": "Christchurch",
+    "source": "https://commons.wikimedia.org/wiki/File:Canterbury_Plains_and_Banks_Peninsula,_New_Zealand_(ISS-65).jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Dunedin",
+      "Queenstown",
+      "Wellington"
+    ],
+    "image": "/games/media/skyrot-christchurch.webp"
+  },
+  {
+    "id": "colombo",
+    "name": "Colombo",
+    "source": "https://commons.wikimedia.org/wiki/File:Colombo_79.87379E_6.92710N.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Dhaka",
+      "Chittagong",
+      "Kathmandu"
+    ],
+    "image": "/games/media/skyrot-colombo.webp"
+  },
+  {
+    "id": "columbus-ohio",
+    "name": "Columbus, Ohio",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-23_Columbus,_Ohio.jpg",
+    "credit": "NASA Astronaut",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Detroit",
+      "Indianapolis",
+      "Jacksonville"
+    ],
+    "image": "/games/media/skyrot-columbus-ohio.webp"
+  },
+  {
+    "id": "copenhagen",
+    "name": "Copenhagen",
+    "source": "https://commons.wikimedia.org/wiki/File:Copenhagen_12.57744E_55.66605N.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Oslo",
+      "Stockholm",
+      "Bergen"
+    ],
+    "image": "/games/media/skyrot-copenhagen.webp"
+  },
+  {
+    "id": "cork",
+    "name": "Cork",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-56_Cork,_Ireland_with_the_River_Lee_and_surrounding_areas.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Dublin",
+      "Edinburgh",
+      "Glasgow"
+    ],
+    "image": "/games/media/skyrot-cork.webp"
+  },
+  {
+    "id": "curitiba",
+    "name": "Curitiba",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-67_City_lights_of_Curitiba,_Brazil.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Fortaleza",
+      "Maceió",
+      "Manaus"
+    ],
+    "image": "/games/media/skyrot-curitiba.webp"
+  },
+  {
+    "id": "dakar",
+    "name": "Dakar",
+    "source": "https://commons.wikimedia.org/wiki/File:Dakar_2.jpg",
+    "credit": "anttilipponen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Abidjan",
+      "Douala",
+      "Lagos"
+    ],
+    "image": "/games/media/skyrot-dakar.webp"
+  },
+  {
+    "id": "dalian",
+    "name": "Dalian",
+    "source": "https://commons.wikimedia.org/wiki/File:Dalian,_China,_satellite_image,_LandSat-5,_2010-08-03.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Guangzhou",
+      "Hangzhou",
+      "Macau"
+    ],
+    "image": "/games/media/skyrot-dalian.webp"
+  },
+  {
+    "id": "dallas",
+    "name": "Dallas",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-46_Dallas,_Texas.jpg",
+    "credit": "NASA/Tim Kopra",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "El Paso",
+      "Fort Worth",
+      "Houston"
+    ],
+    "image": "/games/media/skyrot-dallas.webp"
+  },
+  {
+    "id": "damascus",
+    "name": "Damascus",
+    "source": "https://commons.wikimedia.org/wiki/File:Damascus,_Syria.JPG",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Jerusalem",
+      "Aleppo",
+      "Amman"
+    ],
+    "image": "/games/media/skyrot-damascus.webp"
+  },
+  {
+    "id": "dammam",
+    "name": "Dammam",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-62_Dammam,_Eastern_Province_of_Saudi_Arabia.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Basra",
+      "Baghdad",
+      "Kuwait City"
+    ],
+    "image": "/games/media/skyrot-dammam.webp"
+  },
+  {
+    "id": "darwin",
+    "name": "Darwin",
+    "source": "https://commons.wikimedia.org/wiki/File:Van_Diemen_Gulf_%26_Darwin,_Australia_(35099989186).jpg",
+    "credit": "O.V.E.R.V.I.E.W.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Hobart",
+      "Perth",
+      "Gold Coast"
+    ],
+    "image": "/games/media/skyrot-darwin.webp"
+  },
+  {
+    "id": "detroit",
+    "name": "Detroit",
+    "source": "https://commons.wikimedia.org/wiki/File:Landsat_4_First_Light_Image_of_Detroit.png",
+    "credit": "USGS/NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Indianapolis",
+      "Jacksonville",
+      "Kansas City"
+    ],
+    "image": "/games/media/skyrot-detroit.webp"
+  },
+  {
+    "id": "dhaka",
+    "name": "Dhaka",
+    "source": "https://commons.wikimedia.org/wiki/File:Dhaka_oli_202279_lrg.jpg",
+    "credit": "Landsat",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Chittagong",
+      "Kathmandu",
+      "Colombo"
+    ],
+    "image": "/games/media/skyrot-dhaka.webp"
+  },
+  {
+    "id": "durban",
+    "name": "Durban",
+    "source": "https://commons.wikimedia.org/wiki/File:Durban,_South_Africa_by_Planet_Labs,_Port_of_Durban.jpg",
+    "credit": "Planet Labs, Inc.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Antananarivo",
+      "Maputo",
+      "Port Louis"
+    ],
+    "image": "/games/media/skyrot-durban.webp"
+  },
+  {
+    "id": "dushanbe",
+    "name": "Dushanbe",
+    "source": "https://commons.wikimedia.org/wiki/File:Dushanbe,_Tajikistan_(satellite_view).jpg",
+    "credit": "Axelspace Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Baku",
+      "Yerevan",
+      "Tbilisi"
+    ],
+    "image": "/games/media/skyrot-dushanbe.webp"
+  },
+  {
+    "id": "edinburgh",
+    "name": "Edinburgh",
+    "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_observed_by_ASTER_on_Terra_satellite.jpg",
+    "credit": "NASA/GSFC/METI/ERSDAC/JAROS, and U.S./Japan ASTER Science Team",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Glasgow",
+      "Leeds",
+      "Limerick"
+    ],
+    "image": "/games/media/skyrot-edinburgh.webp"
+  },
+  {
+    "id": "edmonton",
+    "name": "Edmonton",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-56_Edmonton,_Alberta_with_North_Saskatchewan_River.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Halifax",
+      "London, Ontario",
+      "Ottawa"
+    ],
+    "image": "/games/media/skyrot-edmonton.webp"
+  },
+  {
+    "id": "eindhoven",
+    "name": "Eindhoven",
+    "source": "https://commons.wikimedia.org/wiki/File:Eindhoven-5.48E-51.44N.jpg",
+    "credit": "Photograph: NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "image": "/games/media/skyrot-eindhoven.webp",
+    "lookalikes": [
+      "Tilburg",
+      "Breda",
+      "Enschede"
+    ]
+  },
+  {
+    "id": "el-paso",
+    "name": "El Paso",
+    "source": "https://commons.wikimedia.org/wiki/File:El_Paso,_Texas_(ASTER).jpg",
+    "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Fort Worth",
+      "Houston",
+      "San Antonio"
+    ],
+    "image": "/games/media/skyrot-el-paso.webp"
+  },
+  {
+    "id": "fortaleza",
+    "name": "Fortaleza",
+    "source": "https://commons.wikimedia.org/wiki/File:Fortaleza_LANDSAT_7.JPG",
+    "credit": "MIRANDA, E. E. de; COUTINHO, A. C. (Coord.). Brasil Visto do Espaço. Campinas: Embrapa Monitoramento por Satélite, 2004. Disponível em: < http://www.cdbrasil.cnpm.embrapa.br >. Acesso em: 3 jul. 2008.",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "lookalikes": [
+      "Maceió",
+      "Manaus",
+      "Porto Alegre"
+    ],
+    "image": "/games/media/skyrot-fortaleza.webp"
+  },
+  {
+    "id": "gaborone",
+    "name": "Gaborone",
+    "source": "https://commons.wikimedia.org/wiki/File:Gaborone_25.92305E_24.68895S.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Kampala",
+      "Khartoum",
+      "Kigali"
+    ],
+    "image": "/games/media/skyrot-gaborone.webp"
+  },
+  {
+    "id": "geneva",
+    "name": "Geneva",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake-Geneva-west-satellite-v1.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Prague",
+      "Vienna",
+      "Zurich"
+    ],
+    "image": "/games/media/skyrot-geneva.webp"
+  },
+  {
+    "id": "ghent",
+    "name": "Ghent",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS075-E-10499_-_View_of_Belgium_-_Gent_(Ghent)_-_Wetteren_-_Schelde_-_Donkmeer_(cropped).jpg",
+    "credit": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Utrecht",
+      "The Hague",
+      "Rotterdam"
+    ],
+    "image": "/games/media/skyrot-ghent.webp"
+  },
+  {
+    "id": "guadalajara",
+    "name": "Guadalajara",
+    "source": "https://commons.wikimedia.org/wiki/File:World_Cup_Fever_in_Guadalajara_(1226773_-_oli_20260427).jpg",
+    "credit": "NASA Earth Observatory / Lauren Dauphin",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Monterrey",
+      "Tijuana",
+      "Mexico City"
+    ],
+    "image": "/games/media/skyrot-guadalajara.webp"
+  },
+  {
+    "id": "guatemala-city",
+    "name": "Guatemala City",
+    "source": "https://commons.wikimedia.org/wiki/File:Guatemala_City_Metropolitan_Area_Satellite_view.jpg",
+    "credit": "Antti Lipponen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Havana",
+      "Kingston, Jamaica",
+      "Panama City"
+    ],
+    "image": "/games/media/skyrot-guatemala-city.webp"
+  },
+  {
+    "id": "hangzhou",
+    "name": "Hangzhou",
+    "source": "https://commons.wikimedia.org/wiki/File:Hangzhou,_China%E2%80%94home_to_approximately_13_million_people_(iss073e0420079).jpg",
+    "credit": "NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Macau",
+      "Nanjing",
+      "Qingdao"
+    ],
+    "image": "/games/media/skyrot-hangzhou.webp"
+  },
+  {
+    "id": "havana",
+    "name": "Havana",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Havana,_Cuba_(3096).jpg",
+    "credit": "ISS005-E-18035, taken 22 October 2002, was provided by the Earth Sciences and Image Analysis Laboratory at Johnson Space Center. Additional images taken by astronauts and cosmonauts can be viewed at the NASA-JSC Gateway to Astronaut Photography of Earth.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Kingston, Jamaica",
+      "Panama City",
+      "Paramaribo"
+    ],
+    "image": "/games/media/skyrot-havana.webp"
+  },
+  {
+    "id": "honolulu",
+    "name": "Honolulu",
+    "source": "https://commons.wikimedia.org/wiki/File:Honolulu_(satellite_photograph_-_22_12_2009).jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Suva",
+      "Papeete",
+      "Nouméa"
+    ],
+    "image": "/games/media/skyrot-honolulu.webp"
+  },
+  {
+    "id": "houston",
+    "name": "Houston",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_Houston_Landsat.jpg",
+    "credit": "United States Geological Survey",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "San Antonio",
+      "Austin",
+      "Dallas"
+    ],
+    "image": "/games/media/skyrot-houston.webp"
+  },
+  {
+    "id": "hue",
+    "name": "Hue",
+    "source": "https://commons.wikimedia.org/wiki/File:Aster_Hue_City.jpg",
+    "credit": "NASA/JPL/Caltech",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Kota Kinabalu",
+      "Kuching",
+      "Luang Prabang"
+    ],
+    "image": "/games/media/skyrot-hue.webp"
+  },
+  {
+    "id": "indianapolis",
+    "name": "Indianapolis",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA_Satellite_Captures_Super_Bowl_Cities_-_Indianapolis_(6813844367).jpg",
+    "credit": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Jacksonville",
+      "Kansas City",
+      "Madison"
+    ],
+    "image": "/games/media/skyrot-indianapolis.webp"
+  },
+  {
+    "id": "jacksonville",
+    "name": "Jacksonville",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_Jacksonville_Landsat.PNG",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Kansas City",
+      "Madison",
+      "Memphis"
+    ],
+    "image": "/games/media/skyrot-jacksonville.webp"
+  },
+  {
+    "id": "kansas-city",
+    "name": "Kansas City",
+    "source": "https://commons.wikimedia.org/wiki/File:Kansas_City_Natural_Color_Landsat.jpg",
+    "credit": "Earth Resources Observation and Science (EROS) Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Madison",
+      "Memphis",
+      "Milwaukee"
+    ],
+    "image": "/games/media/skyrot-kansas-city.webp"
+  },
+  {
+    "id": "kathmandu",
+    "name": "Kathmandu",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathmandu,_Nepal_Astronaut_Imagery.JPG",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Colombo",
+      "Dhaka",
+      "Chittagong"
+    ],
+    "image": "/games/media/skyrot-kathmandu.webp"
+  },
+  {
+    "id": "khartoum",
+    "name": "Khartoum",
+    "source": "https://commons.wikimedia.org/wiki/File:Iss064e004061_(Nov_11,_2020)_---_This_nighttime_shot_from_the_International_Space_Station_shows_Khartoum,_the_capital_of_Sudan,_surrounded_by_the_Nile,_Blue_Nile_and_White_Nile_Rivers.jpg",
+    "credit": "NASA Johnson Space Center / VIV",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Kigali",
+      "Lusaka",
+      "Windhoek"
+    ],
+    "image": "/games/media/skyrot-khartoum.webp"
+  },
+  {
+    "id": "kigali",
+    "name": "Kigali",
+    "source": "https://commons.wikimedia.org/wiki/File:Kigali,_Rwanda_(satellite_view).jpg",
+    "credit": "Axelspace Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Lusaka",
+      "Windhoek",
+      "Harare"
+    ],
+    "image": "/games/media/skyrot-kigali.webp"
+  },
+  {
+    "id": "kingston-jamaica",
+    "name": "Kingston, Jamaica",
+    "source": "https://commons.wikimedia.org/wiki/File:Kingston,_Jamaica.JPG",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Panama City",
+      "Paramaribo",
+      "Port of Spain"
+    ],
+    "image": "/games/media/skyrot-kingston-jamaica.webp"
+  },
+  {
+    "id": "kolkata",
+    "name": "Kolkata",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_Kolkata_Landsat.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Hyderabad, India",
+      "Bhopal",
+      "Lucknow"
+    ],
+    "image": "/games/media/skyrot-kolkata.webp"
+  },
+  {
+    "id": "kyoto",
+    "name": "Kyoto",
+    "source": "https://commons.wikimedia.org/wiki/File:Kyoto,_Japan_(satellite_view)_croped.jpg",
+    "credit": "Axelspace Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Nagasaki",
+      "Nagoya",
+      "Sendai"
+    ],
+    "image": "/games/media/skyrot-kyoto.webp"
+  },
+  {
+    "id": "la-paz",
+    "name": "La Paz",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Paz,_Bolivia_(lapaz).jpg",
+    "credit": "NASA/USGS (Landsat)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Lima",
+      "Medellín",
+      "Quito"
+    ],
+    "image": "/games/media/skyrot-la-paz.webp"
+  },
+  {
+    "id": "lahore",
+    "name": "Lahore",
+    "source": "https://commons.wikimedia.org/wiki/File:Lahore,_Pakistan,_home_to_approximately_14_8_million_people_(iss073e0763605).jpg",
+    "credit": "NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Rawalpindi",
+      "Islamabad",
+      "Kabul"
+    ],
+    "image": "/games/media/skyrot-lahore.webp"
+  },
+  {
+    "id": "leipzig",
+    "name": "Leipzig",
+    "source": "https://commons.wikimedia.org/wiki/File:Leipzig-1970-11-25.jpg",
+    "credit": "U.S. Geological Survey",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "image": "/games/media/skyrot-leipzig.webp",
+    "lookalikes": [
+      "Dresden",
+      "Chemnitz",
+      "Halle"
+    ]
+  },
+  {
+    "id": "libreville",
+    "name": "Libreville",
+    "source": "https://commons.wikimedia.org/wiki/File:Libreville_%26_Estuary_of_the_Komo_River,_Gabon.jpg",
+    "credit": "SentinelHub",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Luanda",
+      "Yaoundé",
+      "Accra"
+    ],
+    "image": "/games/media/skyrot-libreville.webp"
+  },
+  {
+    "id": "lille",
+    "name": "Lille",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS075-E-10476_-_View_of_France_-_Lille_-_Roubaix_(cropped).jpg",
+    "credit": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Lyon",
+      "Marseille",
+      "Nantes"
+    ],
+    "image": "/games/media/skyrot-lille.webp"
+  },
+  {
+    "id": "liverpool",
+    "name": "Liverpool",
+    "source": "https://commons.wikimedia.org/wiki/File:Liverpool_Bay.png",
+    "credit": "Smurrayinchester",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Manchester",
+      "Newcastle upon Tyne",
+      "Oxford"
+    ],
+    "image": "/games/media/skyrot-liverpool.webp"
+  },
+  {
+    "id": "ljubljana",
+    "name": "Ljubljana",
+    "source": "https://commons.wikimedia.org/wiki/File:Ljubljana_22.jpg",
+    "credit": "anttilipponen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Bucharest",
+      "Belgrade",
+      "Bishkek"
+    ],
+    "image": "/games/media/skyrot-ljubljana.webp"
+  },
+  {
+    "id": "lodz",
+    "name": "Łódź",
+    "source": "https://commons.wikimedia.org/wiki/File:%C5%81%C3%B3d%C5%BA_and_vicinities,_Poland,_LandSat-5_false_color_satellite_image,_2011-09-26.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Poznań",
+      "Warsaw",
+      "Gdansk"
+    ],
+    "image": "/games/media/skyrot-lodz.webp"
+  },
+  {
+    "id": "luanda",
+    "name": "Luanda",
+    "source": "https://commons.wikimedia.org/wiki/File:Luanda_13.23266E_8.80761S.jpg",
+    "credit": "Photograph: NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Yaoundé",
+      "Accra",
+      "Dakar"
+    ],
+    "image": "/games/media/skyrot-luanda.webp"
+  },
+  {
+    "id": "lucknow",
+    "name": "Lucknow",
+    "source": "https://commons.wikimedia.org/wiki/File:The_city_lights_of_Lucknow,_India_(iss069e010770).jpg",
+    "credit": "NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Mumbai",
+      "Delhi",
+      "Chennai"
+    ],
+    "image": "/games/media/skyrot-lucknow.webp"
+  },
+  {
+    "id": "lusaka",
+    "name": "Lusaka",
+    "source": "https://commons.wikimedia.org/wiki/File:Lusaka,_Zambia.JPG",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Windhoek",
+      "Harare",
+      "Pretoria"
+    ],
+    "image": "/games/media/skyrot-lusaka.webp"
+  },
+  {
+    "id": "luxembourg-city",
+    "name": "Luxembourg City",
+    "source": "https://commons.wikimedia.org/wiki/File:Luxembourg_City-_a_capital_shaped_by_valleys_(P-068879-00-28).tiff",
+    "credit": "Copernicus Sentinel-2 imagery, EK - GD DEFIS, EC - DG DEFIS, SPACETEC PARTNERS, CE - DG DEFIS",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Geneva",
+      "Prague",
+      "Vienna"
+    ],
+    "image": "/games/media/skyrot-luxembourg-city.webp"
+  },
+  {
+    "id": "lyon",
+    "name": "Lyon",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-61_Rh%C3%B4ne_river,_R%C3%A9servoir_du_Grande-Large,_Lyon_in_France.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Marseille",
+      "Nantes",
+      "Strasbourg"
+    ],
+    "image": "/games/media/skyrot-lyon.webp"
+  },
+  {
+    "id": "macau",
+    "name": "Macau",
+    "source": "https://commons.wikimedia.org/wiki/File:Geography_of_Macau.png",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Nanjing",
+      "Qingdao",
+      "Shenzhen"
+    ],
+    "image": "/games/media/skyrot-macau.webp"
+  },
+  {
+    "id": "maceio",
+    "name": "Maceió",
+    "source": "https://commons.wikimedia.org/wiki/File:Capitais_do_Brasil_-_Capital_Cities_of_Brazil_-_Macei%C3%B3-AL_(36163980442).jpg",
+    "credit": "Coordenação-Geral de Observação da Terra/INPE from Brasil",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "lookalikes": [
+      "Manaus",
+      "Porto Alegre",
+      "Recife"
+    ],
+    "image": "/games/media/skyrot-maceio.webp"
+  },
+  {
+    "id": "madison",
+    "name": "Madison",
+    "source": "https://commons.wikimedia.org/wiki/File:Madison,_Wisconsin_from_the_ISS_2003.10.12.jpg",
+    "credit": "w:NASA Astronaut. ( w:Ed Lu of w:Expedition 7 was the only NASA astronaut on board ISS on this date.)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Memphis",
+      "Milwaukee",
+      "Minneapolis"
+    ],
+    "image": "/games/media/skyrot-madison.webp"
+  },
+  {
+    "id": "malaga",
+    "name": "Málaga",
+    "source": "https://commons.wikimedia.org/wiki/File:(M%C3%A1laga)_Strait_of_Gibraltar,_Mediterranean_Sea_(cropped).jpg",
+    "credit": "O.V.E.R.V.I.E.W.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Valencia",
+      "Seville",
+      "Barcelona"
+    ],
+    "image": "/games/media/skyrot-malaga.webp"
+  },
+  {
+    "id": "managua",
+    "name": "Managua",
+    "source": "https://commons.wikimedia.org/wiki/File:Managua,_Nicaragua_(satellite_view).jpg",
+    "credit": "Axelspace Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "San Salvador",
+      "Tegucigalpa",
+      "Guatemala City"
+    ],
+    "image": "/games/media/skyrot-managua.webp"
+  },
+  {
+    "id": "manama",
+    "name": "Manama",
+    "source": "https://commons.wikimedia.org/wiki/File:Manama,_Bahrain.jpg",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Dammam",
+      "Basra",
+      "Baghdad"
+    ],
+    "image": "/games/media/skyrot-manama.webp"
+  },
+  {
+    "id": "manaus",
+    "name": "Manaus",
+    "source": "https://commons.wikimedia.org/wiki/File:Manaus,_Brazil_(ASTER).jpg",
+    "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Porto Alegre",
+      "Recife",
+      "São Paulo"
+    ],
+    "image": "/games/media/skyrot-manaus.webp"
+  },
+  {
+    "id": "maputo",
+    "name": "Maputo",
+    "source": "https://commons.wikimedia.org/wiki/File:Delagoa_bay.jpg",
+    "credit": "Image Science and Analysis Laboratory, NASA-Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Port Louis",
+      "Durban",
+      "Antananarivo"
+    ],
+    "image": "/games/media/skyrot-maputo.webp"
+  },
+  {
+    "id": "marseille",
+    "name": "Marseille",
+    "source": "https://commons.wikimedia.org/wiki/File:Marseille_from_ISS_2017.jpg",
+    "credit": "taken by a member of the Expedition 50 crew.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Nantes",
+      "Strasbourg",
+      "Toulouse"
+    ],
+    "image": "/games/media/skyrot-marseille.webp"
+  },
+  {
+    "id": "mashhad",
+    "name": "Mashhad",
+    "source": "https://commons.wikimedia.org/wiki/File:Mashhad_iran.jpg",
+    "credit": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Mecca",
+      "Medina",
+      "Muscat"
+    ],
+    "image": "/games/media/skyrot-mashhad.webp"
+  },
+  {
+    "id": "mecca",
+    "name": "Mecca",
+    "source": "https://commons.wikimedia.org/wiki/File:Mecca_seen_from_international_space_station.png",
+    "credit": "NASA",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Medina",
+      "Muscat",
+      "Tehran"
+    ],
+    "image": "/games/media/skyrot-mecca.webp"
+  },
+  {
+    "id": "medellin",
+    "name": "Medellín",
+    "source": "https://commons.wikimedia.org/wiki/File:Medellin_75.58031W_6.24761N.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Quito",
+      "Arequipa",
+      "Cusco"
+    ],
+    "image": "/games/media/skyrot-medellin.webp"
+  },
+  {
+    "id": "medina",
+    "name": "Medina",
+    "source": "https://commons.wikimedia.org/wiki/File:Medina_from_ISS_2017.jpg",
+    "credit": "Astronaut photograph ISS052-E-8496, ISS",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Muscat",
+      "Tehran",
+      "Riyadh"
+    ],
+    "image": "/games/media/skyrot-medina.webp"
+  },
+  {
+    "id": "memphis",
+    "name": "Memphis",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-60_Downtown_Memphis,_Tennessee_on_the_Mississippi_River.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Milwaukee",
+      "Minneapolis",
+      "Nashville"
+    ],
+    "image": "/games/media/skyrot-memphis.webp"
+  },
+  {
+    "id": "milan",
+    "name": "Milan",
+    "source": "https://commons.wikimedia.org/wiki/File:Milan_from_the_ISS_in_2012_(iau1510b).tif",
+    "credit": "NASA/ESA",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "lookalikes": [
+      "Naples",
+      "Palermo",
+      "Trieste"
+    ],
+    "image": "/games/media/skyrot-milan.webp"
+  },
+  {
+    "id": "milwaukee",
+    "name": "Milwaukee",
+    "source": "https://commons.wikimedia.org/wiki/File:Milwaukee_Miller_Park_brewer_satellite_view.png",
+    "credit": "Photograph: NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Minneapolis",
+      "Nashville",
+      "Oklahoma City"
+    ],
+    "image": "/games/media/skyrot-milwaukee.webp"
+  },
+  {
+    "id": "minneapolis",
+    "name": "Minneapolis",
+    "source": "https://commons.wikimedia.org/wiki/File:Landsat_minneapolis_03282000.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Nashville",
+      "Oklahoma City",
+      "Orlando"
+    ],
+    "image": "/games/media/skyrot-minneapolis.webp"
+  },
+  {
+    "id": "mombasa",
+    "name": "Mombasa",
+    "source": "https://commons.wikimedia.org/wiki/File:Mombasa-Nasa-ISS.jpg",
+    "credit": "Image Science and Analysis Laboratory, NASA-Johnson Space Center. \"The Gateway to Astronaut Photography of Earth.\"",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "image": "/games/media/skyrot-mombasa.webp",
+    "lookalikes": [
+      "Dar es Salaam",
+      "Zanzibar City",
+      "Maputo"
+    ]
+  },
+  {
+    "id": "monterrey",
+    "name": "Monterrey",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-35_Night_image_of_Monterrey,_Mexico.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tijuana",
+      "Mexico City",
+      "Puebla"
+    ],
+    "image": "/games/media/skyrot-monterrey.webp"
+  },
+  {
+    "id": "montevideo",
+    "name": "Montevideo",
+    "source": "https://commons.wikimedia.org/wiki/File:Montevideo,_Uruguay,_city_and_vicinities,_LandSat-5_satellite_image,_near_natural_colors,_2011-08-21.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Rosario, Argentina",
+      "Córdoba, Argentina",
+      "Mendoza"
+    ],
+    "image": "/games/media/skyrot-montevideo.webp"
+  },
+  {
+    "id": "nagasaki",
+    "name": "Nagasaki",
+    "source": "https://commons.wikimedia.org/wiki/File:Nagasaki,_Japan.jpg",
+    "credit": "Axelspace Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Nagoya",
+      "Sendai",
+      "Tokyo"
+    ],
+    "image": "/games/media/skyrot-nagasaki.webp"
+  },
+  {
+    "id": "nashville",
+    "name": "Nashville",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-66_Nashville,_Tennessee_and_Cumberland_River.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Oklahoma City",
+      "Orlando",
+      "St. Louis"
+    ],
+    "image": "/games/media/skyrot-nashville.webp"
+  },
+  {
+    "id": "nicosia",
+    "name": "Nicosia",
+    "source": "https://commons.wikimedia.org/wiki/File:Satellite_picture_of_Nicosia.jpg",
+    "credit": "Earth Sciences and Image Analysis Laboratory, NASA Johnson Space Center. [2]",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Valletta",
+      "Riga",
+      "Reykjavík"
+    ],
+    "image": "/games/media/skyrot-nicosia.webp"
+  },
+  {
+    "id": "noumea",
+    "name": "Nouméa",
+    "source": "https://commons.wikimedia.org/wiki/File:Noum%C3%A9a,_New_Caledonia.jpg",
+    "credit": "Axelspace Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Honolulu",
+      "Suva",
+      "Papeete"
+    ],
+    "image": "/games/media/skyrot-noumea.webp"
+  },
+  {
+    "id": "oklahoma-city",
+    "name": "Oklahoma City",
+    "source": "https://commons.wikimedia.org/wiki/File:Iss071e516947_(Aug._18,_2024)_---_Oklahoma_City.jpg",
+    "credit": "NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Orlando",
+      "St. Louis",
+      "Tampa"
+    ],
+    "image": "/games/media/skyrot-oklahoma-city.webp"
+  },
+  {
+    "id": "oslo",
+    "name": "Oslo",
+    "source": "https://commons.wikimedia.org/wiki/File:Oslo_area.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Stockholm",
+      "Bergen",
+      "Trondheim"
+    ],
+    "image": "/games/media/skyrot-oslo.webp"
+  },
+  {
+    "id": "ottawa",
+    "name": "Ottawa",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-63_Ottawa_River_with_Rideau_and_Gatineau_Rivers_in_Ottawa,_Canada.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Québec City",
+      "Winnipeg",
+      "Montreal"
+    ],
+    "image": "/games/media/skyrot-ottawa.webp"
+  },
+  {
+    "id": "panama-city",
+    "name": "Panama City",
+    "source": "https://commons.wikimedia.org/wiki/File:Panama_City_and_Canal.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Paramaribo",
+      "Port of Spain",
+      "San Juan, Puerto Rico"
+    ],
+    "image": "/games/media/skyrot-panama-city.webp"
+  },
+  {
+    "id": "paramaribo",
+    "name": "Paramaribo",
+    "source": "https://commons.wikimedia.org/wiki/File:Paramaribo,_Suriname_(satellite_view).jpg",
+    "credit": "Axelspace Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Port of Spain",
+      "San Juan, Puerto Rico",
+      "San José, Costa Rica"
+    ],
+    "image": "/games/media/skyrot-paramaribo.webp"
+  },
+  {
+    "id": "perth",
+    "name": "Perth",
+    "source": "https://commons.wikimedia.org/wiki/File:Perth,_Australia,_is_split_by_the_Swan_River_(iss074e0376130).jpg",
+    "credit": "NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Gold Coast",
+      "Sydney",
+      "Melbourne"
+    ],
+    "image": "/games/media/skyrot-perth.webp"
+  },
+  {
+    "id": "philadelphia",
+    "name": "Philadelphia",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_Philadelphia_Landsat_(1).jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Portsmouth, Virginia",
+      "Richmond, Virginia",
+      "Rochester, New York"
+    ],
+    "image": "/games/media/skyrot-philadelphia.webp"
+  },
+  {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "source": "https://commons.wikimedia.org/wiki/File:Phoenix-aster_(ASTER).jpg",
+    "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tucson",
+      "Denver",
+      "Santa Fe"
+    ],
+    "image": "/games/media/skyrot-phoenix.webp"
+  },
+  {
+    "id": "port-of-spain",
+    "name": "Port of Spain",
+    "source": "https://commons.wikimedia.org/wiki/File:Port-of-Spain,_Trinidad_and_Tobago.JPG",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "San Juan, Puerto Rico",
+      "San José, Costa Rica",
+      "Santo Domingo"
+    ],
+    "image": "/games/media/skyrot-port-of-spain.webp"
+  },
+  {
+    "id": "port-said",
+    "name": "Port Said",
+    "source": "https://commons.wikimedia.org/wiki/File:Suez_Canal,_Port_Said_-_ISS_2.jpg",
+    "credit": "NASA astronaut",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "image": "/games/media/skyrot-port-said.webp",
+    "lookalikes": [
+      "Suez",
+      "Alexandria",
+      "Damietta"
+    ]
+  },
+  {
+    "id": "porto-alegre",
+    "name": "Porto Alegre",
+    "source": "https://commons.wikimedia.org/wiki/File:Porto_Alegre_(May_8,_2024).jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Recife",
+      "São Paulo",
+      "Belém"
+    ],
+    "image": "/games/media/skyrot-porto-alegre.webp"
+  },
+  {
+    "id": "porto",
+    "name": "Porto",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-32_Nighttime_image_of_Portugal_featuring_Porto_and_Vila_Nova_de_Gaia.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Coimbra",
+      "Lisbon",
+      "Faro"
+    ],
+    "image": "/games/media/skyrot-porto.webp"
+  },
+  {
+    "id": "portsmouth-virginia",
+    "name": "Portsmouth, Virginia",
+    "source": "https://commons.wikimedia.org/wiki/File:Newport_news_norfolk_portsmouth.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Richmond, Virginia",
+      "Rochester, New York",
+      "Boston"
+    ],
+    "image": "/games/media/skyrot-portsmouth-virginia.webp"
+  },
+  {
+    "id": "prague",
+    "name": "Prague",
+    "source": "https://commons.wikimedia.org/wiki/File:Prague,_Czech_Republic_Astronaut_Image.jpg",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Vienna",
+      "Zurich",
+      "Bern"
+    ],
+    "image": "/games/media/skyrot-prague.webp"
+  },
+  {
+    "id": "qingdao",
+    "name": "Qingdao",
+    "source": "https://commons.wikimedia.org/wiki/File:Qingdao_in_1968_by_CORONA2_satellite.jpg",
+    "credit": "CIA/NRO/USGS",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Shenzhen",
+      "Tianjin",
+      "Xiamen"
+    ],
+    "image": "/games/media/skyrot-qingdao.webp"
+  },
+  {
+    "id": "quebec-city",
+    "name": "Québec City",
+    "source": "https://commons.wikimedia.org/wiki/File:Quebec_City_from_satellite_(6_September_2016).jpg",
+    "credit": "NASA Earth Observatory images by Joshua Stevens and Mike Taylor, using Landsat data from the U.S. Geological Survey. Story by Mike Carlowicz.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Winnipeg",
+      "Montreal",
+      "Toronto"
+    ],
+    "image": "/games/media/skyrot-quebec-city.webp"
+  },
+  {
+    "id": "quito",
+    "name": "Quito",
+    "source": "https://commons.wikimedia.org/wiki/File:The_city_lights_of_Quito,_Ecuador,_the_South_American_nation%27s_capital_(iss072e398817).jpg",
+    "credit": "NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Arequipa",
+      "Cusco",
+      "Bogotá"
+    ],
+    "image": "/games/media/skyrot-quito.webp"
+  },
+  {
+    "id": "rabat",
+    "name": "Rabat",
+    "source": "https://commons.wikimedia.org/wiki/File:Rabat,_Morocco.JPG",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Fez",
+      "Agadir",
+      "Benghazi"
+    ],
+    "image": "/games/media/skyrot-rabat.webp"
+  },
+  {
+    "id": "rawalpindi",
+    "name": "Rawalpindi",
+    "source": "https://commons.wikimedia.org/wiki/File:Islamabad_and_Rawalpindi,_Pakistan_(3921).jpg",
+    "credit": "Astronaut photograph ISS007-E-13090 was taken August 21, 2003 with a Kodak DCS760 digital camera equipped with a 180 mm lens. Image interpretation is provided by M. Justin Wilkinson (Lockheed Martin/Earth Observations Laboratory, Johnson Space Center). The International Space Station Program supports the laboratory to help astronauts take pictures of Earth that will be of the greatest value to scientists and the public, and to make those images freely available on the Internet. Additional images taken by astronauts and cosmonauts can be viewed at the NASA/JSC Gateway to Astronaut Photography of Earth.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Islamabad",
+      "Kabul",
+      "Karachi"
+    ],
+    "image": "/games/media/skyrot-rawalpindi.webp"
+  },
+  {
+    "id": "recife",
+    "name": "Recife",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS_Recife,_Brazil(2).jpg",
+    "credit": "NASA/Chris Hadfield",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "São Paulo",
+      "Belém",
+      "Belo Horizonte"
+    ],
+    "image": "/games/media/skyrot-recife.webp"
+  },
+  {
+    "id": "reykjavik",
+    "name": "Reykjavík",
+    "source": "https://commons.wikimedia.org/wiki/File:Reykjavik,_Iceland_(ASTER).jpg",
+    "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tallinn",
+      "Vilnius",
+      "Nicosia"
+    ],
+    "image": "/games/media/skyrot-reykjavik.webp"
+  },
+  {
+    "id": "rosario-argentina",
+    "name": "Rosario, Argentina",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosario,_Argentina.jpg",
+    "credit": "Axelspace Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Córdoba, Argentina",
+      "Mendoza",
+      "Buenos Aires"
+    ],
+    "image": "/games/media/skyrot-rosario-argentina.webp"
+  },
+  {
+    "id": "sacramento",
+    "name": "Sacramento",
+    "source": "https://commons.wikimedia.org/wiki/File:Sacramento_California.jpg",
+    "credit": "w:NASA Astronaut",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Los Angeles",
+      "San Francisco",
+      "San Diego"
+    ],
+    "image": "/games/media/skyrot-sacramento.webp"
+  },
+  {
+    "id": "samarkand",
+    "name": "Samarkand",
+    "source": "https://commons.wikimedia.org/wiki/File:Samarkand_city_and_vicinities,_Uzbekistan,_LandSat-8_near_natural_colors_satellite_image,_25-OCT-2015.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Dushanbe",
+      "Baku",
+      "Yerevan"
+    ],
+    "image": "/games/media/skyrot-samarkand.webp"
+  },
+  {
+    "id": "tijuana",
+    "name": "Tijuana",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-51_Tijuana,_Mexico_and_San_Diego,_California.jpg",
+    "credit": "National Aeronautics and Space Administration",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Mexico City",
+      "Puebla",
+      "Cancún"
+    ],
+    "image": "/games/media/skyrot-tijuana.webp"
+  },
+  {
+    "id": "san-jose-costa-rica",
+    "name": "San José, Costa Rica",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Jose,_Costa_Rica_Astronaut_Image.jpg",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Santo Domingo",
+      "Managua",
+      "San Salvador"
+    ],
+    "image": "/games/media/skyrot-san-jose-costa-rica.webp"
+  },
+  {
+    "id": "san-salvador",
+    "name": "San Salvador",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Salvador,_El_Salvador.jpg",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tegucigalpa",
+      "Guatemala City",
+      "Havana"
+    ],
+    "image": "/games/media/skyrot-san-salvador.webp"
+  },
+  {
+    "id": "santa-barbara",
+    "name": "Santa Barbara",
+    "source": "https://commons.wikimedia.org/wiki/File:Santa_Barbara,_California-satellite_photo.jpeg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Sacramento",
+      "Los Angeles",
+      "San Francisco"
+    ],
+    "image": "/games/media/skyrot-santa-barbara.webp"
+  },
+  {
+    "id": "santa-fe",
+    "name": "Santa Fe",
+    "source": "https://commons.wikimedia.org/wiki/File:Santa_Fe_mountains_from_space.jpg",
+    "credit": "w:NASA Astronaut",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Salt Lake City",
+      "Albuquerque",
+      "Phoenix"
+    ],
+    "image": "/games/media/skyrot-santa-fe.webp"
+  },
+  {
+    "id": "santo-domingo",
+    "name": "Santo Domingo",
+    "source": "https://commons.wikimedia.org/wiki/File:Santo_Domingo,_Dominican_Republic_(ASTER).jpg",
+    "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Managua",
+      "San Salvador",
+      "Tegucigalpa"
+    ],
+    "image": "/games/media/skyrot-santo-domingo.webp"
+  },
+  {
+    "id": "sao-paulo",
+    "name": "São Paulo",
+    "source": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_satellite_image,_Landsat-5_2010-04-18_(cropped).jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Belém",
+      "Belo Horizonte",
+      "Brasilia"
+    ],
+    "image": "/games/media/skyrot-sao-paulo.webp"
+  },
+  {
+    "id": "st-louis",
+    "name": "St. Louis",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-38_Night_image_of_St._Louis.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tampa",
+      "Tulsa",
+      "Pittsburgh"
+    ],
+    "image": "/games/media/skyrot-st-louis.webp"
+  },
+  {
+    "id": "strasbourg",
+    "name": "Strasbourg",
+    "source": "https://commons.wikimedia.org/wiki/File:Strasbourg_Nasa.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Toulouse",
+      "Paris",
+      "Bordeaux"
+    ],
+    "image": "/games/media/skyrot-strasbourg.webp"
+  },
+  {
+    "id": "tashkent",
+    "name": "Tashkent",
+    "source": "https://commons.wikimedia.org/wiki/File:Tashkent,_Uzbekistan,_city_and_vicinities,_satellite_image_LandSat-5,2010-06-30.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Samarkand",
+      "Dushanbe",
+      "Baku"
+    ],
+    "image": "/games/media/skyrot-tashkent.webp"
+  },
+  {
+    "id": "tbilisi",
+    "name": "Tbilisi",
+    "source": "https://commons.wikimedia.org/wiki/File:Tbilisi_-_NASA_photo.JPG",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tashkent",
+      "Samarkand",
+      "Dushanbe"
+    ],
+    "image": "/games/media/skyrot-tbilisi.webp"
+  },
+  {
+    "id": "tegucigalpa",
+    "name": "Tegucigalpa",
+    "source": "https://commons.wikimedia.org/wiki/File:Tegucigalpa,_Honduras.JPG",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Guatemala City",
+      "Havana",
+      "Kingston, Jamaica"
+    ],
+    "image": "/games/media/skyrot-tegucigalpa.webp"
+  },
+  {
+    "id": "tehran",
+    "name": "Tehran",
+    "source": "https://commons.wikimedia.org/wiki/File:Tehran,_Iran.JPG",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Riyadh",
+      "Jeddah",
+      "Sharjah"
+    ],
+    "image": "/games/media/skyrot-tehran.webp"
+  },
+  {
+    "id": "tianjin",
+    "name": "Tianjin",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-60_Tianjin,_Chinese_port_city.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Xiamen",
+      "Xi’an",
+      "Beijing"
+    ],
+    "image": "/games/media/skyrot-tianjin.webp"
+  },
+  {
+    "id": "tirana",
+    "name": "Tirana",
+    "source": "https://commons.wikimedia.org/wiki/File:Tirana,_Albania_(satellite_view).jpg",
+    "credit": "Axelspace Corporation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "lookalikes": [
+      "Zagreb",
+      "Ljubljana",
+      "Bucharest"
+    ],
+    "image": "/games/media/skyrot-tirana.webp"
+  },
+  {
+    "id": "toulouse",
+    "name": "Toulouse",
+    "source": "https://commons.wikimedia.org/wiki/File:Toulouse_SPOT_1159.jpg",
+    "credit": "Cnes - Spot Image",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "lookalikes": [
+      "Paris",
+      "Bordeaux",
+      "Lille"
+    ],
+    "image": "/games/media/skyrot-toulouse.webp"
+  },
+  {
+    "id": "tripoli",
+    "name": "Tripoli",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-53_Tripoli,_Libya.jpg",
+    "credit": "Randolph Bresnik",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tunis",
+      "Algiers",
+      "Rabat"
+    ],
+    "image": "/games/media/skyrot-tripoli.webp"
+  },
+  {
+    "id": "tucson",
+    "name": "Tucson",
+    "source": "https://commons.wikimedia.org/wiki/File:Tucson,_Arizona,_and_its_Surroundings_(2120).jpg",
+    "credit": "Image by Robert Simmon, based on data provided by the Landsat 7 science team.",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Denver",
+      "Santa Fe",
+      "Salt Lake City"
+    ],
+    "image": "/games/media/skyrot-tucson.webp"
+  },
+  {
+    "id": "tulsa",
+    "name": "Tulsa",
+    "source": "https://commons.wikimedia.org/wiki/File:Iss064e009722_(Dec_4,_2020)_---_Tulsa,_Oklahoma,_split_by_the_Arkansas_River,_was_pictured_from_the_International_Space_Station_as_it_orbited_262_miles_above.jpg",
+    "credit": "NASA Johnson Space Center",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Pittsburgh",
+      "Atlanta",
+      "Charleston, West Virginia"
+    ],
+    "image": "/games/media/skyrot-tulsa.webp"
+  },
+  {
+    "id": "ulaanbaatar",
+    "name": "Ulaanbaatar",
+    "source": "https://commons.wikimedia.org/wiki/File:Ulaanbaatar,_Mongolia_(ASTER).jpg",
+    "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Astana",
+      "Almaty",
+      "Bishkek"
+    ],
+    "image": "/games/media/skyrot-ulaanbaatar.webp"
+  },
+  {
+    "id": "utrecht",
+    "name": "Utrecht",
+    "source": "https://commons.wikimedia.org/wiki/File:Utrecht_5.11045E_52.08776N.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "The Hague",
+      "Rotterdam",
+      "Antwerp"
+    ],
+    "image": "/games/media/skyrot-utrecht.webp"
+  },
+  {
+    "id": "valencia",
+    "name": "Valencia",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-64_Valencia,_Spain.jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Seville",
+      "Barcelona",
+      "Bilbao"
+    ],
+    "image": "/games/media/skyrot-valencia.webp"
+  },
+  {
+    "id": "vilnius",
+    "name": "Vilnius",
+    "source": "https://commons.wikimedia.org/wiki/File:Vilnius_22.jpg",
+    "credit": "anttilipponen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "lookalikes": [
+      "Nicosia",
+      "Valletta",
+      "Riga"
+    ],
+    "image": "/games/media/skyrot-vilnius.webp"
+  },
+  {
+    "id": "warsaw",
+    "name": "Warsaw",
+    "source": "https://commons.wikimedia.org/wiki/File:Warsaw_-_Warszawa_-_Landsat_8_-_OLI_instrument_-_2013-09-08.jpg",
+    "credit": "NASA GSFC",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Gdansk",
+      "Wroclaw",
+      "Kraków"
+    ],
+    "image": "/games/media/skyrot-warsaw.webp"
+  },
+  {
+    "id": "xiamen",
+    "name": "Xiamen",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-60_Xiamen_on_China%27s_southeast_coast_(cropped).jpg",
+    "credit": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Xi’an",
+      "Beijing",
+      "Shanghai"
+    ],
+    "image": "/games/media/skyrot-xiamen.webp"
+  },
+  {
+    "id": "yerevan",
+    "name": "Yerevan",
+    "source": "https://commons.wikimedia.org/wiki/File:Yerevan,_Armenia_Astronaut_Image.jpg",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Tbilisi",
+      "Tashkent",
+      "Samarkand"
+    ],
+    "image": "/games/media/skyrot-yerevan.webp"
+  },
+  {
+    "id": "zagreb",
+    "name": "Zagreb",
+    "source": "https://commons.wikimedia.org/wiki/File:Zagreb,_Croatia.jpg",
+    "credit": "NASA Astronauts",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "lookalikes": [
+      "Ljubljana",
+      "Bucharest",
+      "Belgrade"
+    ],
+    "image": "/games/media/skyrot-zagreb.webp"
   }
 ]
