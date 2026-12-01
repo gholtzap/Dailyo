@@ -75,6 +75,7 @@ const read = () =>
 // Old saves have no complete timing history. Keep their outcomes without
 // presenting a newly measured fragment as the full solve time.
 let timingComplete = true;
+let savedSnapshot: string | null = null;
 let sudokuCell: number | null = null;
 // Unsubmitted letters are saved with this puzzle; accepted guesses live in BoardState.
 let draft = "";
@@ -120,6 +121,10 @@ if (puzzleModes) {
 // Timed games count only while their board is on a visible page. The running
 // stretch belongs to this view; it is added to BoardState before each move and
 // whenever the clock stops, so saved progress keeps the time.
+// State     Event                 Rule/effect
+// Stopped   Visible playing board Start a stretch; repeated starts keep it.
+// Running   Hide/leave/complete   Settle and stop; terminal ticks are ignored.
+// Stopped   Return/reload         Resume from saved elapsed, excluding the gap.
 let clockSince: number | null = null;
 let clockTimer: ReturnType<typeof setInterval> | undefined;
 function settleClock() {
@@ -131,7 +136,11 @@ function settleClock() {
 function stopClock() {
   if (clockSince === null) return;
   settleClock();
-  save();
+  // A passive clock checkpoint must not resurrect a cleared save or overwrite
+  // progress written by another tab since this board's last move.
+  try {
+    if (localStorage.getItem(slot()) === savedSnapshot) save();
+  } catch {}
   clockSince = null;
   clearInterval(clockTimer);
   clockTimer = undefined;
@@ -191,7 +200,7 @@ function save() {
     state.phase === "playing" || puzzle.kind === "groups"
       ? state
       : { ...state, history: [] };
-  writeJson(slot(), {
+  const record = {
     seed,
     state: saved,
     ...(puzzle.kind === "wordguess" || puzzle.kind === "groups"
@@ -200,7 +209,8 @@ function save() {
     ...(puzzle.kind === "wordguess" && state.phase === "playing"
       ? { draft }
       : {}),
-  });
+  };
+  if (writeJson(slot(), record)) savedSnapshot = JSON.stringify(record);
 }
 function result() {
   if (puzzle.kind === "hive")

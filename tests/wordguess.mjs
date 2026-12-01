@@ -259,7 +259,7 @@ try {
     const lost = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(
       lost,
-      /^dailyo · Word guess · Practice\nNot solved\n(?:[🟩🟧⬛]{5}\n){6}\n/u,
+      /^dailyo · Word guess · Practice\nNot solved · 6\/6\n(?:[🟩🟧⬛]{5}\n){6}\n/u,
     );
     assert.deepEqual(errors, []);
     receipts.push({
