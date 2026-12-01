@@ -899,6 +899,17 @@ body:has(iframe.feed-map-expanded[title]:not([hidden])) { overflow: hidden; }
   margin: var(--space-2) 0 var(--space-4);
   color: var(--muted);
 }
+.lineup-sharing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.lineup-sharing > button { width: auto; margin: 0; }
+.lineup-sharing > p { margin: 0; }
+.lineup-sharing > textarea { width: 100%; }
+.lineup-link-error { margin: 0; padding: var(--space-4) var(--space-6); }
 .lineup-list {
   display: grid;
   gap: var(--space-2);
