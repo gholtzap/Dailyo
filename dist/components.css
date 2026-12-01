@@ -2200,40 +2200,60 @@ body[data-game=pricerot] .game-help-dialog {
   }
 }
 
-.score-step {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--control-size);
-  border: var(--stroke-1) solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--well);
-  color: var(--muted);
-  font-size: var(--font-size-14);
-  font-variant-numeric: tabular-nums;
-}
-.score-step.is-current {
-  border-color: var(--accent);
-  color: var(--ink);
-}
-.score-step.is-filled {
-  background: var(--surface-raised);
-  color: var(--ink);
-}
-.rare-answers > summary {
-  display: list-item;
-  width: fit-content;
-  min-height: var(--control-size);
-  padding: var(--space-3) var(--space-2);
-  color: var(--muted);
-  cursor: pointer;
-}
+/* Ocean expedition: shared controls keep their familiar shape and behavior. */
+body[data-game=rare] { background: var(--ocean-ink); }
+body[data-game=rare] > .main.rare-main { max-width: var(--rare-main-width); padding: 0; margin: 0 auto; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.rare-main > .heading { position: absolute; z-index: var(--layer-help); top: var(--space-4); right: var(--space-4); padding: 0; margin: 0; }
+.rare-main > .heading .game-title { display: none; }
+.rare-main > .heading .game-help { position: static; }
+.rare-main > .heading .game-icon { min-height: var(--control-size); font-size: var(--font-size-13); padding: var(--space-2) var(--space-3); }
+.rare-main > .modes { position: absolute; z-index: var(--layer-help); top: var(--space-4); left: var(--space-4); margin: 0; }
+.rare-main > .modes button { font-size: var(--font-size-13); padding: var(--space-2) var(--space-3); min-height: var(--control-size); }
+.rare-sound { --rare-sound-help-clearance: 132px; position: absolute; top: var(--space-4); right: var(--rare-sound-help-clearance); }
+.rare-quiet { min-height: var(--control-size); width: fit-content; justify-self: center; padding: var(--space-2) var(--space-3); border: var(--stroke-1) solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--ocean-mist); font-size: var(--font-size-13); box-shadow: none; }
+.rare-quiet:hover { color: var(--ink); border-color: var(--ocean-mist); }
+.rare-quiet:active { transform: translateY(var(--stroke-1)); }
+.rare-ocean-input { font-size: var(--font-size-16); }
+input.rare-ocean-input { min-height: var(--control-size-large); border-color: var(--ocean-mist); background: var(--ocean-deep); border-radius: var(--radius-action); color: var(--ink); }
+input.rare-ocean-input::placeholder { color: var(--ocean-mist); }
+.primary.rare-cast { font-size: var(--font-size-16); }
+.rare-hud { color: var(--ocean-mist); font-size: var(--font-size-13); }
+.rare-depth strong { color: var(--ink); font-size: var(--font-size-24); font-variant-numeric: tabular-nums; font-weight: var(--font-weight-bold); }
+.rare-track .score-step { width: var(--space-2); height: var(--space-2); min-height: 0; border: var(--stroke-1) solid var(--ocean-mist); border-radius: var(--radius-round); background: transparent; color: transparent; }
+.rare-track .score-step.is-filled { background: var(--ocean-glow); border-color: var(--ocean-glow); }
+.rare-track .score-step.is-current { border-color: var(--accent); background: var(--accent); }
+.rare-question h2 { font-size: var(--font-size-32); font-weight: var(--font-weight-bold); line-height: var(--leading-1-2); }
+.rare-welcome h2, .rare-finish h2 { font-size: var(--font-size-56); font-weight: var(--font-weight-black); color: var(--accent); letter-spacing: var(--tracking-heading); }
+.rare-welcome > p, .rare-meta, .rare-reaction { color: var(--ocean-mist); }
+.rare-meta { font-size: var(--font-size-13); }
+.rare-clock { color: var(--ocean-glow); font-size: var(--font-size-18); font-variant-numeric: tabular-nums; }
+.rare-clock.is-urgent { color: var(--ocean-coral); }
+.rare-band { color: var(--ocean-glow); font-size: var(--font-size-18); font-weight: var(--font-weight-bold); }
+.rare-award, .rare-final-score { color: var(--accent); font-size: var(--font-size-18); }
+.rare-award.is-zero { color: var(--ocean-mist); }
+.rare-notice { color: var(--ocean-coral); font-size: var(--font-size-13); }
+.rare-log { color: var(--ink); }
+.rare-log h2 { font-size: var(--font-size-24); }
+.rare-log-column { color: var(--ocean-mist); font-size: var(--font-size-13); }
+.rare-log-column i { border-radius: var(--radius-pill); background: var(--ocean-mist); }
+.rare-log-column[data-points="50"] i { background: var(--ocean-glow); }
+.rare-log-column[data-points="75"] i { background: var(--ocean-coral); }
+.rare-log-column[data-points="100"] i { background: var(--accent); }
+.rare-answers > summary { display: list-item; width: fit-content; min-height: var(--control-size); padding: var(--space-3) var(--space-2); color: var(--ocean-mist); cursor: pointer; }
 .rare-answers > summary:hover { color: var(--ink); }
-.rare-answers > a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--control-size);
-  padding: var(--space-2);
-  color: var(--muted);
-  line-height: var(--leading-1-5);
+.rare-answers > a { display: inline-flex; align-items: center; min-height: var(--control-size); padding: var(--space-2); color: var(--ocean-mist); line-height: var(--leading-1-5); }
+.rare-answer-list li > :last-child { color: var(--ocean-mist); }
+@media (max-width:700px) {
+ .rare-question h2 { font-size: var(--font-size-24); }
+ .rare-welcome h2, .rare-finish h2 { font-size: var(--font-size-40); }
+ .rare-main > .modes button, .rare-main > .heading .game-icon, .rare-quiet { padding-inline: var(--space-2); }
+ .rare-sound { --rare-sound-help-clearance: 112px; }
 }
+
+.rare-main > .modes { background: var(--ocean-deep); }
+.rare-main > .modes button[aria-pressed=true] { background: var(--candy-teal); border-color: var(--ocean-glow); }
+.rare-main > .heading .game-icon { background: var(--ocean-deep); border: var(--stroke-1) solid var(--ocean-mist); color: var(--ink); }
+
+.site-more-links a[href="/rare/"]::before { mask: none; background: url('/assets/oddfish/submarine.webp') center / contain no-repeat; }
+
+.rare-notice:not(:empty) { padding: var(--space-2); border-radius: var(--radius-control); background: var(--ocean-ink); }

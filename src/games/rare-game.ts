@@ -18,9 +18,34 @@ import {
   type RareEvent,
   type RareState,
 } from "./rare-state.js";
-import { showGameProgress } from "./help.js";
+import "./help.js";
+import { RareSea } from "./rare-sea.js";
+import { reducedMotion } from "../design.js";
 
 const quiz = required("#quiz");
+const stage = el("div", undefined, "rare-stage");
+quiz.before(stage);
+stage.append(quiz);
+const sea = new RareSea(stage);
+// Presentation transitions: render -> still/descending; a matching landing ->
+// still. New renders invalidate old callbacks; Next is rejected during descent.
+let presentation: { phase: "still" | "descending"; generation: number } = {
+  phase: "still",
+  generation: 0,
+};
+function beginPresentation(descending: boolean) {
+  presentation = {
+    phase: descending ? "descending" : "still",
+    generation: presentation.generation + 1,
+  };
+  return presentation.generation;
+}
+function landPresentation(generation: number) {
+  if (generation !== presentation.generation) return false;
+  presentation = { phase: "still", generation };
+  return true;
+}
+let soundOn = false;
 const modeKey = "dailyo:rare:v1:mode";
 const read = (key: string) => {
   try {
@@ -66,6 +91,7 @@ function button(label: string, action: () => void, kind = "secondary") {
 function act(event: RareEvent, focus = true) {
   const next = stepRare(deck, state, event);
   if (next === state) return;
+  const reveal = state.phase === "playing" && next.phase === "feedback";
   state = next;
   save();
   if (event.type === "draft" && next.phase === "playing") {
@@ -74,15 +100,18 @@ function act(event: RareEvent, focus = true) {
     quiz.querySelector("#rare-answer")?.removeAttribute("aria-invalid");
     return;
   }
-  draw(focus);
+  draw(focus, reveal);
 }
-const send = (type: "start" | "next" | "skip") =>
+const send = (type: "start" | "next" | "skip") => {
+  if (presentation.phase === "descending") return;
+  if (type === "start") sea.sound(soundOn);
   act({ type, now: Date.now() });
+};
 const bands: Record<number, string> = {
-  25: "Familiar",
-  50: "Uncommon",
-  75: "Obscure",
-  100: "Deep cut",
+  25: "Familiar waters",
+  50: "Offbeat",
+  75: "Properly odd",
+  100: "A rare treasure",
 };
 function scoreTrack() {
   const list = el("ol", undefined, "rare-track");
@@ -94,11 +123,7 @@ function scoreTrack() {
       result?.reason === "answer"
         ? (gradeRare(deck[i], result.answer)?.points ?? 0)
         : 0;
-    const cell = el(
-      "li",
-      result ? String(points) : String(i + 1),
-      "score-step",
-    );
+    const cell = el("li", undefined, "score-step");
     cell.classList.toggle("is-filled", Boolean(result));
     cell.classList.toggle(
       "is-current",
@@ -133,7 +158,13 @@ function review(index: number) {
   section.append(list, source);
   return section;
 }
-function draw(focus = false) {
+function draw(focus = false, reveal = false) {
+  const revealing =
+    reveal &&
+    state.phase === "feedback" &&
+    state.results.at(-1)?.reason === "answer" &&
+    !reducedMotion().matches;
+  const generation = beginPresentation(revealing);
   required("#daily").setAttribute("aria-pressed", String(mode === "daily"));
   required("#practice").setAttribute(
     "aria-pressed",
@@ -141,25 +172,54 @@ function draw(focus = false) {
   );
   const results = state.phase === "ready" ? [] : state.results;
   const total = rareTotal(deck, results);
-  showGameProgress(
-    state.phase === "ready" || state.phase === "complete"
-      ? undefined
-      : el("span", `${total} pts`),
-  );
-  const content: HTMLElement[] = [];
+  stage.dataset.phase = state.phase;
+  stage.classList.toggle("is-diving", revealing);
+  const hud = el("div", undefined, "rare-hud");
+  const position = el("div", undefined, "rare-position");
+  if (state.phase !== "ready" && state.phase !== "complete") {
+    position.append(
+      el(
+        "span",
+        `Question ${Math.min(7, results.length + (state.phase === "playing" ? 1 : 0))} of 7`,
+      ),
+    );
+    position.append(scoreTrack());
+  }
+  const depth = el("div", undefined, "rare-depth");
+  const depthValue = el("strong", `${total * 10}m`);
+  depthValue.id = "rare-depth";
+  depth.append(el("span", "Depth"), depthValue);
+  hud.append(position, depth);
   const title = el("h2");
   title.id = "rare-title";
   title.tabIndex = -1;
+  const content: HTMLElement[] = state.phase === "complete" ? [] : [hud];
+  const question = el("div", undefined, "rare-question");
+  const dock = el("div", undefined, "rare-dock");
+  const sound = button(
+    soundOn ? "Sound on" : "Sound off",
+    () => {
+      soundOn = !soundOn;
+      sea.sound(soundOn);
+      sound.textContent = soundOn ? "Sound on" : "Sound off";
+      sound.setAttribute("aria-pressed", String(soundOn));
+    },
+    "rare-quiet",
+  );
+  sound.setAttribute("aria-pressed", String(soundOn));
+  sound.classList.add("rare-sound");
+  content.push(sound);
   if (state.phase === "ready") {
-    title.textContent = "Less obvious answers score more";
-    content.push(
-      title,
+    title.textContent = "Oddfish";
+    question.classList.add("rare-welcome");
+    question.append(title, el("p", "Stranger answers go deeper."));
+    dock.append(
       el(
         "p",
-        `${rareRounds} prompts · ${rareSeconds} seconds each`,
+        `${rareRounds} questions · ${rareSeconds} seconds each`,
         "rare-meta",
       ),
-      button("Start game", () => send("start"), "primary"),
+      button("Start dive", () => send("start"), "primary rare-cast"),
     );
   } else if (state.phase === "playing") {
     const category = deck[results.length];
@@ -167,38 +227,38 @@ function draw(focus = false) {
     const timer = el("span", "", "rare-clock");
     timer.id = "rare-clock";
     timer.setAttribute("role", "timer");
-    const head = el("div", undefined, "round-head");
-    head.append(el("span", `${results.length + 1} of ${rareRounds}`), timer);
+    question.append(timer, title);
     const form = el("form", undefined, "rare-form");
-    const label = el("label", "Your answer");
+    const label = el("label", "Your answer", "screen-reader-only");
     label.htmlFor = "rare-answer";
     const input = el("input");
     input.id = "rare-answer";
+    input.className = "rare-ocean-input";
     input.type = "text";
     input.maxLength = 120;
     input.autocomplete = "off";
     input.spellcheck = false;
     input.value = state.draft;
+    input.placeholder = "Your answer…";
     input.setAttribute("aria-describedby", "rare-notice");
     if (state.notice) input.setAttribute("aria-invalid", "true");
     input.oninput = () =>
       act({ type: "draft", value: input.value, now: Date.now() }, false);
-    const notice = el("p", state.notice, "rare-notice");
-    notice.id = "rare-notice";
-    notice.setAttribute("role", "status");
-    const submit = el("button", "Submit answer", "primary");
+    const submit = el("button", "Send answer", "primary rare-cast");
     submit.type = "submit";
     form.onsubmit = (event) => {
       event.preventDefault();
+      sea.cast();
       act({ type: "submit", value: input.value, now: Date.now() });
     };
-    form.append(label, input, notice, submit);
-    content.push(
-      head,
-      title,
-      scoreTrack(),
+    const notice = el("p", state.notice, "rare-notice");
+    notice.id = "rare-notice";
+    notice.setAttribute("role", "status");
+    form.append(label, input, submit);
+    dock.append(
+      notice,
       form,
-      button("Pass", () => send("skip")),
+      button("Pass", () => send("skip"), "rare-quiet"),
     );
   } else if (state.phase === "feedback") {
     const index = results.length - 1,
@@ -209,64 +269,51 @@ function draw(focus = false) {
         : undefined;
     title.textContent =
       answer?.name ?? (result.reason === "skip" ? "Passed" : "Time’s up");
+    const band = el(
+      "p",
+      answer ? bands[answer.points] : "Empty net",
+      "rare-band",
+    );
+    question.append(band, title);
     const status = el(
       "p",
-      answer ? `${answer.points} points · ${bands[answer.points]}` : "0 points",
+      answer
+        ? `+${answer.points} points · ${answer.points * 10}m deeper`
+        : "0 points",
       "rare-award",
     );
     status.classList.toggle("is-zero", !answer);
     status.setAttribute("role", "status");
-    content.push(
-      el("p", deck[index].prompt, "rare-meta"),
-      title,
-      status,
-      scoreTrack(),
-    );
+    const reaction = answer
+      ? {
+          25: "A familiar fish. There are stranger ones below.",
+          50: "A little off the beaten current.",
+          75: "Now that’s a lovely oddity.",
+          100: "The captain didn’t see that one coming.",
+        }[answer.points]
+      : "Even the captain draws a blank sometimes.";
+    question.append(status, el("p", reaction, "rare-reaction"));
+    question.inert = revealing;
     if (!answer && result.answer)
-      content.push(el("p", `Your answer: ${result.answer}`, "rare-meta"));
-    const alternatives = [...deck[index].answers]
-      .sort((a, b) => b.points - a.points)
-      .filter((a) => a.name !== answer?.name)
-      .slice(0, 3);
-    const examples = el("div", undefined, "rare-examples");
-    examples.append(el("h3", "Other answers"));
-    for (const item of alternatives) {
-      const row = el("p");
-      row.append(el("span", item.name), el("span", `${item.points} pts`));
-      examples.append(row);
-    }
-    content.push(
-      button(
-        results.length === rareRounds ? "See results" : "Next prompt",
-        () => send("next"),
-        "primary",
-      ),
-      examples,
-      review(index),
+      question.append(el("p", `Your answer: ${result.answer}`, "rare-meta"));
+    const next = button(
+      results.length === rareRounds ? "Surface" : "Dive deeper",
+      () => send("next"),
+      "primary rare-cast",
     );
+    next.disabled = revealing;
+    dock.append(next);
   } else {
-    title.textContent = `${total} / ${rareMaximum} points`;
-    const recap = el("ol", undefined, "rare-recap");
-    for (const [i, result] of results.entries()) {
-      const row = el("li");
-      const answer =
-        result.reason === "answer"
-          ? gradeRare(deck[i], result.answer)
-          : undefined;
-      row.append(
-        el("p", deck[i].prompt, "rare-meta"),
-        el(
-          "h3",
-          `${answer?.name ?? (result.reason === "skip" ? "Passed" : "Time’s up")} · ${answer?.points ?? 0} pts`,
-        ),
-        review(i),
-      );
-      recap.append(row);
-    }
-    const actions = el("div", undefined, "rot-actions standalone-only");
-    actions.append(
+    question.classList.add("rare-finish");
+    title.textContent = `${(total * 10).toLocaleString()}m deep`;
+    question.append(
+      el("p", "Expedition complete", "rare-band"),
+      title,
+      el("p", `${total} / ${rareMaximum} points`, "rare-final-score"),
+    );
+    dock.append(
       button(
-        mode === "daily" ? "Play practice" : "New game",
+        mode === "daily" ? "Dive again" : "New dive",
         () => {
           if (mode === "daily") selectMode("practice");
           else {
@@ -274,18 +321,41 @@ function draw(focus = false) {
             draw(true);
           }
         },
-        "primary",
+        "primary rare-cast",
       ),
     );
-    const copy = button("Copy results", () => {
-      void copyResults(copy);
-    });
-    actions.append(copy);
-    content.push(title, scoreTrack(), actions, recap);
+    const copy = button(
+      "Copy results",
+      () => {
+        void copyResults(copy);
+      },
+      "rare-quiet",
+    );
+    dock.append(copy);
   }
+  content.push(question, dock);
   quiz.replaceChildren(...content);
+  const answer = results.at(-1);
+  const points =
+    answer?.reason === "answer"
+      ? (gradeRare(deck[results.length - 1], answer.answer)?.points ?? 0)
+      : 0;
+  sea.set(
+    { phase: state.phase, depth: total * 10, answer: answer?.answer, points },
+    revealing,
+    () => {
+      if (!landPresentation(generation)) return;
+      stage.classList.remove("is-diving");
+      question.inert = false;
+      const next = dock.querySelector<HTMLButtonElement>(".primary");
+      if (next) next.disabled = false;
+      if (reveal && focus && !document.querySelector("dialog[open]"))
+        title.focus({ preventScroll: true });
+    },
+  );
+  renderLog();
   updateClock();
-  if (focus)
+  if (focus && presentation.phase !== "descending")
     (quiz.querySelector<HTMLElement>("#rare-answer") ?? title).focus({
       preventScroll: true,
     });
@@ -296,11 +366,59 @@ function draw(focus = false) {
     slot(),
   );
 }
+function renderLog() {
+  document.querySelector(".rare-log")?.remove();
+  if (state.phase !== "complete") return;
+  const log = el("section", undefined, "rare-log");
+  log.setAttribute("aria-label", "Dive log");
+  log.append(el("h2", "Dive log"));
+  const graph = el("div", undefined, "rare-log-graph");
+  graph.setAttribute("aria-label", "Points by question");
+  for (const [i, result] of state.results.entries()) {
+    const answer =
+      result.reason === "answer"
+        ? gradeRare(deck[i], result.answer)
+        : undefined;
+    const mark = el("div", undefined, "rare-log-column");
+    mark.dataset.points = String(answer?.points ?? 0);
+    mark.append(
+      el("span", String(answer?.points ?? 0)),
+      el("i"),
+      el("span", String(i + 1)),
+    );
+    graph.append(mark);
+  }
+  const recap = el("ol", undefined, "rare-recap");
+  for (const [i, result] of state.results.entries()) {
+    const answer =
+      result.reason === "answer"
+        ? gradeRare(deck[i], result.answer)
+        : undefined;
+    const row = el("li");
+    row.append(
+      el("p", deck[i].prompt, "rare-meta"),
+      el(
+        "h3",
+        `${answer?.name ?? (result.reason === "skip" ? "Passed" : "Time’s up")} · ${answer?.points ?? 0} pts`,
+      ),
+      review(i),
+    );
+    recap.append(row);
+  }
+  log.append(graph, recap);
+  stage.after(log);
+}
 function updateClock() {
   if (state.phase !== "playing") return;
   const timer = document.querySelector("#rare-clock");
-  if (timer)
-    timer.textContent = `${Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000))} seconds`;
+  if (timer) {
+    const seconds = Math.max(
+      0,
+      Math.ceil((state.deadline - Date.now()) / 1000),
+    );
+    timer.textContent = `${seconds} seconds`;
+    timer.classList.toggle("is-urgent", seconds <= 5);
+  }
 }
 function selectMode(next: "daily" | "practice") {
   if (next === mode) return;
@@ -315,7 +433,7 @@ function selectMode(next: "daily" | "practice") {
 }
 async function copyResults(button: HTMLButtonElement) {
   if (state.phase !== "complete") return;
-  const text = `dailyo · Rare answers · ${mode === "daily" ? day : "Practice"}\n${rareTotal(deck, state.results)} / ${rareMaximum} points\n${state.results.map((r, i) => `${i + 1}: ${r.reason === "answer" ? (gradeRare(deck[i], r.answer)?.points ?? 0) : 0}`).join(" · ")}\n${location.origin}/rare/`;
+  const text = `dailyo · Oddfish · ${mode === "daily" ? day : "Practice"}\n${rareTotal(deck, state.results)} / ${rareMaximum} points · ${rareTotal(deck, state.results) * 10}m deep\n${state.results.map((r, i) => `${i + 1}: ${r.reason === "answer" ? (gradeRare(deck[i], r.answer)?.points ?? 0) : 0}`).join(" · ")}\n${location.origin}/rare/`;
   try {
     await navigator.clipboard.writeText(text);
     button.textContent = "Copied";

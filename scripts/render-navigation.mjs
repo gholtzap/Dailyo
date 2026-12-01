@@ -31,7 +31,7 @@ for (const file of feedFiles.sort())
 const feedVersion = feedHash.digest("hex");
 
 const games = [
-  ["rare", "rare", "Less obvious trivia answers score more"],
+  ["rare", "rare", "Dive for the less obvious answer"],
   ...quickRushGames.map(({ label }) => [
     label,
     label,
@@ -266,12 +266,12 @@ await fs.writeFile(
   "dist/rare/index.html",
   `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="${themeColor}"><title>Rare answers | dailyo</title>
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="${themeColor}"><title>Oddfish | dailyo</title>
 <link rel="stylesheet" href="/design-system.css"><link rel="stylesheet" href="/components.css"><link rel="stylesheet" href="/games.css"></head>
 <body data-game="rare"><header class="site-masthead"></header>
-<main class="main rot-main puzzle-main rare-main"><div class="heading"><p class="game-title">Rare answers</p></div>
+<main class="main rot-main rare-main"><div class="heading"><p class="game-title">Oddfish</p></div>
 <nav class="modes" aria-label="Game mode"><button id="daily" type="button" aria-pressed="true">Daily</button><button id="practice" type="button" aria-pressed="false">Practice</button></nav>
-<section id="quiz" aria-label="Rare answers game"></section></main>
+<section id="quiz" aria-label="Oddfish game"></section></main>
 <script type="module" src="/games/rare-game.js"></script></body></html>`,
 );
 for (const game of boardGames) {

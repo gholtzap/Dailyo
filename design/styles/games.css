@@ -1884,55 +1884,60 @@ body[data-game=maprot] > .city-main {
   object-fit: contain;
 }
 
-.rare-main #quiz {
-  display: grid;
-  gap: var(--space-4);
+/* The expedition is one continuous stage. The form is its cockpit. */
+.rare-main {
+  --rare-main-width: 1280px;
+  max-width: var(--rare-main-width);
+  position: relative;
 }
-.rare-main #quiz > h2 { margin: 0; }
-.rare-main .round-head { margin: 0; }
-.rare-main .rot-actions { margin: 0; }
-.rare-track {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--space-2);
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.rare-stage {
+  --rare-stage-height: 820px;
+  --rare-stage-screen-height: 100svh;
+  --rare-stage-nav-clearance: 72px;
+  --rare-stage-min-height: 620px;
+  --rare-stage-question-top: 140px;
+  --rare-stage-hud-top: 84px;
+  position: relative;
+  height: min(var(--rare-stage-height), calc(var(--rare-stage-screen-height) - var(--rare-stage-nav-clearance)));
+  min-height: var(--rare-stage-min-height);
+  overflow: hidden;
+  isolation: isolate;
 }
-.rare-form {
-  display: grid;
-  gap: var(--space-2);
-}
-.rare-form .primary { margin-top: var(--space-2); }
-.rare-meta, .rare-clock { color: var(--muted); }
-.rare-clock { font-variant-numeric: tabular-nums; }
-.rare-award { color: var(--success); font-size: var(--font-size-18); }
-.rare-award.is-zero { color: var(--muted); }
-.rare-notice { min-height: var(--space-5); color: var(--error); }
-.rare-examples { display: grid; gap: var(--space-2); }
-.rare-examples h3 { margin-bottom: var(--space-2); }
-.rare-examples p, .rare-answer-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-4);
-}
-.rare-examples p > :last-child, .rare-answer-list li > :last-child {
-  flex-shrink: 0;
-  color: var(--muted);
-}
-.rare-answer-list {
-  display: grid;
-  gap: var(--space-2);
-  margin: var(--space-2) 0;
-  padding: 0 var(--space-2);
-  list-style: none;
-}
-.rare-recap {
-  display: grid;
-  gap: var(--space-6);
-  list-style: none;
-  margin: var(--space-2) 0 0;
-  padding: 0;
-}
+.rare-ocean { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rare-stage #quiz { position: absolute; inset: 0; }
+.rare-hud { position: absolute; top: var(--rare-stage-hud-top); left: var(--space-8); right: var(--space-8); display: flex; justify-content: space-between; align-items: start; gap: var(--space-4); }
+.rare-position { display: grid; gap: var(--space-3); }
+.rare-depth { display: grid; gap: var(--space-1); text-align: right; }
+.rare-track { display: flex; gap: var(--space-2); padding: 0; margin: 0; list-style: none; }
+.rare-question { position: absolute; top: var(--rare-stage-question-top); left: var(--space-6); right: var(--space-6); max-width: var(--layout-city-photo); margin-inline: auto; display: grid; gap: var(--space-3); text-align: center; }
+.rare-main .rare-question h2 { margin: 0; }
+.rare-dock { position: absolute; bottom: var(--space-8); left: var(--space-6); right: var(--space-6); max-width: var(--layout-dialog); margin-inline: auto; display: grid; gap: var(--space-3); text-align: center; }
+.rare-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
+.rare-form .primary { width: auto; }
+.rare-notice { min-height: var(--space-5); }
+.rare-question, .rare-dock { transition: opacity var(--duration-reveal) var(--ease-out); }
+.rare-stage.is-diving .rare-question { opacity: 0; }
+.rare-stage.is-diving .rare-dock { opacity: 0; pointer-events: none; }
+.rare-log { max-width: var(--layout-city-photo); margin: var(--space-8) auto; padding: 0 var(--space-6) var(--space-8); }
+.rare-log > h2 { margin: 0 0 var(--space-6); }
+.rare-log-graph { --rare-log-graph-height: 160px; display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: var(--space-3); height: var(--rare-log-graph-height); margin-bottom: var(--space-8); }
+.rare-log-column { display: flex; flex-direction: column; justify-content: end; align-items: center; gap: var(--space-2); }
+.rare-log-column i { width: var(--space-3); height: var(--space-1); }
+.rare-log-column[data-points="25"] i { height: var(--space-6); }
+.rare-log-column[data-points="50"] i { height: var(--space-12); }
+.rare-log-column[data-points="75"] i { height: var(--space-18); }
+.rare-log-column[data-points="100"] i { height: var(--space-20); }
+.rare-recap { display: grid; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
 .rare-recap > li { display: grid; gap: var(--space-2); }
+.rare-answer-list { display: grid; gap: var(--space-2); margin: var(--space-2) 0; padding: 0 var(--space-2); list-style: none; }
+.rare-answer-list li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.rare-answer-list li > :last-child { flex-shrink: 0; }
+@media (max-width:breakpoint(mobile)) {
+  .rare-stage { --rare-stage-min-height: 600px; --rare-stage-question-top: 144px; }
+  .rare-hud { left: var(--space-4); right: var(--space-4); }
+  .rare-question { left: var(--space-8); right: var(--space-8); }
+  .rare-dock { left: var(--space-4); right: var(--space-4); bottom: var(--space-6); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .rare-question, .rare-dock { transition: none; }
+}

@@ -31,7 +31,7 @@ function category(
 export const rareCategories: RareCategory[] = [
   category(
     "states",
-    "Name one of the 50 U.S. states.",
+    "Name a U.S. state.",
     {
       name: "U.S. Census Bureau · State names",
       url: "https://www.census.gov/library/reference/code-lists/ansi/ansi-codes-for-states.html",
@@ -59,7 +59,7 @@ export const rareCategories: RareCategory[] = [
   ),
   category(
     "eu",
-    "Name an EU member country as of 1 January 2025.",
+    "Name an EU country (January 2025).",
     {
       name: "European Union · Member countries",
       url: "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
@@ -73,7 +73,7 @@ export const rareCategories: RareCategory[] = [
   ),
   category(
     "constellations",
-    "Name one of the 88 official constellations. Use its Latin name.",
+    "Name a constellation. Use its Latin name.",
     {
       name: "NASA · The 88 constellations",
       url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/88constellations.html",
@@ -87,7 +87,7 @@ export const rareCategories: RareCategory[] = [
   ),
   category(
     "prefixes",
-    "Name one of the 24 SI metric prefixes. Use its name, not its symbol.",
+    "Name an SI metric prefix, written out.",
     {
       name: "BIPM · SI prefixes",
       url: "https://www.bipm.org/en/measurement-units/si-prefixes",
@@ -101,7 +101,7 @@ export const rareCategories: RareCategory[] = [
   ),
   category(
     "greek",
-    "Name a letter of the modern Greek alphabet.",
+    "Name a Greek letter.",
     {
       name: "Open University · Greek alphabet",
       url: "https://www.open.edu/openlearn/history-the-arts/getting-started-on-ancient-greek",
@@ -115,7 +115,7 @@ export const rareCategories: RareCategory[] = [
   ),
   category(
     "folio",
-    "Name a Shakespeare play included in the 1623 First Folio.",
+    "Name a Shakespeare play from the First Folio.",
     {
       name: "Folger Shakespeare Library · First Folio",
       url: "https://www.folger.edu/explore/shakespeare-in-print/first-folio/",
@@ -129,7 +129,7 @@ export const rareCategories: RareCategory[] = [
   ),
   category(
     "bond",
-    "Name one of the 25 Eon James Bond films released from 1962 to 2021.",
+    "Name an official James Bond film (1962–2021).",
     {
       name: "James Bond · Official films",
       url: "https://www.007.com/the-films/",
@@ -143,7 +143,7 @@ export const rareCategories: RareCategory[] = [
   ),
   category(
     "zodiac",
-    "Name an animal in the Chinese zodiac.",
+    "Name a Chinese zodiac animal.",
     {
       name: "Smithsonian · Chinese zodiac",
       url: "https://www.si.edu/events/lunar-new-year",
@@ -157,7 +157,7 @@ export const rareCategories: RareCategory[] = [
   ),
   category(
     "parks",
-    "Name one of the 63 designated U.S. national parks as of January 2025.",
+    "Name a U.S. national park (January 2025).",
     {
       name: "National Park Service · National parks",
       url: "https://www.nps.gov/aboutus/national-park-system.htm",

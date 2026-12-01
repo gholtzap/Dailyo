@@ -204,15 +204,21 @@ receipt is written to `test-results/score-hardening/receipt.json`.
 
 ## Visual and everyday games
 
-**Rare answers** (`/rare/`) is an original category-trivia game inspired by
-[Krillion](https://krillion.io/). Answer seven prompts with 25 seconds per prompt;
-less obvious answers earn 25–100 points. Scores are fixed editorial difficulty
-ratings, not measured player frequencies. Ten bounded categories include 362
-accepted answers, with aliases and source links. Each round reveals its full
-answer set after submission. Daily uses the same seven prompts for everyone and
-resets at midnight in New York; Practice creates new shuffled sets. Both save
-progress locally, including active deadlines and drafts. Reloading does not reset
-the clock. The game is available in the Games menu in Daily and Rush.
+**Oddfish** (`/rare/`) is an original underwater trivia expedition inspired by
+[Krillion](https://krillion.io/). Send one answer to each of seven questions.
+Less obvious answers earn 25–100 points and take the submarine 10 metres deeper
+per point, towards a 7,000m finish. Original painted scenery scrolls with the
+score; the octopus pilot reacts to unusual finds. Sound is optional, and reduced
+motion shows results immediately. The dive log keeps all seven answers and
+sources available for review.
+
+Scores are editorial difficulty ratings, not measured response frequencies.
+Ten categories contain 362 answers plus aliases. Daily and Practice retain the
+existing puzzle identities, deadlines, drafts and saved results. Presentation
+animations never change scores. Daily resets at midnight in New York.
+
+Original artwork and generation prompts are recorded in
+[the Oddfish art notes](design/oddfish-art.md).
 
 Run `node tests/rare-game.mjs` against the local site for the mobile/desktop,
 keyboard, timer, restoration, sharing and UI-policy journeys. Evidence is saved

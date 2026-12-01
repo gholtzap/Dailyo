@@ -30,6 +30,106 @@ function luminance(rgb) {
     });
   return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
 }
+async function auditPage(page) {
+  try {
+    return await checkPage(page, policy);
+  } catch (error) {
+    // WebKit does not expose overflowClipMargin; retain the failed audit while
+    // continuing the independent gameplay checks. This run exits incomplete.
+    if (
+      !safari ||
+      !String(error).includes(
+        "undefined is not an object (evaluating 'value.includes')",
+      )
+    )
+      throw error;
+    return { findings: [], toolError: String(error) };
+  }
+}
+async function sampleOceanContrast(page, findings) {
+  return page.evaluate((findings) => {
+    const canvas = document.querySelector(".rare-ocean");
+    if (!canvas) return [];
+    const context = canvas.getContext("2d");
+    const bitmap = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    const bounds = canvas.getBoundingClientRect();
+    const rgb = (value) =>
+      value
+        .match(/[\d.]+/g)
+        .slice(0, 3)
+        .map(Number);
+    const light = (c) =>
+      c
+        .map((n) => {
+          const s = n / 255;
+          return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+        })
+        .reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
+    const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    return findings
+      .filter((f) => f.rule === "text-contrast" && f.status === "unresolved")
+      .map((finding) => {
+        const node = document.querySelector(finding.selector);
+        if (!node) return null;
+        const foreground = light(rgb(getComputedStyle(node).color));
+        let solid;
+        for (let ancestor = node; ancestor; ancestor = ancestor.parentElement) {
+          const color = getComputedStyle(ancestor).backgroundColor;
+          if (
+            color !== "rgba(0, 0, 0, 0)" &&
+            (!color.startsWith("rgba") ||
+              Number(color.match(/[\d.]+/g)[3]) === 1)
+          ) {
+            solid = light(rgb(color));
+            break;
+          }
+          if (ancestor.classList.contains("rare-stage")) break;
+        }
+        let measured =
+          solid === undefined ? Infinity : ratio(foreground, solid);
+        if (solid === undefined) {
+          const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+          let text;
+          while ((text = walker.nextNode())) {
+            if (!text.textContent.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            for (const rect of range.getClientRects())
+              for (let y = rect.top; y < rect.bottom; y += 4)
+                for (let x = rect.left; x < rect.right; x += 4) {
+                  const px = Math.floor(
+                      ((x - bounds.left) * canvas.width) / bounds.width,
+                    ),
+                    py = Math.floor(
+                      ((y - bounds.top) * canvas.height) / bounds.height,
+                    );
+                  if (
+                    px < 0 ||
+                    py < 0 ||
+                    px >= canvas.width ||
+                    py >= canvas.height
+                  )
+                    continue;
+                  const at = (py * canvas.width + px) * 4;
+                  measured = Math.min(
+                    measured,
+                    ratio(
+                      foreground,
+                      light([bitmap[at], bitmap[at + 1], bitmap[at + 2]]),
+                    ),
+                  );
+                }
+          }
+        }
+        return {
+          selector: finding.selector,
+          ratio: measured,
+          required: finding.requiredContrastRatio,
+        };
+      })
+      .filter(Boolean);
+  }, findings);
+}
 try {
   for (const width of widths)
     for (const colorScheme of ["light", "dark"]) {
@@ -43,13 +143,29 @@ try {
       page.setDefaultTimeout(10000);
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
+      page.on("response", (response) => {
+        if (
+          response.url().includes("/assets/oddfish/") &&
+          !response.ok() &&
+          response.status() !== 304
+        )
+          errors.push(`Artwork failed: ${response.status()}`);
+      });
       await page.clock.install({ time: new Date(`${day}T17:00:00Z`) });
       const inspect = async (state) => {
+        if (await page.locator('.rare-stage[data-phase="feedback"]').count()) {
+          // The test clock controls gameplay/RAF, while CSS fades use wall time.
+          await page.waitForFunction(
+            () =>
+              getComputedStyle(document.querySelector(".rare-question"))
+                .opacity === "1",
+          );
+        }
         const report = {
           width,
           colorScheme,
           state,
-          ...(await checkPage(page, policy)),
+          ...(await auditPage(page)),
         };
         if (state === "help") {
           // Axe can report overlapping content behind a native top-layer dialog.
@@ -73,6 +189,15 @@ try {
             assert.ok(paint.ratio >= 4.5, "Help text meets AA contrast");
           }
         }
+        report.sampledContrast = await sampleOceanContrast(
+          page,
+          report.findings,
+        );
+        for (const sample of report.sampledContrast)
+          assert.ok(
+            sample.ratio >= sample.required,
+            `${state} contrast ${sample.ratio.toFixed(2)} < ${sample.required}: ${sample.selector}`,
+          );
         reports.push(report);
         await page.screenshot({
           path: `${output}/${safari ? "webkit-" : ""}${width}-${colorScheme}-${state}.png`,
@@ -90,10 +215,10 @@ try {
       await page.locator(".site-more summary").click();
       await page
         .getByRole("navigation", { name: "Games", exact: true })
-        .getByRole("link", { name: "Rare answers", exact: true })
+        .getByRole("link", { name: "Oddfish", exact: true })
         .click();
       await page
-        .getByRole("button", { name: "Start game", exact: true })
+        .getByRole("button", { name: "Start dive", exact: true })
         .waitFor();
       assert.equal(new URL(page.url()).pathname, "/rare/");
       assert.equal(
@@ -107,6 +232,10 @@ try {
         tokens.color.paper,
       );
       await inspect("ready");
+      await page
+        .getByRole("button", { name: "Sound off", exact: true })
+        .click();
+      await page.getByRole("button", { name: "Sound on", exact: true }).click();
       await page
         .getByRole("button", { name: "How to play", exact: true })
         .press("Enter");
@@ -122,7 +251,7 @@ try {
         "help",
       );
       await page
-        .getByRole("button", { name: "Start game", exact: true })
+        .getByRole("button", { name: "Start dive", exact: true })
         .press("Enter");
       const deck = rareDeck(day);
       assert.equal(new Set(deck.map((c) => c.id)).size, 7);
@@ -172,27 +301,35 @@ try {
       await page.keyboard.press("Escape");
       assert.equal(await input.inputValue(), first.name.toUpperCase());
       await input.press("Enter");
+      assert.equal(
+        await page.locator(".rare-stage").getAttribute("data-phase"),
+        "feedback",
+      );
+      assert.equal(
+        await page
+          .locator(".rare-stage")
+          .evaluate((node) => node.classList.contains("is-diving")),
+        true,
+      );
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Dive deeper", exact: true })
+          .isDisabled(),
+        true,
+      );
+      await page.clock.fastForward(2600);
+      await page.locator(".rare-stage:not(.is-diving)").waitFor();
       await page
-        .getByRole("button", { name: "Next prompt", exact: true })
+        .getByRole("button", { name: "Dive deeper", exact: true })
         .waitFor();
       assert.match(
         await page.locator(".rare-award").textContent(),
         /25 points/,
       );
       await inspect("correct");
-      await page.locator(".rare-answers summary").click();
-      assert.equal(
-        await page.locator(".rare-answer-list li").count(),
-        deck[0].answers.length,
-      );
-      assert.equal(
-        await page.locator(".rare-answers > a").getAttribute("href"),
-        deck[0].source.url,
-      );
-      await inspect("answers");
       await page.reload();
       await page
-        .getByRole("button", { name: "Next prompt", exact: true })
+        .getByRole("button", { name: "Dive deeper", exact: true })
         .waitFor();
       await page.clock.fastForward(60000);
       assert.equal(
@@ -201,7 +338,7 @@ try {
         "Feedback never starts the next timer",
       );
       await page
-        .getByRole("button", { name: "Next prompt", exact: true })
+        .getByRole("button", { name: "Dive deeper", exact: true })
         .press("Enter");
       await input.fill("invalid at deadline");
       await page.clock.fastForward(25001);
@@ -216,16 +353,27 @@ try {
       await page.keyboard.press(safari ? "Alt+Tab" : "Tab");
       assert.equal(
         await page.evaluate(() => document.activeElement.textContent),
-        "Next prompt",
+        "Dive deeper",
       );
       await inspect("timeout");
       await page.reload();
       await page
-        .getByRole("button", { name: "Next prompt", exact: true })
+        .getByRole("button", { name: "Dive deeper", exact: true })
         .click();
       const auto = deck[2].answers.find((a) => a.points === 100);
       await input.fill(auto.aliases[0] ?? auto.name);
       await page.clock.fastForward(25001);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.locator(".rare-stage:not(.is-diving)").waitFor();
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Dive deeper", exact: true })
+          .isDisabled(),
+        false,
+        "Changing motion preference lands the reveal",
+      );
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.clock.fastForward(2600);
       await page
         .getByRole("heading", { name: auto.name, exact: true })
         .waitFor();
@@ -234,7 +382,7 @@ try {
         /100 points/,
       );
       await page
-        .getByRole("button", { name: "Next prompt", exact: true })
+        .getByRole("button", { name: "Dive deeper", exact: true })
         .click();
       await page
         .getByRole("button", { name: "Pass", exact: true })
@@ -246,7 +394,7 @@ try {
       let expected = 125;
       for (let i = 4; i < 7; i++) {
         await page
-          .getByRole("button", { name: "Next prompt", exact: true })
+          .getByRole("button", { name: "Dive deeper", exact: true })
           .click();
         const answer = deck[i].answers.find(
           (a) => a.points === [50, 75, 100][i - 4],
@@ -260,7 +408,7 @@ try {
             .getByRole("button", { name: "Practice", exact: true })
             .click();
           await page
-            .getByRole("button", { name: "Start game", exact: true })
+            .getByRole("button", { name: "Start dive", exact: true })
             .waitFor();
           await page
             .getByRole("button", { name: "Daily", exact: true })
@@ -268,23 +416,42 @@ try {
           assert.equal(await input.inputValue(), `  ${text}  `);
         }
         await input.press("Enter");
+        await page.clock.fastForward(2600);
+        await page.locator(".rare-stage:not(.is-diving)").waitFor();
         expected += answer.points;
       }
       await page
-        .getByRole("button", { name: "See results", exact: true })
+        .getByRole("button", { name: "Surface", exact: true })
         .press("Enter");
       await page
-        .getByRole("heading", { name: `${expected} / 700 points`, exact: true })
+        .getByRole("heading", {
+          name: `${(expected * 10).toLocaleString()}m deep`,
+          exact: true,
+        })
         .waitFor();
       assert.equal(await page.locator(".rare-recap > li").count(), 7);
       await inspect("complete");
+      await page.locator(".rare-answers summary").first().click();
+      assert.equal(
+        await page.locator(".rare-answers[open] .rare-answer-list li").count(),
+        deck[0].answers.length,
+      );
+      assert.equal(
+        await page.locator(".rare-answers > a").first().getAttribute("href"),
+        deck[0].source.url,
+      );
+      await inspect("answers");
+      await page.locator(".rare-answers summary").first().click();
       const completed = await page.evaluate(
         (key) => localStorage.getItem(key),
         dailyKey,
       );
       await page.reload();
       await page
-        .getByRole("heading", { name: `${expected} / 700 points`, exact: true })
+        .getByRole("heading", {
+          name: `${(expected * 10).toLocaleString()}m deep`,
+          exact: true,
+        })
         .waitFor();
       if (safari)
         await page.evaluate(() =>
@@ -304,10 +471,10 @@ try {
         "Sharing does not reveal today's answers",
       );
       await page
-        .getByRole("button", { name: "Play practice", exact: true })
+        .getByRole("button", { name: "Dive again", exact: true })
         .click();
       await page
-        .getByRole("button", { name: "Start game", exact: true })
+        .getByRole("button", { name: "Start dive", exact: true })
         .click();
       await input.fill("practice draft");
       await page.reload();
@@ -334,22 +501,20 @@ try {
         .waitFor();
       for (let i = 1; i < 7; i++) {
         await page
-          .getByRole("button", { name: "Next prompt", exact: true })
+          .getByRole("button", { name: "Dive deeper", exact: true })
           .click();
         await page.getByRole("button", { name: "Pass", exact: true }).click();
       }
+      await page.getByRole("button", { name: "Surface", exact: true }).click();
       await page
-        .getByRole("button", { name: "See results", exact: true })
-        .click();
-      await page
-        .getByRole("heading", { name: "0 / 700 points", exact: true })
+        .getByRole("heading", { name: "0m deep", exact: true })
         .waitFor();
       const priorSeed = await page.evaluate(
         () => JSON.parse(localStorage.getItem("dailyo:rare:v1:practice")).seed,
       );
-      await page.getByRole("button", { name: "New game", exact: true }).click();
+      await page.getByRole("button", { name: "New dive", exact: true }).click();
       await page
-        .getByRole("button", { name: "Start game", exact: true })
+        .getByRole("button", { name: "Start dive", exact: true })
         .waitFor();
       assert.notEqual(
         await page.evaluate(
@@ -361,7 +526,10 @@ try {
       await page.getByRole("button", { name: "Daily", exact: true }).click();
       await page.goto(`${base}/rare/`);
       await page
-        .getByRole("heading", { name: `${expected} / 700 points`, exact: true })
+        .getByRole("heading", {
+          name: `${(expected * 10).toLocaleString()}m deep`,
+          exact: true,
+        })
         .waitFor();
       // Reject malformed storage rather than crash, invent a score, or lock the game.
       await page.evaluate(
@@ -380,7 +548,7 @@ try {
       );
       await page.reload();
       await page
-        .getByRole("button", { name: "Start game", exact: true })
+        .getByRole("button", { name: "Start dive", exact: true })
         .waitFor();
       await inspect("recovered");
       await page.clock.setSystemTime(new Date("2026-12-01T17:00:00Z"));
@@ -388,7 +556,7 @@ try {
         document.dispatchEvent(new Event("visibilitychange")),
       );
       await page
-        .getByRole("button", { name: "Start game", exact: true })
+        .getByRole("button", { name: "Start dive", exact: true })
         .click();
       assert.equal(
         await page.locator("#rare-title").textContent(),
@@ -430,13 +598,13 @@ try {
     });
     await page.goto(`${base}/rare/`);
     await page
-      .getByRole("button", { name: "Start game", exact: true })
+      .getByRole("button", { name: "Start dive", exact: true })
       .waitFor();
     await page.evaluate((value) => {
       document.documentElement.style.zoom = String(value);
     }, zoom);
     await page
-      .getByRole("button", { name: "Start game", exact: true })
+      .getByRole("button", { name: "Start dive", exact: true })
       .press("Enter");
     await page
       .getByRole("textbox", { name: "Your answer", exact: true })
@@ -445,7 +613,7 @@ try {
       width,
       zoom,
       state: "playing-zoom",
-      ...(await checkPage(page, policy)),
+      ...(await auditPage(page)),
     });
     assert.equal(
       await page.evaluate(
@@ -486,5 +654,13 @@ assert.deepEqual(
   [],
 );
 console.log(
-  `${receipts.length} Rare answers journeys passed. Lintapple: no confirmed findings; ${reports.flatMap((r) => r.findings).filter((f) => f.status === "unresolved").length} unresolved checks retained in the report. Help colors independently meet AA contrast.`,
+  `${receipts.length} Oddfish journeys passed. Lintapple: ${reports.some((report) => report.toolError) ? "incomplete" : "no confirmed findings"}; ${reports.flatMap((r) => r.findings).filter((f) => f.status === "unresolved").length} unresolved checks retained in the report. Help colors independently meet AA contrast.`,
 );
+
+const incomplete = reports.filter((report) => report.toolError);
+if (incomplete.length) {
+  console.error(
+    `${incomplete.length} Safari UI audits did not finish: ${incomplete[0].toolError}`,
+  );
+  process.exitCode = 2;
+}

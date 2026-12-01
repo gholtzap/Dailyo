@@ -121,7 +121,7 @@ export function stepRare(
       : {
           ...state,
           draft: event.value.slice(0, 120),
-          notice: "Not in this set. Try another answer.",
+          notice: "That one’s not in the logbook. Try another answer.",
         };
   }
   return state;

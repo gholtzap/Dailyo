@@ -87,6 +87,12 @@
   --streak-hot: #ffac32;
   --streak-hot-glow: #ffe19c88;
   --streak-hot-lip: #bc6509;
+  --ocean-water: #0b3445;
+  --ocean-deep: #071b2c;
+  --ocean-ink: #041321;
+  --ocean-glow: #59d6c4;
+  --ocean-mist: #c0e6e5;
+  --ocean-coral: #ffccbc;
   --font-sans: "Nunito", ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", sans-serif;
   --font-size-12: 12px;
   --font-size-13: 13px;
@@ -172,6 +178,7 @@
   --duration-reward-ripple: 520ms;
   --duration-turn: 420ms;
   --duration-turn-arrive: 460ms;
+  --duration-dive: 2300ms;
   --control-size: 44px;
   --control-size-compact: 40px;
   --control-size-large: 48px;

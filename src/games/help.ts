@@ -3,10 +3,10 @@ import { RUSH_PIN_KM, RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 
 const instructions: Record<string, string[]> = {
   rare: [
-    "Answer seven prompts, with 25 seconds for each. Less obvious answers earn 25, 50, 75 or 100 points, for a maximum of 700.",
-    "Points are curated difficulty ratings, not player response frequencies. Each prompt has a complete, bounded answer set. Names, common aliases, capitalization and accents are accepted; spelling must otherwise match.",
-    "A correct submission locks your answer. An unrecognized answer lets you try again while time remains. When time runs out, your current answer is submitted. Pass scores zero.",
-    "The timer keeps running in Help or away from the page. Review the answers after each round, then choose Next prompt when you are ready.",
+    "Seven questions, 25 seconds each. Send one answer. The less obvious it is, the deeper your submarine goes.",
+    "Answers earn 25, 50, 75 or 100 points. Every point takes you 10 metres down. A perfect dive reaches 7,000m.",
+    "An unrecognized answer lets you try again. When time runs out, your current answer is submitted. A pass or a blank answer earns no points.",
+    "Points are curated difficulty ratings, rather than player response frequencies. The timer keeps running while Help is open or you leave the page.",
   ],
   anagram: [
     "Use every tile once to make a word of five or six letters. Any accepted word made from those letters counts.",
