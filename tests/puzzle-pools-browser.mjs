@@ -59,6 +59,27 @@ try {
         practiceSubmissions.push(request.url());
     });
     const page = await context.newPage();
+    const captureSession = await context.newCDPSession(page);
+    // The caller has decoded the image and awaited fonts in reduced motion.
+    // Keep every full-page PNG, using Chromium's lossless fast encoder.
+    const captureQuestion = async (path) => {
+      const { cssContentSize } = await captureSession.send(
+        "Page.getLayoutMetrics",
+      );
+      const { data } = await captureSession.send("Page.captureScreenshot", {
+        format: "png",
+        optimizeForSpeed: true,
+        captureBeyondViewport: true,
+        clip: {
+          x: 0,
+          y: 0,
+          width: cssContentSize.width,
+          height: cssContentSize.height,
+          scale: 1,
+        },
+      });
+      await fs.writeFile(path, Buffer.from(data, "base64"));
+    };
     currentPage = page;
     page.on("pageerror", (e) => errors.push(e.message));
     await page.clock.setFixedTime(new Date("2026-11-19T16:00:00Z"));
@@ -160,13 +181,12 @@ try {
                   state: "question",
                   ...(await checkPage(page, policy)),
                 });
-              await page.screenshot({
-                path: new URL(
+              await captureQuestion(
+                new URL(
                   `${game}-${row.id}-${difficulty}-${viewport.width}.png`,
                   out,
                 ).pathname,
-                fullPage: true,
-              });
+              );
             }
             // The decoded reduced-motion question is ready. Send real pointer
             // input without repeating Playwright's two-frame stability wait.
