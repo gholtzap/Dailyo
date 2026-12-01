@@ -137,6 +137,41 @@ try {
     await page.locator("#city-map").focus();
     await page.keyboard.press("Home");
     assert.deepEqual(await view(page), initial);
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    const labelReads = await page.evaluate(
+      async ({ x, y }) => {
+        const svg = document.querySelector("#city-map");
+        const marker = document.querySelector(".map-marker");
+        const rect = marker.getBoundingClientRect;
+        let reads = 0;
+        marker.getBoundingClientRect = function () {
+          reads++;
+          return rect.call(this);
+        };
+        for (let i = 1; i <= 20; i++)
+          svg.dispatchEvent(
+            new PointerEvent("pointermove", {
+              bubbles: true,
+              pointerId: 1,
+              pointerType: "mouse",
+              buttons: 1,
+              clientX: x + i,
+              clientY: y + i,
+            }),
+          );
+        await new Promise(requestAnimationFrame);
+        marker.getBoundingClientRect = rect;
+        return reads;
+      },
+      { x, y },
+    );
+    await page.mouse.up();
+    assert.equal(
+      labelReads,
+      1,
+      "Pointer bursts measure each station badge once per frame",
+    );
     await page.screenshot({ path: `test-results/${width}-map-gestures.png` });
     reports.push({
       width,

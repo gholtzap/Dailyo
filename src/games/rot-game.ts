@@ -34,7 +34,6 @@ import {
   roundCount,
   scoreAnswer,
   scoreSet,
-  shapePool,
   transition,
 } from "./rot-puzzles.js";
 import {
@@ -104,9 +103,29 @@ let data: RotData,
     anchors: Record<string, Coordinate>;
   } | null;
 const mapObservers = new Set<ResizeObserver>();
+const mapPaints = new Set<number>();
 let mapSequence = 0;
 let mapGeometry: BorderGeometry | null = null;
 let countryNames = new Map<string, string>();
+
+// Clean + pin movement -> Dirty(session); release, cancel, hide or navigation
+// flushes that session. Switching sessions flushes the old owner first.
+let positionSave: { state: "clean" } | { state: "dirty"; session: RotSession } =
+  { state: "clean" };
+function persistSession(session: RotSession) {
+  const saved = write(session.slot!, session.state);
+  if (session === sessions.daily) dailySaved = saved;
+}
+function flushPosition() {
+  if (positionSave.state === "clean") return;
+  const { session } = positionSave;
+  positionSave = { state: "clean" };
+  persistSession(session);
+}
+window.addEventListener("pagehide", flushPosition);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) flushPosition();
+});
 
 function mountSession(
   slot: string,
@@ -124,12 +143,14 @@ function mountSession(
 function resetDay() {
   const nextDay = today();
   if (nextDay === day) return;
+  flushPosition();
   day = nextDay;
   sessions.daily = mountSession(`daily:${day}`, day);
   if (mode === "daily") draw();
 }
 
 function selectMode(next: Mode) {
+  flushPosition();
   if (next === "practice") sessions.practice ??= loadPractice();
   mode = next;
   write("mode", mode);
@@ -137,7 +158,7 @@ function selectMode(next: Mode) {
   draw();
 }
 
-function update(action: RotAction, paint = true) {
+function update(action: RotAction, paint = true, deferSave = false) {
   const session = sessions[mode];
   const next = transition(kind, data, session.questions, session.state, action);
   if (next === session.state) return false;
@@ -151,8 +172,13 @@ function update(action: RotAction, paint = true) {
     }
     return true;
   }
-  const saved = write(session.slot!, next);
-  if (mode === "daily") dailySaved = saved;
+  if (positionSave.state === "dirty" && positionSave.session !== session)
+    flushPosition();
+  if (deferSave) positionSave = { state: "dirty", session };
+  else {
+    positionSave = { state: "clean" };
+    persistSession(session);
+  }
   const repaint = () => {
     if (paint) draw();
     if (paint) playReveal(action);
@@ -465,12 +491,12 @@ function drawMap(
         ? { x: Number(state.draft[0]) + 180, y: 90 - Number(state.draft[1]) }
         : { ...initial.center };
   const maxZoom = reviewing ? 64 : 16;
-  function viewSize() {
-    const box = map.getBoundingClientRect(),
-      aspect = box.width && box.height ? box.width / box.height : 2;
+  function viewSize(box = map.getBoundingClientRect()) {
+    const aspect = box.width && box.height ? box.width / box.height : 2;
     const width = Math.max(360, 180 * aspect) / zoom;
     return { width, height: width / aspect };
   }
+  let pendingPaint = 0;
   function renderView() {
     const { width, height } = viewSize();
     center.x = reviewing
@@ -486,6 +512,18 @@ function drawMap(
       "viewBox",
       `${center.x - width / 2} ${center.y - height / 2} ${width} ${height}`,
     );
+    if (!pendingPaint) {
+      pendingPaint = requestAnimationFrame(() => {
+        mapPaints.delete(pendingPaint);
+        pendingPaint = 0;
+        if (map.isConnected) paintView();
+      });
+      mapPaints.add(pendingPaint);
+    }
+  }
+  function paintView() {
+    const box = map.getBoundingClientRect();
+    const { width, height } = viewSize(box);
     if (reviewing)
       for (const shift of wrapShifts) {
         const existing = map.querySelector(`[data-map-wrap="${shift}"]`);
@@ -498,7 +536,7 @@ function drawMap(
       }
     // The draft pin is one of these markers once it is on the map; the
     // city it is measured against is drawn larger.
-    const unit = width / (map.getBoundingClientRect().width || 360);
+    const unit = width / (box.width || 360);
     for (const marker of map.querySelectorAll(".rot-pin"))
       marker.setAttribute(
         "r",
@@ -590,7 +628,7 @@ function drawMap(
       a.right + labelGap > b.left &&
       a.top < b.bottom + labelGap &&
       a.bottom + labelGap > b.top;
-    const scale = width / (map.getBoundingClientRect().width || 360),
+    const scale = width / (box.width || 360),
       font = Number.parseFloat(designValue("--font-size-12")) * scale;
     if (zoom >= (reviewing ? 2 : 4) && mapGeometry) {
       const occupied: { x: number; y: number; width: number }[] = [];
@@ -788,14 +826,14 @@ function drawMap(
   mapObservers.add(observer);
   observer.observe(map);
 
-  function move(point: number[], follow = false) {
+  function move(point: number[], follow = false, deferSave = false) {
     const bounded = point.map(
       (value, index) =>
         Math.round(
           Math.max(-[180, 90][index], Math.min([180, 90][index], value)) * 100,
         ) / 100,
     );
-    if (!update({ type: "position", point: bounded }, false)) return;
+    if (!update({ type: "position", point: bounded }, false, deferSave)) return;
     pin?.remove();
     pin = marker(bounded, "guess");
     map.append(pin);
@@ -878,7 +916,7 @@ function drawMap(
       if (!gesture.moved) return;
       if (gesture.pin) {
         const p = locationAt(point);
-        if (p) move([p.x - 180, 90 - p.y]);
+        if (p) move([p.x - 180, 90 - p.y], false, true);
       } else {
         const box = map.getBoundingClientRect(),
           size = viewSize();
@@ -913,6 +951,7 @@ function drawMap(
       )
         move([p.x - 180, 90 - p.y]);
     }
+    flushPosition();
     pointers.delete(event.pointerId);
     gesture = null;
     if (map.hasPointerCapture(event.pointerId))
@@ -921,6 +960,7 @@ function drawMap(
   map.onpointerup = (event) => release(event);
   map.onpointercancel = (event) => release(event, true);
   map.onlostpointercapture = (event) => {
+    flushPosition();
     pointers.delete(event.pointerId);
     gesture = null;
   };
@@ -1710,7 +1750,10 @@ function hostIdle() {
 }
 
 function draw() {
+  flushPosition();
   window.frameElement?.classList.remove("feed-map-expanded");
+  for (const paint of mapPaints) cancelAnimationFrame(paint);
+  mapPaints.clear();
   for (const observer of mapObservers) observer.disconnect();
   mapObservers.clear();
   settings?.sync(difficulty, mode === "practice");
@@ -1810,11 +1853,17 @@ async function start() {
       : null;
   if (rushRound !== null) {
     const seed = rushSeed(kind);
-    const pool =
-      data.kind === "shaperot" ? shapePool(data) : puzzleDeck(kind, data, seed);
+    const pool = puzzleDeck(kind, data, seed);
     const position = rushRound % pool.length;
     const index = position % roundCount;
-    const question = makeSet(kind, data, seed, position - index)[index];
+    const question = makeSet(
+      kind,
+      data,
+      seed,
+      position - index,
+      "standard",
+      pool,
+    )[index];
     const saved = readRushDraft<RotState>();
     sessions.daily = {
       questions: [question],

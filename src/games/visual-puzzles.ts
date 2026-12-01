@@ -1,6 +1,5 @@
 import type { JsonValue } from "../types.js";
-import { releasedPool } from "./pool-version.js";
-import { shuffle } from "../daily/puzzles.js";
+import { releasedPool, shuffle } from "../daily/puzzles.js";
 import type { PracticeDifficulty } from "./difficulty.js";
 import { RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 
@@ -156,26 +155,31 @@ export function visualSet(
   const chosen = rush ? [deck[round % deck.length]!] : deck.slice(0, 5);
   return chosen.map((item, index) => {
     const token = `${seed}:${rush ? round : index}:${item.id}`;
-    const others = shuffle(
-      rows.filter((x) => x.id !== item.id),
-      `${token}:others`,
-    );
-    // Curated alternatives resemble the answer; their order is still seeded.
-    const alternatives =
-      difficulty === "hard" && !rush
-        ? [
-            ...others.filter((x) => item.distractors?.includes(x.id)),
-            ...others.filter((x) => !item.distractors?.includes(x.id)),
-          ]
-        : others;
-    const decoys =
-      difficulty === "hard" && !rush && item.lookalikes
-        ? item.lookalikes.map((name, index) => ({
-            id: `decoy:${item.id}:${index}`,
-            name,
-          }))
-        : alternatives.slice(0, 3);
-    const options = shuffle([item, ...decoys], `${token}:options`);
+    let options: VisualQuestion["options"] = [];
+    if (game !== "pricerot" && game !== "orderrot") {
+      const hard = difficulty === "hard" && !rush;
+      let decoys: VisualQuestion["options"];
+      if (hard && item.lookalikes) {
+        decoys = item.lookalikes.map((name, index) => ({
+          id: `decoy:${item.id}:${index}`,
+          name,
+        }));
+      } else {
+        const others = shuffle(
+          rows.filter((x) => x.id !== item.id),
+          `${token}:others`,
+        );
+        // Curated alternatives resemble the answer; their order is still seeded.
+        const alternatives = hard
+          ? [
+              ...others.filter((x) => item.distractors?.includes(x.id)),
+              ...others.filter((x) => !item.distractors?.includes(x.id)),
+            ]
+          : others;
+        decoys = alternatives.slice(0, 3);
+      }
+      options = shuffle([item, ...decoys], `${token}:options`);
+    }
     let tiles = shuffle(item.items ?? [], `${token}:tiles`).slice(
       0,
       rush ? 3 : 4,

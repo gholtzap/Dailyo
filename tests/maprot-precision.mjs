@@ -140,10 +140,56 @@ try {
       ).matrixTransform(e.getScreenCTM());
       return { x: p.x, y: p.y };
     });
+    await page.evaluate(() => {
+      window.pinWrites = 0;
+      const set = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (key.startsWith("dailyo:maprot:")) window.pinWrites++;
+        return set.call(this, key, value);
+      };
+    });
     await page.mouse.move(marker.x, marker.y);
     await page.mouse.down();
-    await page.mouse.move(marker.x + 16, marker.y - 12, { steps: 4 });
+    const labelPaints = await page.evaluate(async ({ x, y }) => {
+      const map = document.querySelector(".rot-picking");
+      const labels = document.querySelector(".rot-map-labels");
+      const replace = labels.replaceChildren;
+      let paints = 0;
+      labels.replaceChildren = function (...nodes) {
+        paints++;
+        return replace.apply(this, nodes);
+      };
+      for (let i = 1; i <= 20; i++)
+        map.dispatchEvent(
+          new PointerEvent("pointermove", {
+            bubbles: true,
+            pointerId: 1,
+            pointerType: "mouse",
+            buttons: 1,
+            clientX: x + (16 * i) / 20,
+            clientY: y - (12 * i) / 20,
+          }),
+        );
+      await new Promise(requestAnimationFrame);
+      labels.replaceChildren = replace;
+      return paints;
+    }, marker);
+    assert.equal(
+      labelPaints,
+      1,
+      "A burst of pin movements paints labels once per animation frame",
+    );
+    assert.equal(
+      await page.evaluate(() => window.pinWrites),
+      0,
+      "Pin drags keep the draft in memory until release",
+    );
     await page.mouse.up();
+    assert.equal(
+      await page.evaluate(() => window.pinWrites),
+      1,
+      "Releasing the pin saves its final position once",
+    );
     assert.notEqual(
       await pin.innerText(),
       beforePin,
@@ -152,7 +198,46 @@ try {
     await page.mouse.move(marker.x + 16, marker.y - 12);
     await page.mouse.down();
     await page.mouse.move(marker.x, marker.y, { steps: 4 });
+    await page.evaluate(() => {
+      window.pinWrites = 0;
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    assert.equal(
+      await page.evaluate(() => window.pinWrites),
+      1,
+      "Leaving mid-drag saves the latest pin",
+    );
+    await page.mouse.move(marker.x + 4, marker.y);
+    await page.mouse.move(marker.x, marker.y);
+    await map.evaluate((element) =>
+      element.dispatchEvent(
+        new PointerEvent("pointercancel", { pointerId: 1 }),
+      ),
+    );
+    assert.equal(
+      await page.evaluate(() => window.pinWrites),
+      2,
+      "Cancellation flushes the final unsaved pin once",
+    );
     await page.mouse.up();
+    const persistedPin = await page.evaluate(() => {
+      const key = Object.keys(localStorage).find((key) =>
+        key.startsWith("dailyo:maprot:v1:daily:"),
+      );
+      const pin = document.querySelector(".rot-pin.guess");
+      return {
+        saved: JSON.parse(localStorage.getItem(key)).draft,
+        visible: [
+          Number(pin.getAttribute("cx")) - 180,
+          90 - Number(pin.getAttribute("cy")),
+        ].map((n) => Math.round(n * 100) / 100),
+      };
+    });
+    assert.deepEqual(
+      persistedPin.saved,
+      persistedPin.visible,
+      "Cancelled drags retain the displayed position",
+    );
     const restoredPin = await pin.innerText();
     if (viewport.width === 390) {
       const cdp = await page.context().newCDPSession(page),

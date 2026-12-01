@@ -1,5 +1,3 @@
-import { hash } from "../../daily/puzzles.js";
-import { wordguessAnswers } from "./wordguess-answers.js";
 export interface WordGuessPuzzle {
   kind: "wordguess";
   size: 5;
@@ -9,18 +7,7 @@ export interface WordGuessPuzzle {
 export type LetterMark = "hit" | "near" | "miss";
 // Daily answers walk the generated deck one day at a time, so no word repeats
 // until every answer has been used. Practice picks from the same deck.
-export function makeWordGuess(seed: string): WordGuessPuzzle {
-  const day = /^\d{4}-\d{2}-\d{2}$/.test(seed)
-    ? Math.floor(Date.parse(`${seed}T00:00:00Z`) / 86400000)
-    : hash(seed);
-  const n = wordguessAnswers.length;
-  return {
-    kind: "wordguess",
-    size: 5,
-    tries: 6,
-    answer: wordguessAnswers[((day % n) + n) % n].toUpperCase(),
-  };
-}
+
 // Exact matches claim their letters first. A letter elsewhere is marked only
 // while the answer still has an unclaimed copy of it.
 export function scoreGuess(guess: string, answer: string): LetterMark[] {

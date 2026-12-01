@@ -17,6 +17,25 @@ export function planChecks(changed: string[], options: Options) {
     reason: "Full validation or unknown input",
   });
   if (options.full) return all();
+  const inputs = changed
+    .filter(
+      (file) => !file.endsWith(".md") || /(?:AGENTS|CLAUDE)\.md$/.test(file),
+    )
+    .map((file) =>
+      file.startsWith("dist/") && file.endsWith(".js")
+        ? file.replace(/^dist\//, "src/").replace(/\.js$/, ".ts")
+        : file,
+    );
+  if (inputs.some((file) => !/^(?:src|api|lib|tests)\//.test(file)))
+    return all();
+  if (!inputs.length)
+    return {
+      full: false,
+      unit: [],
+      browser: [],
+      reason: "No executable inputs changed",
+    };
+  if (inputs.some((file) => !existsSync(resolve(root, file)))) return all();
   const imports = new Map<string, Set<string>>();
   function walk(folder: string) {
     for (const item of readdirSync(folder, { withFileTypes: true })) {
@@ -71,15 +90,7 @@ export function planChecks(changed: string[], options: Options) {
   }
   const units = new Set<string>(),
     browsers = new Set<string>();
-  for (let file of changed) {
-    if (file.endsWith(".md") && !/(?:AGENTS|CLAUDE)\.md$/.test(file)) continue;
-    if (file.startsWith("dist/") && file.endsWith(".js"))
-      file = file.replace(/^dist\//, "src/").replace(/\.js$/, ".ts");
-    if (
-      !existsSync(resolve(root, file)) ||
-      !/^(?:src|api|lib|tests)\//.test(file)
-    )
-      return all();
+  for (const file of inputs) {
     const reached = options.unit.filter((test) => reaches(test, file));
     reached.forEach((test) => units.add(test));
     const direct = options.browser.filter((command) =>
