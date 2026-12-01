@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { motionPreferences, playtestViewports } from "../tests/ci-parts.mjs";
-import { availableParallelism, totalmem } from "node:os";
+import { availableParallelism, totalmem, cpus, freemem } from "node:os";
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const match = process.argv[2]?.match(/^--shard=(\d+)\/(\d+)$/);
 assert.ok(
   match && [3, 4].includes(process.argv.length),
-  "Use --shard=index/count [--jobs=1|2|3|4]",
+  "Use --shard=index/count [--jobs=1|2|3|4|5|6|7|8]",
 );
 const jobsArg = process.argv[3] ?? "--jobs=1";
-assert.match(jobsArg, /^--jobs=[1234]$/);
+assert.match(jobsArg, /^--jobs=[1-8]$/);
 const jobs = Number(jobsArg.split("=")[1]);
 const index = Number(match[1]),
   count = Number(match[2]);
@@ -299,6 +299,12 @@ const shards = Array.from({ length: count }, (_, i) => {
   };
 });
 mkdirSync("test-results", { recursive: true });
+const cpuStart = cpus();
+let minimumFreeMemory = freemem();
+const memorySampler = setInterval(() => {
+  minimumFreeMemory = Math.min(minimumFreeMemory, freemem());
+}, 250);
+memorySampler.unref();
 const receipt = {
   index,
   count,
@@ -347,5 +353,20 @@ async function worker(workerIndex) {
   }
 }
 await Promise.all(receipt.lanes.map((_, i) => worker(i)));
+clearInterval(memorySampler);
+const cpuEnd = cpus();
+let totalTicks = 0,
+  idleTicks = 0;
+for (let i = 0; i < Math.min(cpuStart.length, cpuEnd.length); i++) {
+  for (const name of Object.keys(cpuEnd[i].times))
+    totalTicks += cpuEnd[i].times[name] - cpuStart[i].times[name];
+  idleTicks += cpuEnd[i].times.idle - cpuStart[i].times.idle;
+}
+receipt.cpuBusyFraction = totalTicks ? 1 - idleTicks / totalTicks : null;
+receipt.peakUsedMemoryBytes = totalmem() - minimumFreeMemory;
+writeFileSync(
+  `test-results/ci-browser-${index}.json`,
+  JSON.stringify(receipt, null, 2) + "\n",
+);
 
 console.log("CI_BROWSER_RECEIPT " + JSON.stringify(receipt));
