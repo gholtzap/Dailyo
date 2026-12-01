@@ -1,7 +1,7 @@
+import { makeHive } from "../src/games/boards/hive-generator.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  makeHive,
   wordScore,
   hiveRank,
   rankThresholds,

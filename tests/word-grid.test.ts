@@ -35,7 +35,14 @@ test("word grids contain six intersecting words and can be solved within the swa
   assert.ok(ids.size > 70);
 });
 
-import { wordBoards, wordClues } from "../src/games/boards/word-board-data.js";
+import {
+  wordBoardAt,
+  wordBoardCount,
+  wordClues,
+} from "../src/games/boards/word-board-data.js";
+const wordBoards = Array.from({ length: wordBoardCount }, (_, i) =>
+  wordBoardAt(i),
+);
 import { makeCrossword } from "../src/games/boards/crossword.js";
 import { readFileSync } from "node:fs";
 test("every curated layout has six distinct clued words with matching crossings", () => {

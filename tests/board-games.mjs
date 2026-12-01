@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { boardGames } from "../dist/games/board-catalog.js";
-import { makeBoard } from "../dist/games/board-state.js";
+import { makeBoard } from "../dist/games/board-factory.js";
 import {
   base,
   tokenColor,
@@ -105,11 +105,25 @@ try {
         });
         const page = await context.newPage();
         const errors = collectErrors(page);
+        const requests = [];
+        page.on("request", (request) =>
+          requests.push(new URL(request.url()).pathname),
+        );
         page.setDefaultTimeout(10000);
         const day = "2026-11-26";
         await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
         await page.goto(`${base}/${game.id}/`);
         await page.locator(".puzzle-grid").waitFor();
+        for (const [bank, games] of [
+          ["word-board-data", ["wordgrid", "crossword"]],
+          ["hive-data", ["hive"]],
+          ["wordguess-answers", ["wordguess"]],
+        ])
+          assert.equal(
+            requests.includes(`/games/boards/${bank}.js`),
+            games.includes(game.id),
+            `${game.id} loads only its own word bank`,
+          );
         assert.equal(
           await page.evaluate(
             () => getComputedStyle(document.documentElement).colorScheme,

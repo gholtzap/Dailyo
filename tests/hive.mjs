@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
-import { makeBoard } from "../dist/games/board-state.js";
+import { makeBoard } from "../dist/games/board-factory.js";
 import { wordScore, usesAllLetters } from "../dist/games/boards/hive.js";
 import { base, collectErrors } from "./browser-helpers.mjs";
 

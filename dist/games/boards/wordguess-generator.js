@@ -1,0 +1,1 @@
+import{hash as t}from"../../daily/puzzles.js";import{wordguessAnswers as o}from"./wordguess-answers.js";export function makeWordGuess(s){const e=/^\d{4}-\d{2}-\d{2}$/.test(s)?Math.floor(Date.parse(`${s}T00:00:00Z`)/86400000):t(s),r=o.length;return{kind:"wordguess",size:5,tries:6,answer:o[(e%r+r)%r].toUpperCase()}}

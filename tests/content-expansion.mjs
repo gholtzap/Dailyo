@@ -10,7 +10,7 @@ import {
   puzzleDeck,
   preparePuzzles,
 } from "../dist/games/rot-puzzles.js";
-import { makeBoard } from "../dist/games/board-state.js";
+import { makeBoard } from "../dist/games/board-factory.js";
 import { additionalGroups } from "../dist/games/boards/group-data.js";
 import { rareTriviaCategories } from "../dist/games/rare-data.js";
 import {

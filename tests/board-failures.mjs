@@ -2,7 +2,7 @@ import { ciWidths, ciShared } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
-import { makeBoard } from "../dist/games/board-state.js";
+import { makeBoard } from "../dist/games/board-factory.js";
 import { base } from "./browser-helpers.mjs";
 await fs.mkdir("test-results/board-games", { recursive: true });
 const browser = await chromium.launch();

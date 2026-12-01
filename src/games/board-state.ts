@@ -1,32 +1,17 @@
+import { balanceSolved, type BalancePuzzle } from "./boards/balance.js";
+import { sudokuSolved, type SudokuPuzzle } from "./boards/sudoku.js";
+import type { GroupsPuzzle } from "./boards/groups.js";
+import type { WordGuessPuzzle } from "./boards/wordguess.js";
 import {
-  makeBalance,
-  balanceSolved,
-  type BalancePuzzle,
-} from "./boards/balance.js";
-import {
-  makeSudoku,
-  sudokuSolved,
-  type SudokuPuzzle,
-} from "./boards/sudoku.js";
-import { makeGroups, type GroupsPuzzle } from "./boards/groups.js";
-import { makeWordGuess, type WordGuessPuzzle } from "./boards/wordguess.js";
-import {
-  makeHive,
   rejectWord,
   wordScore,
   usesAllLetters,
   type HivePuzzle,
 } from "./boards/hive.js";
-import { makeCrossword, type CrosswordPuzzle } from "./boards/crossword.js";
-import { makeWordGrid, type WordGridPuzzle } from "./boards/word-grid.js";
-import { makeCrowns, crownsSolved, type CrownPuzzle } from "./boards/crowns.js";
-import {
-  makePath,
-  pathStep,
-  pathSolved,
-  type PathPuzzle,
-} from "./boards/path.js";
-import type { BoardGame } from "./board-catalog.js";
+import type { CrosswordPuzzle } from "./boards/crossword.js";
+import type { WordGridPuzzle } from "./boards/word-grid.js";
+import { crownsSolved, type CrownPuzzle } from "./boards/crowns.js";
+import { pathStep, pathSolved, type PathPuzzle } from "./boards/path.js";
 export type BoardPuzzle =
   | PathPuzzle
   | CrownPuzzle
@@ -63,28 +48,6 @@ export type BoardAction =
   | { type: "guess"; word: string; known: boolean }
   // A Letter hive word; the puzzle carries its own word list.
   | { type: "word"; word: string };
-export function makeBoard(game: BoardGame, seed: string): BoardPuzzle {
-  switch (game) {
-    case "balance":
-      return makeBalance(seed);
-    case "sudoku":
-      return makeSudoku(seed);
-    case "wordguess":
-      return makeWordGuess(seed);
-    case "hive":
-      return makeHive(seed);
-    case "groups":
-      return makeGroups(seed);
-    case "crossword":
-      return makeCrossword(seed);
-    case "wordgrid":
-      return makeWordGrid(seed);
-    case "crowns":
-      return makeCrowns(seed);
-    case "path":
-      return makePath(seed);
-  }
-}
 export function initialBoard(p: BoardPuzzle): BoardState {
   return {
     phase: "playing",
