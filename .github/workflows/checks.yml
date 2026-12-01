@@ -94,7 +94,8 @@ jobs:
         run: node scripts/verify.mjs --check
 
   browser:
-    runs-on: ubuntu-24.04
+    # Standard public-repository ARM runners retain Ubuntu and Chromium coverage.
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 3
     strategy:
       fail-fast: false
@@ -443,6 +444,23 @@ jobs:
           DATABASE_URL: postgres://dailyo:dailyo-test@127.0.0.1:5432/dailyo_test
           TRAINROT_TEST_URL: http://127.0.0.1:4174
         run: node scripts/test-score-api.mjs
+      - name: Verify affected UI and dark defaults on x64 Chromium
+        env:
+          TRAINROT_TEST_URL: http://127.0.0.1:4175
+        run: |
+          set -euo pipefail
+          python3 scripts/ci-static-server.py 4175 --directory dist > "$RUNNER_TEMP/x64-ui-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 0 --retry-max-time 10 "$TRAINROT_TEST_URL/wordguess/" > /dev/null
+          node tests/wordguess.mjs & wordguess=$!
+          node tests/dark-theme.mjs & dark=$!
+          node tests/subway-layout.mjs & subway=$!
+          status=0
+          wait "$wordguess" || status=1
+          wait "$dark" || status=1
+          wait "$subway" || status=1
+          exit "$status"
       - name: Pack the verified source object cache
         if: success() && steps.source-objects.outputs.cache-hit != 'true'
         run: |
