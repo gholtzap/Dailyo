@@ -9,6 +9,7 @@ import {
   initialBoard,
   restoreBoard,
   stepBoard,
+  type BoardPuzzle,
   type BoardState,
   type BoardAction,
 } from "./board-state.js";
@@ -57,9 +58,9 @@ function rememberedMode() {
 let day = dailyDate(),
   mode: "daily" | "practice" =
     startPractice || (!inFeed && rememberedMode()) ? "practice" : "daily";
-let seed = day,
-  puzzle = makeBoard(game, seed),
-  state: BoardState = initialBoard(puzzle);
+let seed = day;
+let puzzle: BoardPuzzle;
+let state: BoardState;
 let gesture: { state: "idle" } | { state: "drawing"; pointer: number } = {
   state: "idle",
 };
@@ -1621,13 +1622,13 @@ function changeDay() {
     draw();
   }
 }
-watchDay(changeDay);
-// A hidden page stops the clock; the saved time survives closing the tab.
-document.addEventListener("visibilitychange", runClock);
-window.addEventListener("pagehide", stopClock);
 try {
   await waitForFeedActivation();
   load();
+  watchDay(changeDay);
+  // Install lifecycle listeners only after the initial board exists.
+  document.addEventListener("visibilitychange", runClock);
+  window.addEventListener("pagehide", stopClock);
   draw();
   // Fetch the accepted-guess list after the board is on screen.
   if (game === "wordguess")
