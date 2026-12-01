@@ -327,6 +327,7 @@ const fixtureStart = performance.now();
 if (process.env.CI_STAGE_DATA === "1") await import("./stage-data.mjs");
 const fixtureDurationMs = performance.now() - fixtureStart;
 const cpuStart = cpus();
+const activeWorkers = Math.min(jobs, availableParallelism());
 let minimumFreeMemory = freemem();
 const memorySampler = setInterval(() => {
   minimumFreeMemory = Math.min(minimumFreeMemory, freemem());
@@ -336,12 +337,12 @@ const receipt = {
   fixtureDurationMs,
   index,
   count,
-  workers: jobs,
+  workers: activeWorkers,
   cpus: availableParallelism(),
   memoryBytes: totalmem(),
   ...shards[index - 1],
   plannedLanes: shards[index - 1].lanes,
-  lanes: Array.from({ length: jobs }, () => []),
+  lanes: Array.from({ length: activeWorkers }, () => []),
   results: [],
 };
 // Predictions choose the runner; ready workers share its remaining commands.

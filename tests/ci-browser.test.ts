@@ -423,6 +423,44 @@ test("browser shards cover every package command once and preserve child failure
       ...queued.map((value) => ["b", value]),
       ...visited.filter((row) => row[0] === "d"),
     ].sort();
+    // A runner with fewer CPUs must drain the same planned shards without
+    // launching more browser drivers than it can run concurrently.
+    const cpuLimit = join(root, "cpu-limit.mjs");
+    await writeFile(
+      cpuLimit,
+      "import os from 'node:os'; import {syncBuiltinESMExports} from 'node:module'; os.availableParallelism=()=>2; syncBuiltinESMExports();",
+    );
+    await rm(join(root, "visited"));
+    for (let shard = 1; shard <= 3; shard++) {
+      assert.equal(
+        spawnSync(
+          "node",
+          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=5"],
+          {
+            cwd: root,
+            env: { ...process.env, NODE_OPTIONS: `--import=${cpuLimit}` },
+          },
+        ).status,
+        0,
+      );
+      const limited = JSON.parse(
+        await readFile(
+          join(root, `test-results/ci-browser-${shard}.json`),
+          "utf8",
+        ),
+      );
+      assert.equal(limited.workers, 2);
+      assert.equal(limited.plannedLanes.length, 5);
+    }
+    assert.deepEqual(
+      (await readFile(join(root, "visited"), "utf8"))
+        .trim()
+        .split("\n")
+        .map((row) => JSON.parse(row) as string[])
+        .sort(),
+      queueExpected,
+      "The CPU limit must retain every original command exactly once",
+    );
     for (const jobs of [1, 2, 3, 4, 6, 8]) {
       await rm(join(root, "visited"));
       for (let shard = 1; shard <= 3; shard++)
