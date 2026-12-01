@@ -5,12 +5,138 @@ import { checkPage } from "lintapple";
 import { base, collectErrors } from "./browser-helpers.mjs";
 import { ciWidths } from "./ci-parts.mjs";
 import { makeBoard } from "../dist/games/board-factory.js";
+import { lineupLink } from "../dist/daily/lineup.js";
+
+const sharedIds = ["hive", "shaperot", "balance", "wordguess", "chessrot"];
+const sharedNames = ["Letter hive", "Shapes", "Balance", "Word guess", "Chess"];
 
 const out = "test-results/feed-personalization";
 await fs.mkdir(out, { recursive: true });
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const browser = await chromium.launch();
 const receipts = [];
+
+async function verifyRecipient(viewport, colorScheme, link) {
+  const context = await browser.newContext({ viewport, colorScheme });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  page.setDefaultTimeout(10000);
+  await page.clock.setFixedTime(new Date("2026-11-30T17:00:00Z"));
+  await page.goto(base);
+  await page.evaluate(() =>
+    localStorage.setItem("dailyo:feed:lineup", '["groups"]'),
+  );
+  const saved = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem("dailyo:feed:lineup")));
+  const editor = page.getByRole("dialog", { name: "Your games" });
+  const edit = () =>
+    page
+      .getByRole("button", { name: "Edit games", exact: true })
+      .press("Enter");
+  const goShared = () => page.goto(base + "/" + new URL(link).hash);
+  await goShared();
+  await page
+    .frameLocator('iframe[title="hive"]')
+    .locator(".hive-cell")
+    .first()
+    .waitFor();
+  assert.equal(await page.locator("#feed-progress").innerText(), "1 of 5");
+  assert.deepEqual(
+    await saved(),
+    ["groups"],
+    "Viewing a shared link preserves personal games",
+  );
+  await edit();
+  assert.deepEqual(
+    await editor.locator(".lineup-name").allTextContents(),
+    sharedNames,
+  );
+  await page.keyboard.press("Escape");
+  await page
+    .getByRole("button", { name: "Skip game", exact: true })
+    .press("Enter");
+  await page
+    .frameLocator('iframe[title="shaperot"]')
+    .locator("#round-title")
+    .waitFor();
+  await page.reload();
+  await page
+    .frameLocator('iframe[title="shaperot"]')
+    .locator("#round-title")
+    .waitFor();
+  assert.equal(await page.locator("#feed-progress").innerText(), "2 of 5");
+  // Fragment navigation must work without a full page navigation; back restores it.
+  await page.evaluate(() => {
+    location.hash = "A";
+  });
+  await page
+    .frameLocator('iframe[title="wordguess"]')
+    .locator(".wordguess-key")
+    .first()
+    .waitFor();
+  assert.equal(await page.locator("#feed-progress").innerText(), "1 of 1");
+  await page.goBack();
+  await page
+    .frameLocator('iframe[title="shaperot"]')
+    .locator("#round-title")
+    .waitFor();
+  await page.evaluate(() => {
+    location.hash = "AA";
+  });
+  await page
+    .getByRole("alert")
+    .filter({ hasText: "This game link isn’t valid." })
+    .waitFor();
+  await page
+    .frameLocator('iframe[title="groups"]')
+    .locator(".puzzle-grid")
+    .waitFor();
+  assert.deepEqual(await saved(), ["groups"]);
+  const invalidReport = await checkPage(page, policy);
+  assert.deepEqual(invalidReport.findings, []);
+  await page.screenshot({
+    path: `${out}/${viewport.width}-${colorScheme}-invalid-link.png`,
+  });
+  await page.evaluate(() => {
+    location.hash = "";
+  });
+  await page.getByRole("alert").waitFor({ state: "hidden" });
+  await goShared();
+  await page
+    .frameLocator('iframe[title="shaperot"]')
+    .locator("#round-title")
+    .waitFor();
+  await edit();
+  // Save explicitly adopts an unchanged shared draft.
+  await editor
+    .getByRole("button", { name: "Save", exact: true })
+    .press("Enter");
+  assert.deepEqual(await saved(), sharedIds);
+  await edit();
+  await editor
+    .getByRole("button", { name: "Remove Chess", exact: true })
+    .press("Enter");
+  await editor
+    .getByRole("button", { name: "Save", exact: true })
+    .press("Enter");
+  const edited = sharedIds.slice(0, -1);
+  assert.equal(new URL(page.url()).hash, new URL(lineupLink(edited)).hash);
+  await page.reload();
+  await page
+    .frameLocator('iframe[title="shaperot"]')
+    .locator("#round-title")
+    .waitFor();
+  assert.equal(await page.locator("#feed-progress").innerText(), "2 of 4");
+  await edit();
+  assert.deepEqual(
+    await editor.locator(".lineup-name").allTextContents(),
+    sharedNames.slice(0, -1),
+  );
+  await page.keyboard.press("Escape");
+  assert.deepEqual(errors, []);
+  await context.close();
+  return { link, invalidReport, saved: edited, errors };
+}
 try {
   for (const viewport of [
     { width: 390, height: 844 },
@@ -143,6 +269,102 @@ try {
         "Word guess",
         "Chess",
       ]);
+      const copyLink = editor.getByRole("button", {
+        name: "Copy link",
+        exact: true,
+      });
+      await copyLink[viewport.width === 390 ? "tap" : "click"]();
+      await editor.getByRole("status").filter({ hasText: "Copied" }).waitFor();
+      const link = await page.evaluate(() => window.sharedResult);
+      assert.equal(link, lineupLink(sharedIds));
+      assert.deepEqual(
+        await page.evaluate(() =>
+          JSON.parse(localStorage.getItem("dailyo:feed:lineup")),
+        ),
+        ["hive"],
+        "Copying a draft does not save it",
+      );
+      const copiedReport = await checkPage(page, policy);
+      assert.deepEqual(copiedReport.findings, []);
+      await page.screenshot({
+        path: `${out}/${viewport.width}-${colorScheme}-link-copied.png`,
+      });
+      const recipient = await verifyRecipient(viewport, colorScheme, link);
+      // A denied clipboard offers a selected, read-only link without losing the draft.
+      await page.evaluate(() => {
+        navigator.clipboard.writeText = async () => {
+          throw new Error("denied");
+        };
+      });
+      await copyLink.press("Enter");
+      const fallback = editor.getByRole("textbox", {
+        name: "Game link to copy",
+      });
+      await fallback.waitFor();
+      assert.equal(await fallback.inputValue(), link);
+      assert.equal(
+        await fallback.evaluate(
+          (n) =>
+            n.readOnly &&
+            n === document.activeElement &&
+            n.selectionStart === 0 &&
+            n.selectionEnd === n.value.length,
+        ),
+        true,
+      );
+      const fallbackReport = await checkPage(page, policy);
+      assert.deepEqual(fallbackReport.findings, []);
+      await page.screenshot({
+        path: `${out}/${viewport.width}-${colorScheme}-link-fallback.png`,
+      });
+      // A stale clipboard failure after an edit must not restore feedback or steal focus.
+      await page.evaluate(() => {
+        navigator.clipboard.writeText = () =>
+          new Promise((_, reject) => {
+            window.rejectCopy = reject;
+          });
+      });
+      await copyLink.press("Enter");
+      assert.equal(await copyLink.isDisabled(), true);
+      await editor
+        .getByRole("button", { name: "Move Letter hive down", exact: true })
+        .press("Enter");
+      await page.evaluate(() => window.rejectCopy(new Error("late denial")));
+      assert.equal(await fallback.isVisible(), false);
+      assert.equal(await editor.getByRole("status").innerText(), "");
+      assert.equal(
+        await editor
+          .getByRole("button", { name: "Move Letter hive down", exact: true })
+          .evaluate((n) => n === document.activeElement),
+        true,
+      );
+      await editor
+        .getByRole("button", { name: "Move Letter hive up", exact: true })
+        .press("Enter");
+      await copyLink.press("Enter");
+      await page.keyboard.press("Escape");
+      await page.evaluate(() => window.rejectCopy(new Error("closed dialog")));
+      await page
+        .getByRole("button", { name: "Edit games", exact: true })
+        .press("Enter");
+      // Cancel restored the prior saved one-game lineup; reconstruct the shared draft.
+      await editor
+        .getByRole("button", { name: "Close", exact: true })
+        .press("Enter");
+      await page.goto(base + "/" + new URL(link).hash);
+      await page
+        .frameLocator('iframe[title="hive"]')
+        .locator(".hive-cell")
+        .first()
+        .waitFor();
+      await page
+        .getByRole("button", { name: "Edit games", exact: true })
+        .press("Enter");
+      await page.evaluate(() => {
+        navigator.clipboard.writeText = async (text) => {
+          window.sharedResult = text;
+        };
+      });
       const saveBox = await editor
         .getByRole("button", { name: "Save", exact: true })
         .boundingBox();
@@ -338,7 +560,7 @@ try {
         .filter({ hasText: "Word guess" });
       assert.equal(
         await result.locator("span").last().innerText(),
-        "Answer shown",
+        "Answer revealed",
       );
       assert.equal(
         await page
@@ -364,7 +586,7 @@ try {
         .waitFor();
       assert.match(
         await page.evaluate(() => window.sharedResult),
-        /Word guess\s+Answer shown/,
+        /🟥 Word guess · Answer revealed/,
       );
       await page
         .getByRole("button", { name: "Edit games", exact: true })
@@ -387,7 +609,7 @@ try {
       await page.locator("#feed-recap").waitFor();
       assert.equal(
         await result.locator("span").last().innerText(),
-        "Answer shown",
+        "Answer revealed",
       );
       assert.deepEqual(errors, []);
       receipts.push({
@@ -397,8 +619,9 @@ try {
         progress: "3 of 5",
         errors,
         reports: [minimumReport, editorReport, resumed, recapReport],
+        sharing: { copiedReport, fallbackReport, recipient },
         practiceAnswer,
-        dailyResult: "Answer shown before and after Practice and reload",
+        dailyResult: "Answer revealed before and after Practice and reload",
       });
       await context.close();
     }

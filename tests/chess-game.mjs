@@ -407,7 +407,7 @@ try {
     await feedPage.getByRole("heading", { name: "Daily recap" }).waitFor();
     assert.match(
       await feedPage.locator("#feed-results li").innerText(),
-      new RegExp(`Chess\\s+0 out of ${daily.length}`),
+      new RegExp(`Chess\\s+0/${daily.length}`),
     );
     assert.deepEqual(feedErrors, []);
     await feed.close();

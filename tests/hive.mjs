@@ -202,9 +202,7 @@ try {
     const shared = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(
       shared,
-      new RegExp(
-        `^dailyo · Letter hive · ${day}\\n${rank} · ${score} of ${puzzle.maxScore} points\\n\\n`,
-      ),
+      new RegExp(`^dailyo · Letter hive · ${day}\\n${score} points\\n\\n`),
     );
     // The link follows a blank line; the result above it names no word.
     const summary = shared.split("\n\n")[0].toUpperCase();
@@ -232,7 +230,7 @@ try {
         "shuffle keeps the center",
         "reload restore",
         "finish lists missed words",
-        "share shows rank and points, no words",
+        "share shows points, no words",
         "practice",
       ],
     });

@@ -31,7 +31,7 @@ export interface BoardState {
   moves: number;
   mistakes: number;
   notice: string;
-  // Milliseconds spent on the board while it was open; only Balance keeps time.
+  // Milliseconds spent playing a visible, timed board.
   elapsed: number;
 }
 export type BoardAction =
@@ -186,10 +186,6 @@ function stepBalance(
   if (a.type === "reveal" && s.phase === "playing")
     return { ...s, phase: "revealed", values: [...p.solution], notice: "" };
   if (s.phase !== "playing") return s;
-  if (a.type === "tick")
-    return Number.isFinite(a.ms) && a.ms > 0
-      ? { ...s, elapsed: s.elapsed + Math.round(a.ms) }
-      : s;
   if (a.type === "undo") return undo(s);
   if (a.type === "reset")
     return s.values.some((v, i) => v !== p.initial[i])
@@ -224,6 +220,13 @@ function stepBalance(
     phase: balanceSolved(p, values) ? "solved" : "playing",
   };
 }
+function savedElapsed(saved: Partial<BoardState>) {
+  return typeof saved.elapsed === "number" &&
+    Number.isFinite(saved.elapsed) &&
+    saved.elapsed >= 0
+    ? Math.round(saved.elapsed)
+    : 0;
+}
 function restoreBalance(
   p: BalancePuzzle,
   saved: Partial<BoardState>,
@@ -238,13 +241,7 @@ function restoreBalance(
         /^[DR]?$/.test(c) &&
         (!p.initial[i] || c === p.initial[i]),
     );
-  const elapsed =
-    typeof saved.elapsed === "number" &&
-    Number.isFinite(saved.elapsed) &&
-    saved.elapsed >= 0
-      ? Math.round(saved.elapsed)
-      : 0;
-  const timed = { ...blank, elapsed };
+  const timed = { ...blank, elapsed: savedElapsed(saved) };
   if (saved.phase === "revealed")
     return stepBoard(p, timed, { type: "reveal" });
   if (!valid(saved.values)) return timed;
@@ -322,6 +319,15 @@ export function stepBoard(
   s: BoardState,
   a: BoardAction,
 ): BoardState {
+  if (a.type === "tick")
+    return (p.kind === "balance" ||
+      p.kind === "wordguess" ||
+      p.kind === "groups") &&
+      s.phase === "playing" &&
+      Number.isFinite(a.ms) &&
+      a.ms > 0
+      ? { ...s, elapsed: s.elapsed + Math.round(a.ms) }
+      : s;
   if (p.kind === "wordguess") return stepWordGuess(p, s, a);
   if (p.kind === "balance") return stepBalance(p, s, a);
   if (p.kind === "hive") return stepHive(p, s, a);
@@ -502,7 +508,7 @@ export function restoreBoard(p: BoardPuzzle, raw: unknown): BoardState {
     // accepted, so the word list is not needed to restore them.
     if (!Array.isArray(saved.values) || saved.values.length > p.tries)
       return blank;
-    let restored = blank;
+    let restored = { ...blank, elapsed: savedElapsed(saved) };
     for (const word of saved.values) {
       const next =
         typeof word === "string"
@@ -540,7 +546,7 @@ export function restoreBoard(p: BoardPuzzle, raw: unknown): BoardState {
 
   if (p.kind === "groups") {
     if (!Array.isArray(saved.history) || saved.history.length > 8) return blank;
-    let restored = blank;
+    let restored = { ...blank, elapsed: savedElapsed(saved) };
     for (const guess of saved.history) {
       if (
         !Array.isArray(guess) ||

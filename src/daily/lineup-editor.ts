@@ -1,5 +1,6 @@
 import { gameName } from "../game-names.js";
-import { feedCatalog } from "./lineup.js";
+import { feedCatalog, lineupLink } from "./lineup.js";
+import { writeClipboard } from "../share.js";
 
 const name = (id: string) =>
   gameName(feedCatalog.find((game) => game.id === id)!.label);
@@ -42,14 +43,60 @@ export function openLineupEditor(
   const save = make("button", "Save", "primary lineup-save");
   save.type = "button";
   const content = make("div", undefined, "lineup-content");
+  const sharing = make("div", undefined, "lineup-sharing");
+  const copy = make("button", "Copy link", "secondary");
+  copy.type = "button";
+  const status = make("p");
+  status.setAttribute("role", "status");
+  const linkText = make("textarea");
+  linkText.setAttribute("aria-label", "Game link to copy");
+  linkText.rows = 2;
+  linkText.readOnly = true;
+  linkText.hidden = true;
+  sharing.append(copy, status, linkText);
   content.append(
     make("p", "Played in this order every day.", "lineup-note"),
+    sharing,
     list,
     addTitle,
     adds,
   );
   header.append(save);
   dialog.append(header, content);
+
+  // State/event -> next state and effect:
+  // idle/copied/fallback + Copy -> copying, one clipboard attempt
+  // copying + matching result while open -> copied or selected fallback
+  // any + draft change -> idle, invalidate the outstanding attempt
+  // any + Close -> disposed; late results cannot touch focus or feedback
+  type CopyState = "idle" | "copying" | "copied" | "fallback";
+  let copyState: CopyState = "idle",
+    attempt = 0;
+  function showCopy(state: CopyState) {
+    copyState = state;
+    copy.disabled = state === "copying";
+    status.textContent =
+      state === "copied"
+        ? "Copied"
+        : state === "fallback"
+          ? "Select and copy the link."
+          : "";
+    linkText.hidden = state !== "fallback";
+  }
+  copy.onclick = async () => {
+    if (!dialog.open || copyState === "copying") return;
+    const text = lineupLink(draft),
+      pending = ++attempt;
+    showCopy("copying");
+    const copied = await writeClipboard(text);
+    if (!dialog.open || pending !== attempt) return;
+    showCopy(copied ? "copied" : "fallback");
+    if (!copied) {
+      linkText.value = text;
+      linkText.focus();
+      linkText.select();
+    }
+  };
 
   function button(text: string, label: string, onClick: () => void) {
     const node = make("button", text);
@@ -60,6 +107,8 @@ export function openLineupEditor(
   }
   // Keep focus on the same game's control after the list redraws.
   function render(focus?: { id: string; action: string }) {
+    attempt++;
+    showCopy("idle");
     list.replaceChildren(
       ...draft.map((id, index) => {
         const row = make("li");
@@ -118,9 +167,8 @@ export function openLineupEditor(
     render({ id, action: offset < 0 ? "up" : "down" });
   }
   save.onclick = () => {
-    const changed = draft.join() !== current.join();
     dialog.close();
-    if (changed) onSave(draft);
+    onSave(draft);
   };
   dialog.addEventListener("close", () => dialog.remove());
   render();

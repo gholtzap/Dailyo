@@ -8,21 +8,35 @@ import {
 } from "./progress.js";
 import { sizeFeedFrame } from "./frame-size.js";
 import { watchDay } from "./day-change.js";
-import { SHARE_ORIGIN, writeClipboard } from "../share.js";
+import { writeClipboard } from "../share.js";
 import { gameName } from "../game-names.js";
 import { required } from "../dom.js";
 import { designDuration, designValue } from "../design.js";
 import { revealMotionAllowed } from "../games/round-verdict.js";
 import { handOver } from "./frame-transition.js";
-import { lineupGames, readLineup, saveLineup } from "./lineup.js";
+import {
+  feedCatalog,
+  lineupGames,
+  lineupLink,
+  readLineup,
+  saveLineup,
+} from "./lineup.js";
+import { decodeLineup, encodeLineup } from "./lineup-code.js";
 import { openLineupEditor } from "./lineup-editor.js";
 import type { DailyMessage } from "../types.js";
 import { dailyDate } from "./bridge.js";
+import { recapResult } from "./recap-result.js";
 
 enableDatasetCache();
 
-// The player's own games, in the order they play them each day.
-let games = lineupGames(readLineup());
+function linkedLineup() {
+  const ids = decodeLineup(location.hash.slice(1));
+  return ids?.every((id) => feedCatalog.some((game) => game.id === id))
+    ? ids
+    : null;
+}
+// A shared lineup is local to this URL until the player explicitly saves it.
+let games = lineupGames(linkedLineup() ?? readLineup());
 const $ = required;
 const gamePanel = $("#feed-game"),
   recap = $("#feed-recap"),
@@ -179,14 +193,10 @@ function showGame(position: number) {
       const li = document.createElement("li");
       const name = document.createElement("span"),
         status = document.createElement("span");
-      const result = results.get(id);
+      const result = recapResult(id, results.get(id));
       name.textContent = gameName(label);
-      status.textContent = result ?? "Skipped";
-      li.dataset.state = !result
-        ? "skipped"
-        : /^(?:Answer shown|Not solved)$/.test(result)
-          ? "assisted"
-          : "played";
+      status.textContent = result.text;
+      li.dataset.state = result.state;
       li.append(name, status);
       return li;
     });
@@ -354,27 +364,15 @@ replay.onclick = () => {
 };
 
 function recapText() {
-  const column =
-    Math.max(...games.map(({ label }) => gameName(label).length)) + 3;
   const rows = games.map(({ id, label }) => {
-    const result = results.get(id) ?? "Skipped";
-    const solved =
-      (id === "ladderrot" || id === "cluerot") &&
-      results.has(id) &&
-      result !== "Answer shown";
-    const outcome = solved
-      ? "Completed"
-      : result.replace(/^(\d+) out of (\d+)$/, "$1/$2");
-    return gameName(label).padEnd(column) + outcome;
+    const result = recapResult(id, results.get(id));
+    return `${result.mark} ${gameName(label)} · ${result.text}`;
   });
   return [
-    `dailyo | ${recapDate.format(new Date(`${day}T00:00:00Z`))}`,
-    `${games.filter(({ id }) => results.has(id)).length} of ${games.length} games completed`,
+    lineupLink(games.map(({ id }) => id)),
+    recapDate.format(new Date(`${day}T00:00:00Z`)),
     "",
     ...rows,
-    "",
-    "Play today’s Daily Games",
-    `${SHARE_ORIGIN}/daily/`,
   ].join("\n");
 }
 
@@ -408,8 +406,7 @@ continueArea.addEventListener("pointercancel", () => {
   touchStart = null;
 });
 // Choosing games restarts the feed at the first one not yet finished today.
-function applyLineup(ids: string[]) {
-  saveLineup(ids);
+function showLineup(ids: string[]) {
   games = lineupGames(ids);
   lastSkip = undefined;
   skipped = readSkips();
@@ -422,6 +419,31 @@ function applyLineup(ids: string[]) {
   focusOnReady = true;
   showGame(0);
 }
+function applyLineup(ids: string[]) {
+  saveLineup(ids);
+  if (location.hash) {
+    const url = new URL(location.href);
+    url.hash = encodeLineup(ids);
+    history.replaceState(null, "", url);
+  }
+  showLinkError();
+  if (ids.join() !== games.map(({ id }) => id).join()) showLineup(ids);
+}
+const linkError = document.createElement("p");
+linkError.className = "lineup-link-error";
+linkError.setAttribute("role", "alert");
+function showLinkError() {
+  linkError.textContent =
+    location.hash && !linkedLineup() ? "This game link isn’t valid." : "";
+  linkError.hidden = !linkError.textContent;
+}
+gamePanel.before(linkError);
+showLinkError();
+addEventListener("hashchange", () => {
+  showLinkError();
+  changeDay();
+  showLineup(linkedLineup() ?? readLineup());
+});
 function editLineup() {
   openLineupEditor(
     games.map(({ id }) => id),

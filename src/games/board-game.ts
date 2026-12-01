@@ -66,7 +66,16 @@ let gesture: { state: "idle" } | { state: "drawing"; pointer: number } = {
 const slot = (m = mode) =>
   `dailyo:${game}:v1:${m === "daily" ? `daily:${day}` : "practice"}`;
 const read = () =>
-  readJson<{ seed?: unknown; state?: unknown; draft?: unknown }>(slot());
+  readJson<{
+    seed?: unknown;
+    state?: unknown;
+    draft?: unknown;
+    timing?: unknown;
+  }>(slot());
+// Old saves have no complete timing history. Keep their outcomes without
+// presenting a newly measured fragment as the full solve time.
+let timingComplete = true;
+let savedSnapshot: string | null = null;
 let sudokuCell: number | null = null;
 // Unsubmitted letters are saved with this puzzle; accepted guesses live in BoardState.
 let draft = "";
@@ -109,9 +118,13 @@ if (puzzleModes) {
   modes.before(puzzleModes);
   puzzleModes.append(modes);
 }
-// Balance times the solve while its board is on a visible page. The running
+// Timed games count only while their board is on a visible page. The running
 // stretch belongs to this view; it is added to BoardState before each move and
 // whenever the clock stops, so saved progress keeps the time.
+// State     Event                 Rule/effect
+// Stopped   Visible playing board Start a stretch; repeated starts keep it.
+// Running   Hide/leave/complete   Settle and stop; terminal ticks are ignored.
+// Stopped   Return/reload         Resume from saved elapsed, excluding the gap.
 let clockSince: number | null = null;
 let clockTimer: ReturnType<typeof setInterval> | undefined;
 function settleClock() {
@@ -123,21 +136,27 @@ function settleClock() {
 function stopClock() {
   if (clockSince === null) return;
   settleClock();
-  save();
+  // A passive clock checkpoint must not resurrect a cleared save or overwrite
+  // progress written by another tab since this board's last move.
+  try {
+    if (localStorage.getItem(slot()) === savedSnapshot) save();
+  } catch {}
   clockSince = null;
   clearInterval(clockTimer);
   clockTimer = undefined;
 }
 function runClock() {
   if (
-    puzzle.kind !== "balance" ||
+    !["balance", "wordguess", "groups"].includes(puzzle.kind) ||
     state.phase !== "playing" ||
     document.visibilityState !== "visible"
   )
     return stopClock();
   clockSince ??= performance.now();
-  clockTimer ??= setInterval(showClock, 250);
-  showClock();
+  if (puzzle.kind === "balance") {
+    clockTimer ??= setInterval(showClock, 250);
+    showClock();
+  }
 }
 function showClock() {
   const clock = document.querySelector<HTMLElement>("[data-clock]");
@@ -155,6 +174,7 @@ function load() {
   crosswordSelection = { clue: 0, cell: 0 };
   flagged.clear();
   const raw = read();
+  timingComplete = raw === null || raw.timing === "complete";
   seed =
     mode === "daily"
       ? day
@@ -180,13 +200,17 @@ function save() {
     state.phase === "playing" || puzzle.kind === "groups"
       ? state
       : { ...state, history: [] };
-  writeJson(slot(), {
+  const record = {
     seed,
     state: saved,
+    ...(puzzle.kind === "wordguess" || puzzle.kind === "groups"
+      ? { timing: timingComplete ? "complete" : "partial" }
+      : {}),
     ...(puzzle.kind === "wordguess" && state.phase === "playing"
       ? { draft }
       : {}),
-  });
+  };
+  if (writeJson(slot(), record)) savedSnapshot = JSON.stringify(record);
 }
 function result() {
   if (puzzle.kind === "hive")
@@ -314,7 +338,16 @@ function groupsVerdict() {
       : `${found} of 4 groups found`;
   // The detail takes the mistakes line, so the board stays where it was.
   const status = el("div", undefined, "puzzle-status");
-  status.append(el("p", detail, "puzzle-progress round-verdict-detail"));
+  status.append(
+    el(
+      "p",
+      detail +
+        (state.phase === "solved" && timingComplete
+          ? ` · ${formatSolveTime(state.elapsed)}`
+          : ""),
+      "puzzle-progress round-verdict-detail",
+    ),
+  );
   return [roundVerdict(result(), "", tone, "puzzle-title"), status];
 }
 // The finished board's verdict, then the line that held its progress, so
@@ -339,7 +372,7 @@ function resultLine() {
     return `${hiveScore(state.values)} of ${puzzle.maxScore} points · ${state.values.length} of ${puzzle.answers.length} words`;
   if (puzzle.kind === "wordguess")
     return state.phase === "solved"
-      ? `${state.values.length} of ${puzzle.tries} tries`
+      ? `${state.values.length} of ${puzzle.tries} tries${timingComplete ? ` · ${formatSolveTime(state.elapsed)}` : ""}`
       : `The word was ${puzzle.answer}`;
   if (state.phase === "revealed") return "";
   switch (puzzle.kind) {
@@ -1457,8 +1490,27 @@ function draw() {
     );
   runClock();
 }
-// Balance shares its solve time with the outcome.
+// Feed results describe the outcome, rather than a rank such as "Starting".
 function sharedResult() {
+  if (puzzle.kind === "hive") {
+    const points = hiveScore(state.values);
+    return `${points} ${points === 1 ? "point" : "points"}${state.phase === "solved" ? " · All words found" : ""}`;
+  }
+  if (puzzle.kind === "wordguess")
+    return state.phase === "solved"
+      ? `${state.values.length}/${puzzle.tries}${timingComplete ? ` · ${formatSolveTime(state.elapsed)}` : ""}`
+      : state.phase === "revealed"
+        ? "Answer revealed"
+        : `Not solved · ${state.values.length}/${puzzle.tries}`;
+  if (puzzle.kind === "groups") {
+    if (state.phase !== "solved")
+      return state.phase === "revealed" ? "Answer revealed" : "Not solved";
+    const mistakes =
+      state.mistakes === 0
+        ? "No mistakes"
+        : `${state.mistakes} ${state.mistakes === 1 ? "mistake" : "mistakes"}`;
+    return `${timingComplete ? `Solved in ${formatSolveTime(state.elapsed)}` : "Solved"} · ${mistakes}`;
+  }
   return puzzle.kind === "balance" && state.phase === "solved"
     ? `Solved in ${formatSolveTime(state.elapsed)}`
     : result();
@@ -1507,13 +1559,8 @@ function copyResults() {
           )
           .join("\n")}`
       : "";
-  // Letter hive shares its rank and points, never the words.
-  const points =
-    current.kind === "hive"
-      ? ` · ${hiveScore(state.values)} of ${current.maxScore} points`
-      : "";
   void copyText(
-    `dailyo · ${info.name} · ${mode === "daily" ? day : "Practice"}\n${sharedResult()}${points}${current.kind === "wordguess" && state.phase === "solved" ? ` in ${state.values.length} of 6` : ""}${grid}\n\n${SHARE_ORIGIN}/${game}/`,
+    `dailyo · ${info.name} · ${mode === "daily" ? day : "Practice"}\n${sharedResult()}${grid}\n\n${SHARE_ORIGIN}/${game}/`,
     status,
   );
 }
