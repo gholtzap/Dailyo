@@ -43,6 +43,14 @@ if (actualWorld) {
   durationsMs[world.at(-1)] ??= 5000;
 }
 const split = {
+  "node tests/cities-atlas.mjs": [390, 1440].flatMap((width) =>
+    ["light", "dark"].map(
+      (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+    ),
+  ),
+  "node tests/rare-bank-browser.mjs": [390, 1440].map(
+    (width) => `--ci-width=${width}`,
+  ),
   "node tests/rare-game.mjs": [
     ...[390, 1440].flatMap((width) =>
       ["light", "dark"].map(

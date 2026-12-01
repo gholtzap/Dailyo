@@ -45,7 +45,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # Must equal the browser matrix size; ci-finish.mjs fails on a mismatch.
-          CI_BROWSER_SHARDS: 24
+          CI_BROWSER_SHARDS: 32
         run: node scripts/ci-finish.mjs
 
   proofs:
@@ -114,6 +114,14 @@ jobs:
             22,
             23,
             24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
           ]
     steps:
       - name: Start fetching the exact tested source snapshot
@@ -255,7 +263,7 @@ jobs:
             sleep 0.1
           done
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
-          node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=4
+          node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=3
       - uses: actions/cache/save@v4
         if: success() && steps.runtime.outputs.cache-hit != 'true'
         with:

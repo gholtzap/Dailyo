@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -58,6 +58,8 @@ test("browser shards cover every package command once and preserve child failure
           "node tests/app-layout.mjs": 12,
           "node tests/gesture-inputs.mjs": 12,
           "node tests/rot-games.mjs": 12,
+          "node tests/rare-bank-browser.mjs": 12,
+          "node tests/cities-atlas.mjs": 12,
         },
       }),
     );
@@ -76,6 +78,8 @@ test("browser shards cover every package command once and preserve child failure
       "app-layout",
       "gesture-inputs",
       "rot-games",
+      "rare-bank-browser",
+      "cities-atlas",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
@@ -115,6 +119,8 @@ test("browser shards cover every package command once and preserve child failure
             "app-layout",
             "gesture-inputs",
             "rot-games",
+            "rare-bank-browser",
+            "cities-atlas",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -170,7 +176,7 @@ test("browser shards cover every package command once and preserve child failure
       ].sort(),
       "Every playtest viewport and shared recovery journey must run exactly once",
     );
-    for (const name of ["board-directory"])
+    for (const name of ["board-directory", "rare-bank-browser"])
       assert.deepEqual(
         visited
           .filter((row) => row[0] === name)
@@ -192,6 +198,14 @@ test("browser shards cover every package command once and preserve child failure
           ),
           "--ci-shared",
         ],
+      ],
+      [
+        "cities-atlas",
+        [390, 1440].flatMap((width) =>
+          ["light", "dark"].map(
+            (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+          ),
+        ),
       ],
       [
         "gesture-inputs",
