@@ -325,7 +325,7 @@ jobs:
             sleep 0.1
           done
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
-          node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=3
+          node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=4
       - uses: actions/cache/save@v4
         if: success() && matrix.shard == 1 && steps.source-objects.outputs.cache-hit != 'true'
         with:
