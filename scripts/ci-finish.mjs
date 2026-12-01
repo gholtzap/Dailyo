@@ -33,13 +33,18 @@ if (!Number.isInteger(count) || count < 1 || count > 98)
 const required = [
   "proofs",
   "api",
+  "x64-ui",
   ...Array.from({ length: count }, (_, i) => `browser (${i + 1})`),
 ];
 // The verify job timeout in checks.yml must exceed this wait plus setup and build.
 const stopAt = Date.now() + 180000;
 let checks;
 while (Date.now() < stopAt) {
-  const { jobs } = await get(`${attemptEndpoint}/jobs?per_page=100`);
+  // The endpoint advertises a 60-second cache lifetime. Give each status poll
+  // a distinct URL as well as no-cache headers; keep elapsed-time accounting.
+  const { jobs } = await get(
+    `${attemptEndpoint}/jobs?per_page=100&_fresh=${Date.now()}`,
+  );
   checks = required.map((name) => jobs.find((job) => job.name === name));
   if (checks.some((job) => job && job.run_attempt !== attempt))
     throw new Error("CI jobs belong to another attempt");

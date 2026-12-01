@@ -1,4 +1,4 @@
-import { ciWidths, ciShared } from "./ci-parts.mjs";
+import { ciWidths, ciShared, ciGames } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
@@ -352,9 +352,19 @@ try {
     await page.close();
   }
   if (ciShared()) {
+    const motionGames = ciGames([
+      "crossword",
+      "sudoku",
+      "crowns",
+      "path",
+      "wordgrid",
+      "groups",
+    ]);
     // The last letter or digit plays the solve wave, then settles to the
     // same page a reload shows, with the grid where it was.
-    for (const game of ["crossword", "sudoku"]) {
+    for (const game of motionGames.filter((game) =>
+      ["crossword", "sudoku"].includes(game),
+    )) {
       const context = await browser.newContext({
         viewport: { width: 390, height: 844 },
       });
@@ -424,7 +434,7 @@ try {
     }
     // Crowns: the last crown crowns each region in turn and settles to the
     // reloaded page. The board carries no tooltip, and shown crowns are plain.
-    {
+    if (motionGames.includes("crowns")) {
       const context = await browser.newContext({
         viewport: { width: 390, height: 844 },
         hasTouch: true,
@@ -492,7 +502,7 @@ try {
     }
     // Path: the last square traces the route green and settles to the
     // reloaded page; a tap leaves no tooltip over the board.
-    {
+    if (motionGames.includes("path")) {
       const context = await browser.newContext({
         viewport: { width: 390, height: 844 },
         hasTouch: true,
@@ -540,7 +550,7 @@ try {
     }
     // Word grid: a swap flies both tiles; a wrong swap earns no praise, and a
     // solve settles to the reloaded page.
-    {
+    if (motionGames.includes("wordgrid")) {
       const context = await browser.newContext({
         viewport: { width: 390, height: 844 },
       });
@@ -556,9 +566,25 @@ try {
       const words = makeBoard("wordgrid", day);
       const values = [...words.initial];
       const swap = async (a, b) => {
+        await page
+          .locator(".word-grid")
+          .evaluate((grid) =>
+            Promise.all(
+              grid
+                .getAnimations({ subtree: true })
+                .map((animation) => animation.finished),
+            ),
+          );
         await page.locator(`[data-cell="${a}"]`).click();
         await page.locator(`[data-cell="${b}"]`).click();
         [values[a], values[b]] = [values[b], values[a]];
+        assert.deepEqual(
+          await page
+            .locator(".word-grid [data-cell]")
+            .evaluateAll((tiles) => tiles.map((tile) => tile.dataset.value)),
+          values.filter((value) => value !== "#"),
+          "Each completed swap must match the rendered letters",
+        );
       };
       const open = values.flatMap((v, i) =>
         v !== "#" && v !== words.solution[i] ? [i] : [],
@@ -629,7 +655,9 @@ try {
     }
     // With motion on, the player's own last move plays the Groups result;
     // once it settles the page matches the static result exactly.
-    for (const ending of ["solved", "lost"]) {
+    for (const ending of motionGames.includes("groups")
+      ? ["solved", "lost"]
+      : []) {
       const context = await browser.newContext({
         viewport: { width: 390, height: 844 },
       });
@@ -713,7 +741,7 @@ try {
 } finally {
   await browser.close();
   await fs.writeFile(
-    "test-results/board-games/failures.json",
+    `test-results/board-games/failures-${process.argv.slice(2).join("-").replaceAll("=", "-") || "all"}.json`,
     JSON.stringify({ base, receipts }, null, 2),
   );
 }

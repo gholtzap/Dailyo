@@ -13,7 +13,6 @@ import {
 } from "../dist/games/visual-puzzles.js";
 import { base } from "./browser-helpers.mjs";
 const day = "2026-11-28";
-const browser = await chromium.launch();
 const data = Object.fromEntries(
   await Promise.all(
     visualGames.map(async (game) => [
@@ -30,6 +29,7 @@ const data = Object.fromEntries(
     ]),
   ),
 );
+// Issued items and tile order stay fixed; ordering questions have no answer-choice list.
 assert.deepEqual(
   visualSet("orderrot", data.orderrot, "2026-11-27"),
   JSON.parse(
@@ -66,6 +66,7 @@ async function solve(surface, game, q) {
       .getByRole("button", { name: q.item.name, exact: true })
       .click();
 }
+const browser = await chromium.launch();
 try {
   for (const width of ciWidths([1280, 390])) {
     const context = await browser.newContext({

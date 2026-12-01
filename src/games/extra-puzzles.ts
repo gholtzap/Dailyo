@@ -6,8 +6,7 @@ import type {
   LadderRow,
   ClueRow,
 } from "./extra-types.js";
-import { releasedPool } from "./pool-version.js";
-import { seededDeck } from "../daily/puzzles.js";
+import { releasedPool, seededDeck } from "../daily/puzzles.js";
 import { normalizeName } from "./country-search.js";
 
 export { extraGames, extraScoreLabel, lowerIsBetter } from "./extra-score.js";

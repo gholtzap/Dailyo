@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { useLineup, base } from "./browser-helpers.mjs";
-import { ciWidths } from "./ci-parts.mjs";
+import { ciWidths, ciGames } from "./ci-parts.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const b = await engine.launch();
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
@@ -12,7 +12,12 @@ await fs.mkdir("test-results/photo-layout", { recursive: true });
 try {
   for (const width of ciWidths([390, 1440])) {
     const p = await b.newPage({ viewport: { width, height: 844 } });
-    for (const game of ["skyrot", "skylinerot", "zoomrot", "pricerot"]) {
+    for (const game of ciGames([
+      "skyrot",
+      "skylinerot",
+      "zoomrot",
+      "pricerot",
+    ])) {
       await p.goto(`${base}/rush/${game}/`);
       const f = p.frameLocator(`iframe[title="${game}"]`);
       const photo = f.locator(".visual-viewport");
@@ -61,7 +66,12 @@ try {
     { width: 390, height: 844 },
   ].filter(({ width }) => ciWidths([390, 1440]).includes(width))) {
     for (const colorScheme of ["light", "dark"]) {
-      for (const game of ["zoomrot", "skyrot", "skylinerot"]) {
+      for (const game of ciGames([
+        "zoomrot",
+        "skyrot",
+        "skylinerot",
+        "pricerot",
+      ]).filter((game) => game !== "pricerot")) {
         const p = await b.newPage({
           viewport,
           colorScheme,
@@ -258,7 +268,10 @@ try {
   }
 } finally {
   await fs.writeFile(
-    `test-results/photo-layout/ui-${engine.name()}.json`,
+    `test-results/photo-layout/ui-${engine.name()}${process.argv
+      .slice(2)
+      .map((a) => a.replace(/[^a-zA-Z0-9_.-]/g, "-"))
+      .join("")}.json`,
     JSON.stringify(reports, null, 2),
   );
   await b.close();

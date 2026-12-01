@@ -1,5 +1,4 @@
-import { releasedPoolSize } from "../pool-version.js";
-import { hash, shuffle } from "../../daily/puzzles.js";
+import { releasedPoolSize, hash, shuffle } from "../../daily/puzzles.js";
 import { wordBoardAt, wordBoardCount } from "./word-board-data.js";
 export interface WordGridPuzzle {
   kind: "wordgrid";

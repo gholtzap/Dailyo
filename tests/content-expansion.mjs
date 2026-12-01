@@ -22,6 +22,15 @@ import { quizDeck } from "../dist/daily/puzzles.js";
 
 const base = process.env.TRAINROT_TEST_URL ?? "http://127.0.0.1:4173";
 const output = "test-results/content-expansion";
+const group = process.argv
+  .find((arg) => arg.startsWith("--ci-group="))
+  ?.slice("--ci-group=".length);
+assert.ok(
+  !group || ["photos", "boards", "knowledge"].includes(group),
+  "Unknown content group",
+);
+const selected = (name) => !group || group === name;
+const part = process.argv.slice(2).map(encodeURIComponent).join("-") || "all";
 const read = async (name) => JSON.parse(await fs.readFile(name, "utf8"));
 const data = async (game) => read(`dist/games/data/${game}.json`);
 const policy = await read("ui-policy.json");
@@ -134,7 +143,9 @@ try {
         await page.goto(`${base}/${game}/?practice=1`);
       };
 
-      for (const game of ["skyrot", "skylinerot", "zoomrot", "orderrot"]) {
+      for (const game of selected("photos")
+        ? ["skyrot", "skylinerot", "zoomrot", "orderrot"]
+        : []) {
         const rows = prepareVisual(game, await data(game));
         const newIds = new Set(
           rows
@@ -217,7 +228,9 @@ try {
         });
       }
 
-      for (const game of ["wordgrid", "crossword", "groups"]) {
+      for (const game of selected("boards")
+        ? ["wordgrid", "crossword", "groups"]
+        : []) {
         const { seed, puzzle } = chooseSeed(
           (s) => makeBoard(game, s),
           (p) =>
@@ -283,211 +296,225 @@ try {
         receipts.push({ game, width, colorScheme, seed, result: "Solved" });
       }
 
-      const rare = chooseSeed(
-        (s) => rareDeck(s.replace("practice:", rareExpandedPracticePrefix)),
-        (deck) =>
-          deck.some((c) => rareTriviaCategories.some((t) => t.id === c.id)),
-      );
-      rare.seed = rare.seed.replace("practice:", rareExpandedPracticePrefix);
-      await practice("rare", rare.seed);
-      await page
-        .getByRole("textbox", { name: "Your answer", exact: true })
-        .waitFor();
-      await inspect("rare", "playing", true);
-      let total = 0;
-      for (const [index, category] of rare.puzzle.entries()) {
+      if (selected("knowledge")) {
+        const rare = chooseSeed(
+          (s) => rareDeck(s.replace("practice:", rareExpandedPracticePrefix)),
+          (deck) =>
+            deck.some((c) => rareTriviaCategories.some((t) => t.id === c.id)),
+        );
+        rare.seed = rare.seed.replace("practice:", rareExpandedPracticePrefix);
+        await practice("rare", rare.seed);
+        await page
+          .getByRole("textbox", { name: "Your answer", exact: true })
+          .waitFor();
+        await inspect("rare", "playing", true);
+        let total = 0;
+        for (const [index, category] of rare.puzzle.entries()) {
+          assert.equal(
+            await page.locator("#rare-title").textContent(),
+            category.prompt,
+          );
+          const answer = category.answers.toSorted(
+            (a, b) => b.points - a.points,
+          )[0];
+          total += answer.points;
+          await page
+            .getByRole("textbox", { name: "Your answer", exact: true })
+            .fill(answer.aliases[0] ?? answer.name);
+          await page
+            .getByRole("textbox", { name: "Your answer", exact: true })
+            .press("Enter");
+          assert.match(
+            await page.locator(".rare-award").textContent(),
+            new RegExp(`${answer.points}`),
+          );
+          await page
+            .getByRole("button", {
+              name: index === 6 ? "Surface" : "Dive deeper",
+              exact: true,
+            })
+            .click();
+        }
         assert.equal(
-          await page.locator("#rare-title").textContent(),
-          category.prompt,
+          await page.locator(".rare-final-score").textContent(),
+          `${total} / 700 points`,
         );
-        const answer = category.answers.toSorted(
-          (a, b) => b.points - a.points,
-        )[0];
-        total += answer.points;
+        await inspect("rare", "complete", true);
+        await page.reload();
         await page
-          .getByRole("textbox", { name: "Your answer", exact: true })
-          .fill(answer.aliases[0] ?? answer.name);
-        await page
-          .getByRole("textbox", { name: "Your answer", exact: true })
-          .press("Enter");
-        assert.match(
-          await page.locator(".rare-award").textContent(),
-          new RegExp(`${answer.points}`),
-        );
-        await page
-          .getByRole("button", {
-            name: index === 6 ? "Surface" : "Dive deeper",
-            exact: true,
-          })
-          .click();
-      }
-      assert.equal(
-        await page.locator(".rare-final-score").textContent(),
-        `${total} / 700 points`,
-      );
-      await inspect("rare", "complete", true);
-      await page.reload();
-      await page
-        .locator(".rare-final-score")
-        .filter({ hasText: `${total} / 700 points` })
-        .waitFor();
-      receipts.push({
-        game: "rare",
-        width,
-        colorScheme,
-        seed: rare.seed,
-        result: total,
-      });
-
-      const clueRows = await data("cluerot"),
-        clues = prepareExtra("cluerot", clueRows);
-      const oldClues = new Set(clueRows.slice(0, 72).map((r) => r[0]));
-      const clue = chooseSeed(
-        (s) => extraPuzzle("cluerot", clues, s),
-        (p) => !oldClues.has(p.answer),
-      );
-      await page.evaluate(
-        (token) =>
-          localStorage.setItem(
-            "dailyo:cluerot:v1:practice",
-            JSON.stringify({ token }),
-          ),
-        clue.seed,
-      );
-      await page.goto(`${base}/cluerot/?practice=1`);
-      await page.getByLabel("Your guess").waitFor();
-      await inspect("cluerot", "playing", true);
-      await page.getByLabel("Your guess").fill(clue.puzzle.answer);
-      await page.getByLabel("Your guess").press("Enter");
-      await page
-        .locator("#extra-title")
-        .filter({ hasText: "1 clue" })
-        .waitFor();
-      await inspect("cluerot", "complete", true);
-      await page.reload();
-      await page
-        .locator("#extra-title")
-        .filter({ hasText: "1 clue" })
-        .waitFor();
-      receipts.push({
-        game: "cluerot",
-        width,
-        colorScheme,
-        seed: clue.seed,
-        answer: clue.puzzle.answer,
-      });
-
-      const timeline = chooseSeed(
-        (s) => makeSet("yearrot", years, s),
-        (qs) => qs.every((q) => !oldEvents.has(q.event[1])),
-      );
-      await practice("yearrot", timeline.seed);
-      await page.locator("#round-title").waitFor();
-      await inspect("yearrot", "playing", true);
-      for (const [index, q] of timeline.puzzle.entries()) {
-        await page
-          .locator(".rot-slot")
-          .nth(q.timeline.filter(([year]) => year < q.event[0]).length)
-          .click();
-        await page
-          .getByRole("button", {
-            name: index === 4 ? "See results" : "Next",
-            exact: true,
-          })
-          .click();
-      }
-      await page
-        .getByRole("heading", { name: "5 out of 5", exact: true })
-        .waitFor();
-      await inspect("yearrot", "complete", true);
-      await page.reload();
-      await page
-        .getByRole("heading", { name: "5 out of 5", exact: true })
-        .waitFor();
-      receipts.push({
-        game: "yearrot",
-        width,
-        colorScheme,
-        seed: timeline.seed,
-        result: "5 out of 5",
-      });
-
-      const words = await data("vocabulary"),
-        deck = quizDeck(words, "vocabulary", "2026-12-01");
-      assert.ok(deck.some((word) => words.indexOf(word) >= 122));
-      await page.goto(`${base}/vocabulary/`);
-      for (const [index, word] of deck.entries()) {
-        await page
-          .locator(".vocabulary-word")
-          .filter({ hasText: word.id })
+          .locator(".rare-final-score")
+          .filter({ hasText: `${total} / 700 points` })
           .waitFor();
-        if (index === 0) await inspect("vocabulary", "playing", true);
-        await page
-          .getByRole("button", { name: word.name, exact: true })
-          .click();
-        await page
-          .getByRole("button", {
-            name: index === 4 ? "See results" : "Next",
-            exact: true,
-          })
-          .click();
-      }
-      await inspect("vocabulary", "complete", true);
-      assert.match(
-        await page.locator("#quiz").textContent(),
-        /5 out of 5|5 of 5|5 correct/,
-      );
-      receipts.push({
-        game: "vocabulary",
-        width,
-        colorScheme,
-        words: deck.map((w) => w.id),
-      });
+        receipts.push({
+          game: "rare",
+          width,
+          colorScheme,
+          seed: rare.seed,
+          result: total,
+        });
 
-      // Rush must use the number of distinct years, including its last partial
-      // five-question batch and the first question after wrapping the deck.
-      const run = "content-expansion",
-        seed = `rush:yearrot:2026-12-01:${run}`,
-        count = puzzleDeck("yearrot", years, seed).length;
-      for (const round of [count - 1, count]) {
-        const position = round % count,
-          index = position % 5;
-        const q = makeSet("yearrot", years, seed, position - index)[index];
-        await page.goto(`${base}/games/data/WORDNET-LICENSE.txt`);
-        await page.evaluate((src) => {
-          const frame = document.createElement("iframe");
-          frame.title = "Timeline Rush";
-          frame.src = src;
-          document.body.replaceChildren(frame);
-        }, `/yearrot/?rush=${round}&date=2026-12-01&run=${run}`);
-        const frame = page.frameLocator("iframe");
-        await frame
-          .locator("#round-title")
-          .filter({ hasText: q.event[1] })
-          .waitFor();
-        await frame
-          .locator(".rot-slot")
-          .nth(q.timeline.filter(([year]) => year < q.event[0]).length)
-          .click();
-        assert.match(
-          await frame.locator("#rot-verdict").textContent(),
-          /Correct/,
+        const clueRows = await data("cluerot"),
+          clues = prepareExtra("cluerot", clueRows);
+        const oldClues = new Set(clueRows.slice(0, 72).map((r) => r[0]));
+        const clue = chooseSeed(
+          (s) => extraPuzzle("cluerot", clues, s),
+          (p) => !oldClues.has(p.answer),
         );
+        await page.evaluate(
+          (token) =>
+            localStorage.setItem(
+              "dailyo:cluerot:v1:practice",
+              JSON.stringify({ token }),
+            ),
+          clue.seed,
+        );
+        await page.goto(`${base}/cluerot/?practice=1`);
+        await page.getByLabel("Your guess").waitFor();
+        await inspect("cluerot", "playing", true);
+        await page.getByLabel("Your guess").fill(clue.puzzle.answer);
+        await page.getByLabel("Your guess").press("Enter");
+        await page
+          .locator("#extra-title")
+          .filter({ hasText: "1 clue" })
+          .waitFor();
+        await inspect("cluerot", "complete", true);
+        await page.reload();
+        await page
+          .locator("#extra-title")
+          .filter({ hasText: "1 clue" })
+          .waitFor();
+        receipts.push({
+          game: "cluerot",
+          width,
+          colorScheme,
+          seed: clue.seed,
+          answer: clue.puzzle.answer,
+        });
+
+        const timeline = chooseSeed(
+          (s) => makeSet("yearrot", years, s),
+          (qs) => qs.every((q) => !oldEvents.has(q.event[1])),
+        );
+        await practice("yearrot", timeline.seed);
+        await page.locator("#round-title").waitFor();
+        await inspect("yearrot", "playing", true);
+        for (const [index, q] of timeline.puzzle.entries()) {
+          await page
+            .locator(".rot-slot")
+            .nth(q.timeline.filter(([year]) => year < q.event[0]).length)
+            .click();
+          await page
+            .getByRole("button", {
+              name: index === 4 ? "See results" : "Next",
+              exact: true,
+            })
+            .click();
+        }
+        await page
+          .getByRole("heading", { name: "5 out of 5", exact: true })
+          .waitFor();
+        await inspect("yearrot", "complete", true);
+        await page.reload();
+        await page
+          .getByRole("heading", { name: "5 out of 5", exact: true })
+          .waitFor();
+        receipts.push({
+          game: "yearrot",
+          width,
+          colorScheme,
+          seed: timeline.seed,
+          result: "5 out of 5",
+        });
+
+        const words = await data("vocabulary"),
+          deck = quizDeck(words, "vocabulary", "2026-12-01");
+        assert.ok(deck.some((word) => words.indexOf(word) >= 122));
+        await page.goto(`${base}/vocabulary/`);
+        for (const [index, word] of deck.entries()) {
+          await page
+            .locator(".vocabulary-word")
+            .filter({ hasText: word.id })
+            .waitFor();
+          if (index === 0) await inspect("vocabulary", "playing", true);
+          await page
+            .getByRole("button", { name: word.name, exact: true })
+            .click();
+          await page
+            .getByRole("button", {
+              name: index === 4 ? "See results" : "Next",
+              exact: true,
+            })
+            .click();
+        }
+        await inspect("vocabulary", "complete", true);
+        assert.match(
+          await page.locator("#quiz").textContent(),
+          /5 out of 5|5 of 5|5 correct/,
+        );
+        receipts.push({
+          game: "vocabulary",
+          width,
+          colorScheme,
+          words: deck.map((w) => w.id),
+        });
+
+        // Rush must use the number of distinct years, including its last partial
+        // five-question batch and the first question after wrapping the deck.
+        const run = "content-expansion",
+          seed = `rush:yearrot:2026-12-01:${run}`,
+          count = puzzleDeck("yearrot", years, seed).length;
+        for (const round of [count - 1, count]) {
+          const position = round % count,
+            index = position % 5;
+          const q = makeSet("yearrot", years, seed, position - index)[index];
+          await page.goto(`${base}/games/data/WORDNET-LICENSE.txt`);
+          await page.evaluate((src) => {
+            const frame = document.createElement("iframe");
+            frame.title = "Timeline Rush";
+            frame.src = src;
+            document.body.replaceChildren(frame);
+          }, `/yearrot/?rush=${round}&date=2026-12-01&run=${run}`);
+          const frame = page.frameLocator("iframe");
+          await frame
+            .locator("#round-title")
+            .filter({ hasText: q.event[1] })
+            .waitFor();
+          await frame
+            .locator(".rot-slot")
+            .nth(q.timeline.filter(([year]) => year < q.event[0]).length)
+            .click();
+          assert.match(
+            await frame.locator("#rot-verdict").textContent(),
+            /Correct/,
+          );
+        }
       }
       assert.deepEqual(errors, []);
+      console.log(
+        "CONTENT_EXPANSION_COVERAGE " +
+          JSON.stringify({
+            width,
+            colorScheme,
+            group: group ?? "all",
+            games: receipts
+              .filter((r) => r.width === width && r.colorScheme === colorScheme)
+              .map((r) => r.game),
+            rushWrap: selected("knowledge"),
+          }),
+      );
       await context.close();
       console.log(
-        `${width}px ${colorScheme} preference: expanded banks solved, saved, and restored; Timeline Rush wraps correctly`,
+        `${width}px ${colorScheme} preference: ${group ?? "all"} content journeys passed`,
       );
     }
 } catch (error) {
   if (activePage && !activePage.isClosed()) {
     await activePage.screenshot({
-      path: `${output}/failure.png`,
+      path: `${output}/failure-${part}.png`,
       fullPage: true,
     });
     await fs.writeFile(
-      `${output}/failure.json`,
+      `${output}/failure-${part}.json`,
       JSON.stringify(
         {
           url: activePage.url(),
@@ -503,8 +530,8 @@ try {
 } finally {
   await browser.close();
   await fs.writeFile(
-    `${output}/receipt.json`,
-    JSON.stringify({ base, receipts, reports }, null, 2),
+    `${output}/receipt-${part}.json`,
+    JSON.stringify({ base, group: group ?? "all", receipts, reports }, null, 2),
   );
 }
 assert.deepEqual(
@@ -512,5 +539,5 @@ assert.deepEqual(
   [],
 );
 console.log(
-  `${receipts.length} content journeys passed; ${reports.length} Lintapple states checked; unresolved checks retained in ${output}/receipt.json`,
+  `${receipts.length} content journeys passed; ${reports.length} Lintapple states checked; unresolved checks retained in ${output}/receipt-${part}.json`,
 );

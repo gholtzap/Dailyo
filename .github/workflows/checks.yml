@@ -21,13 +21,24 @@ jobs:
           filter: blob:none
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify the complete tested source object tree
+        run: |
+          git fsck --full --strict --no-reflogs "$GITHUB_SHA"
+          python3 - <<'PY'
+          import os, subprocess
+          entries=subprocess.check_output(['git','ls-tree','-rz','--full-tree',os.environ['GITHUB_SHA']]).split(b'\0')
+          oids=[entry.split(b'\t',1)[0].split()[2] for entry in entries if entry]
+          rows=subprocess.check_output(['git','cat-file','--batch-check'],input=b'\n'.join(oids)+b'\n',env={**os.environ,'GIT_NO_LAZY_FETCH':'1'}).splitlines()
+          if len(rows)!=len(oids) or any(len(row.split())!=3 or row.split()[1]!=b'blob' for row in rows): raise RuntimeError('Complete source tree is missing a blob')
+          PY
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
       - uses: actions/cache@v4
         with:
           path: node_modules
-          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock', 'patches/**') }}
+          restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
       - run: bun install --frozen-lockfile
       - name: Lint, typecheck, build and source tests in parallel
         env:
@@ -45,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # Must equal the browser matrix size; ci-finish.mjs fails on a mismatch.
-          CI_BROWSER_SHARDS: 32
+          CI_BROWSER_SHARDS: 30
         run: node scripts/ci-finish.mjs
 
   proofs:
@@ -83,7 +94,9 @@ jobs:
         run: node scripts/verify.mjs --check
 
   browser:
-    runs-on: ubuntu-24.04
+    name: ${{ matrix.x64_ui && 'x64-ui' || format('browser ({0})', matrix.shard) }}
+    # Keep Ubuntu/Chromium coverage on ARM and the retained Chrome/UI cases on x64.
+    runs-on: ${{ matrix.runner || 'ubuntu-24.04-arm' }}
     timeout-minutes: 3
     strategy:
       fail-fast: false
@@ -120,28 +133,47 @@ jobs:
             28,
             29,
             30,
-            31,
-            32,
           ]
+        include:
+          - shard: 0
+            runner: ubuntu-24.04
+            x64_ui: true
     steps:
       - name: Start fetching the exact tested source snapshot
+        id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
+          CI_SOURCE_OBJECT_CACHE: "false"
+          CI_SPARSE_MEDIA: ${{ github.event.repository.private == false && github.server_url == 'https://github.com' && '1' || '' }}
         run: &fetch-tested-source |
           set -euo pipefail
           python3 - <<'PY'
-          import os, pathlib, urllib.request
+          import concurrent.futures, hashlib, json, os, pathlib, re, urllib.request
           base=os.environ['GITHUB_API_URL']; repo=os.environ['GITHUB_REPOSITORY']; sha=os.environ['GITHUB_SHA']
-          request=urllib.request.Request(f'{base}/repos/{repo}/contents/bun.lock?ref={sha}',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github.raw+json'})
-          with urllib.request.urlopen(request,timeout=30) as response: lock=response.read()
-          pathlib.Path('bun.lock').write_bytes(lock)
-          (pathlib.Path(os.environ['RUNNER_TEMP'])/'trainrot-source-bun.lock').write_bytes(lock)
+          def content(path):
+            request=urllib.request.Request(f'{base}/repos/{repo}/contents/{path}?ref={sha}',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github.raw+json'})
+            with urllib.request.urlopen(request,timeout=30) as response: return response.read()
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            setup=dict(zip(['bun.lock','package.json'],pool.map(content,['bun.lock','package.json'])))
+          for path in json.loads(setup['package.json']).get('patchedDependencies',{}).values():
+            if not re.fullmatch(r'patches/[\w@.+-]+\.patch',path): raise RuntimeError('Unsupported dependency patch path')
+            setup[path]=content(path)
+          fingerprints={}
+          for path,data in setup.items():
+            target=pathlib.Path(path); target.parent.mkdir(parents=True,exist_ok=True); target.write_bytes(data)
+            fingerprints[path]=hashlib.sha256(data).hexdigest()
+          (pathlib.Path(os.environ['RUNNER_TEMP'])/'trainrot-source-setup.json').write_text(json.dumps(fingerprints))
+          identity=hashlib.sha256()
+          for path in sorted(fingerprints):
+            if path!='package.json': identity.update(bytes.fromhex(fingerprints[path]))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+            output.write('setup-hash='+identity.hexdigest()+'\n')
           PY
           rm -f "$RUNNER_TEMP/trainrot-source.exit"
           (
             trap 'echo $? > "$RUNNER_TEMP/trainrot-source.exit"' EXIT
             python3 - <<'PY'
-          import base64, os, pathlib, re, subprocess, time
+          import base64, concurrent.futures, hashlib, json, os, pathlib, re, subprocess, tarfile, time, urllib.request, urllib.parse, zlib
           started=time.monotonic()
           sha=os.environ['GITHUB_SHA']; runtime=pathlib.Path(os.environ['RUNNER_TEMP'])
           if not re.fullmatch('[0-9a-f]{40}',sha): raise RuntimeError('Invalid source SHA')
@@ -157,26 +189,102 @@ jobs:
             return subprocess.run(['git',*args],env=env,check=True,text=True,stdout=subprocess.PIPE if capture else None).stdout
           git('-c','init.defaultBranch=ci','init','--quiet')
           git('remote','add','origin',os.environ['GITHUB_SERVER_URL']+'/'+os.environ['GITHUB_REPOSITORY']+'.git')
-          git('fetch','--quiet','--no-tags','--depth=1','origin',sha)
+          git('fetch','--quiet','--no-tags','--depth=1','--filter=blob:none','origin',sha)
           if git('rev-parse','FETCH_HEAD',capture=True).strip()!=sha: raise RuntimeError('Source commit did not match the tested SHA')
-          git('fsck','--full','--strict','--no-reflogs',sha)
           entries=git('ls-tree','-rz','--full-tree',sha,capture=True).rstrip('\0').split('\0')
+          expected={}
           for entry in entries:
-            metadata,name=entry.split('\t',1); mode,kind,_=metadata.split(' ')
+            metadata,name=entry.split('\t',1); mode,kind,oid=metadata.split(' ')
             path=pathlib.PurePosixPath(name)
-            if kind!='blob' or mode not in ('100644','100755') or path.is_absolute() or '..' in path.parts:
+            if kind!='blob' or mode not in ('100644','100755') or path.is_absolute() or '..' in path.parts or '.git' in path.parts:
               raise RuntimeError('Unsupported source entry: '+name)
-          git('checkout','--quiet','--detach','--force',sha)
-          if pathlib.Path('bun.lock').read_bytes()!=(runtime/'trainrot-source-bun.lock').read_bytes(): raise RuntimeError('Source lockfile changed during setup')
+            expected[name]=(mode,oid)
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self,request,fp,code,msg,headers,url):
+              redirected=super().redirect_request(request,fp,code,msg,headers,url)
+              if urllib.parse.urlparse(url).netloc!=urllib.parse.urlparse(request.full_url).netloc:
+                if urllib.parse.urlparse(url).scheme!='https': raise RuntimeError('Unsafe archive redirect')
+                redirected.remove_header('Authorization')
+              return redirected
+          print(f'Source tree verified after {time.monotonic()-started:.2f}s',flush=True)
+          sparse=os.environ.get('CI_SPARSE_MEDIA')=='1'
+          extensions={'.webp','.png','.jpg','.jpeg','.gif','.avif'}
+          deferred={name:oid for name,(mode,oid) in expected.items() if sparse and name.startswith('dist/games/media/') and pathlib.Path(name).suffix in extensions}
+          required={name:value for name,value in expected.items() if name not in deferred}
+          if sparse:
+            git('sparse-checkout','set','--no-cone','/*',*[f'!/dist/games/media/**/*{extension}' for extension in sorted(extensions)])
+          cached=os.environ.get('CI_SOURCE_OBJECT_CACHE')=='true'
+          if cached:
+            oids=sorted({oid for mode,oid in required.values()})
+            cached_read=subprocess.run(['git','cat-file','--batch-check'],input='\n'.join(oids)+'\n',env={**env,'GIT_NO_LAZY_FETCH':'1'},check=True,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+            if cached_read.stderr: raise RuntimeError('Invalid cached source object: '+cached_read.stderr)
+            existing=cached_read.stdout.splitlines()
+            missing=[row.split()[0] for row in existing if row.endswith(' missing')]
+            def fetch_blob(oid):
+              request=urllib.request.Request(os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs/'+oid,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github.raw+json'})
+              with urllib.request.build_opener(SafeRedirect).open(request,timeout=30) as response: data=response.read()
+              payload=b'blob '+str(len(data)).encode()+b'\0'+data
+              if hashlib.sha1(payload).hexdigest()!=oid: raise RuntimeError('Cached source blob mismatch: '+oid)
+              obj=pathlib.Path('.git/objects')/oid[:2]/oid[2:]
+              obj.parent.mkdir(parents=True,exist_ok=True); obj.write_bytes(zlib.compress(payload,1))
+            # Bound API fan-out across the runner matrix; never retry or replace
+            # corrupt objects. Every fetched payload must match its tree hash.
+            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              list(pool.map(fetch_blob,missing))
+            print(f'Fetched {len(missing)} missing source blobs by tree hash')
+            git('checkout','--quiet','--detach','--force',sha)
+          elif sparse:
+            git('checkout','--quiet','--detach','--force',sha)
+          else:
+            request=urllib.request.Request(os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']+'/tarball/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']})
+            seen=set(); prefix=None
+            with urllib.request.build_opener(SafeRedirect).open(request,timeout=30) as response, tarfile.open(fileobj=response,mode='r|gz') as archive:
+              for member in archive:
+                path=pathlib.PurePosixPath(member.name)
+                if path.is_absolute() or '..' in path.parts or '.git' in path.parts: raise RuntimeError('Unsafe archive path')
+                if not path.parts: raise RuntimeError('Empty archive path')
+                prefix=prefix or path.parts[0]
+                if path.parts[0]!=prefix: raise RuntimeError('Multiple archive roots')
+                name='/'.join(path.parts[1:])
+                if member.isdir(): continue
+                if not member.isfile() or name not in expected or name in seen: raise RuntimeError('Unexpected archive entry: '+name)
+                mode,oid=expected[name]
+                if bool(member.mode & 0o111)!=(mode=='100755'): raise RuntimeError('Archive mode mismatch: '+name)
+                data=archive.extractfile(member).read()
+                payload=b'blob '+str(len(data)).encode()+b'\0'+data
+                if hashlib.sha1(payload).hexdigest()!=oid: raise RuntimeError('Archive blob mismatch: '+name)
+                obj=pathlib.Path('.git/objects')/oid[:2]/oid[2:]
+                obj.parent.mkdir(parents=True,exist_ok=True)
+                # Encoded media are already compressed; these local objects are verification scratch.
+                level=0 if pathlib.Path(name).suffix.lower() in {'.webp','.png','.jpg','.jpeg','.woff2','.gif','.ico'} else 1
+                if not obj.exists(): obj.write_bytes(zlib.compress(payload,level))
+                target=pathlib.Path(name); target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes(data); target.chmod(int(mode,8) & 0o777)
+                seen.add(name)
+            if seen!=set(expected): raise RuntimeError('Archive omitted source files')
+          print(f'Source files materialized after {time.monotonic()-started:.2f}s',flush=True)
+          for name,digest in json.loads((runtime/'trainrot-source-setup.json').read_text()).items():
+            if hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()!=digest: raise RuntimeError('Source setup input changed: '+name)
+          # Promisor repositories allow absent blobs; require every tested-tree
+          # blob locally before the same full strict integrity check in both paths.
+          presence=subprocess.run(['git','cat-file','--batch-check'],input='\n'.join(oid for mode,oid in required.values())+'\n',env={**env,'GIT_NO_LAZY_FETCH':'1'},check=True,text=True,stdout=subprocess.PIPE).stdout.splitlines()
+          if len(presence)!=len(required) or any(len(row.split())!=3 or row.split()[1]!='blob' for row in presence): raise RuntimeError('Missing source blob')
+          git('fsck','--full','--strict','--no-reflogs',sha)
+          git('update-ref','--no-deref','HEAD',sha)
+          if not sparse: git('read-tree',sha)
+          git('update-index','--refresh')
           git('diff','--exit-code','--quiet',sha)
           (runtime/'trainrot-source.sha').write_text(sha+'\n')
-          print(f'Verified {len(entries)} source files at {sha} in {time.monotonic()-started:.2f}s')
+          (runtime/'trainrot-media.json').write_text(json.dumps({'baseUrl':'https://raw.githubusercontent.com/'+os.environ['GITHUB_REPOSITORY']+'/'+sha+'/dist','objects':{name.removeprefix('dist'):oid for name,oid in deferred.items()}}))
+          print(f'Verified {len(required)} materialized source files and {len(deferred)} deferred media entries at {sha} in {time.monotonic()-started:.2f}s')
+          if os.environ.get('CI_STAGE_DATA') == '1':
+            subprocess.run(['node','scripts/stage-data.mjs'],check=True)
           PY
           ) > "$RUNNER_TEMP/trainrot-source.log" 2>&1 &
       - id: node-runtime
         name: Use the installed Node 24 runtime
         run: &installed-node-24 |
-          for candidate in /opt/hostedtoolcache/node/24.*/x64/bin; do
+          for candidate in /opt/hostedtoolcache/node/24.*/"$(uname -m | sed -e s/x86_64/x64/ -e s/aarch64/arm64/)"/bin; do
             if [[ -x "$candidate/node" ]]; then
               echo "$candidate" >> "$GITHUB_PATH"
               echo 'available=true' >> "$GITHUB_OUTPUT"
@@ -196,15 +304,19 @@ jobs:
             node_modules/lintapple
             node_modules/axe-core
             ~/.cache/ms-playwright
-          key: browser-runtime-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          key: browser-runtime-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.tested-source.outputs.setup-hash }}
+          restore-keys: |
+            browser-runtime-v2-${{ runner.os }}-${{ runner.arch }}-
+            browser-runtime-v1-${{ runner.os }}-${{ runner.arch }}-
       - uses: actions/cache@v4
         if: steps.runtime.outputs.cache-hit != 'true'
         id: dependencies
         with:
           path: node_modules
-          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ steps.tested-source.outputs.setup-hash }}
+          restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
       - uses: oven-sh/setup-bun@v2
-        if: steps.runtime.outputs.cache-hit != 'true' && steps.dependencies.outputs.cache-hit != 'true'
+        if: steps.runtime.outputs.cache-hit != 'true'
         with:
           bun-version: 1.4.5
       - name: Require successful source snapshot
@@ -219,37 +331,24 @@ jobs:
           cat "$RUNNER_TEMP/trainrot-source.log" 2>/dev/null || true
           echo 'Source snapshot did not finish.' >&2
           exit 1
-      - name: Start subway fixtures after source verification
-        run: |
-          (
-            trap 'echo $? > "$RUNNER_TEMP/trainrot-data.exit"' EXIT
-            node scripts/stage-data.mjs > "$RUNNER_TEMP/trainrot-data.log" 2>&1
-          ) > /dev/null 2>&1 &
-      - if: steps.runtime.outputs.cache-hit != 'true' && steps.dependencies.outputs.cache-hit != 'true'
+      - if: steps.runtime.outputs.cache-hit != 'true'
         run: bun install --frozen-lockfile
-      - name: Require successful subway fixtures
-        run: |
-          for _attempt in {1..300}; do
-            if [[ -f "$RUNNER_TEMP/trainrot-data.exit" ]]; then
-              cat "$RUNNER_TEMP/trainrot-data.log"
-              exit "$(cat "$RUNNER_TEMP/trainrot-data.exit")"
-            fi
-            sleep 0.1
-          done
-          cat "$RUNNER_TEMP/trainrot-data.log" 2>/dev/null || true
-          echo 'Subway fixture generation did not finish.' >&2
-          exit 1
       - uses: actions/cache@v4
-        if: steps.runtime.outputs.cache-hit != 'true'
+        if: steps.runtime.outputs.cache-matched-key == ''
         id: chromium
         with:
           path: ~/.cache/ms-playwright
-          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
-      - if: steps.runtime.outputs.cache-hit != 'true' && steps.chromium.outputs.cache-hit != 'true'
+          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ steps.tested-source.outputs.setup-hash }}
+          restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
+      - if: steps.runtime.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
       - name: Run the recorded-time shard
+        if: matrix.x64_ui != true
         env:
           TRAINROT_TEST_URL: http://127.0.0.1:4173
+          CI_MEDIA_MANIFEST: ${{ runner.temp }}/trainrot-media.json
+          CI_STAGE_DATA: "1"
+          NODE_COMPILE_CACHE: ${{ runner.temp }}/trainrot-node-compile
         run: |
           python3 scripts/ci-static-server.py 4173 --directory dist > "$RUNNER_TEMP/trainrot-server.log" 2>&1 &
           trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
@@ -263,7 +362,32 @@ jobs:
             sleep 0.1
           done
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
-          node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=3
+          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/30 --jobs=5
+      - name: Verify affected UI and dark defaults on x64 Chromium
+        if: matrix.x64_ui == true
+        env:
+          TRAINROT_TEST_URL: http://127.0.0.1:4175
+          CI_MEDIA_MANIFEST: ${{ runner.temp }}/trainrot-media.json
+          NODE_COMPILE_CACHE: ${{ runner.temp }}/trainrot-node-compile
+        run: |
+          set -euo pipefail
+          node scripts/stage-data.mjs
+          python3 scripts/ci-static-server.py 4175 --directory dist > "$RUNNER_TEMP/x64-ui-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 0 --retry-max-time 10 "$TRAINROT_TEST_URL/wordguess/" > /dev/null
+          node tests/wordguess.mjs & wordguess=$!
+          node tests/dark-theme.mjs & dark=$!
+          node tests/subway-layout.mjs & subway=$!
+          node tests/question-turn.mjs --ci-width=390 & motion_mobile=$!
+          node tests/question-turn.mjs --ci-width=1440 & motion_desktop=$!
+          status=0
+          wait "$wordguess" || status=1
+          wait "$dark" || status=1
+          wait "$subway" || status=1
+          wait "$motion_mobile" || status=1
+          wait "$motion_desktop" || status=1
+          exit "$status"
       - uses: actions/cache/save@v4
         if: success() && steps.runtime.outputs.cache-hit != 'true'
         with:
@@ -299,9 +423,21 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
+      # Git objects are content addressed and reverified against the tested tree.
+      # An older cache is safe: checkout fetches missing blobs from that commit.
+      - uses: actions/cache/restore@v4
+        id: source-objects
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+          key: source-objects-v2-packed-${{ runner.os }}-${{ runner.arch }}
+          restore-keys: source-objects-v1-${{ runner.os }}-${{ runner.arch }}
       - name: Start fetching the exact tested source snapshot
+        id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
+          CI_SOURCE_OBJECT_CACHE: ${{ steps.source-objects.outputs.cache-matched-key != '' }}
         run: *fetch-tested-source
       - id: api-node-runtime
         name: Use the installed Node 24 runtime
@@ -316,7 +452,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: node_modules
-          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ steps.tested-source.outputs.setup-hash }}
+          restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
       - name: Require successful source snapshot
         run: *wait-tested-source
       - run: bun install --frozen-lockfile
@@ -327,10 +464,24 @@ jobs:
         id: api-chromium
         with:
           path: ~/.cache/ms-playwright
-          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ steps.tested-source.outputs.setup-hash }}
+          restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
       - if: steps.api-chromium.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
       - env:
           DATABASE_URL: postgres://dailyo:dailyo-test@127.0.0.1:5432/dailyo_test
           TRAINROT_TEST_URL: http://127.0.0.1:4174
         run: node scripts/test-score-api.mjs
+      - name: Pack the verified source object cache
+        if: success() && steps.source-objects.outputs.cache-hit != 'true'
+        run: |
+          GIT_NO_LAZY_FETCH=1 git repack -ad --window=0
+          git prune-packed
+          git fsck --full --strict --no-reflogs "$GITHUB_SHA"
+      - uses: actions/cache/save@v4
+        if: success() && steps.source-objects.outputs.cache-hit != 'true'
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+          key: ${{ steps.source-objects.outputs.cache-primary-key }}

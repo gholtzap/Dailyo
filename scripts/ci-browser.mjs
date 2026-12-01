@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { motionPreferences, playtestViewports } from "../tests/ci-parts.mjs";
-import { availableParallelism, totalmem } from "node:os";
+import { availableParallelism, totalmem, cpus, freemem } from "node:os";
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const match = process.argv[2]?.match(/^--shard=(\d+)\/(\d+)$/);
 assert.ok(
   match && [3, 4].includes(process.argv.length),
-  "Use --shard=index/count [--jobs=1|2|3|4]",
+  "Use --shard=index/count [--jobs=1|2|3|4|5|6|7|8]",
 );
 const jobsArg = process.argv[3] ?? "--jobs=1";
-assert.match(jobsArg, /^--jobs=[1234]$/);
+assert.match(jobsArg, /^--jobs=[1-8]$/);
 const jobs = Number(jobsArg.split("=")[1]);
 const index = Number(match[1]),
   count = Number(match[2]);
@@ -25,11 +25,11 @@ assert.equal(
   cities.length,
   "City slugs must be unique",
 );
-const groups = Array.from({ length: count }, () => []);
-for (const [i, city] of cities.entries()) {
-  assert.match(city.slug, /^[a-z0-9-]+$/);
-  groups[i % count].push(city.slug);
-}
+// Stable work units keep city measurements useful when runner capacity changes.
+const groups = [];
+for (let i = 0; i < cities.length; i += 2)
+  groups.push(cities.slice(i, i + 2).map((city) => city.slug));
+const cityParts = groups.length;
 const actualWorld =
   scripts["test:e2e:world"] === "node tests/trainrot-world.mjs";
 const world = groups.map(
@@ -37,15 +37,19 @@ const world = groups.map(
     `${scripts["test:e2e:world"]} ${cities.join(" ")}${actualWorld ? " --ci-cities-only" : ""}`,
 );
 for (const command of world)
-  durationsMs[command] ??= durationsMs[scripts["test:e2e:world"]] / count;
+  durationsMs[command] ??= durationsMs[scripts["test:e2e:world"]] / cityParts;
 if (actualWorld) {
   world.push("node tests/trainrot-world.mjs --ci-shared");
   durationsMs[world.at(-1)] ??= 5000;
 }
 const split = {
+  "node tests/rush.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
   "node tests/content-expansion.mjs": [390, 1440].flatMap((width) =>
-    ["light", "dark"].map(
-      (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+    ["light", "dark"].flatMap((scheme) =>
+      ["photos", "boards", "knowledge"].map(
+        (group) =>
+          `--ci-width=${width} --ci-color-scheme=${scheme} --ci-group=${group}`,
+      ),
     ),
   ),
   "node tests/rare-calendar-browser.mjs": [390, 1440].flatMap((width) => [
@@ -60,8 +64,8 @@ const split = {
       (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
     ),
   ),
-  "node tests/rare-bank-browser.mjs": [390, 1440].map(
-    (width) => `--ci-width=${width}`,
+  "node tests/rare-bank-browser.mjs": [390, 1440].flatMap((width) =>
+    [1, 2, 3, 4].map((part) => `--ci-width=${width} --ci-part=${part}/4`),
   ),
   "node tests/rare-game.mjs": [
     ...[390, 1440].flatMap((width) =>
@@ -103,7 +107,9 @@ const split = {
   ),
   "node tests/board-failures.mjs": [
     ...[390, 1440].map((width) => `--ci-width=${width}`),
-    "--ci-shared",
+    ...["crossword", "sudoku", "crowns", "path", "wordgrid", "groups"].map(
+      (game) => `--ci-shared --ci-game=${game}`,
+    ),
   ],
   "node tests/rot-games.mjs": [
     ...[390, 1440].map((width) => `--ci-width=${width}`),
@@ -116,9 +122,12 @@ const split = {
   ),
   "node tests/puzzle-pools-browser.mjs": [390, 1440].flatMap((width) =>
     ["skyrot", "skylinerot", "zoomrot"].flatMap((game) =>
-      ["standard", "hard"].map(
-        (difficulty) =>
-          `--ci-width=${width} --ci-game=${game} --ci-difficulty=${difficulty}`,
+      ["standard", "hard"].flatMap((difficulty) =>
+        Array.from(
+          { length: 8 },
+          (_, part) =>
+            `--ci-width=${width} --ci-game=${game} --ci-difficulty=${difficulty} --ci-part=${part + 1}/8`,
+        ),
       ),
     ),
   ),
@@ -138,12 +147,25 @@ const split = {
     (width) => `--ci-width=${width}`,
   ),
   "node tests/world-games.mjs": [
-    ...[390, 1440].map((width) => `--ci-width=${width}`),
-    "--ci-shared",
+    ...[390, 1440].flatMap((width) =>
+      ["flags", "languages", "vocabulary", "capitalrot"].map(
+        (game) => `--ci-width=${width} --ci-game=${game}`,
+      ),
+    ),
+    ...["storage", "flags", "midnight", "images"].map(
+      (name) => `--ci-shared --ci-case=${name}`,
+    ),
   ],
+  "node tests/dark-theme.mjs": [390, 1440].flatMap((width) =>
+    ["light", "dark"].map(
+      (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+    ),
+  ),
   "node tests/capitals.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
-  "node tests/photo-layout.mjs": [390, 1440].map(
-    (width) => `--ci-width=${width}`,
+  "node tests/photo-layout.mjs": [390, 1440].flatMap((width) =>
+    ["skyrot", "skylinerot", "zoomrot", "pricerot"].map(
+      (game) => `--ci-width=${width} --ci-game=${game}`,
+    ),
   ),
 };
 if (scripts["test:e2e"].includes("node tests/app-layout.mjs")) {
@@ -162,6 +184,24 @@ if (scripts["test:e2e"].includes("node tests/app-layout.mjs")) {
           durationsMs["node tests/app-layout.mjs"] / 3) /
         individualRushGames.length;
 }
+for (const game of [
+  "crossword",
+  "sudoku",
+  "crowns",
+  "path",
+  "wordgrid",
+  "groups",
+])
+  durationsMs[`node tests/board-failures.mjs --ci-shared --ci-game=${game}`] ??=
+    (durationsMs["node tests/board-failures.mjs --ci-shared"] ??
+      durationsMs["node tests/board-failures.mjs"]) / 6;
+for (const width of [390, 1440])
+  for (const part of [1, 2])
+    durationsMs[
+      `node tests/rare-bank-browser.mjs --ci-width=${width} --ci-part=${part}/2`
+    ] ??=
+      (durationsMs[`node tests/rare-bank-browser.mjs --ci-width=${width}`] ??
+        durationsMs["node tests/rare-bank-browser.mjs"] / 2) / 2;
 for (const width of [390, 1440])
   for (const scheme of ["light", "dark"])
     durationsMs[
@@ -247,7 +287,7 @@ for (const command of commands.sort(
 }
 const shards = Array.from({ length: count }, (_, i) => {
   // The first lanes contain the heaviest commands. Interleave them across
-  // runners so three CPU-heavy browsers do not all contend on runner one.
+  // runners so the longest commands do not all contend on runner one.
   const workers = Array.from(
     { length: jobs },
     (_, lane) => lanes[lane * count + i],
@@ -259,17 +299,37 @@ const shards = Array.from({ length: count }, (_, i) => {
   };
 });
 mkdirSync("test-results", { recursive: true });
+const fixtureStart = performance.now();
+if (process.env.CI_STAGE_DATA === "1") await import("./stage-data.mjs");
+const fixtureDurationMs = performance.now() - fixtureStart;
+const cpuStart = cpus();
+let minimumFreeMemory = freemem();
+const memorySampler = setInterval(() => {
+  minimumFreeMemory = Math.min(minimumFreeMemory, freemem());
+}, 250);
+memorySampler.unref();
 const receipt = {
+  fixtureDurationMs,
   index,
   count,
   workers: jobs,
   cpus: availableParallelism(),
   memoryBytes: totalmem(),
   ...shards[index - 1],
+  plannedLanes: shards[index - 1].lanes,
+  lanes: Array.from({ length: jobs }, () => []),
   results: [],
 };
-async function worker(queue) {
-  for (const command of queue) {
+// Predictions choose the runner; ready workers share its remaining commands.
+// A slower-than-recorded child must not strand short work behind it.
+const queue = [...receipt.commands].sort(
+  (a, b) => duration(b) - duration(a) || a.localeCompare(b),
+);
+async function worker(workerIndex) {
+  for (;;) {
+    const command = queue.shift();
+    if (!command) return;
+    receipt.lanes[workerIndex].push(command);
     const [program, file, ...args] = command.split(" ");
     assert.equal(program, "node");
     assert.match(file, /^tests\/[\w-]+\.mjs$/);
@@ -296,6 +356,21 @@ async function worker(queue) {
     if (result.status !== 0) process.exitCode = result.status ?? 1;
   }
 }
-await Promise.all(receipt.lanes.map(worker));
+await Promise.all(receipt.lanes.map((_, i) => worker(i)));
+clearInterval(memorySampler);
+const cpuEnd = cpus();
+let totalTicks = 0,
+  idleTicks = 0;
+for (let i = 0; i < Math.min(cpuStart.length, cpuEnd.length); i++) {
+  for (const name of Object.keys(cpuEnd[i].times))
+    totalTicks += cpuEnd[i].times[name] - cpuStart[i].times[name];
+  idleTicks += cpuEnd[i].times.idle - cpuStart[i].times.idle;
+}
+receipt.cpuBusyFraction = totalTicks ? 1 - idleTicks / totalTicks : null;
+receipt.peakUsedMemoryBytes = totalmem() - minimumFreeMemory;
+writeFileSync(
+  `test-results/ci-browser-${index}.json`,
+  JSON.stringify(receipt, null, 2) + "\n",
+);
 
 console.log("CI_BROWSER_RECEIPT " + JSON.stringify(receipt));

@@ -1,5 +1,5 @@
 import { assertEditorialUI } from "./editorial-helpers.mjs";
-import { ciWidths, ciShared } from "./ci-parts.mjs";
+import { ciWidths, ciShared, ciGames } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
@@ -32,9 +32,23 @@ const issuedVocabulary = JSON.parse(
     new URL("./fixtures/issued-vocabulary.json", import.meta.url),
   ),
 );
+const sharedCase = process.argv
+  .find((arg) => arg.startsWith("--ci-case="))
+  ?.split("=")[1];
+assert.ok(
+  !sharedCase ||
+    ["storage", "flags", "midnight", "images"].includes(sharedCase),
+  "Unknown shared quiz case",
+);
+const runShared = (name) => ciShared() && (!sharedCase || sharedCase === name);
 const browser = await chromium.launch();
 try {
-  for (const kind of ["flags", "languages", "vocabulary", "capitalrot"])
+  for (const kind of ciGames([
+    "flags",
+    "languages",
+    "vocabulary",
+    "capitalrot",
+  ]))
     for (const width of ciWidths([390, 1440])) {
       const ctx = await browser.newContext({
           viewport: { width, height: 844 },
@@ -131,9 +145,15 @@ try {
       const dots = page.locator(".daily-progress .progress-dot");
       const prompts = [];
       for (let i = 0; i < 5; i++) {
-        await other
-          .locator(`.daily-progress [aria-label="Question ${i + 1}: current"]`)
-          .waitFor();
+        await Promise.all(
+          [page, other].map((tab) =>
+            tab
+              .locator(
+                `.daily-progress [aria-label="Question ${i + 1}: current"]`,
+              )
+              .waitFor(),
+          ),
+        );
         assert.equal(await dots.count(), 5);
         assert.equal(
           await dots.nth(i).getAttribute("aria-label"),
@@ -282,7 +302,7 @@ try {
         `${kind} ${width}px: five daily questions, results, reload, next day, and ten practice rounds passed`,
       );
     }
-  if (ciShared()) {
+  if (runShared("storage")) {
     const shared = await browser.newContext();
     await shared.route("**/api/daily-score", (route) =>
       route.fulfill({ status: 503, json: { error: "Unavailable" } }),
@@ -311,6 +331,8 @@ try {
     await fresh.reload();
     assert.equal(await fresh.locator(".result h2").innerText(), completed);
     await shared.close();
+  }
+  if (runShared("flags")) {
     const exhaustive = await browser.newPage({
       viewport: { width: 320, height: 844 },
     });
@@ -321,6 +343,7 @@ try {
       await exhaustive.locator("#practice").getAttribute("aria-pressed"),
       "true",
     );
+    await exhaustive.evaluate(() => document.fonts.ready);
     const seen = new Set();
     let previous;
     for (let i = 0; i < flags.length + 1; i++) {
@@ -337,9 +360,12 @@ try {
         );
       previous = id;
       const correct = flags.find((f) => f.id === id).name;
+      await exhaustive.locator(".flag").evaluate((image) => image.decode());
+      // The decoded image and changed source establish the next question.
+      // Keep a physical pointer click without repeating layout-stability waits.
       await exhaustive
         .getByRole("button", { name: correct, exact: true })
-        .click();
+        .click({ force: true });
       await exhaustive.locator("#next").press("Enter");
       await exhaustive.waitForFunction(
         (previous) =>
@@ -356,6 +382,8 @@ try {
     );
     console.log("Practice covers every flag before repeating");
     await exhaustive.close();
+  }
+  if (runShared("midnight")) {
     for (const action of ["answer", "advance"]) {
       const midnight = await browser.newPage();
       await midnight.clock.install({ time: new Date("2026-11-16T04:59:40Z") });
@@ -383,6 +411,8 @@ try {
       assert.equal(await midnight.locator("#answer-feedback").count(), 0);
       await midnight.close();
     }
+  }
+  if (runShared("images")) {
     const imagePage = await browser.newPage();
     await imagePage.goto(`${base}/flags/`);
     const missing = await imagePage.evaluate(
@@ -408,39 +438,47 @@ try {
   }
   // With motion on, Next turns to the next question like a card and still
   // leaves the new question focused once the turn ends.
-  const turning = await browser.newPage({
-    viewport: { width: 390, height: 844 },
-  });
-  const turnErrors = collectErrors(turning);
-  await turning.addInitScript(() =>
-    Object.defineProperty(Navigator.prototype, "webdriver", {
-      get: () => false,
-    }),
-  );
-  await turning.goto(`${base}/flags/`);
-  await turning.locator(".choice").first().click();
-  const before = await turning
-    .locator("#question-title img")
-    .getAttribute("src");
-  await turning.getByRole("button", { name: "Next", exact: true }).click();
-  if (await turning.evaluate(() => "startViewTransition" in document)) {
-    await turning.waitForFunction(
-      () => "turning" in document.documentElement.dataset,
+  const selectedGame = process.argv
+    .find((arg) => arg.startsWith("--ci-game="))
+    ?.split("=")[1];
+  if (
+    (!sharedCase || sharedCase === "storage") &&
+    (!selectedGame || selectedGame === "flags")
+  ) {
+    const turning = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+    });
+    const turnErrors = collectErrors(turning);
+    await turning.addInitScript(() =>
+      Object.defineProperty(Navigator.prototype, "webdriver", {
+        get: () => false,
+      }),
     );
-    await turning.waitForFunction(
-      () => !("turning" in document.documentElement.dataset),
+    await turning.goto(`${base}/flags/`);
+    await turning.locator(".choice").first().click();
+    const before = await turning
+      .locator("#question-title img")
+      .getAttribute("src");
+    await turning.getByRole("button", { name: "Next", exact: true }).click();
+    if (await turning.evaluate(() => "startViewTransition" in document)) {
+      await turning.waitForFunction(
+        () => "turning" in document.documentElement.dataset,
+      );
+      await turning.waitForFunction(
+        () => !("turning" in document.documentElement.dataset),
+      );
+    }
+    assert.notEqual(
+      await turning.locator("#question-title img").getAttribute("src"),
+      before,
     );
+    assert.equal(
+      await turning.evaluate(() => document.activeElement?.id),
+      "question-title",
+    );
+    assert.deepEqual(turnErrors, []);
+    await turning.close();
   }
-  assert.notEqual(
-    await turning.locator("#question-title img").getAttribute("src"),
-    before,
-  );
-  assert.equal(
-    await turning.evaluate(() => document.activeElement?.id),
-    "question-title",
-  );
-  assert.deepEqual(turnErrors, []);
-  await turning.close();
 } finally {
   await browser.close();
 }

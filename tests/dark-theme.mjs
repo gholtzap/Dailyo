@@ -1,3 +1,4 @@
+import { ciWidths, ciColorSchemes } from "./ci-parts.mjs";
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -5,8 +6,8 @@ import { base, tokenColor, tokenRgb as rgb } from "./browser-helpers.mjs";
 const browser = await chromium.launch({ headless: true }),
   reports = [];
 try {
-  for (const width of [390, 1440])
-    for (const colorScheme of ["light", "dark"]) {
+  for (const width of ciWidths([390, 1440]))
+    for (const colorScheme of ciColorSchemes()) {
       const page = await browser.newPage({
         viewport: { width, height: 844 },
         colorScheme,
@@ -117,7 +118,10 @@ try {
 } finally {
   await fs.mkdir("test-results", { recursive: true });
   await fs.writeFile(
-    "test-results/dark-theme.json",
+    `test-results/dark-theme${process.argv
+      .slice(2)
+      .map((a) => a.replace(/[^a-zA-Z0-9_.-]/g, "-"))
+      .join("")}.json`,
     JSON.stringify(reports, null, 2),
   );
   await browser.close();
