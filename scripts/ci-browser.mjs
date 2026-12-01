@@ -115,9 +115,12 @@ const split = {
   ),
   "node tests/puzzle-pools-browser.mjs": [390, 1440].flatMap((width) =>
     ["skyrot", "skylinerot", "zoomrot"].flatMap((game) =>
-      ["standard", "hard"].map(
-        (difficulty) =>
-          `--ci-width=${width} --ci-game=${game} --ci-difficulty=${difficulty}`,
+      ["standard", "hard"].flatMap((difficulty) =>
+        Array.from(
+          { length: 8 },
+          (_, part) =>
+            `--ci-width=${width} --ci-game=${game} --ci-difficulty=${difficulty} --ci-part=${part + 1}/8`,
+        ),
       ),
     ),
   ),
