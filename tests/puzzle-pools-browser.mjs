@@ -101,10 +101,12 @@ try {
     for (const game of ciGames(["skyrot", "skylinerot", "zoomrot"])) {
       const rows = await read(game),
         old = game === "zoomrot" ? 11 : 12,
-        seeds = new Map();
+        seeds = new Map(),
+        candidateSeeds = [];
       for (let i = 0; seeds.size < rows.length && i < 10000; i++) {
         const seed = `practice:expanded-${i}`,
           q = visualSet(game, rows, seed)[0];
+        candidateSeeds.push(seed);
         if (!seeds.has(q.item.id)) seeds.set(q.item.id, seed);
       }
       const wanted = rows.filter(
@@ -122,7 +124,9 @@ try {
         // Cover the complete catalog with real five-question practice games.
         // Assign each subject to one batch so screenshots and receipts stay unique.
         const remaining = new Set(wanted.map((row) => row.id));
-        const candidates = [...new Set(seeds.values())].map((seed) => ({
+        // Every seed was already scanned for opening-question reachability.
+        // Reuse all of them to cover more new subjects per complete game.
+        const candidates = candidateSeeds.map((seed) => ({
           seed,
           deck: visualSet(game, rows, seed, false, 0, difficulty),
         }));
