@@ -43,8 +43,11 @@ async function settle(page) {
       ),
   );
 }
-function activate(control, width) {
-  return width === 390 ? control.tap() : control.click();
+function activate(control, width, measured = false) {
+  // Measured controls are already in view. Keep Playwright's own scroll out
+  // of the samples while retaining visibility, stability and hit-target checks.
+  const options = measured ? { scroll: "none" } : {};
+  return width === 390 ? control.tap(options) : control.click(options);
 }
 async function measure(page, action) {
   await page.evaluate(() => {
@@ -107,7 +110,7 @@ function verify(name, samples, keepHeight = false) {
         `${name}: result card must not collapse`,
       );
   } catch (error) {
-    failures.push(error.message);
+    failures.push(`${error.message}: ${JSON.stringify(samples)}`);
   }
 }
 async function inspect(page, name) {
@@ -186,7 +189,7 @@ try {
         await inspect(page, name + "-before");
         verify(
           name + "-retry",
-          await measure(page, () => activate(wrong, width)),
+          await measure(page, () => activate(wrong, width, true)),
         );
         await inspect(page, name + "-retry");
         assert.match(
@@ -201,7 +204,7 @@ try {
         await settle(page);
         verify(
           name + "-correct",
-          await measure(page, () => activate(correct, width)),
+          await measure(page, () => activate(correct, width, true)),
           true,
         );
         await inspect(page, name + "-correct");
@@ -247,7 +250,11 @@ try {
         await settle(page);
         const name = `${width}-${reducedMotion}-practice-${game}`;
         await inspect(page, name + "-before");
-        verify(name, await measure(page, () => activate(reveal, width)), true);
+        verify(
+          name,
+          await measure(page, () => activate(reveal, width, true)),
+          true,
+        );
         await inspect(page, name + "-result");
         assert.match(
           await page.locator("#visual-feedback").innerText(),
@@ -318,6 +325,7 @@ try {
             activate(
               child.getByRole("button", { name: "Close", exact: true }),
               width,
+              true,
             ),
           );
           receipts.push({

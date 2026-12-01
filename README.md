@@ -103,7 +103,7 @@ checking; Bun emits the browser modules and TypeScript emits the API JavaScript.
 the pinned Oxlint dependency.
 
 CI builds the browser and backend once and requires the committed JavaScript to
-match fresh compiler output. Browser tests run across 32 shards, at most four browser
+match fresh compiler output. Browser tests run across 30 shards, at most four browser
 processes each, balanced by recorded timings. Failed shards upload their receipts
 as artifacts. Proof checks reuse a successful job from the exact base commit only
 when every proof input and verifier file is unchanged. The final `verify` check
