@@ -135,20 +135,11 @@ jobs:
             32,
           ]
     steps:
-      # Git objects are content addressed and reverified against the tested tree.
-      # An older cache is safe: checkout fetches missing blobs from that commit.
-      - uses: actions/cache/restore@v4
-        id: source-objects
-        with:
-          path: |
-            .git/objects
-            .git/shallow
-          key: source-objects-v3-browser-${{ runner.os }}-${{ runner.arch }}
       - name: Start fetching the exact tested source snapshot
         id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
-          CI_SOURCE_OBJECT_CACHE: ${{ steps.source-objects.outputs.cache-matched-key != '' }}
+          CI_SOURCE_OBJECT_CACHE: "false"
           CI_STAGE_DATA: "1"
           CI_SPARSE_MEDIA: ${{ github.event.repository.private == false && github.server_url == 'https://github.com' && '1' || '' }}
         run: &fetch-tested-source |
@@ -310,7 +301,10 @@ jobs:
             node_modules/lintapple
             node_modules/axe-core
             ~/.cache/ms-playwright
-          key: browser-runtime-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.tested-source.outputs.setup-hash }}
+          key: browser-runtime-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.tested-source.outputs.setup-hash }}
+          restore-keys: |
+            browser-runtime-v2-${{ runner.os }}-${{ runner.arch }}-
+            browser-runtime-v1-${{ runner.os }}-${{ runner.arch }}-
       - uses: actions/cache@v4
         if: steps.runtime.outputs.cache-hit != 'true'
         id: dependencies
@@ -334,16 +328,16 @@ jobs:
           cat "$RUNNER_TEMP/trainrot-source.log" 2>/dev/null || true
           echo 'Source snapshot did not finish.' >&2
           exit 1
-      - if: steps.runtime.outputs.cache-hit != 'true' && steps.dependencies.outputs.cache-hit != 'true'
+      - if: steps.runtime.outputs.cache-hit != 'true'
         run: bun install --frozen-lockfile
       - uses: actions/cache@v4
-        if: steps.runtime.outputs.cache-hit != 'true'
+        if: steps.runtime.outputs.cache-matched-key == ''
         id: chromium
         with:
           path: ~/.cache/ms-playwright
           key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ steps.tested-source.outputs.setup-hash }}
           restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
-      - if: steps.runtime.outputs.cache-hit != 'true' && steps.chromium.outputs.cache-hit != 'true'
+      - if: steps.runtime.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
       - name: Run the recorded-time shard
         env:
@@ -363,19 +357,6 @@ jobs:
           done
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
           /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=4
-      - name: Pack the verified source object cache
-        if: success() && matrix.shard == 1 && steps.source-objects.outputs.cache-hit != 'true'
-        run: |
-          GIT_NO_LAZY_FETCH=1 git repack -ad --window=0
-          git prune-packed
-          git fsck --full --strict --no-reflogs "$GITHUB_SHA"
-      - uses: actions/cache/save@v4
-        if: success() && matrix.shard == 1 && steps.source-objects.outputs.cache-hit != 'true'
-        with:
-          path: |
-            .git/objects
-            .git/shallow
-          key: ${{ steps.source-objects.outputs.cache-primary-key }}
       - uses: actions/cache/save@v4
         if: success() && steps.runtime.outputs.cache-hit != 'true'
         with:
@@ -460,3 +441,16 @@ jobs:
           DATABASE_URL: postgres://dailyo:dailyo-test@127.0.0.1:5432/dailyo_test
           TRAINROT_TEST_URL: http://127.0.0.1:4174
         run: node scripts/test-score-api.mjs
+      - name: Pack the verified source object cache
+        if: success() && steps.source-objects.outputs.cache-hit != 'true'
+        run: |
+          GIT_NO_LAZY_FETCH=1 git repack -ad --window=0
+          git prune-packed
+          git fsck --full --strict --no-reflogs "$GITHUB_SHA"
+      - uses: actions/cache/save@v4
+        if: success() && steps.source-objects.outputs.cache-hit != 'true'
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+          key: ${{ steps.source-objects.outputs.cache-primary-key }}

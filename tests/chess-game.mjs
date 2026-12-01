@@ -54,6 +54,16 @@ async function tap(scope, uci) {
   await square(scope, uci.slice(0, 2)).click();
   await square(scope, uci.slice(2, 4)).click();
 }
+async function finishPromotion(scope, uci) {
+  if (uci.length === 5)
+    await scope
+      .getByRole("group", { name: "Promote to" })
+      .getByRole("button", {
+        name: { q: "Queen", r: "Rook", b: "Bishop", n: "Knight" }[uci[4]],
+        exact: true,
+      })
+      .click();
+}
 // Moves focus with the arrow keys, honouring the board's orientation.
 async function keyTo(page, flip, target) {
   for (;;) {
@@ -427,7 +437,12 @@ try {
       .map(toUci)
       .filter((uci) => isCheckmate(play(rushStart, findMove(rushStart, uci))));
     const mate = mates.find((uci) => uci !== roundOne.solution[0]) ?? mates[0];
+    console.log(
+      "CHESS_RUSH_CASE " +
+        JSON.stringify({ seed, mate, listed: roundOne.solution[0] }),
+    );
     await tap(frame, mate);
+    await finishPromotion(frame, mate);
     await frame.locator("#chess-feedback", { hasText: "Correct" }).waitFor();
     await rushPage.clock.runFor(600);
     await rushPage
@@ -436,7 +451,9 @@ try {
     const roundTwo = chessSet(data, seed, { rush: 1 })[0];
     const next = rushPage.frameLocator("iframe[title][src*='rush=1']");
     await next.locator(".chess-board").waitFor();
-    await tap(next, wrongMove(roundTwo));
+    const missedMove = wrongMove(roundTwo);
+    await tap(next, missedMove);
+    await finishPromotion(next, missedMove);
     await next.locator("#chess-feedback", { hasText: "Missed" }).waitFor();
     await rushPage
       .getByRole("button", { name: "Keep answer", exact: true })
@@ -446,6 +463,66 @@ try {
     assert.deepEqual(rushErrors, []);
     receipts.push({ rush: { seed, mate, listed: roundOne.solution[0] } });
     await rush.close();
+
+    // A saved opening with a promotion catches the input step random runs may miss.
+    let promotionCase;
+    for (let i = 0; i < 1000 && !promotionCase; i++) {
+      const runId = `00000000-0000-4000-8000-${i.toString(16).padStart(12, "0")}`;
+      const seed = `rush:chessrot:${day}:${runId}`;
+      const puzzle = chessSet(data, seed, { rush: 0 })[0],
+        position = startPosition(puzzle);
+      const mate = legalMoves(position)
+        .map(toUci)
+        .find(
+          (uci) =>
+            uci.length === 5 &&
+            isCheckmate(play(position, findMove(position, uci))),
+        );
+      if (mate) promotionCase = { runId, mate };
+    }
+    assert.ok(promotionCase, "The Rush bank retains a promotion-mate control");
+    const promotionContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+    });
+    const promotionPage = await promotionContext.newPage(),
+      promotionErrors = collectErrors(promotionPage);
+    await promotionPage.clock.install({ time: now });
+    await promotionPage.clock.pauseAt(new Date(+now + 1000));
+    await promotionPage.addInitScript(
+      ({ day, runId }) => {
+        const key = "dailyo:rush:run:chessrot";
+        if (!sessionStorage.getItem(key))
+          sessionStorage.setItem(
+            key,
+            JSON.stringify({
+              date: day,
+              games: "chessrot",
+              runId,
+              index: 0,
+              round: 0,
+              remaining: 0,
+              scores: [0],
+              streak: 0,
+            }),
+          );
+      },
+      { day, runId: promotionCase.runId },
+    );
+    await promotionPage.goto(`${base}/rush/chessrot/`);
+    const promotionFrame = promotionPage.frameLocator(
+      'iframe[title="chessrot"]',
+    );
+    await promotionFrame.locator(".chess-board").waitFor();
+    await tap(promotionFrame, promotionCase.mate);
+    await promotionFrame.getByRole("group", { name: "Promote to" }).waitFor();
+    await finishPromotion(promotionFrame, promotionCase.mate);
+    await promotionFrame
+      .locator("#chess-feedback", { hasText: "Correct" })
+      .waitFor();
+    assert.deepEqual(promotionErrors, []);
+    receipts.push({ promotionRush: promotionCase });
+    await promotionContext.close();
   }
 } finally {
   await browser.close();
