@@ -1,5 +1,4 @@
-import { shuffle } from "../../daily/puzzles.js";
-import { releasedPool } from "../pool-version.js";
+import { releasedPool, shuffle } from "../../daily/puzzles.js";
 import { additionalGroups } from "./group-data.js";
 export interface WordGroup {
   name: string;

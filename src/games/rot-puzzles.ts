@@ -1,5 +1,4 @@
-import { releasedPool } from "./pool-version.js";
-import { seededDeck } from "../daily/puzzles.js";
+import { releasedPool, seededDeck } from "../daily/puzzles.js";
 import type { Coordinate, JsonValue } from "../types.js";
 import type {
   RotData,

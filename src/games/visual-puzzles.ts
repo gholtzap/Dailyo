@@ -1,6 +1,5 @@
 import type { JsonValue } from "../types.js";
-import { releasedPool } from "./pool-version.js";
-import { shuffle } from "../daily/puzzles.js";
+import { releasedPool, shuffle } from "../daily/puzzles.js";
 import type { PracticeDifficulty } from "./difficulty.js";
 import { RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 
