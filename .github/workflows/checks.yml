@@ -140,7 +140,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CI_SOURCE_OBJECT_CACHE: "false"
-          CI_STAGE_DATA: "1"
           CI_SPARSE_MEDIA: ${{ github.event.repository.private == false && github.server_url == 'https://github.com' && '1' || '' }}
         run: &fetch-tested-source |
           set -euo pipefail
@@ -344,6 +343,8 @@ jobs:
           TRAINROT_TEST_URL: http://127.0.0.1:4173
           CI_MEDIA_MANIFEST: ${{ runner.temp }}/trainrot-media.json
         run: |
+          node --version
+          /usr/bin/time -f 'FIXTURE_CPU user=%U system=%S elapsed=%e' node scripts/stage-data.mjs
           python3 scripts/ci-static-server.py 4173 --directory dist > "$RUNNER_TEMP/trainrot-server.log" 2>&1 &
           trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
           for _attempt in {1..100}; do
@@ -356,7 +357,7 @@ jobs:
             sleep 0.1
           done
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
-          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=4
+          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=6
       - uses: actions/cache/save@v4
         if: success() && steps.runtime.outputs.cache-hit != 'true'
         with:
