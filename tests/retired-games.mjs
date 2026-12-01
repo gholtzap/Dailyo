@@ -142,6 +142,13 @@ try {
               .count(),
             0,
           );
+        // The heading, score and rows enter separately. Contrast needs the
+        // settled recap rather than a frame while its text is still moving.
+        await page.waitForFunction(() =>
+          document
+            .getAnimations()
+            .every((a) => a.playState !== "running" && !a.pending),
+        );
         reports.push({
           viewport,
           colorScheme,

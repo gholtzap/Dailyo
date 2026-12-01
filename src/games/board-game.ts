@@ -65,9 +65,10 @@ let gesture: { state: "idle" } | { state: "drawing"; pointer: number } = {
 };
 const slot = (m = mode) =>
   `dailyo:${game}:v1:${m === "daily" ? `daily:${day}` : "practice"}`;
-const read = () => readJson<{ seed?: unknown; state?: unknown }>(slot());
+const read = () =>
+  readJson<{ seed?: unknown; state?: unknown; draft?: unknown }>(slot());
 let sudokuCell: number | null = null;
-// The word being typed belongs to this view; accepted guesses live in BoardState.
+// Unsubmitted letters are saved with this puzzle; accepted guesses live in BoardState.
 let draft = "";
 // Set when a rejected guess should shake its row on the next draw.
 let rejected = false;
@@ -161,6 +162,14 @@ function load() {
         : practiceSeed();
   puzzle = makeBoard(game, seed);
   state = restoreBoard(puzzle, raw?.state);
+  if (
+    puzzle.kind === "wordguess" &&
+    state.phase === "playing" &&
+    raw?.seed === seed &&
+    typeof raw.draft === "string" &&
+    /^[A-Z]{0,5}$/.test(raw.draft)
+  )
+    draft = raw.draft;
   if (puzzle.kind === "hive") hiveOrder = [...puzzle.outer];
   save();
 }
@@ -169,7 +178,13 @@ function save() {
     state.phase === "playing" || puzzle.kind === "groups"
       ? state
       : { ...state, history: [] };
-  writeJson(slot(), { seed, state: saved });
+  writeJson(slot(), {
+    seed,
+    state: saved,
+    ...(puzzle.kind === "wordguess" && state.phase === "playing"
+      ? { draft }
+      : {}),
+  });
 }
 function result() {
   if (puzzle.kind === "hive")
@@ -757,7 +772,10 @@ function typeLetter(key: string) {
   listFailed = false;
   // Editing the word answers the last notice, so it goes with the change.
   if (state.notice) act({ type: "clear" });
-  else draw();
+  else {
+    save();
+    draw();
+  }
 }
 async function submitGuess() {
   if (puzzle.kind !== "wordguess" || state.phase !== "playing") return;
@@ -1190,7 +1208,7 @@ function draw() {
   );
   title.id = "puzzle-title";
   title.tabIndex = -1;
-  if (puzzleModes && state.phase === "playing")
+  if ((puzzleModes || puzzle.kind === "wordguess") && state.phase === "playing")
     title.className = "screen-reader-only";
   const resultBelowBoard =
     (puzzle.kind === "sudoku" || puzzle.kind === "balance") &&
