@@ -423,44 +423,6 @@ test("browser shards cover every package command once and preserve child failure
       ...queued.map((value) => ["b", value]),
       ...visited.filter((row) => row[0] === "d"),
     ].sort();
-    // A runner with fewer CPUs must drain the same planned shards without
-    // launching more browser drivers than it can run concurrently.
-    const cpuLimit = join(root, "cpu-limit.mjs");
-    await writeFile(
-      cpuLimit,
-      "import os from 'node:os'; import {syncBuiltinESMExports} from 'node:module'; os.availableParallelism=()=>2; syncBuiltinESMExports();",
-    );
-    await rm(join(root, "visited"));
-    for (let shard = 1; shard <= 3; shard++) {
-      assert.equal(
-        spawnSync(
-          "node",
-          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=5"],
-          {
-            cwd: root,
-            env: { ...process.env, NODE_OPTIONS: `--import=${cpuLimit}` },
-          },
-        ).status,
-        0,
-      );
-      const limited = JSON.parse(
-        await readFile(
-          join(root, `test-results/ci-browser-${shard}.json`),
-          "utf8",
-        ),
-      );
-      assert.equal(limited.workers, 2);
-      assert.equal(limited.plannedLanes.length, 5);
-    }
-    assert.deepEqual(
-      (await readFile(join(root, "visited"), "utf8"))
-        .trim()
-        .split("\n")
-        .map((row) => JSON.parse(row) as string[])
-        .sort(),
-      queueExpected,
-      "The CPU limit must retain every original command exactly once",
-    );
     for (const jobs of [1, 2, 3, 4, 6, 8]) {
       await rm(join(root, "visited"));
       for (let shard = 1; shard <= 3; shard++)
@@ -587,6 +549,86 @@ test("browser shards cover every package command once and preserve child failure
     await assert.rejects(
       readFile(join(root, "visited")),
       "No browser child may run after fixture staging fails",
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// Failure: a four/five-driver plan oversubscribes a smaller runner or drops work.
+test("browser execution respects CPU capacity without omitting planned work", async () => {
+  const root = await mkdtemp(join(tmpdir(), "dailyo-ci-cpus-"));
+  try {
+    await mkdir(join(root, "scripts"));
+    await mkdir(join(root, "tests"));
+    await cp(
+      resolve("scripts/ci-browser.mjs"),
+      join(root, "scripts/ci-browser.mjs"),
+    );
+    await cp(resolve("tests/ci-parts.mjs"), join(root, "tests/ci-parts.mjs"));
+    await writeFile(
+      join(root, "ui-policy.json"),
+      JSON.stringify({
+        viewports: [
+          { width: 390, height: 844 },
+          { width: 1440, height: 1000 },
+        ],
+      }),
+    );
+    const names = ["a", "b", "c", "d", "e"];
+    const commands = names.map((name) => `node tests/${name}.mjs`);
+    await writeFile(
+      join(root, "package.json"),
+      JSON.stringify({
+        type: "module",
+        scripts: {
+          "test:e2e": commands.slice(0, 4).join(" && "),
+          "test:e2e:world": commands[4],
+        },
+      }),
+    );
+    await writeFile(
+      join(root, "scripts/world-cities.json"),
+      JSON.stringify([{ slug: "one" }]),
+    );
+    await writeFile(
+      join(root, "scripts/browser-timings.json"),
+      JSON.stringify({
+        durationsMs: Object.fromEntries(
+          commands.map((command) => [command, 5]),
+        ),
+      }),
+    );
+    for (const name of names)
+      await writeFile(
+        join(root, `tests/${name}.mjs`),
+        `import {appendFile} from 'node:fs/promises'; await appendFile('visited', '${name}\\n');`,
+      );
+    const cpuLimit = join(root, "cpu-limit.mjs");
+    await writeFile(
+      cpuLimit,
+      "import os from 'node:os'; import {syncBuiltinESMExports} from 'node:module'; os.availableParallelism=()=>2; syncBuiltinESMExports();",
+    );
+    assert.equal(
+      spawnSync("node", ["scripts/ci-browser.mjs", "--shard=1/1", "--jobs=5"], {
+        cwd: root,
+        env: { ...process.env, NODE_OPTIONS: `--import=${cpuLimit}` },
+      }).status,
+      0,
+    );
+    const receipt = JSON.parse(
+      await readFile(join(root, "test-results/ci-browser-1.json"), "utf8"),
+    );
+    assert.equal(receipt.workers, 2);
+    assert.equal(receipt.lanes.length, 2);
+    assert.equal(receipt.plannedLanes.length, 5);
+    assert.deepEqual(
+      receipt.results.map((row: { command: string }) => row.command).sort(),
+      [...commands.slice(0, 4), `${commands[4]} one`].sort(),
+    );
+    assert.deepEqual(
+      (await readFile(join(root, "visited"), "utf8")).trim().split("\n").sort(),
+      names,
     );
   } finally {
     await rm(root, { recursive: true, force: true });
