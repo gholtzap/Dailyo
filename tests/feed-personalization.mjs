@@ -338,7 +338,7 @@ try {
         .filter({ hasText: "Word guess" });
       assert.equal(
         await result.locator("span").last().innerText(),
-        "Answer shown",
+        "Answer revealed",
       );
       assert.equal(
         await page
@@ -364,7 +364,7 @@ try {
         .waitFor();
       assert.match(
         await page.evaluate(() => window.sharedResult),
-        /Word guess\s+Answer shown/,
+        /🟥 Word guess · Answer revealed/,
       );
       await page
         .getByRole("button", { name: "Edit games", exact: true })
@@ -387,7 +387,7 @@ try {
       await page.locator("#feed-recap").waitFor();
       assert.equal(
         await result.locator("span").last().innerText(),
-        "Answer shown",
+        "Answer revealed",
       );
       assert.deepEqual(errors, []);
       receipts.push({
@@ -398,7 +398,7 @@ try {
         errors,
         reports: [minimumReport, editorReport, resumed, recapReport],
         practiceAnswer,
-        dailyResult: "Answer shown before and after Practice and reload",
+        dailyResult: "Answer revealed before and after Practice and reload",
       });
       await context.close();
     }

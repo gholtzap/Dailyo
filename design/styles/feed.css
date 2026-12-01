@@ -58,7 +58,8 @@
   font-weight: var(--font-weight-bold);
 }
 #feed-results li[data-state="played"] { --feed-results-tone: var(--success); }
-#feed-results li[data-state="assisted"] { --feed-results-tone: var(--accent); }
+#feed-results li[data-state="partial"] { --feed-results-tone: var(--accent); }
+#feed-results li[data-state="failed"] { --feed-results-tone: var(--error); }
 #feed-results li[data-state="skipped"] {
   border-style: dashed;
   background: transparent;
@@ -66,7 +67,7 @@
 }
 #feed-results span:last-child {
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  text-align: right;
 }
 #feed-results li:not([data-state="played"]) span:last-child {
   color: var(--muted);

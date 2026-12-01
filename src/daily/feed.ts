@@ -17,6 +17,7 @@ import { lineupGames, readLineup, saveLineup } from "./lineup.js";
 import { openLineupEditor } from "./lineup-editor.js";
 import type { DailyMessage } from "../types.js";
 import { dailyDate } from "./bridge.js";
+import { recapResult } from "./recap-result.js";
 
 // The player's own games, in the order they play them each day.
 let games = lineupGames(readLineup());
@@ -176,14 +177,10 @@ function showGame(position: number) {
       const li = document.createElement("li");
       const name = document.createElement("span"),
         status = document.createElement("span");
-      const result = results.get(id);
+      const result = recapResult(id, results.get(id));
       name.textContent = gameName(label);
-      status.textContent = result ?? "Skipped";
-      li.dataset.state = !result
-        ? "skipped"
-        : /^(?:Answer shown|Not solved)$/.test(result)
-          ? "assisted"
-          : "played";
+      status.textContent = result.text;
+      li.dataset.state = result.state;
       li.append(name, status);
       return li;
     });
@@ -351,27 +348,15 @@ replay.onclick = () => {
 };
 
 function recapText() {
-  const column =
-    Math.max(...games.map(({ label }) => gameName(label).length)) + 3;
   const rows = games.map(({ id, label }) => {
-    const result = results.get(id) ?? "Skipped";
-    const solved =
-      (id === "ladderrot" || id === "cluerot") &&
-      results.has(id) &&
-      result !== "Answer shown";
-    const outcome = solved
-      ? "Completed"
-      : result.replace(/^(\d+) out of (\d+)$/, "$1/$2");
-    return gameName(label).padEnd(column) + outcome;
+    const result = recapResult(id, results.get(id));
+    return `${result.mark} ${gameName(label)} · ${result.text}`;
   });
   return [
-    `dailyo | ${recapDate.format(new Date(`${day}T00:00:00Z`))}`,
-    `${games.filter(({ id }) => results.has(id)).length} of ${games.length} games completed`,
+    `${SHARE_ORIGIN}/daily/`,
+    recapDate.format(new Date(`${day}T00:00:00Z`)),
     "",
     ...rows,
-    "",
-    "Play today’s Daily Games",
-    `${SHARE_ORIGIN}/daily/`,
   ].join("\n");
 }
 

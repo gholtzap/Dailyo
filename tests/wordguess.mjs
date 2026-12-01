@@ -197,9 +197,9 @@ try {
     await press("Enter");
     await page.locator("#puzzle-title").filter({ hasText: "Solved" }).waitFor();
     assert.equal(await page.getByRole("dialog").isVisible(), false);
-    assert.equal(
+    assert.match(
       await page.locator(".puzzle-progress").innerText(),
-      "2 of 6 tries",
+      /^2 of 6 tries · \d+:\d\d$/,
     );
     assert.equal(await page.locator(".wordguess-keys").count(), 0);
     await inspect("solved");
@@ -209,7 +209,7 @@ try {
     const shared = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(
       shared,
-      /^dailyo · Word guess · 2026-11-26\nSolved in 2 of 6\n⬛🟩🟧⬛⬛\n🟩🟩🟩🟩🟩\n\n/,
+      /^dailyo · Word guess · 2026-11-26\n2\/6 · \d+:\d\d\n⬛🟩🟧⬛⬛\n🟩🟩🟩🟩🟩\n\n/,
     );
     assert.doesNotMatch(shared, /EERIE|REACH/);
 

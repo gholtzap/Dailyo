@@ -369,10 +369,10 @@ try {
     const flagScore = await score("flags"),
       vocabularyScore = await score("vocabulary");
     assert.deepEqual(await rows.allTextContents(), [
-      "SubwayAnswer shown",
-      "Flags" + flagScore,
+      "SubwayAnswer revealed",
+      "Flags" + flagScore.replace(" out of ", "/"),
       "LanguagesSkipped",
-      "Words" + vocabularyScore,
+      "Words" + vocabularyScore.replace(" out of ", "/"),
       "CitiesSkipped",
       "TimelineSkipped",
       "BordersSkipped",
@@ -405,28 +405,31 @@ try {
       name: "Daily recap to copy",
       exact: true,
     });
-    const expectedRecap = `dailyo | Nov 16, 2026
-3 of 16 games completed
+    const mark = (score) =>
+      Number(score.split(" ")[0]) === 0
+        ? "🟥"
+        : score.startsWith("5 ")
+          ? "🟩"
+          : "🟧";
+    const expectedRecap = `https://trainrot.vercel.app/daily/
+Nov 16, 2026
 
-Subway        Answer shown
-Flags         ${flagScore.replace(" out of ", "/")}
-Languages     Skipped
-Words         ${vocabularyScore.replace(" out of ", "/")}
-Cities        Skipped
-Timeline      Skipped
-Borders       Skipped
-Word ladder   Skipped
-Clues         Skipped
-From above    Skipped
-Prices        Skipped
-Skylines      Skipped
-Close-up      Skipped
-Ordering      Skipped
-Capitals      Skipped
-Shapes        Skipped
-
-Play today’s Daily Games
-https://trainrot.vercel.app/daily/`;
+🟥 Subway · Answer revealed
+${mark(flagScore)} Flags · ${flagScore.replace(" out of ", "/")}
+⬜ Languages · Skipped
+${mark(vocabularyScore)} Words · ${vocabularyScore.replace(" out of ", "/")}
+⬜ Cities · Skipped
+⬜ Timeline · Skipped
+⬜ Borders · Skipped
+⬜ Word ladder · Skipped
+⬜ Clues · Skipped
+⬜ From above · Skipped
+⬜ Prices · Skipped
+⬜ Skylines · Skipped
+⬜ Close-up · Skipped
+⬜ Ordering · Skipped
+⬜ Capitals · Skipped
+⬜ Shapes · Skipped`;
     assert.ok((await copyRecap.textContent()).trim().length > 0);
     await inspect("recap");
     if (engine === chromium) {
@@ -635,13 +638,13 @@ https://trainrot.vercel.app/daily/`;
       await copyRecap.click();
       await copyStatus.filter({ hasText: "Copied" }).waitFor();
       const full = await page.evaluate(() => navigator.clipboard.readText());
-      assert.match(full, /16 of 16 games completed/);
-      assert.match(full, /Word ladder +Completed\nClues +Completed/);
+      assert.match(full, /\nNov 16, 2026\n\n/);
+      assert.match(full, /🟩 Word ladder · Completed\n🟩 Clues · Completed/);
       assert.doesNotMatch(full, /Skipped| out of /);
     }
     assert.match(await rows.nth(4).innerText(), /Cities\s+[\d,]+ km off/);
-    assert.match(await rows.nth(5).innerText(), /Timeline\s+[0-5] out of 5/);
-    assert.match(await rows.nth(6).innerText(), /Borders\s+0 out of 5/);
+    assert.match(await rows.nth(5).innerText(), /Timeline\s+[0-5]\/5/);
+    assert.match(await rows.nth(6).innerText(), /Borders\s+0\/5/);
     assert.equal(
       await page.evaluate(
         () => document.documentElement.scrollWidth > innerWidth,
