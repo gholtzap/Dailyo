@@ -100,7 +100,7 @@ test("browser shards cover every package command once and preserve child failure
       assert.equal(
         spawnSync(
           process.execPath,
-          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=6"],
+          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=3"],
           { cwd: root },
         ).status,
         0,
