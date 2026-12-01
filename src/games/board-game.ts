@@ -1634,11 +1634,12 @@ try {
   document.addEventListener("visibilitychange", runClock);
   window.addEventListener("pagehide", stopClock);
   draw();
+  required("#daily").onclick = () => selectMode("daily");
+  required("#practice").onclick = () => selectMode("practice");
   // Fetch the accepted-guess list after the board is on screen.
   if (game === "wordguess")
     setTimeout(() => void loadWordList().catch(() => {}));
 } catch {
+  required(".modes").hidden = true;
   showStartupFailure(quiz);
 }
-required("#daily").onclick = () => selectMode("daily");
-required("#practice").onclick = () => selectMode("practice");
