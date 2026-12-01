@@ -377,12 +377,14 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --fail --silent --retry 20 --retry-connrefused --retry-delay 0 --retry-max-time 10 "$TRAINROT_TEST_URL/wordguess/" > /dev/null
           node tests/wordguess.mjs & wordguess=$!
+          node tests/ui-checker.mjs & checker=$!
           node tests/dark-theme.mjs & dark=$!
           node tests/subway-layout.mjs & subway=$!
           node tests/question-turn.mjs --ci-width=390 & motion_mobile=$!
           node tests/question-turn.mjs --ci-width=1440 & motion_desktop=$!
           status=0
           wait "$wordguess" || status=1
+          wait "$checker" || status=1
           wait "$dark" || status=1
           wait "$subway" || status=1
           wait "$motion_mobile" || status=1
