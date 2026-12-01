@@ -5,6 +5,8 @@ import {
   type RareAnswer,
 } from "./rare-data.js";
 
+import { rareConsumerCategories, rareAnswerForms } from "./rare-bank.js";
+
 export const rareRounds = 7;
 export const rareSeconds = 25;
 export const rareMaximum = rareRounds * 100;
@@ -36,8 +38,53 @@ export type RareEvent =
 // any          | any other or repeated event | unchanged
 // Reload validates this shape and re-grades stored answers. An elapsed deadline
 // finishes only the current round; feedback never consumes another round's time.
+// Daily editions change only at a date boundary. Existing practice seeds remain
+// v1; new practice seeds name their bank so reloads cannot silently change it.
+export const rareConsumerLaunch = "2026-12-01";
+export const rareConsumerPracticePrefix = "practice:everyday1-";
+export const newRarePracticeSeed = () =>
+  `${rareConsumerPracticePrefix}${crypto.randomUUID()}`;
 export function rareDeck(seed: string) {
-  return shuffle(rareCategories, `rare:v1:${seed}`).slice(0, rareRounds);
+  const daily = /^\d{4}-\d{2}-\d{2}$/.test(seed) && seed >= rareConsumerLaunch;
+  if (!daily && !seed.startsWith(rareConsumerPracticePrefix))
+    return shuffle(rareCategories, `rare:v1:${seed}`).slice(0, rareRounds);
+  const ordinal = Math.floor(
+    (Date.parse(`${seed}T00:00:00Z`) -
+      Date.parse(`${rareConsumerLaunch}T00:00:00Z`)) /
+      86400000,
+  );
+  const pick = (pool: RareCategory[], key: string) => {
+    const ordered = shuffle(
+      pool,
+      `rare:everyday1:${daily ? key : seed + ":" + key}`,
+    );
+    return ordered[daily ? ordinal % ordered.length : 0];
+  };
+  const everyday = shuffle(
+    ["kitchen", "home", "out-and-about", "leisure"],
+    `rare:everyday1:order:${seed}`,
+  ).map((topic) =>
+    pick(
+      rareConsumerCategories.filter(
+        (c) => c.group === "everyday" && c.topic === topic,
+      ),
+      topic,
+    ),
+  );
+  const other = (group: "nature" | "entertainment" | "wildcard") =>
+    pick(
+      rareConsumerCategories.filter((c) => c.group === group),
+      group,
+    );
+  return [
+    everyday[0],
+    other("nature"),
+    everyday[1],
+    other("entertainment"),
+    everyday[2],
+    other("wildcard"),
+    everyday[3],
+  ];
 }
 export function normalizeRare(value: string) {
   return value
@@ -51,6 +98,7 @@ export function gradeRare(
   category: RareCategory,
   value: string,
 ): RareAnswer | undefined {
+  if (category.group) return gradeConsumer(category, value);
   let text = value.trim();
   if (category.id === "parks")
     text = text.replace(/\s+national\s+park(?:\s+and\s+preserve)?$/i, "");
@@ -60,6 +108,60 @@ export function gradeRare(
         [a.name, ...a.aliases].some((v) => normalizeRare(v) === key),
       )
     : undefined;
+}
+const consumerKey = (value: string) =>
+  normalizeRare(value.trim().replace(/^(?:a|an|the)\s+/i, ""));
+const formsByCategory = new WeakMap<RareCategory, Map<string, RareAnswer[]>>();
+function answerForms(category: RareCategory) {
+  let forms = formsByCategory.get(category);
+  if (!forms) {
+    forms = new Map();
+    for (const answer of category.answers)
+      for (const form of rareAnswerForms(category, answer)) {
+        const key = consumerKey(form);
+        const matches = forms.get(key) ?? [];
+        if (!matches.some((a) => a.name === answer.name)) matches.push(answer);
+        forms.set(key, matches);
+      }
+    formsByCategory.set(category, forms);
+  }
+  return forms;
+}
+// A real answer from another category is not a typo (e.g. coaster -> toaster).
+const knownConsumerWords = new Set(
+  rareConsumerCategories.flatMap((c) => [...answerForms(c).keys()]),
+);
+function oneTypo(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  if (a === b) return true;
+  let i = 0;
+  while (i < Math.min(a.length, b.length) && a[i] === b[i]) i++;
+  if (a.length === b.length)
+    return (
+      a.slice(i + 1) === b.slice(i + 1) ||
+      (a[i] === b[i + 1] &&
+        a[i + 1] === b[i] &&
+        a.slice(i + 2) === b.slice(i + 2))
+    );
+  return a.length > b.length
+    ? a.slice(i + 1) === b.slice(i)
+    : a.slice(i) === b.slice(i + 1);
+}
+function gradeConsumer(category: RareCategory, value: string) {
+  const key = consumerKey(value);
+  if (!key) return undefined;
+  const forms = answerForms(category);
+  const exact = forms.get(key);
+  if (exact) return exact.length === 1 ? exact[0] : undefined;
+  // No fuzzy matching of short inputs, digits, other known words or multiple
+  // possible concepts. One insertion/deletion/substitution/transposition only.
+  if (key.length < 5 || /\d/.test(key) || knownConsumerWords.has(key))
+    return undefined;
+  const candidates = new Map<string, RareAnswer>();
+  for (const [form, answers] of forms)
+    if (form.length >= 5 && oneTypo(key, form))
+      for (const answer of answers) candidates.set(answer.name, answer);
+  return candidates.size === 1 ? [...candidates.values()][0] : undefined;
 }
 export function rareTotal(deck: RareCategory[], results: RareResult[]) {
   return results.reduce(

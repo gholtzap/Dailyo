@@ -103,7 +103,7 @@ checking; Bun emits the browser modules and TypeScript emits the API JavaScript.
 the pinned Oxlint dependency.
 
 CI builds the browser and backend once and requires the committed JavaScript to
-match fresh compiler output. Browser tests run across 24 shards, three browser
+match fresh compiler output. Browser tests run across 24 shards, four browser
 processes each, balanced by recorded timings. Failed shards upload their receipts
 as artifacts. Proof checks reuse a successful job from the exact base commit only
 when every proof input and verifier file is unchanged. The final `verify` check
@@ -213,16 +213,53 @@ motion shows results immediately. The dive log keeps all seven answers and
 sources available for review.
 
 Scores are editorial difficulty ratings, not measured response frequencies.
-Ten categories contain 362 answers plus aliases. Daily and Practice retain the
-existing puzzle identities, deadlines, drafts and saved results. Presentation
+The consumer edition has 40 questions and 2,805 answer concepts plus regional
+names, plurals and spelling variants. Each seven-question dive contains four
+everyday questions (one each from kitchen, home, getting around and leisure),
+one nature question, one entertainment question and one wildcard. It starts
+with an everyday question. Daily rotation avoids repeating any question within
+five consecutive days; Practice uses the same mix with a fresh seed.
+
+The consumer edition starts with the December 1, 2026 Daily. New Practice dives
+use it immediately, including unstarted Practice screens. Previously issued
+Daily puzzles and started or completed Practice games
+retain their original ten-category bank, questions and scores. Finishing an old
+Practice game and choosing New dive starts the consumer edition. Presentation
 animations never change scores. Daily resets at midnight in New York.
+
+Answer sets are original editorial lists, with reference links for terminology;
+they are not exhaustive exports from those references. New questions accept
+common regional names, noun plurals and leading articles. A single-letter
+insertion, deletion, substitution or adjacent transposition is accepted only
+for inputs and candidates of at least five characters, with one possible
+answer. Known answers from other categories and inputs containing digits do not
+receive typo correction. Stored results use the canonical name. The legacy bank
+keeps its original matching rules.
+
+`src/games/rare-bank.ts` is the frozen consumer edition `everyday1`; the original
+`rare-data.ts` bank stays available for issued games. Future content or score
+revisions need a new edition and cutover date, not edits to issued editions.
+The four score bands are editorial familiarity estimates, not survey results.
+
+Before broadening this bank, run moderated playtests with 20–30 casual players.
+For each question record an anonymous participant ID, time to first valid answer,
+blank/pass, any rejected answer later judged valid, and whether the reveal was
+satisfying. Start with an 80% within-five-seconds target for everyday prompts;
+treat that as a target until measured. Review the question wording and missing
+answers before changing scores. Freeze any resulting revision under a new
+edition so a published daily result cannot change. Automated coverage below
+verifies matching and game behavior; it does not substitute for that playtest.
 
 Original artwork and generation prompts are recorded in
 [the Oddfish art notes](design/oddfish-art.md).
 
-Run `node tests/rare-game.mjs` against the local site for the mobile/desktop,
+Run `bun run test:e2e:rare` against the local site for the mobile/desktop,
 keyboard, timer, restoration, sharing and UI-policy journeys. Evidence is saved
-to `test-results/rare-game/`.
+to `test-results/rare-game/`. The additional bank browser test submits independent
+inputs to all 40 questions on mobile and desktop and restores v1 saves; its
+screenshots and repeatable receipt are in `test-results/rare-bank/`.
+`bun test ./tests/rare-bank.test.ts` checks all answer forms, ambiguous matches,
+90 days of balanced rotation and the original issued puzzle identities.
 
 - **From above** identifies cities from overhead NASA photography. Daily and Practice reveal wider views after misses; Rush gives one guess.
 - **Prices** estimates recorded US supermarket prices before tax, with the exact package size, retailer, currency, and snapshot date displayed. Images are locally bundled photographs of the exact products. Items without sourced product photographs are excluded from Daily, Practice, and Rush. Rush accepts estimates within 20%.

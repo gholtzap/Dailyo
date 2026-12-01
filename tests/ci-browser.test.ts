@@ -170,7 +170,7 @@ test("browser shards cover every package command once and preserve child failure
       ].sort(),
       "Every playtest viewport and shared recovery journey must run exactly once",
     );
-    for (const name of ["rare-game", "board-directory"])
+    for (const name of ["board-directory"])
       assert.deepEqual(
         visited
           .filter((row) => row[0] === name)
@@ -182,6 +182,17 @@ test("browser shards cover every package command once and preserve child failure
     for (const [name, expected] of [
       ["board-failures", ["--ci-width=390", "--ci-width=1440", "--ci-shared"]],
       ["rot-games", ["--ci-width=390", "--ci-width=1440", "--ci-shared"]],
+      [
+        "rare-game",
+        [
+          ...[390, 1440].flatMap((width) =>
+            ["light", "dark"].map(
+              (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+            ),
+          ),
+          "--ci-shared",
+        ],
+      ],
       [
         "gesture-inputs",
         [390, 1440].flatMap((width) =>
@@ -267,17 +278,30 @@ test("browser shards cover every package command once and preserve child failure
       "Spread the longest commands across runners instead of concentrating their CPU load",
     );
     await writeFile(join(root, "tests/a.mjs"), "process.exitCode=7;");
-    for (const mode of [[], ["--jobs=2"], ["--jobs=3"], ["--jobs=4"]])
-      assert.notEqual(
-        spawnSync(
+    for (const mode of [[], ["--jobs=2"], ["--jobs=3"], ["--jobs=4"]]) {
+      let failures = 0;
+      for (let shard = 1; shard <= 3; shard++) {
+        const result = spawnSync(
           process.execPath,
-          ["scripts/ci-browser.mjs", "--shard=1/3", ...mode],
-          {
-            cwd: root,
-          },
-        ).status,
-        0,
-      );
+          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, ...mode],
+          { cwd: root },
+        );
+        const receipt = JSON.parse(
+          await readFile(
+            join(root, `test-results/ci-browser-${shard}.json`),
+            "utf8",
+          ),
+        );
+        const containsFailure = receipt.commands.includes("node tests/a.mjs");
+        assert.equal(
+          result.status !== 0,
+          containsFailure,
+          "Only the shard that ran the failing child should fail",
+        );
+        if (result.status !== 0) failures++;
+      }
+      assert.equal(failures, 1);
+    }
   } finally {
     await rm(root, { recursive: true, force: true });
   }
