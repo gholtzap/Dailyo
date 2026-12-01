@@ -1498,7 +1498,7 @@ body[data-game=balance] > .main.puzzle-main {
 
 /* Word guess keeps the board and keyboard together in one column. */
 .wordguess-grid {
-  --wordguess-grid-width: 312px;
+  --wordguess-grid-width: 264px;
   width: min(100%, var(--wordguess-grid-width));
   margin-inline: auto;
 }
@@ -1506,7 +1506,6 @@ body[data-game=balance] > .main.puzzle-main {
 .wordguess-keys { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-6); }
 .wordguess-keys .wordguess-key:is([data-key=Enter], [data-key=Backspace]) { grid-column: span 3; }
 @media (max-width: 700px) {
-  .wordguess-grid { --wordguess-grid-width: 264px; }
   .wordguess-keys { margin-top: var(--space-4); }
 }
 
