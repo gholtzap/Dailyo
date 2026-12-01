@@ -1,3 +1,4 @@
+import { ciWidths, ciColorSchemes } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
@@ -16,8 +17,10 @@ const browser = await (
   process.argv.includes("--webkit") ? webkit : chromium
 ).launch();
 try {
-  for (const viewport of policy.viewports)
-    for (const colorScheme of ["light", "dark"]) {
+  for (const viewport of policy.viewports.filter((v) =>
+    ciWidths([390, 1440]).includes(v.width),
+  ))
+    for (const colorScheme of ciColorSchemes()) {
       const context = await browser.newContext({
         viewport,
         colorScheme,

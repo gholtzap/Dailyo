@@ -323,7 +323,10 @@ try {
         }
       }
     }
-    for (let i = 0; i < rushGames.length - 3; i++) await next.click();
+    for (let i = 0; i < rushGames.length - 3; i++) {
+      await status.filter({ hasText: / · Round \d+$/ }).waitFor();
+      await next.click();
+    }
     await page.getByRole("heading", { name: "Rush recap" }).waitFor();
     assert.equal(await page.locator("#rush-score").textContent(), "13 correct");
     assert.equal(
@@ -360,10 +363,14 @@ try {
     await page.getByRole("button", { name: "Play again" }).click();
     await status.filter({ hasText: "Round 1" }).waitFor();
     assert.equal(await timer.isVisible(), false);
-    for (let i = 0; i < rushGames.length; i++)
+    for (let i = 0; i < rushGames.length; i++) {
+      // The next button is enabled while the following game loads. Wait for
+      // that game's playing state before consuming another skip.
+      await status.filter({ hasText: / · Round \d+$/ }).waitFor();
       await page
         .getByRole("button", { name: "Skip game", exact: true })
         .click();
+    }
     await page.getByRole("heading", { name: "Rush recap" }).waitFor();
     assert.equal(await page.locator("#rush-score").textContent(), "0 correct");
     assert.equal(await page.locator("#rush-copy-status").textContent(), "");

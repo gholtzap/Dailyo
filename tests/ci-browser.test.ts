@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -53,6 +53,13 @@ test("browser shards cover every package command once and preserve child failure
           "node tests/second-playtest.mjs": 12,
           "node tests/rare-game.mjs": 12,
           "node tests/board-directory.mjs": 12,
+          "node tests/board-failures.mjs": 12,
+          "node tests/retired-games.mjs": 12,
+          "node tests/app-layout.mjs": 12,
+          "node tests/gesture-inputs.mjs": 12,
+          "node tests/rot-games.mjs": 12,
+          "node tests/rare-bank-browser.mjs": 12,
+          "node tests/cities-atlas.mjs": 12,
         },
       }),
     );
@@ -66,11 +73,23 @@ test("browser shards cover every package command once and preserve child failure
       "second-playtest",
       "rare-game",
       "board-directory",
+      "board-failures",
+      "retired-games",
+      "app-layout",
+      "gesture-inputs",
+      "rot-games",
+      "rare-bank-browser",
+      "cities-atlas",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
         `import {appendFileSync} from 'node:fs';appendFileSync('visited',JSON.stringify(['${name}',...process.argv.slice(2)])+'\\n');`,
       );
+    await mkdir(join(root, "dist/daily"), { recursive: true });
+    await writeFile(
+      join(root, "dist/daily/rush-games.js"),
+      'export const individualRushGames = [{label:"flags"},{label:"orderrot"}];',
+    );
     for (let shard = 1; shard <= 3; shard++)
       assert.equal(
         spawnSync(
@@ -95,6 +114,13 @@ test("browser shards cover every package command once and preserve child failure
             "second-playtest",
             "rare-game",
             "board-directory",
+            "board-failures",
+            "retired-games",
+            "app-layout",
+            "gesture-inputs",
+            "rot-games",
+            "rare-bank-browser",
+            "cities-atlas",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -150,7 +176,7 @@ test("browser shards cover every package command once and preserve child failure
       ].sort(),
       "Every playtest viewport and shared recovery journey must run exactly once",
     );
-    for (const name of ["rare-game", "board-directory"])
+    for (const name of ["board-directory", "rare-bank-browser"])
       assert.deepEqual(
         visited
           .filter((row) => row[0] === name)
@@ -158,6 +184,61 @@ test("browser shards cover every package command once and preserve child failure
           .sort(),
         ["--ci-width=1440", "--ci-width=390"],
         `${name} must run each viewport exactly once`,
+      );
+    for (const [name, expected] of [
+      ["board-failures", ["--ci-width=390", "--ci-width=1440", "--ci-shared"]],
+      ["rot-games", ["--ci-width=390", "--ci-width=1440", "--ci-shared"]],
+      [
+        "rare-game",
+        [
+          ...[390, 1440].flatMap((width) =>
+            ["light", "dark"].map(
+              (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+            ),
+          ),
+          "--ci-shared",
+        ],
+      ],
+      [
+        "cities-atlas",
+        [390, 1440].flatMap((width) =>
+          ["light", "dark"].map(
+            (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+          ),
+        ),
+      ],
+      [
+        "gesture-inputs",
+        [390, 1440].flatMap((width) =>
+          ["light", "dark"].map(
+            (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+          ),
+        ),
+      ],
+      [
+        "app-layout",
+        [320, 390, 1440].flatMap((width) =>
+          ["flags", "orderrot"].map(
+            (game) => `--ci-width=${width} --ci-game=${game}`,
+          ),
+        ),
+      ],
+      [
+        "retired-games",
+        [390, 1440].flatMap((width) =>
+          ["light", "dark"].map(
+            (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+          ),
+        ),
+      ],
+    ] as const)
+      assert.deepEqual(
+        visited
+          .filter((row) => row[0] === name)
+          .map((row) => row.slice(1).join(" "))
+          .sort(),
+        [...expected].sort(),
+        `${name}: every viewport and system preference must run exactly once`,
       );
     for (const shard of ["0/3", "4/3", "1/0", "wrong"])
       assert.notEqual(
@@ -211,17 +292,30 @@ test("browser shards cover every package command once and preserve child failure
       "Spread the longest commands across runners instead of concentrating their CPU load",
     );
     await writeFile(join(root, "tests/a.mjs"), "process.exitCode=7;");
-    for (const mode of [[], ["--jobs=2"], ["--jobs=3"], ["--jobs=4"]])
-      assert.notEqual(
-        spawnSync(
+    for (const mode of [[], ["--jobs=2"], ["--jobs=3"], ["--jobs=4"]]) {
+      let failures = 0;
+      for (let shard = 1; shard <= 3; shard++) {
+        const result = spawnSync(
           process.execPath,
-          ["scripts/ci-browser.mjs", "--shard=1/3", ...mode],
-          {
-            cwd: root,
-          },
-        ).status,
-        0,
-      );
+          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, ...mode],
+          { cwd: root },
+        );
+        const receipt = JSON.parse(
+          await readFile(
+            join(root, `test-results/ci-browser-${shard}.json`),
+            "utf8",
+          ),
+        );
+        const containsFailure = receipt.commands.includes("node tests/a.mjs");
+        assert.equal(
+          result.status !== 0,
+          containsFailure,
+          "Only the shard that ran the failing child should fail",
+        );
+        if (result.status !== 0) failures++;
+      }
+      assert.equal(failures, 1);
+    }
   } finally {
     await rm(root, { recursive: true, force: true });
   }

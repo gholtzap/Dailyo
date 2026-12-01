@@ -49,3 +49,12 @@ export function ciViewports(viewports) {
   assert.ok(selected.length, `Unknown CI viewport: ${part}`);
   return selected;
 }
+
+export function ciColorSchemes() {
+  const schemes = ["light", "dark"];
+  const part = process.argv.find((arg) => arg.startsWith("--ci-color-scheme="));
+  if (!part) return schemes;
+  const scheme = part.slice("--ci-color-scheme=".length);
+  assert.ok(schemes.includes(scheme), `Unknown CI color scheme: ${scheme}`);
+  return [scheme];
+}

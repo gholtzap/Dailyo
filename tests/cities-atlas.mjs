@@ -1,3 +1,4 @@
+import { ciWidths, ciColorSchemes } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
@@ -10,8 +11,8 @@ const receipts = [];
 const checkUI = !process.argv.includes("--functional-only");
 await fs.mkdir("test-results/cities-atlas", { recursive: true });
 try {
-  for (const width of [390, 1440])
-    for (const colorScheme of ["light", "dark"]) {
+  for (const width of ciWidths([390, 1440]))
+    for (const colorScheme of ciColorSchemes()) {
       const p = await b.newPage({
         viewport: { width, height: width === 390 ? 844 : 1000 },
         colorScheme,

@@ -1,4 +1,4 @@
-import { ciWidths } from "./ci-parts.mjs";
+import { ciWidths, ciColorSchemes, ciShared } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
@@ -14,8 +14,10 @@ const safari = process.argv.includes("--webkit");
 const browser = await (safari ? webkit : chromium).launch();
 const reports = [],
   receipts = [];
-const ciWidth = process.argv.find((arg) => arg.startsWith("--ci-width="));
-const variant = ciWidth ? `-${ciWidth.split("=")[1]}` : "";
+const ciArgs = process.argv.slice(2).filter((arg) => arg.startsWith("--ci-"));
+const variant = ciArgs
+  .map((arg) => arg.replace("--ci-", "-").replace("=", "-"))
+  .join("");
 const day = "2026-12-01",
   dailyKey = `dailyo:rare:v1:daily:${day}`;
 const widths = process.argv.includes("--quick") ? [390] : ciWidths([390, 1440]);
@@ -132,7 +134,7 @@ async function sampleOceanContrast(page, findings) {
 }
 try {
   for (const width of widths)
-    for (const colorScheme of ["light", "dark"]) {
+    for (const colorScheme of ciColorSchemes()) {
       const context = await browser.newContext({
         viewport: { width, height: width === 390 ? 844 : 1000 },
         colorScheme,
@@ -587,45 +589,47 @@ try {
       });
       await context.close();
     }
-  for (const [width, zoom] of [
-    [320, 1],
-    [1440, 2],
-  ]) {
-    const page = await browser.newPage({
-      viewport: { width, height: 1000 },
-      colorScheme: "light",
-      reducedMotion: "reduce",
-    });
-    await page.goto(`${base}/rare/`);
-    await page
-      .getByRole("button", { name: "Start dive", exact: true })
-      .waitFor();
-    await page.evaluate((value) => {
-      document.documentElement.style.zoom = String(value);
-    }, zoom);
-    await page
-      .getByRole("button", { name: "Start dive", exact: true })
-      .press("Enter");
-    await page
-      .getByRole("textbox", { name: "Your answer", exact: true })
-      .fill("testing larger text");
-    reports.push({
-      width,
-      zoom,
-      state: "playing-zoom",
-      ...(await auditPage(page)),
-    });
-    assert.equal(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth > innerWidth,
-      ),
-      false,
-    );
-    await page.screenshot({
-      path: `${output}/${safari ? "webkit-" : ""}${width}-zoom-${zoom}.png`,
-      fullPage: true,
-    });
-    await page.close();
+  if (ciShared()) {
+    for (const [width, zoom] of [
+      [320, 1],
+      [1440, 2],
+    ]) {
+      const page = await browser.newPage({
+        viewport: { width, height: 1000 },
+        colorScheme: "light",
+        reducedMotion: "reduce",
+      });
+      await page.goto(`${base}/rare/`);
+      await page
+        .getByRole("button", { name: "Start dive", exact: true })
+        .waitFor();
+      await page.evaluate((value) => {
+        document.documentElement.style.zoom = String(value);
+      }, zoom);
+      await page
+        .getByRole("button", { name: "Start dive", exact: true })
+        .press("Enter");
+      await page
+        .getByRole("textbox", { name: "Your answer", exact: true })
+        .fill("testing larger text");
+      reports.push({
+        width,
+        zoom,
+        state: "playing-zoom",
+        ...(await auditPage(page)),
+      });
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        ),
+        false,
+      );
+      await page.screenshot({
+        path: `${output}/${safari ? "webkit-" : ""}${width}-zoom-${zoom}.png`,
+        fullPage: true,
+      });
+      await page.close();
+    }
   }
 } finally {
   await browser.close();
@@ -639,7 +643,7 @@ try {
           " node tests/rare-game.mjs" +
           (safari ? " --webkit" : "") +
           (process.argv.includes("--quick") ? " --quick" : "") +
-          (ciWidth ? ` ${ciWidth}` : ""),
+          (ciArgs.length ? ` ${ciArgs.join(" ")}` : ""),
         base,
         receipts,
         reports,

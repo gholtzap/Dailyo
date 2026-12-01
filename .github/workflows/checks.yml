@@ -45,7 +45,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # Must equal the browser matrix size; ci-finish.mjs fails on a mismatch.
-          CI_BROWSER_SHARDS: 24
+          CI_BROWSER_SHARDS: 32
         run: node scripts/ci-finish.mjs
 
   proofs:
@@ -114,12 +114,20 @@ jobs:
             22,
             23,
             24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
           ]
     steps:
       - name: Start fetching the exact tested source snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
+        run: &fetch-tested-source |
           set -euo pipefail
           python3 - <<'PY'
           import os, pathlib, urllib.request
@@ -167,7 +175,7 @@ jobs:
           ) > "$RUNNER_TEMP/trainrot-source.log" 2>&1 &
       - id: node-runtime
         name: Use the installed Node 24 runtime
-        run: |
+        run: &installed-node-24 |
           for candidate in /opt/hostedtoolcache/node/24.*/x64/bin; do
             if [[ -x "$candidate/node" ]]; then
               echo "$candidate" >> "$GITHUB_PATH"
@@ -200,7 +208,7 @@ jobs:
         with:
           bun-version: 1.4.5
       - name: Require successful source snapshot
-        run: |
+        run: &wait-tested-source |
           for _attempt in {1..600}; do
             if [[ -f "$RUNNER_TEMP/trainrot-source.exit" ]]; then
               cat "$RUNNER_TEMP/trainrot-source.log"
@@ -291,10 +299,15 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
+      - name: Start fetching the exact tested source snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: *fetch-tested-source
+      - id: api-node-runtime
+        name: Use the installed Node 24 runtime
+        run: *installed-node-24
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: steps.api-node-runtime.outputs.available != 'true'
         with:
           node-version: "24"
       - uses: oven-sh/setup-bun@v2
@@ -304,6 +317,8 @@ jobs:
         with:
           path: node_modules
           key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock') }}
+      - name: Require successful source snapshot
+        run: *wait-tested-source
       - run: bun install --frozen-lockfile
       - run: node scripts/stage-data.mjs
       - run: bun run build:api

@@ -43,7 +43,22 @@ if (actualWorld) {
   durationsMs[world.at(-1)] ??= 5000;
 }
 const split = {
-  "node tests/rare-game.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
+  "node tests/cities-atlas.mjs": [390, 1440].flatMap((width) =>
+    ["light", "dark"].map(
+      (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+    ),
+  ),
+  "node tests/rare-bank-browser.mjs": [390, 1440].map(
+    (width) => `--ci-width=${width}`,
+  ),
+  "node tests/rare-game.mjs": [
+    ...[390, 1440].flatMap((width) =>
+      ["light", "dark"].map(
+        (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+      ),
+    ),
+    "--ci-shared",
+  ],
   "node tests/board-directory.mjs": [390, 1440].map(
     (width) => `--ci-width=${width}`,
   ),
@@ -69,8 +84,23 @@ const split = {
   "node tests/app-layout.mjs": [320, 390, 1440].map(
     (width) => `--ci-width=${width}`,
   ),
-  "node tests/retired-games.mjs": [390, 1440].map(
-    (width) => `--ci-width=${width}`,
+  "node tests/retired-games.mjs": [390, 1440].flatMap((width) =>
+    ["light", "dark"].map(
+      (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+    ),
+  ),
+  "node tests/board-failures.mjs": [
+    ...[390, 1440].map((width) => `--ci-width=${width}`),
+    "--ci-shared",
+  ],
+  "node tests/rot-games.mjs": [
+    ...[390, 1440].map((width) => `--ci-width=${width}`),
+    "--ci-shared",
+  ],
+  "node tests/gesture-inputs.mjs": [390, 1440].flatMap((width) =>
+    ["light", "dark"].map(
+      (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+    ),
   ),
   "node tests/puzzle-pools-browser.mjs": [390, 1440].flatMap((width) =>
     ["skyrot", "skylinerot", "zoomrot"].flatMap((game) =>
@@ -104,6 +134,38 @@ const split = {
     (width) => `--ci-width=${width}`,
   ),
 };
+if (scripts["test:e2e"].includes("node tests/app-layout.mjs")) {
+  const { individualRushGames } = await import("../dist/daily/rush-games.js");
+  split["node tests/app-layout.mjs"] = [320, 390, 1440].flatMap((width) =>
+    individualRushGames.map(
+      (game) => `--ci-width=${width} --ci-game=${game.label}`,
+    ),
+  );
+  for (const width of [320, 390, 1440])
+    for (const game of individualRushGames)
+      durationsMs[
+        `node tests/app-layout.mjs --ci-width=${width} --ci-game=${game.label}`
+      ] ??=
+        (durationsMs[`node tests/app-layout.mjs --ci-width=${width}`] ??
+          durationsMs["node tests/app-layout.mjs"] / 3) /
+        individualRushGames.length;
+}
+for (const width of [390, 1440])
+  for (const scheme of ["light", "dark"])
+    durationsMs[
+      `node tests/rare-game.mjs --ci-width=${width} --ci-color-scheme=${scheme}`
+    ] ??=
+      (durationsMs[`node tests/rare-game.mjs --ci-width=${width}`] ??
+        durationsMs["node tests/rare-game.mjs"] / 2) / 2;
+durationsMs["node tests/rare-game.mjs --ci-shared"] ??=
+  durationsMs["node tests/rare-game.mjs"] / 4;
+for (const width of [390, 1440])
+  for (const scheme of ["light", "dark"])
+    durationsMs[
+      `node tests/retired-games.mjs --ci-width=${width} --ci-color-scheme=${scheme}`
+    ] ??=
+      (durationsMs[`node tests/retired-games.mjs --ci-width=${width}`] ??
+        durationsMs["node tests/retired-games.mjs"] / 2) / 2;
 if (scripts["test:e2e"].includes("node tests/board-games.mjs")) {
   const { boardGames } = await import("../dist/games/board-catalog.js");
   split["node tests/board-games.mjs"] = boardGames.flatMap((game) =>
