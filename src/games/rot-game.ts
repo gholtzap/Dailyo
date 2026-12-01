@@ -1,10 +1,11 @@
-import { loadDataset } from "../data.js";
+import { loadDataset, loadRushPuzzle } from "../data.js";
 import { turnQuestion } from "./question-turn.js";
 import { designDuration, designValue } from "../design.js";
 import { gameName } from "../game-names.js";
 import type { Mode, RotGame, Coordinate } from "../types.js";
 import type {
   RotData,
+  RotQuestion,
   RotState,
   RotSession,
   RotAction,
@@ -26,7 +27,6 @@ import {
   borderGraph,
   EARTH_RADIUS_KM,
   makeSet,
-  puzzleDeck,
   newSession,
   phase,
   rankingPuzzle,
@@ -1853,17 +1853,7 @@ async function start() {
       : null;
   if (rushRound !== null) {
     const seed = rushSeed(kind);
-    const pool = puzzleDeck(kind, data, seed);
-    const position = rushRound % pool.length;
-    const index = position % roundCount;
-    const question = makeSet(
-      kind,
-      data,
-      seed,
-      position - index,
-      "standard",
-      pool,
-    )[index];
+    const question = await loadRushPuzzle<RotQuestion>(kind, seed, rushRound);
     const saved = readRushDraft<RotState>();
     sessions.daily = {
       questions: [question],

@@ -76,17 +76,20 @@ async function start() {
   const dataRoot = worldNetwork ? `/world-data/${citySlug}/` : "/data/";
   async function loadData<T>(name: string): Promise<T> {
     const value = await loadDataset<T>(`${dataRoot}${name}.json`);
-    return rushRound !== null && name === "network"
-      ? structuredClone(value)
-      : value;
+    return value;
   }
-  const [network, boroughs, challenges] = await Promise.all([
+  const [originalNetwork, boroughs, challenges] = await Promise.all([
     loadData<Network>("network"),
     worldNetwork
       ? Promise.resolve<Boroughs>({ type: "FeatureCollection", features: [] })
       : loadData<Boroughs>("boroughs"),
     loadData<Challenge[]>("challenges"),
   ]);
+  // Only contextual metadata changes; topology and geometry remain shared.
+  const network = {
+    ...originalNetwork,
+    metadata: { ...originalNetwork.metadata },
+  };
   if (world) {
     network.metadata.city = world.city;
     if (citySlug === "nyc")

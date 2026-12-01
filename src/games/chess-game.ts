@@ -1,4 +1,4 @@
-import { loadDataset } from "../data.js";
+import { loadDataset, loadRushPuzzle } from "../data.js";
 import { button, element as el, required } from "../dom.js";
 import { readJson, writeJson } from "../storage.js";
 import { copyResults, SHARE_ORIGIN } from "../share.js";
@@ -106,6 +106,7 @@ interface Session {
   index: number;
 }
 let data: ChessData;
+let rushPuzzles: ChessPuzzle[] | undefined;
 let day = dailyDate();
 let dailySaved = true;
 let mode: "daily" | "practice" =
@@ -128,15 +129,17 @@ function mount(
   saved?: JsonValue | null,
   level?: PracticeDifficulty,
 ): Session {
-  const puzzles = chessSet(
-    data,
-    seed,
-    rushRound !== null
-      ? { rush: rushRound }
-      : level
-        ? { difficulty: level }
-        : {},
-  );
+  const puzzles =
+    rushPuzzles ??
+    chessSet(
+      data,
+      seed,
+      rushRound !== null
+        ? { rush: rushRound }
+        : level
+          ? { difficulty: level }
+          : {},
+    );
   const session: Session = {
     seed,
     puzzles,
@@ -391,6 +394,15 @@ function drawPuzzle() {
   let interaction: Interaction = { kind: "ready", selected: null };
   let frames = playedLine(puzzle, answer);
   let position = frames.at(-1)!.position;
+  let legalPosition: Position | undefined;
+  let availableMoves: Move[];
+  const movesForPosition = () => {
+    if (legalPosition !== position) {
+      availableMoves = legalMoves(position);
+      legalPosition = position;
+    }
+    return availableMoves;
+  };
   let last = frames.at(-1)!.move ?? setupMove(puzzle);
   let focus = last?.to ?? 0;
   const heading = el(
@@ -438,7 +450,7 @@ function drawPuzzle() {
       targets:
         selected === null
           ? undefined
-          : legalMoves(position).filter((move) => move.from === selected),
+          : movesForPosition().filter((move) => move.from === selected),
     });
     for (const [square, node] of board.squares)
       node.tabIndex = square === focus ? 0 : -1;
@@ -456,7 +468,7 @@ function drawPuzzle() {
   }
   function attempt(from: number, to: number, dragged: boolean) {
     if (interaction.kind !== "ready") return false;
-    const options = legalMoves(position).filter(
+    const options = movesForPosition().filter(
       (move) => move.from === from && move.to === to,
     );
     if (!options.length) return false;
@@ -982,6 +994,11 @@ const pieces = Promise.all(
 async function start() {
   data = await loadDataset<ChessData>(`/games/data/${game}.json`, "chess");
   if (isRush) {
+    rushPuzzles = await loadRushPuzzle<ChessPuzzle[]>(
+      game,
+      rushSeed(game),
+      rushRound!,
+    );
     const saved = readRushDraft<{ seed: string; answers: ChessAnswer[] }>();
     mode = "daily";
     sessions.daily = mount(rushSeed(game), saved as JsonValue | null);

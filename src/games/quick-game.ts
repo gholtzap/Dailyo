@@ -1,4 +1,4 @@
-import { loadDataset } from "../data.js";
+import { loadRushPuzzle } from "../data.js";
 import { showStartupFailure } from "./game-shell.js";
 import { button, element as el, required } from "../dom.js";
 import { designDuration, designValue } from "../design.js";
@@ -12,14 +12,12 @@ import {
   saveRushDraft,
 } from "../daily/bridge.js";
 import {
-  anagramPuzzle,
-  withAnagramAnswers,
-  numberPuzzle,
   initialQuick,
   restoreQuick,
   stepQuick,
   termText,
-} from "./quick-puzzles.js";
+} from "./quick-state.js";
+import type { QuickPuzzle } from "./quick-puzzles.js";
 import {
   roundVerdict,
   playRoundVerdict,
@@ -34,13 +32,11 @@ if (rushRound === null) {
 } else {
   const quiz = required("#quiz");
   try {
-    const puzzle =
-      game === "anagram"
-        ? withAnagramAnswers(
-            anagramPuzzle(rushSeed(game), rushRound),
-            await loadDataset("/games/data/wordguess-guesses.json"),
-          )
-        : numberPuzzle(rushSeed(game), rushRound);
+    const puzzle = await loadRushPuzzle<QuickPuzzle>(
+      game,
+      rushSeed(game),
+      rushRound,
+    );
     const saved = readRushDraft<{ events: unknown }>();
     const restored = restoreQuick(puzzle, saved?.events);
     let state = restored ?? initialQuick(puzzle);

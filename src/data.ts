@@ -2,7 +2,10 @@ import type { JsonValue } from "./types.js";
 
 type Preparation = "json" | "visual" | "rot" | "extra" | "chess";
 type Transport = () => Promise<Response>;
-type Host = Window & { dailyoDataset?: typeof cachedDataset };
+type Host = Window & {
+  dailyoDataset?: typeof cachedDataset;
+  dailyoRushPuzzle?: typeof prepareRushPuzzle;
+};
 const datasets = new Map<string, Promise<unknown>>();
 
 async function readDataset(
@@ -63,20 +66,100 @@ function cachedDataset(
 
 export function enableDatasetCache() {
   (window as Host).dailyoDataset = cachedDataset;
+  (window as Host).dailyoRushPuzzle = prepareRushPuzzle;
+}
+
+// Select in the host's realm as well as loading there: cached decks must not
+// retain the window of a discarded round. Run caches are bounded at their owner.
+async function prepareRushPuzzle(
+  game: string,
+  seed: string,
+  round: number,
+): Promise<unknown> {
+  if (game === "anagram" || game === "numbertarget") {
+    const { anagramPuzzle, numberPuzzle, withAnagramAnswers } =
+      await import("./games/quick-puzzles.js");
+    if (game === "numbertarget") return numberPuzzle(seed, round);
+    const puzzle = anagramPuzzle(seed, round);
+    return puzzle.letters.length === 5
+      ? withAnagramAnswers(
+          puzzle,
+          await cachedDataset("/games/data/wordguess-guesses.json"),
+        )
+      : puzzle;
+  }
+  if (game === "chessrot") {
+    const { chessSet } = await import("./games/chess-puzzles.js");
+    return chessSet(
+      (await cachedDataset(
+        "/games/data/chessrot.json",
+        "chess",
+      )) as import("./games/chess-puzzles.js").ChessData,
+      seed,
+      { rush: round },
+    );
+  }
+  const { isVisualGame, visualSet } = await import("./games/visual-puzzles.js");
+  if (isVisualGame(game)) {
+    const rows = (await cachedDataset(
+      `/games/data/${game}.json`,
+      "visual",
+    )) as import("./games/visual-puzzles.js").VisualItem[];
+    return visualSet(game, rows, seed, true, round);
+  }
+  if (["maprot", "yearrot", "borderrot", "shaperot"].includes(game)) {
+    const { puzzleDeck, makeSet, roundCount } =
+      await import("./games/rot-puzzles.js");
+    const data = (await cachedDataset(
+      `/games/data/${game}.json`,
+      "rot",
+    )) as import("./games/rot-types.js").RotData;
+    const deck = puzzleDeck(game, data, seed);
+    const position = round % deck.length,
+      index = position % roundCount;
+    return makeSet(game, data, seed, position - index, "standard", deck)[index];
+  }
+  if (["flags", "languages", "vocabulary", "capitalrot"].includes(game)) {
+    const { cachedRun, shuffle, quizPool } = await import("./daily/puzzles.js");
+    const items = (await cachedDataset(
+      `/games/data/${game}.json`,
+    )) as import("./types.js").QuizItem[];
+    const deck = cachedRun(items, `${game}:${seed}`, () =>
+      shuffle(quizPool(items, game, seed), seed),
+    );
+    return deck[round % deck.length];
+  }
+  throw new Error("Unknown Rush game");
+}
+
+export function loadRushPuzzle<T>(
+  game: string,
+  seed: string,
+  round: number,
+): Promise<T> {
+  return (datasetHost().dailyoRushPuzzle ?? prepareRushPuzzle)(
+    game,
+    seed,
+    round,
+  ) as Promise<T>;
+}
+
+function datasetHost(): Host {
+  try {
+    if (
+      window.parent !== window &&
+      window.parent.location.origin === location.origin
+    )
+      return window.parent as Host;
+  } catch {}
+  return window as Host;
 }
 
 export function loadDataset<T = JsonValue>(
   path: string,
   preparation: Preparation = "json",
 ): Promise<T> {
-  let host: Host = window;
-  try {
-    if (
-      window.parent !== window &&
-      window.parent.location.origin === location.origin
-    )
-      host = window.parent as Host;
-  } catch {}
+  const host = datasetHost();
   // Let the first child reuse its HTML preload. Preparation and cache ownership
   // stay in the host; later rounds share the same in-flight or fulfilled promise.
   return (

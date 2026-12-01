@@ -1,5 +1,5 @@
 import type { JsonValue } from "../types.js";
-import { releasedPool, shuffle } from "../daily/puzzles.js";
+import { cachedRun, releasedPool, shuffle } from "../daily/puzzles.js";
 import type { PracticeDifficulty } from "./difficulty.js";
 import { RUSH_PRICE_TOLERANCE } from "./game-rules.js";
 
@@ -150,8 +150,11 @@ export function visualSet(
   round = 0,
   difficulty: PracticeDifficulty = "standard",
 ): VisualQuestion[] {
+  const source = rows;
   rows = releasedPool(game, rows, seed);
-  const deck = shuffle(rows, `${game}:v1:${seed}`);
+  const deck = cachedRun(source, `${game}:v1:${seed}`, () =>
+    shuffle(rows, `${game}:v1:${seed}`),
+  );
   const chosen = rush ? [deck[round % deck.length]!] : deck.slice(0, 5);
   return chosen.map((item, index) => {
     const token = `${seed}:${rush ? round : index}:${item.id}`;
