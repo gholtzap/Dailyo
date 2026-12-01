@@ -20,6 +20,12 @@
       },
     },
   },
+  "patchedDependencies": {
+    "axe-core@4.14.1": "patches/axe-core@4.14.1.patch",
+  },
+  "overrides": {
+    "axe-core": "4.14.1",
+  },
   "packages": {
     "@oxlint/binding-android-arm-eabi": ["@oxlint/binding-android-arm-eabi@1.94.0", "", { "os": "android", "cpu": "arm" }, "sha512-730FKSBsKg/NawYnpI3gXRroXptOVqY32iYBPLUZaSx0vgYzOeiNtwojZL4gJdzo9wDvHUlstShmGRHrWcbRYg=="],
 
@@ -103,7 +109,7 @@
 
     "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.0.2", "", { "os": "win32", "cpu": "x64" }, "sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g=="],
 
-    "axe-core": ["axe-core@4.14.0", "", {}, "sha512-9WTZxEjsZ7b13TH8JPmbV2z8CHbl80/2hm3XPEG4JgNdQLK81IBRXmSxHfMAOkSqQeRxT/0dwNDz2GOm3zzpcQ=="],
+    "axe-core": ["axe-core@4.14.1", "", {}, "sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ=="],
 
     "lintapple": ["lintapple@0.1.24", "", { "dependencies": { "axe-core": "4.14.0", "playwright": "1.63.0" }, "bin": { "lintapple": "dist/bin/lintapple.js", "ui-lint": "dist/bin/lintapple.js" } }, "sha512-qd5cxiI88cnsOQUwux49wxqzN5i/O7Iwh7lQQka8+WS7XnyCFsCth58HzFYJhuI7V8a5pHZoVCJ4UoNhTvV3zA=="],
 
