@@ -35,6 +35,13 @@ const cases = new Map(
 );
 assert.equal(cases.size, 170);
 const byId = new Map(rareCalendarCategories.map((c) => [c.id, c]));
+// This journey uses reduced motion and waits for each named control. Preserve
+// physical hit testing without repeating Playwright's two-frame stability wait.
+const activate = async (control) => {
+  await control.waitFor({ state: "visible" });
+  assert.equal(await control.isEnabled(), true);
+  await control.click({ force: true });
+};
 const receipts = [];
 const browser = await chromium.launch();
 try {
@@ -119,9 +126,9 @@ try {
         .waitFor();
       const practice = [];
       for (let n = 0; n < 31; n++) {
-        await page
-          .getByRole("button", { name: "Start dive", exact: true })
-          .click();
+        await activate(
+          page.getByRole("button", { name: "Start dive", exact: true }),
+        );
         const ids = await page.evaluate(
           () =>
             JSON.parse(localStorage.getItem("dailyo:rare:v1:practice"))
@@ -176,17 +183,19 @@ try {
         }
         practice.push(ids);
         for (let i = 0; i < 7; i++) {
-          await page.getByRole("button", { name: "Pass", exact: true }).click();
-          await page
-            .getByRole("button", {
+          await activate(
+            page.getByRole("button", { name: "Pass", exact: true }),
+          );
+          await activate(
+            page.getByRole("button", {
               name: i === 6 ? "Surface" : "Dive deeper",
               exact: true,
-            })
-            .click();
+            }),
+          );
         }
-        await page
-          .getByRole("button", { name: "New dive", exact: true })
-          .click();
+        await activate(
+          page.getByRole("button", { name: "New dive", exact: true }),
+        );
       }
       assert.equal(new Set(practice.slice(0, 30).flat()).size, 210);
       // Invalid pinned IDs must reset safely, never reconstruct a different scored dive.
