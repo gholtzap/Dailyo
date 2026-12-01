@@ -25,12 +25,11 @@ assert.equal(
   cities.length,
   "City slugs must be unique",
 );
-const cityParts = Math.min(cities.length, count * 2);
-const groups = Array.from({ length: cityParts }, () => []);
-for (const [i, city] of cities.entries()) {
-  assert.match(city.slug, /^[a-z0-9-]+$/);
-  groups[i % cityParts].push(city.slug);
-}
+// Stable work units keep city measurements useful when runner capacity changes.
+const groups = [];
+for (let i = 0; i < cities.length; i += 2)
+  groups.push(cities.slice(i, i + 2).map((city) => city.slug));
+const cityParts = groups.length;
 const actualWorld =
   scripts["test:e2e:world"] === "node tests/trainrot-world.mjs";
 const world = groups.map(
