@@ -467,7 +467,7 @@ jobs:
           # require healthy; launch failure or any terminal state fails the job.
           while [[ ! -f "$RUNNER_TEMP/trainrot-postgres.exit" ]]; do sleep 0.1; done
           cat "$RUNNER_TEMP/trainrot-postgres.log"
-          [[ "$(cat "$RUNNER_TEMP/trainrot-postgres.exit")" == 0 ]]
+          if [[ "$(cat "$RUNNER_TEMP/trainrot-postgres.exit")" != 0 ]]; then exit 1; fi
           while true; do
             state=$(docker inspect --format '{{.State.Status}}/{{.State.Health.Status}}' trainrot-postgres)
             case "$state" in
