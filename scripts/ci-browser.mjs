@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
-import { motionPreferences, playtestViewports } from "../tests/ci-parts.mjs";
+import {
+  mobileOpeningViewports,
+  motionPreferences,
+  photoMapGames,
+  playtestViewports,
+} from "../tests/ci-parts.mjs";
 import { availableParallelism, totalmem, cpus, freemem } from "node:os";
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -43,6 +48,12 @@ if (actualWorld) {
   durationsMs[world.at(-1)] ??= 5000;
 }
 const split = {
+  "node tests/extra-games.mjs": [390, 1440].map(
+    (width) => `--ci-width=${width}`,
+  ),
+  "node tests/world-map-context.mjs": [390, 1440].map(
+    (width) => `--ci-width=${width}`,
+  ),
   "node tests/rush.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
   "node tests/content-expansion.mjs": [390, 1440].flatMap((width) =>
     ["light", "dark"].flatMap((scheme) =>
@@ -87,8 +98,10 @@ const split = {
     ),
   ),
   "node tests/photo-map-motion.mjs": [390, 1440].flatMap((width) =>
-    motionPreferences.map(
-      (motion) => `--ci-width=${width} --ci-motion=${motion}`,
+    motionPreferences.flatMap((motion) =>
+      photoMapGames.map(
+        (game) => `--ci-width=${width} --ci-motion=${motion} --ci-game=${game}`,
+      ),
     ),
   ),
   "node tests/second-playtest.mjs": [
@@ -168,6 +181,17 @@ const split = {
     ),
   ),
 };
+if (
+  scripts["test:e2e"].split(" && ").includes("node tests/mobile-opening.mjs")
+) {
+  const { rushGames } = await import("../dist/daily/rush-games.js");
+  split["node tests/mobile-opening.mjs"] = [
+    ...mobileOpeningViewports.map(
+      (v) => `--ci-viewport=${v.width}x${v.height}`,
+    ),
+    ...rushGames.map((game) => `--ci-shared --ci-game=${game.label}`),
+  ];
+}
 if (scripts["test:e2e"].includes("node tests/app-layout.mjs")) {
   const { individualRushGames } = await import("../dist/daily/rush-games.js");
   split["node tests/app-layout.mjs"] = [320, 390, 1440].flatMap((width) =>

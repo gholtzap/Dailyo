@@ -11,11 +11,14 @@ import {
   replayExtra,
 } from "../dist/games/extra-puzzles.js";
 import { base, collectErrors } from "./browser-helpers.mjs";
+import { ciWidths } from "./ci-parts.mjs";
 
 const read = async (name) =>
   JSON.parse(await fs.readFile(new URL(name, import.meta.url), "utf8"));
 const ui = process.argv.includes("--ui");
 const policy = await read("../ui-policy.json");
+const widths = ciWidths(policy.viewports.map((v) => v.width));
+const viewports = policy.viewports.filter((v) => widths.includes(v.width));
 const day = "2026-11-28";
 const browser = await chromium.launch();
 const reports = [];
@@ -86,9 +89,9 @@ try {
       );
     assert.equal(replayExtra(game, puzzle, [false]), undefined);
 
-    for (const viewport of policy.viewports)
+    for (const viewport of viewports)
       await checkRevealMotion(game, puzzle, viewport);
-    for (const viewport of policy.viewports) {
+    for (const viewport of viewports) {
       const context = await browser.newContext({
         viewport,
         isMobile: viewport.width < 700,
@@ -238,7 +241,7 @@ try {
   if (ui) {
     await fs.mkdir("test-results", { recursive: true });
     await fs.writeFile(
-      "test-results/extra-ui.json",
+      `test-results/extra-ui${process.argv.some((arg) => arg.startsWith("--ci-")) ? "-" + widths.join("-") : ""}.json`,
       JSON.stringify(reports, null, 2),
     );
     for (const { game, width, state, findings } of reports)

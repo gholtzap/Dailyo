@@ -1,4 +1,18 @@
 import assert from "node:assert/strict";
+export const mobileOpeningViewports = [
+  { width: 390, height: 568 },
+  { width: 390, height: 620 },
+  { width: 320, height: 568 },
+  { width: 1440, height: 900 },
+];
+export const photoMapGames = [
+  "skyrot",
+  "skylinerot",
+  "zoomrot",
+  "orderrot",
+  "pricerot",
+  "maprot",
+];
 export function ciWidths(widths) {
   if (process.argv.includes("--ci-shared")) return [];
   const part = process.argv.find((arg) => arg.startsWith("--ci-width="));

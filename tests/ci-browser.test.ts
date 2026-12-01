@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs && node tests/content-expansion.mjs && node tests/rare-calendar-browser.mjs && node tests/world-games.mjs && node tests/dark-theme.mjs && node tests/photo-layout.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs && node tests/content-expansion.mjs && node tests/rare-calendar-browser.mjs && node tests/world-games.mjs && node tests/dark-theme.mjs && node tests/photo-layout.mjs && node tests/mobile-opening.mjs && node tests/extra-games.mjs && node tests/world-map-context.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -86,6 +86,9 @@ test("browser shards cover every package command once and preserve child failure
       "world-games",
       "dark-theme",
       "photo-layout",
+      "mobile-opening",
+      "extra-games",
+      "world-map-context",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
@@ -94,7 +97,7 @@ test("browser shards cover every package command once and preserve child failure
     await mkdir(join(root, "dist/daily"), { recursive: true });
     await writeFile(
       join(root, "dist/daily/rush-games.js"),
-      'export const individualRushGames = [{label:"flags"},{label:"orderrot"}];',
+      'export const individualRushGames = [{label:"flags"},{label:"orderrot"}]; export const rushGames = individualRushGames;',
     );
     for (let shard = 1; shard <= 3; shard++)
       assert.equal(
@@ -133,6 +136,9 @@ test("browser shards cover every package command once and preserve child failure
             "world-games",
             "dark-theme",
             "photo-layout",
+            "mobile-opening",
+            "extra-games",
+            "world-map-context",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -214,12 +220,46 @@ test("browser shards cover every package command once and preserve child failure
         .sort(),
       [390, 1440]
         .flatMap((w) =>
-          ["no-preference", "reduce"].map(
-            (m) => `--ci-width=${w} --ci-motion=${m}`,
+          ["no-preference", "reduce"].flatMap((m) =>
+            [
+              "skyrot",
+              "skylinerot",
+              "zoomrot",
+              "orderrot",
+              "pricerot",
+              "maprot",
+            ].map(
+              (game) => `--ci-width=${w} --ci-motion=${m} --ci-game=${game}`,
+            ),
           ),
         )
         .sort(),
       "Every width and motion preference must run exactly once",
+    );
+    for (const name of ["extra-games", "world-map-context"]) {
+      assert.deepEqual(
+        visited
+          .filter((r) => r[0] === name)
+          .map((r) => r.slice(1).join(" "))
+          .sort(),
+        ["--ci-width=1440", "--ci-width=390"],
+        `${name}: both complete viewport journeys run once`,
+      );
+    }
+    assert.deepEqual(
+      visited
+        .filter((r) => r[0] === "mobile-opening")
+        .map((r) => r.slice(1).join(" "))
+        .sort(),
+      [
+        "--ci-viewport=390x568",
+        "--ci-viewport=390x620",
+        "--ci-viewport=320x568",
+        "--ci-viewport=1440x900",
+        "--ci-shared --ci-game=flags",
+        "--ci-shared --ci-game=orderrot",
+      ].sort(),
+      "Every opening viewport and eligible Rush game runs once",
     );
     assert.deepEqual(
       visited
