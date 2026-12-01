@@ -94,8 +94,9 @@ jobs:
         run: node scripts/verify.mjs --check
 
   browser:
-    # Standard public-repository ARM runners retain Ubuntu and Chromium coverage.
-    runs-on: ubuntu-24.04-arm
+    name: ${{ matrix.x64_ui && 'x64-ui' || format('browser ({0})', matrix.shard) }}
+    # Keep Ubuntu/Chromium coverage on ARM and the retained Chrome/UI cases on x64.
+    runs-on: ${{ matrix.runner || 'ubuntu-24.04-arm' }}
     timeout-minutes: 3
     strategy:
       fail-fast: false
@@ -133,6 +134,10 @@ jobs:
             29,
             30,
           ]
+        include:
+          - shard: 0
+            runner: ubuntu-24.04
+            x64_ui: true
     steps:
       - name: Start fetching the exact tested source snapshot
         id: tested-source
@@ -338,6 +343,7 @@ jobs:
       - if: steps.runtime.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
       - name: Run the recorded-time shard
+        if: matrix.x64_ui != true
         env:
           TRAINROT_TEST_URL: http://127.0.0.1:4173
           CI_MEDIA_MANIFEST: ${{ runner.temp }}/trainrot-media.json
@@ -356,55 +362,16 @@ jobs:
             sleep 0.1
           done
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
-          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/${{ strategy.job-total }} --jobs=4
-      - uses: actions/cache/save@v4
-        if: success() && steps.runtime.outputs.cache-hit != 'true'
-        with:
-          path: |
-            node_modules/playwright
-            node_modules/playwright-core
-            node_modules/lintapple
-            node_modules/axe-core
-            ~/.cache/ms-playwright
-          key: ${{ steps.runtime.outputs.cache-primary-key }}
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: browser-shard-${{ matrix.shard }}
-          path: test-results/ci-browser-*.json
-          retention-days: 7
-
-  x64-ui:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          filter: blob:none
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.5
-      - uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock', 'patches/**') }}
-          restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
-      - run: bun install --frozen-lockfile
-      - run: node scripts/stage-data.mjs
-      - uses: actions/cache@v4
-        id: ui-chromium
-        with:
-          path: ~/.cache/ms-playwright
-          key: chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'patches/**') }}
-          restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
-      - if: steps.ui-chromium.outputs.cache-hit != 'true'
-        run: node node_modules/playwright/cli.js install --only-shell chromium
+          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/30 --jobs=5
       - name: Verify affected UI and dark defaults on x64 Chromium
+        if: matrix.x64_ui == true
         env:
           TRAINROT_TEST_URL: http://127.0.0.1:4175
+          CI_MEDIA_MANIFEST: ${{ runner.temp }}/trainrot-media.json
+          NODE_COMPILE_CACHE: ${{ runner.temp }}/trainrot-node-compile
         run: |
           set -euo pipefail
+          node scripts/stage-data.mjs
           python3 scripts/ci-static-server.py 4175 --directory dist > "$RUNNER_TEMP/x64-ui-server.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
@@ -421,6 +388,22 @@ jobs:
           wait "$motion_mobile" || status=1
           wait "$motion_desktop" || status=1
           exit "$status"
+      - uses: actions/cache/save@v4
+        if: success() && steps.runtime.outputs.cache-hit != 'true'
+        with:
+          path: |
+            node_modules/playwright
+            node_modules/playwright-core
+            node_modules/lintapple
+            node_modules/axe-core
+            ~/.cache/ms-playwright
+          key: ${{ steps.runtime.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-shard-${{ matrix.shard }}
+          path: test-results/ci-browser-*.json
+          retention-days: 7
 
   api:
     runs-on: ubuntu-24.04
