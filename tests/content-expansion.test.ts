@@ -5,7 +5,14 @@ import { createHash } from "node:crypto";
 import { makeWordGrid } from "../src/games/boards/word-grid.js";
 import { makeCrossword } from "../src/games/boards/crossword.js";
 import { makeGroups } from "../src/games/boards/groups.js";
-import { wordBoards, wordClues } from "../src/games/boards/word-board-data.js";
+import {
+  wordBoardAt,
+  wordBoardCount,
+  wordClues,
+} from "../src/games/boards/word-board-data.js";
+const wordBoards = Array.from({ length: wordBoardCount }, (_, i) =>
+  wordBoardAt(i),
+);
 import {
   rareCategories as originalRareCategories,
   rareTriviaCategories,

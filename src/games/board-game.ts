@@ -3,10 +3,9 @@ import { readJson, writeJson } from "../storage.js";
 import { copyResults as copyText, SHARE_ORIGIN } from "../share.js";
 import { watchDay } from "../daily/day-change.js";
 import { practiceSeed, showStartupFailure } from "./game-shell.js";
+import { loadBoardFactory } from "./board-loader.js";
 import { boardGames, type BoardGame } from "./board-catalog.js";
 import {
-  makeBoard,
-  initialBoard,
   restoreBoard,
   stepBoard,
   type BoardPuzzle,
@@ -34,7 +33,6 @@ import {
   letterMarks,
   type LetterMark,
 } from "./boards/wordguess.js";
-import { wordguessAnswers } from "./boards/wordguess-answers.js";
 import {
   hiveRank,
   hiveScore,
@@ -58,6 +56,7 @@ function rememberedMode() {
 let day = dailyDate(),
   mode: "daily" | "practice" =
     startPractice || (!inFeed && rememberedMode()) ? "practice" : "daily";
+let makeBoard: (seed: string) => BoardPuzzle;
 let seed = day;
 let puzzle: BoardPuzzle;
 let state: BoardState;
@@ -85,7 +84,9 @@ let wordList: Promise<Set<string>> | null = null;
 // The accepted-guess list loads after the first paint; answers are bundled.
 function loadWordList() {
   wordList ??= loadDataset<string>("/games/data/wordguess-guesses.json")
-    .then((words) => {
+    .then(async (words) => {
+      const { wordguessAnswers } =
+        await import("./boards/wordguess-answers.js");
       const known = new Set(wordguessAnswers.map((w) => w.toUpperCase()));
       for (let i = 0; i + 5 <= words.length; i += 5)
         known.add(words.slice(i, i + 5));
@@ -161,7 +162,7 @@ function load() {
           /^practice:[\w-]{1,100}$/.test(raw.seed)
         ? raw.seed
         : practiceSeed();
-  puzzle = makeBoard(game, seed);
+  puzzle = makeBoard(seed);
   state = restoreBoard(puzzle, raw?.state);
   if (
     puzzle.kind === "wordguess" &&
@@ -1556,6 +1557,7 @@ quiz.addEventListener("keydown", (e) => {
 // Letters, Backspace and Enter type into Letter hive the same way. Letters
 // outside the puzzle do nothing.
 document.addEventListener("keydown", (e) => {
+  if (!puzzle) return;
   if (
     puzzle.kind !== "hive" ||
     state.phase !== "playing" ||
@@ -1588,6 +1590,7 @@ document.addEventListener("keydown", (e) => {
 // Letters, Backspace and Enter type into Word guess from anywhere on the page,
 // except while a dialog or a text field is using those keys.
 document.addEventListener("keydown", (e) => {
+  if (!puzzle) return;
   if (
     puzzle.kind !== "wordguess" ||
     state.phase !== "playing" ||
@@ -1623,6 +1626,7 @@ function changeDay() {
   }
 }
 try {
+  makeBoard = await loadBoardFactory(game);
   await waitForFeedActivation();
   load();
   watchDay(changeDay);

@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { checkPage } from "lintapple";
 import { setPrice } from "./input-helpers.mjs";
-import { makeBoard } from "../dist/games/board-state.js";
+import { makeBoard } from "../dist/games/board-factory.js";
 import { extraPuzzle, prepareExtra } from "../dist/games/extra-puzzles.js";
 import { base, collectErrors } from "./browser-helpers.mjs";
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));

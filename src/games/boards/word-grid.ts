@@ -1,6 +1,6 @@
-import { releasedPool } from "../pool-version.js";
+import { releasedPoolSize } from "../pool-version.js";
 import { hash, shuffle } from "../../daily/puzzles.js";
-import { wordBoards } from "./word-board-data.js";
+import { wordBoardAt, wordBoardCount } from "./word-board-data.js";
 export interface WordGridPuzzle {
   kind: "wordgrid";
   size: 5;
@@ -10,8 +10,12 @@ export interface WordGridPuzzle {
   maxMoves: number;
 }
 export function wordBoard(seed: string) {
-  const pool = releasedPool("wordboards", wordBoards, seed.split(":")[0]);
-  const words = pool[hash(seed) % pool.length];
+  const size = releasedPoolSize(
+    "wordboards",
+    wordBoardCount,
+    seed.split(":")[0],
+  );
+  const words = wordBoardAt(hash(seed) % size);
   const solution = Array(25).fill("#");
   for (let row = 0; row < 3; row++)
     for (let col = 0; col < 5; col++)
