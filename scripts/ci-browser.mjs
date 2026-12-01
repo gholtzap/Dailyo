@@ -92,7 +92,9 @@ const split = {
   ),
   "node tests/board-failures.mjs": [
     ...[390, 1440].map((width) => `--ci-width=${width}`),
-    "--ci-shared",
+    ...["crossword", "sudoku", "crowns", "path", "wordgrid", "groups"].map(
+      (game) => `--ci-shared --ci-game=${game}`,
+    ),
   ],
   "node tests/rot-games.mjs": [
     ...[390, 1440].map((width) => `--ci-width=${width}`),
@@ -151,6 +153,17 @@ if (scripts["test:e2e"].includes("node tests/app-layout.mjs")) {
           durationsMs["node tests/app-layout.mjs"] / 3) /
         individualRushGames.length;
 }
+for (const game of [
+  "crossword",
+  "sudoku",
+  "crowns",
+  "path",
+  "wordgrid",
+  "groups",
+])
+  durationsMs[`node tests/board-failures.mjs --ci-shared --ci-game=${game}`] ??=
+    (durationsMs["node tests/board-failures.mjs --ci-shared"] ??
+      durationsMs["node tests/board-failures.mjs"]) / 6;
 for (const width of [390, 1440])
   for (const part of [1, 2])
     durationsMs[
