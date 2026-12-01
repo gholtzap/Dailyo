@@ -1,9 +1,12 @@
+import { ciWidths } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { boardGames } from "../dist/games/board-catalog.js";
 import { base } from "./browser-helpers.mjs";
 const browser = await chromium.launch();
+const ciWidth = process.argv.find((arg) => arg.startsWith("--ci-width="));
+const variant = ciWidth ? `-${ciWidth.split("=")[1]}` : "";
 const receipts = [];
 const popular = [
   "Word guess",
@@ -16,7 +19,7 @@ const popular = [
   "Balance",
 ];
 try {
-  for (const width of [390, 1440]) {
+  for (const width of ciWidths([390, 1440])) {
     const page = await browser.newPage({
       viewport: { width, height: 1000 },
       colorScheme: "light",
@@ -83,10 +86,10 @@ try {
   await browser.close();
   await fs.mkdir("test-results/board-games", { recursive: true });
   await fs.writeFile(
-    "test-results/board-games/directory.json",
+    `test-results/board-games/directory${variant}.json`,
     JSON.stringify({ base, receipts }, null, 2),
   );
 }
 console.log(
-  "Every new board game is reachable from the homepage Games menu on mobile and desktop.",
+  `Every board game is reachable through Games at ${ciWidths([390, 1440]).join(" and ")}px.`,
 );
