@@ -10,6 +10,9 @@ class FixtureServer(ThreadingHTTPServer):
 
 class Handler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+    # Headers and small module bodies are separate writes. Send both immediately
+    # instead of waiting for the peer's delayed ACK on persistent connections.
+    disable_nagle_algorithm = True
 
 
 parser = argparse.ArgumentParser()
