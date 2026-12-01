@@ -491,6 +491,14 @@ try {
       });
       const page = await context.newPage();
       const errors = collectErrors(page);
+      await page.addInitScript(() => {
+        window.quizPaints = 0;
+        const replace = Element.prototype.replaceChildren;
+        Element.prototype.replaceChildren = function (...nodes) {
+          if (this.id === "quiz") window.quizPaints++;
+          return replace.apply(this, nodes);
+        };
+      });
       await page.clock.install({ time: dayTime });
       await page.goto(new URL("/trainrot/", base).href);
       await page
@@ -504,6 +512,11 @@ try {
       assert.equal(await page.title(), `${gameName(kind)} | dailyo`);
       assert.equal(await page.locator(".site-more").getAttribute("open"), null);
       await page.locator("#round-title").waitFor();
+      assert.equal(
+        await page.evaluate(() => window.quizPaints),
+        1,
+        `${kind} must construct its opening board once`,
+      );
       async function inspect(state) {
         await assertEditorialUI(page);
         assert.ok(
@@ -591,6 +604,11 @@ try {
       );
       await page.reload();
       await page.locator("#round-title").waitFor();
+      assert.equal(
+        await page.evaluate(() => window.quizPaints),
+        1,
+        `${kind} must construct its restored practice board once`,
+      );
       assert.equal(
         await page.locator("#practice").getAttribute("aria-pressed"),
         "true",

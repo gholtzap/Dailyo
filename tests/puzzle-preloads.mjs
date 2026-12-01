@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
-import { base } from "./browser-helpers.mjs";
+import { base, collectErrors, useLineup } from "./browser-helpers.mjs";
 
 const games = [
   "flags",
@@ -129,6 +129,53 @@ try {
   await rush.locator("#rush-retry").click();
   await rush.frameLocator("iframe[title]").locator("#price-dollars").waitFor();
   await shared.close();
+  const daily = await browser.newContext();
+  await useLineup(daily, ["flags", "languages", "vocabulary"]);
+  await daily.addInitScript(() => {
+    window.datasetReads = [];
+    const original = Response.prototype.text;
+    Response.prototype.text = function (...args) {
+      if (this.url.includes("/games/data/"))
+        window.top.datasetReads.push(new URL(this.url).pathname);
+      return original.apply(this, args);
+    };
+  });
+  const feed = await daily.newPage();
+  const errors = collectErrors(feed);
+  await feed.goto(`${base}/daily/`);
+  const game = (name) => feed.frameLocator(`iframe[title="${name}"]`);
+  await game("flagrot").locator(".choice").first().waitFor();
+  await feed.locator("#feed-skip").click();
+  await game("langrot").locator(".choice").first().waitFor();
+  await feed.locator("#feed-undo").click();
+  await game("flagrot").locator(".choice").first().waitFor();
+  const dailyReads = await feed.evaluate(() => window.datasetReads);
+  for (const name of ["flags", "languages"])
+    assert.equal(
+      dailyReads.filter((path) => path === `/games/data/${name}.json`).length,
+      1,
+      `Daily Skip → Undo must reuse the prepared ${name} dataset`,
+    );
+  receipts.push({ dailySkipUndo: true, reads: dailyReads });
+  // A rejected cache entry must not keep Retry stuck on the original failure.
+  const recovery = await daily.newPage();
+  const recoveryErrors = collectErrors(recovery);
+  await recovery.route("**/games/data/flags.json", (route) =>
+    route.fulfill({ status: 503 }),
+  );
+  await recovery.goto(`${base}/daily/`);
+  await recovery.locator("#feed-retry").waitFor({ state: "visible" });
+  await recovery.unroute("**/games/data/flags.json");
+  await recovery.locator("#feed-retry").click();
+  await recovery
+    .frameLocator('iframe[title="flagrot"]')
+    .locator(".choice")
+    .first()
+    .waitFor();
+  assert.deepEqual(errors, []);
+  assert.deepEqual(recoveryErrors, []);
+  receipts.push({ dailyFailedDatasetRetry: true });
+  await daily.close();
   console.log(
     `${games.length} game pages: early data downloads reused once; failed preload recovers on reload.`,
   );

@@ -142,11 +142,11 @@ function mountSession(
 
 function resetDay() {
   const nextDay = today();
-  if (nextDay === day) return;
+  if (nextDay === day) return false;
   flushPosition();
   day = nextDay;
   sessions.daily = mountSession(`daily:${day}`, day);
-  if (mode === "daily") draw();
+  return true;
 }
 
 function selectMode(next: Mode) {
@@ -1913,7 +1913,9 @@ async function start() {
   resetDay();
   for (const control of modes)
     control.onclick = () => selectMode(control.id as Mode);
-  watchDay(resetDay);
+  watchDay(() => {
+    if (resetDay() && mode === "daily") draw();
+  });
   draw();
 }
 

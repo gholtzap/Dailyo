@@ -1,4 +1,5 @@
 import { setActionLabel } from "../action-control.js";
+import { enableDatasetCache } from "../data.js";
 import {
   readProgress,
   saveProgress,
@@ -24,6 +25,8 @@ import { decodeLineup, encodeLineup } from "./lineup-code.js";
 import { openLineupEditor } from "./lineup-editor.js";
 import type { DailyMessage } from "../types.js";
 import { dailyDate } from "./bridge.js";
+
+enableDatasetCache();
 
 function linkedLineup() {
   const ids = decodeLineup(location.hash.slice(1));
