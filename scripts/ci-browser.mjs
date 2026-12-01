@@ -149,7 +149,8 @@ for (const width of [390, 1440])
     ] ??=
       (durationsMs[`node tests/rare-game.mjs --ci-width=${width}`] ??
         durationsMs["node tests/rare-game.mjs"] / 2) / 2;
-durationsMs["node tests/rare-game.mjs --ci-shared"] ??= 10000;
+durationsMs["node tests/rare-game.mjs --ci-shared"] ??=
+  durationsMs["node tests/rare-game.mjs"] / 4;
 for (const width of [390, 1440])
   for (const scheme of ["light", "dark"])
     durationsMs[
