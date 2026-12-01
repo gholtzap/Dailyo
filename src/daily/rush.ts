@@ -113,6 +113,14 @@ const scores = games.map(() => 0);
 const copyStatus = $("#rush-copy-status"),
   copyText = $("#rush-copy-text");
 const run = new RushMachine();
+function showSkipControl() {
+  const priceRound = games[index]?.label === "pricerot";
+  setActionLabel(next, "Skip game", priceRound ? undefined : "skip");
+  next.className = priceRound
+    ? "secondary rush-skip action-compact-label"
+    : "secondary rush-skip";
+  if (priceRound) next.textContent = "Skip";
+}
 let runId = "";
 let index = 0,
   round = 0,
@@ -479,8 +487,7 @@ function closeReview() {
     if (visible) visible.hidden = false;
     $("#rush-game-name").textContent = gameName(games[index].label);
     roundLabel.textContent = `Round ${round + 1}`;
-    setActionLabel(next, "Skip game", "skip");
-    next.className = "secondary rush-skip";
+    showSkipControl();
     next.onclick = skipGame;
     if (from === "playing" && run.phase === "paused") resumeRound();
     else {
@@ -548,8 +555,7 @@ function openRound(
   rollLabel(roundLabel, `Round ${round + 1}`);
   retry.hidden = true;
   next.removeAttribute("disabled");
-  setActionLabel(next, "Skip game", "skip");
-  next.className = "secondary rush-skip";
+  showSkipControl();
   next.onclick = skipGame;
   panel.hidden = false;
   if (visible) if (visible) visible!.inert = true;
@@ -599,8 +605,7 @@ function showRound() {
     return;
   updatePauseControl();
   stopClock();
-  setActionLabel(next, "Skip game", "skip");
-  next.className = "secondary rush-skip";
+  showSkipControl();
   const { frame } = current;
   frame.title = game.label;
   const priceRound = game.label === "pricerot";
