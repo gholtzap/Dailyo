@@ -123,6 +123,7 @@ jobs:
       - name: Start fetching the exact tested source snapshot
         env:
           GH_TOKEN: ${{ github.token }}
+          CI_STAGE_DATA: "1"
         run: &fetch-tested-source |
           set -euo pipefail
           python3 - <<'PY'
@@ -167,6 +168,8 @@ jobs:
           git('diff','--exit-code','--quiet',sha)
           (runtime/'trainrot-source.sha').write_text(sha+'\n')
           print(f'Verified {len(entries)} source files at {sha} in {time.monotonic()-started:.2f}s')
+          if os.environ.get('CI_STAGE_DATA') == '1':
+            subprocess.run(['node','scripts/stage-data.mjs'],check=True)
           PY
           ) > "$RUNNER_TEMP/trainrot-source.log" 2>&1 &
       - id: node-runtime
@@ -215,26 +218,8 @@ jobs:
           cat "$RUNNER_TEMP/trainrot-source.log" 2>/dev/null || true
           echo 'Source snapshot did not finish.' >&2
           exit 1
-      - name: Start subway fixtures after source verification
-        run: |
-          (
-            trap 'echo $? > "$RUNNER_TEMP/trainrot-data.exit"' EXIT
-            node scripts/stage-data.mjs > "$RUNNER_TEMP/trainrot-data.log" 2>&1
-          ) > /dev/null 2>&1 &
       - if: steps.runtime.outputs.cache-hit != 'true' && steps.dependencies.outputs.cache-hit != 'true'
         run: bun install --frozen-lockfile
-      - name: Require successful subway fixtures
-        run: |
-          for _attempt in {1..300}; do
-            if [[ -f "$RUNNER_TEMP/trainrot-data.exit" ]]; then
-              cat "$RUNNER_TEMP/trainrot-data.log"
-              exit "$(cat "$RUNNER_TEMP/trainrot-data.exit")"
-            fi
-            sleep 0.1
-          done
-          cat "$RUNNER_TEMP/trainrot-data.log" 2>/dev/null || true
-          echo 'Subway fixture generation did not finish.' >&2
-          exit 1
       - uses: actions/cache@v4
         if: steps.runtime.outputs.cache-hit != 'true'
         id: chromium

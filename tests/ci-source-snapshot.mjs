@@ -55,6 +55,11 @@ try {
   git("init", "--quiet", original);
   await writeFile(join(original, "bun.lock"), "frozen-lock\n");
   await writeFile(join(original, "source-marker"), "exact-source\n");
+  await mkdir(join(original, "scripts"));
+  await writeFile(
+    join(original, "scripts/stage-data.mjs"),
+    "import {writeFileSync} from 'node:fs'; if(process.env.FAIL_DATA) throw new Error('fixture generation failed'); writeFileSync('data-marker','verified fixtures');",
+  );
   await writeFile(join(original, "executable"), "#!/bin/sh\nexit 0\n");
   await chmod(join(original, "executable"), 0o755);
   git("-C", original, "add", ".");
@@ -83,6 +88,7 @@ try {
   await chmod(join(bin, "git"), 0o755);
   for (const mode of [
     "success",
+    "data-failure",
     "lock-http-error",
     "source-unavailable",
     "unknown-commit",
@@ -138,6 +144,8 @@ try {
         ...process.env,
         PATH: `${bin}:${process.env.PATH}`,
         GH_TOKEN: "local-test",
+        CI_STAGE_DATA: "1",
+        FAIL_DATA: mode === "data-failure" ? "1" : "",
         GITHUB_API_URL: `http://127.0.0.1:${server.port}`,
         GITHUB_SERVER_URL: `file://${mode === "source-unavailable" ? join(root, "absent") : remotes}`,
         GITHUB_REPOSITORY: "fixture/repo",
@@ -166,6 +174,11 @@ try {
         `${mode}: ${result.output}`,
       );
       if (mode === "success") {
+        assert.equal(
+          await readFile(join(cwd, "data-marker"), "utf8"),
+          "verified fixtures",
+          "Source completion must include successful fixture generation",
+        );
         assert.equal(
           await readFile(join(cwd, "source-marker"), "utf8"),
           "exact-source\n",
