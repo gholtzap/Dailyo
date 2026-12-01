@@ -60,7 +60,6 @@ test("browser shards cover every package command once and preserve child failure
           "node tests/rot-games.mjs": 12,
           "node tests/rare-bank-browser.mjs": 12,
           "node tests/cities-atlas.mjs": 12,
-          "node tests/rare-calendar-browser.mjs": 12,
         },
       }),
     );
@@ -291,6 +290,10 @@ test("browser shards cover every package command once and preserve child failure
           join(root, `test-results/ci-browser-${shard}.json`),
           "utf8",
         ),
+      );
+      assert.ok(
+        Number.isFinite(receipt.estimatedMs),
+        "A missing parent timing must not poison scheduling weights",
       );
       for (const command of [
         "node tests/a.mjs",

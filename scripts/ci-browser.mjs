@@ -197,12 +197,23 @@ for (const width of [390, 1440])
         durationsMs[`${prefix} --ci-difficulty=${difficulty}`] ??=
           durationsMs[prefix] / 2;
     }
+// An unmeasured parent must get a finite conservative weight. NaN poisons
+// lane totals and causes every later command to accumulate on the first lane.
+const measuredWeights = Object.values(durationsMs).filter(
+  (ms) => Number.isFinite(ms) && ms > 0,
+);
+const fallbackTiming = measuredWeights.length
+  ? Math.max(...measuredWeights)
+  : 1000;
 const browser = scripts["test:e2e"].split(" && ").flatMap((command) => {
   const parts = split[command];
   if (!parts) return [command];
   return parts.map((part) => {
     const key = `${command} ${part}`;
-    durationsMs[key] ??= durationsMs[command] / parts.length;
+    durationsMs[key] ??=
+      (Number.isFinite(durationsMs[command]) && durationsMs[command] > 0
+        ? durationsMs[command]
+        : fallbackTiming) / parts.length;
     return key;
   });
 });
@@ -216,7 +227,7 @@ assert.ok(
   index >= 1 && index <= count && count <= commands.length,
   "Select a nonempty shard",
 );
-const fallback = Math.max(1, ...Object.values(durationsMs));
+const fallback = fallbackTiming;
 const duration = (command) =>
   Number.isFinite(durationsMs[command]) && durationsMs[command] > 0
     ? durationsMs[command]
