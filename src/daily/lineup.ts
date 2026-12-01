@@ -1,5 +1,7 @@
 import { boardGames } from "../games/board-catalog.js";
 import { compareGamePopularity } from "../game-order.js";
+import { SHARE_ORIGIN } from "../share.js";
+import { encodeLineup } from "./lineup-code.js";
 
 export type FeedGame = { id: string; label: string; path: string };
 
@@ -60,4 +62,9 @@ export function saveLineup(ids: string[]) {
 
 export function lineupGames(ids: string[]) {
   return ids.map((id) => feedCatalog.find((game) => game.id === id)!);
+}
+
+/** A recurring lineup: the recipient plays today's puzzles, in this order. */
+export function lineupLink(ids: readonly string[]) {
+  return `${SHARE_ORIGIN}/#${encodeLineup(ids)}`;
 }
