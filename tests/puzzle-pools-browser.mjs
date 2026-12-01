@@ -38,6 +38,21 @@ const ui = process.argv.includes("--ui"),
   errors = [];
 const out = new URL("../test-results/puzzle-pools/", import.meta.url);
 await fs.mkdir(out, { recursive: true });
+function seedPractice({ game, seed, difficulty, once }) {
+  if (once) {
+    if (sessionStorage.getItem("test:photo-pool:seeded")) return;
+    sessionStorage.setItem("test:photo-pool:seeded", "1");
+  }
+  localStorage.setItem(`dailyo:${game}:v1:mode`, JSON.stringify("practice"));
+  localStorage.setItem(
+    `dailyo:${game}:v1:difficulty`,
+    JSON.stringify(difficulty),
+  );
+  localStorage.setItem(
+    `dailyo:${game}:v1:practice${difficulty === "standard" ? "" : ":" + difficulty}`,
+    JSON.stringify({ seed }),
+  );
+}
 const browser = await chromium.launch();
 let currentPage;
 try {
@@ -83,7 +98,6 @@ try {
     currentPage = page;
     page.on("pageerror", (e) => errors.push(e.message));
     await page.clock.setFixedTime(new Date("2026-11-19T16:00:00Z"));
-    await page.goto(`${base}/rush/`);
     for (const game of ciGames(["skyrot", "skylinerot", "zoomrot"])) {
       const rows = await read(game),
         old = game === "zoomrot" ? 11 : 12,
@@ -149,23 +163,10 @@ try {
               await response.dispose();
             }),
           );
-          await page.evaluate(
-            ({ game, seed, difficulty }) => {
-              localStorage.setItem(
-                `dailyo:${game}:v1:mode`,
-                JSON.stringify("practice"),
-              );
-              localStorage.setItem(
-                `dailyo:${game}:v1:difficulty`,
-                JSON.stringify(difficulty),
-              );
-              localStorage.setItem(
-                `dailyo:${game}:v1:practice${difficulty === "standard" ? "" : ":" + difficulty}`,
-                JSON.stringify({ seed }),
-              );
-            },
-            { game, seed: batch.seed, difficulty },
-          );
+          const practice = { game, seed: batch.seed, difficulty };
+          if (page.url() === "about:blank")
+            await page.addInitScript(seedPractice, { ...practice, once: true });
+          else await page.evaluate(seedPractice, practice);
           await page.goto(`${base}/${game}/?practice=1`);
           await page.evaluate(() => document.fonts.ready);
           for (const [index, q] of batch.deck.entries()) {
