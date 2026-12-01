@@ -300,6 +300,9 @@ const shards = Array.from({ length: count }, (_, i) => {
   };
 });
 mkdirSync("test-results", { recursive: true });
+const fixtureStart = performance.now();
+if (process.env.CI_STAGE_DATA === "1") await import("./stage-data.mjs");
+const fixtureDurationMs = performance.now() - fixtureStart;
 const cpuStart = cpus();
 let minimumFreeMemory = freemem();
 const memorySampler = setInterval(() => {
@@ -307,6 +310,7 @@ const memorySampler = setInterval(() => {
 }, 250);
 memorySampler.unref();
 const receipt = {
+  fixtureDurationMs,
   index,
   count,
   workers: jobs,

@@ -342,9 +342,9 @@ jobs:
         env:
           TRAINROT_TEST_URL: http://127.0.0.1:4173
           CI_MEDIA_MANIFEST: ${{ runner.temp }}/trainrot-media.json
+          CI_STAGE_DATA: "1"
+          NODE_COMPILE_CACHE: ${{ runner.temp }}/trainrot-node-compile
         run: |
-          node --version
-          /usr/bin/time -f 'FIXTURE_CPU user=%U system=%S elapsed=%e' node scripts/stage-data.mjs
           python3 scripts/ci-static-server.py 4173 --directory dist > "$RUNNER_TEMP/trainrot-server.log" 2>&1 &
           trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
           for _attempt in {1..100}; do

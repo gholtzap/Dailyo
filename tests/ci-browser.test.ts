@@ -481,6 +481,29 @@ test("browser shards cover every package command once and preserve child failure
       ["node tests/a.mjs"],
       "Ready workers should drain short queued work while the slow child finishes",
     );
+    await writeFile(
+      join(root, "scripts/stage-data.mjs"),
+      "throw new Error('fixture generation failed before browser dispatch');",
+    );
+    await rm(join(root, "visited"), { force: true });
+    const failedFixtures = spawnSync(
+      process.execPath,
+      ["scripts/ci-browser.mjs", "--shard=1/3", "--jobs=3"],
+      {
+        cwd: root,
+        env: { ...process.env, CI_STAGE_DATA: "1" },
+        encoding: "utf8",
+      },
+    );
+    assert.notEqual(failedFixtures.status, 0);
+    assert.match(
+      failedFixtures.stderr,
+      /fixture generation failed before browser dispatch/,
+    );
+    await assert.rejects(
+      readFile(join(root, "visited")),
+      "No browser child may run after fixture staging fails",
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }
