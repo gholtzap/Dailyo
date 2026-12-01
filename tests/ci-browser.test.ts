@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs && node tests/content-expansion.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -81,6 +81,7 @@ test("browser shards cover every package command once and preserve child failure
       "rare-bank-browser",
       "cities-atlas",
       "rush",
+      "content-expansion",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
@@ -123,6 +124,8 @@ test("browser shards cover every package command once and preserve child failure
             "rare-bank-browser",
             "cities-atlas",
             "rush",
+            "content-expansion",
+            "content-expansion",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -219,6 +222,17 @@ test("browser shards cover every package command once and preserve child failure
         "rare-bank-browser",
         [390, 1440].flatMap((width) =>
           [1, 2].map((part) => `--ci-width=${width} --ci-part=${part}/2`),
+        ),
+      ],
+      [
+        "content-expansion",
+        [390, 1440].flatMap((width) =>
+          ["light", "dark"].flatMap((scheme) =>
+            ["photos", "boards", "knowledge"].map(
+              (group) =>
+                `--ci-width=${width} --ci-color-scheme=${scheme} --ci-group=${group}`,
+            ),
+          ),
         ),
       ],
       [

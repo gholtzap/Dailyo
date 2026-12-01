@@ -213,19 +213,20 @@ motion shows results immediately. The dive log keeps all seven answers and
 sources available for review.
 
 Scores are editorial difficulty ratings, not measured response frequencies.
-The consumer edition has 40 questions and 2,805 answer concepts plus regional
+The frozen `everyday1` edition has 40 questions and 2,805 answer concepts plus regional
 names, plurals and spelling variants. Each seven-question dive contains four
 everyday questions (one each from kitchen, home, getting around and leisure),
 one nature question, one entertainment question and one wildcard. It starts
-with an everyday question. Daily rotation avoids repeating any question within
-five consecutive days; Practice uses the same mix with a fresh seed.
+with an everyday question. Daily rotation avoids adjacent repeated questions; Practice uses the same mix with a fresh seed.
 
-The consumer edition starts with the December 1, 2026 Daily. New Practice dives
-use it immediately, including unstarted Practice screens. Previously issued
-Daily puzzles and started or completed Practice games
-retain their original ten-category bank, questions and scores. Finishing an old
-Practice game and choosing New dive starts the consumer edition. Presentation
-animations never change scores. Daily resets at midnight in New York.
+The `everyday1` edition starts with the December 1, 2026 Daily. The `expanded1`
+edition adds 130 closed or dated trivia questions to the wildcard pool, keeping
+four everyday questions and the nature/entertainment slots. New Practice dives
+use it immediately; Daily uses it from December 2. Versioned saved dives keep
+their original questions, matching rules and scores. Previously issued Daily
+puzzles and started or completed legacy Practice games retain the original
+ten-category bank. Presentation animations never change scores. Daily resets
+at midnight in New York.
 
 Answer sets are original editorial lists, with reference links for terminology;
 they are not exhaustive exports from those references. New questions accept
@@ -339,18 +340,22 @@ Word guess has 1,921 common five-letter answers, enough for over five years of d
 Balance boards are built from the date, or from a random seed in practice, so no puzzle data is stored. Each 6-by-6 board has exactly one answer, and row-by-row and column-by-column reasoning reaches it without guessing; `tests/balance-puzzle.test.ts` proves both for three years of daily boards. The solve time pauses while the page is hidden.
 Letter hive has 605 seven-letter puzzles, enough for over a year and a half of daily puzzles, built from 4,276 common words. Each puzzle has 20 to 60 words and at least one that uses all seven letters; no puzzle uses S. The words are SCOWL size-20 words of four or more letters that ENABLE also lists, without offensive words or reviewed obscure words, so every accepted word counts toward the total and appears among the missed words. To rebuild, run `python3 scripts/build-hive.py enable1.txt scowl-2020.12.07/final` with the same downloads. Existing puzzles keep their positions; new puzzles are appended.
 
-Word grid and Mini crossword share 1,000 crossing layouts built from 280 clued words. `python3 scripts/expand-word-boards.py` rebuilds the layouts. Issued daily puzzles through 2026-11-27 retain the original 120 layouts.
+Word grid and Mini crossword share 50,000 crossing layouts using 2,052 clued words. `python3 scripts/expand-word-boards.py` rebuilds them from the preserved 1,000-board prefix and authored `scripts/word-clues.tsv`. Word indices are packed to avoid repeating six string literals for every board.
 
-Words includes 122 words, with original definitions, example sentences, and three alternative meanings for each. Daily and dated Rush puzzles through 2026-11-27 retain the original 30-word pool.
+Words includes 1,239 questions with contextual examples and three alternative meanings. The original 122 entries are preserved; additions use familiar, example-supported first senses from Princeton WordNet. `uv run --with nltk==3.9.2 --with wordfreq==3.1.1 python scripts/expand-vocabulary.py` rebuilds the import and its sense-level source receipt. Circular definitions and decoys matching any valid sense of the target word are excluded.
 
-Clues includes 72 answers, each with five progressively revealing clues and accepted aliases. Daily puzzles through 2026-11-27 retain the original 24-answer pool.
+Clues includes 424 distinct answers, each with five progressively revealing clues and accepted aliases. New clues and factual references live in `scripts/clue-bank.tsv`.
 
-Timeline includes 200 events with distinct years, spanning ancient history, science, arts, technology, and sport. Daily puzzles issued through 2026-11-27 retain the original 54-event pool.
+Timeline includes 760 events across 424 years, spanning ancient history, science, arts, technology, and sport. Events can share a year in the bank; each seeded run selects one per year so questions and anchors never tie. The attributed source captions and article revisions are in `scripts/timeline-source-records.json` and the public `/games/data/timeline-sources.json`.
 
-Ordering includes 40 categories covering planetary measurements, atomic numbers, Nobel award years, film releases, geometry, and the original measurement categories. Each category links to its source; issued daily puzzles through 2026-11-27 retain the original 15 categories.
+Ordering includes 183 categories and 3,627 facts, including dated World Bank comparisons, PubChem element properties, historical timelines, science, sport, and measurement. Each category links to its source. The additions and import receipts are in `scripts/ordering-bank.tsv`, `scripts/ordering-worldbank-sources.json`, and `scripts/ordering-element-sources.json`. `python3 scripts/expand-authored-banks.py` compiles Clues, authored Ordering categories, and Timeline; the World Bank and element importers are separate scripts.
 
-From above includes 60 cities in locally bundled, attributed NASA photography. Added cities include Kuala Lumpur, Delhi, Taipei, Wellington, and Alexandria. Daily and dated Rush puzzles through 2026-11-27 retain the prior pool.
+From above includes 214 cities in locally bundled, attributed satellite and astronaut photographs.
 
-Skylines includes 60 cities, with attributed photographs and nearby-city alternatives for Hard practice. Issued Daily and dated Rush puzzles through 2026-11-27 retain the prior 36-city pool.
+Skylines includes 259 cities, with attributed photographs, reviewed Hard crops, and nearby-city alternatives. Wide panoramas use higher-resolution assets.
 
-Close-up includes 68 everyday objects, with attributed photographs, focused crops, and three curated lookalikes per added object for Hard practice. Issued Daily and dated Rush puzzles through 2026-11-27 retain the prior 36-object pool.
+Close-up includes 385 subjects, with attributed photographs, focused crops, and three curated lookalikes per added subject for Hard practice. Approved photographs and licensing are recorded in `scripts/photo-bank-approvals.json`; `scripts/visual-photo-sources.json` owns the rebuild recipes. `uv run --with pillow==13.0.0 python scripts/fetch-visual-assets.py` restores missing assets.
+
+Groups includes 501 authored quartets, with additions in `src/games/boards/group-data.ts`. Rare answers adds 130 closed or dated trivia categories in `src/games/rare-category-data.ts`. New practice sets and Daily sets from December 2 retain the four-everyday-prompt format, with trivia in the wildcard slot. The original ten-category and forty-category editions remain available to saved runs.
+
+Practice uses these expanded banks immediately. Daily and dated Rush puzzles through November 30, 2026 retain their issued pools and choices; the larger banks apply from December 1, except Oddfish’s expanded Daily edition, which starts December 2. Earlier pool boundaries are retained in `src/games/pool-version.ts`. `bun run test:unit` checks content integrity and issued-puzzle fixtures; `bun run test:e2e:content` solves new content, reloads saved results, checks both screen sizes and system color preferences, and exercises the Timeline Rush wraparound.

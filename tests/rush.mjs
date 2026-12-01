@@ -24,7 +24,8 @@ assert.equal(rushDate("2024-02-29", day), "2024-02-29");
 for (const invalid of [null, "2026-02-29", "2026-11-17", "2026-11-1"])
   assert.equal(rushDate(invalid, day), day);
 const lint = process.argv.includes("--ui"),
-  reports = [];
+  reports = [],
+  shares = [];
 const browser = await chromium.launch();
 try {
   const widths = ciWidths(policy.viewports.map((v) => v.width));
@@ -355,14 +356,26 @@ try {
     assert.equal(
       share,
       [
-        `dailyo Rush · ${day}`,
-        "13 correct · 6 in Timeline",
+        "dailyo · Rush · Nov 16",
+        "13 correct",
         "",
-        ...recapRows,
+        "🟩🟩🟩🟩🟩🟩 Timeline · 6",
+        "🟥🟥🟥🟥🟥 Flags · 5",
+        "🟧 Languages · 1",
+        "🟨 Words · 1",
+        "From above · 0",
+        "Prices · 0",
+        "Skylines · 0",
+        "Close-up · 0",
+        "Capitals · 0",
+        "Shapes · 0",
+        "Anagram · 0",
+        "Number target · 0",
         "",
         `https://trainrot.vercel.app/rush/?date=${day}`,
       ].join("\n"),
     );
+    shares.push({ width, state: "played mixed run", text: share });
     await inspect("recap");
     await page.getByRole("button", { name: "Play again" }).click();
     await status.filter({ hasText: "Round 1" }).waitFor();
@@ -382,6 +395,35 @@ try {
       await page.locator("#rush-personal-best").textContent(),
       "Personal best · 13 correct",
     );
+    await page.getByRole("button", { name: "Copy results" }).click();
+    await page
+      .locator("#rush-copy-status")
+      .filter({ hasText: "Copied" })
+      .waitFor();
+    const zeroShare = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(
+      zeroShare,
+      [
+        "dailyo · Rush · Nov 16",
+        "0 correct",
+        "",
+        "Flags · 0",
+        "Languages · 0",
+        "Words · 0",
+        "Timeline · 0",
+        "From above · 0",
+        "Prices · 0",
+        "Skylines · 0",
+        "Close-up · 0",
+        "Capitals · 0",
+        "Shapes · 0",
+        "Anagram · 0",
+        "Number target · 0",
+        "",
+        `https://trainrot.vercel.app/rush/?date=${day}`,
+      ].join("\n"),
+    );
+    shares.push({ width, state: "zero-score shuffled run", text: zeroShare });
     await page.locator(".rush-breakdown > summary").click();
     await page.getByRole("link", { name: "Play more Languages" }).click();
     await page
@@ -466,7 +508,7 @@ try {
     const manual = page.getByRole("textbox", { name: "Rush results to copy" });
     assert.equal(
       await manual.inputValue(),
-      `dailyo Rush · Prices · ${day}\n1 correct\n\nhttps://trainrot.vercel.app/rush/pricerot/?date=${day}`,
+      `dailyo · Rush · Nov 16\n1 correct\n\n🟪 Prices · 1\n\nhttps://trainrot.vercel.app/rush/pricerot/?date=${day}`,
     );
     assert.ok(
       await manual.evaluate(
@@ -477,6 +519,102 @@ try {
       ),
     );
     await inspect("copy fallback");
+    shares.push({
+      width,
+      state: "single-game fallback",
+      text: await manual.inputValue(),
+    });
+
+    // Restore a completed run in reverse lineup order. Ties must use the usual
+    // lineup, and every game must keep its colour when it changes position.
+    const reversed = [...rushGames].reverse();
+    const fixtureScores = {
+      flagrot: 4,
+      langrot: 3,
+      Vocabulary: 6,
+      yearrot: 5,
+      skyrot: 4,
+      pricerot: 3,
+      skylinerot: 4,
+      zoomrot: 3,
+      capitalrot: 1,
+      shaperot: 1,
+      anagram: 2,
+      numbertarget: 2,
+    };
+    await page.addInitScript(
+      (saved) => {
+        if (window.parent === window && location.pathname === "/rush/")
+          sessionStorage.setItem("dailyo:rush:run:all", JSON.stringify(saved));
+      },
+      {
+        date: day,
+        games: reversed.map((game) => game.label).join(","),
+        runId: "00000000-0000-4000-8000-000000000002",
+        index: reversed.length,
+        round: 0,
+        remaining: 0,
+        scores: reversed.map((game) => fixtureScores[game.label]),
+        streak: 0,
+      },
+    );
+    await page.goto(`${base}/rush/?date=${day}`);
+    await page.getByRole("heading", { name: "Rush recap" }).waitFor();
+    await page.getByRole("button", { name: "Copy results" }).press("Enter");
+    await page
+      .locator("#rush-copy-status")
+      .filter({ hasText: "Copied" })
+      .waitFor();
+    const fingerprint = await page.evaluate(() =>
+      navigator.clipboard.readText(),
+    );
+    assert.equal(
+      fingerprint,
+      [
+        "dailyo · Rush · Nov 16",
+        "38 correct",
+        "",
+        "🟨🟨🟨🟨🟨🟨 Words · 6",
+        "🟩🟩🟩🟩🟩 Timeline · 5",
+        "🟥🟥🟥🟥 Flags · 4",
+        "🟦🟦🟦🟦 From above · 4",
+        "🟫🟫🟫🟫 Skylines · 4",
+        "🟧🟧🟧 Languages · 3",
+        "🟪🟪🟪 Prices · 3",
+        "⬜⬜⬜ Close-up · 3",
+        "🟨🟨 Anagram · 2",
+        "🟧🟧 Number target · 2",
+        "🟥 Capitals · 1",
+        "🟩 Shapes · 1",
+        "",
+        `https://trainrot.vercel.app/rush/?date=${day}`,
+      ].join("\n"),
+    );
+    shares.push({ width, state: "reversed saved run", text: fingerprint });
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, "clipboard", { value: undefined }),
+    );
+    await page.getByRole("button", { name: "Copy results" }).click();
+    assert.equal(await manual.inputValue(), fingerprint);
+    assert.ok(
+      await manual.evaluate(
+        (node) =>
+          node === document.activeElement &&
+          node.selectionStart === 0 &&
+          node.selectionEnd === node.value.length,
+      ),
+    );
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > innerWidth,
+      ),
+      false,
+    );
+    await inspect("mixed copy fallback");
+    await fs.mkdir("test-results", { recursive: true });
+    await page.screenshot({
+      path: `test-results/${width}-rush-share-fallback.png`,
+    });
     // Legacy Rush links open their named standalone game.
     for (const removed of ["ladderrot", "cluerot"]) {
       await page.goto(`${base}/rush/${removed}/`);
@@ -495,6 +633,10 @@ try {
       `${width}px Rush: all ten mixed games, one untimed opener, preloaded swaps, timed rounds, misses, timeouts and single-game links passed`,
     );
   }
+  await fs.writeFile(
+    `test-results/rush-shares-${widths.join("-")}.json`,
+    JSON.stringify(shares, null, 2),
+  );
   if (lint) {
     await fs.mkdir("test-results", { recursive: true });
     await fs.writeFile(

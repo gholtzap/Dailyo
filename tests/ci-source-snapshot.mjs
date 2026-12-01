@@ -15,6 +15,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
+import { createHash } from "node:crypto";
 const workflow = Bun.YAML.parse(
   await readFile(".github/workflows/checks.yml", "utf8"),
 );
@@ -219,6 +220,17 @@ try {
       assert.match(
         await readFile(join(runtime, "outputs"), "utf8"),
         /^setup-hash=[a-f0-9]{64}\n$/,
+      );
+      const setupHash = createHash("sha256");
+      for (const bytes of [
+        mode === "lock-mismatch" ? "wrong-lock\n" : "frozen-lock\n",
+        mode === "patch-mismatch" ? "wrong-patch\n" : "exact-patch\n",
+      ])
+        setupHash.update(createHash("sha256").update(bytes).digest());
+      assert.equal(
+        await readFile(join(runtime, "outputs"), "utf8"),
+        `setup-hash=${setupHash.digest("hex")}\n`,
+        "Prefetched identity must match the existing hashFiles cache format",
       );
       assert.equal(
         await readFile(join(cwd, "patches/engine.patch"), "utf8"),

@@ -508,6 +508,7 @@ export function rareAnswerForms(
   const forms = [answer.name, ...answer.aliases];
   // Titles, characters and verb phrases use explicit variants, not noun inflection.
   if (
+    category.topic !== "trivia" &&
     ![
       "animated-films",
       "fictional-animals",

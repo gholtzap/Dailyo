@@ -408,6 +408,1408 @@
       "name": "Casablanca",
       "file": "ISS026-E-15812 - View of Morocco.jpg",
       "distractors": ["lisbon", "madrid", "barcelona"]
+    },
+    {
+      "id": "adelaide",
+      "name": "Adelaide",
+      "file": "Adelaide Metropol.png",
+      "lookalikes": ["Brisbane", "Canberra", "Darwin"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "albuquerque",
+      "name": "Albuquerque",
+      "file": "Albuquerque 1974.jpg",
+      "lookalikes": ["Phoenix", "Tucson", "Denver"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "amman",
+      "name": "Amman",
+      "file": "Satellite image of Amman, Jordan.jpg",
+      "lookalikes": ["Beirut", "Damascus", "Jerusalem"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "anchorage",
+      "name": "Anchorage",
+      "file": "Anchorage, Alaska (MODIS 2019-02-17).jpg",
+      "lookalikes": ["Juneau", "Seattle", "Portland, Oregon"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "arequipa",
+      "name": "Arequipa",
+      "file": "El Misti Volcano and Arequipa, Peru.jpg",
+      "lookalikes": ["Cusco", "Bogotá", "Cali"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "asuncion",
+      "name": "Asunción",
+      "file": "Asuncion, Paraguay.JPG",
+      "lookalikes": ["Montevideo", "Rosario, Argentina", "Córdoba, Argentina"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "atlanta",
+      "name": "Atlanta",
+      "file": "Landsat 1 Atlanta Metropolitan Region.jpg",
+      "lookalikes": [
+        "Charleston, West Virginia",
+        "Cleveland",
+        "Columbus, Ohio"
+      ],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "austin",
+      "name": "Austin",
+      "file": "ISS-46 Austin Texas.jpg",
+      "lookalikes": ["Dallas", "El Paso", "Fort Worth"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "baku",
+      "name": "Baku",
+      "file": "Baku, Azerbaijan, satellite image, LandSat-5, 2010-09-06.jpg",
+      "lookalikes": ["Yerevan", "Tbilisi", "Tashkent"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "baltimore",
+      "name": "Baltimore",
+      "file": "Baltimore, MD (ASTER).jpg",
+      "lookalikes": ["Hartford", "Norfolk, Virginia", "Philadelphia"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "basra",
+      "name": "Basra",
+      "file": "ISS059-E-113878 - View of Iran and Iraq, Shatt al-Arab, Basra, Abadan Island, Persian Gulf, Karun river, Ahwaz (cropped).jpg",
+      "lookalikes": ["Baghdad", "Kuwait City", "Manama"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "beirut",
+      "name": "Beirut",
+      "file": "ISS-65 Beirut Rafic Hariri International Airport, Lebanon.jpg",
+      "lookalikes": ["Damascus", "Jerusalem", "Aleppo"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "belgrade",
+      "name": "Belgrade",
+      "file": "ISS-34 Belgrade, Republic of Serbia.jpg",
+      "lookalikes": ["Bishkek", "Sofia", "Skopje"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "belo-horizonte",
+      "name": "Belo Horizonte",
+      "file": "Belo Horizonte, Minas Gerais, Brazil satellite shot.JPG",
+      "lookalikes": ["Brasilia", "Curitiba", "Fortaleza"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "benghazi",
+      "name": "Benghazi",
+      "file": "ISS-47 Benghazi, Libya.jpg",
+      "lookalikes": ["Tripoli", "Tunis", "Algiers"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bilbao",
+      "name": "Bilbao",
+      "file": "Bilbao Spain 13Mar2018 SkySat.jpg",
+      "lookalikes": ["Granada", "Málaga", "Valencia"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bogota",
+      "name": "Bogotá",
+      "file": "Bogota, Colombia.jpg",
+      "lookalikes": ["Cali", "Guayaquil", "La Paz"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bonn",
+      "name": "Bonn",
+      "file": "Region Bonn.JPG",
+      "lookalikes": ["Dortmund", "Dresden", "Düsseldorf"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "brasilia",
+      "name": "Brasilia",
+      "file": "Partial view of Brasília, Brazil.jpg",
+      "lookalikes": ["Curitiba", "Fortaleza", "Maceió"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "brisbane",
+      "name": "Brisbane",
+      "file": "2011 Flooding in Brisbane Suburbs.JPG",
+      "lookalikes": ["Canberra", "Darwin", "Hobart"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bucharest",
+      "name": "Bucharest",
+      "file": "Bucharest night from the International Space Station.jpg",
+      "lookalikes": ["Belgrade", "Bishkek", "Sofia"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "canberra",
+      "name": "Canberra",
+      "file": "149.13791E 35 canberra.JPG",
+      "lookalikes": ["Darwin", "Hobart", "Perth"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cancun",
+      "name": "Cancún",
+      "file": "Landsat Cancun Mexico.jpg",
+      "lookalikes": ["Guadalajara", "Monterrey", "Tijuana"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cardiff",
+      "name": "Cardiff",
+      "file": "Cardiff from the International Space Station 2013-03-16.jpg",
+      "lookalikes": ["Cork", "Dublin", "Edinburgh"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "charleston-west-virginia",
+      "name": "Charleston, West Virginia",
+      "file": "ISS-062-E-124061 (Charleston).jpg",
+      "lookalikes": ["Cleveland", "Columbus, Ohio", "Detroit"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chennai",
+      "name": "Chennai",
+      "file": "Chennai, on India's southern coast along the Bay of Bengal (iss074e0543247).jpg",
+      "lookalikes": ["Kochi", "Kolkata", "Hyderabad, India"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "christchurch",
+      "name": "Christchurch",
+      "file": "Canterbury Plains and Banks Peninsula, New Zealand (ISS-65).jpg",
+      "lookalikes": ["Dunedin", "Queenstown", "Wellington"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "colombo",
+      "name": "Colombo",
+      "file": "Colombo 79.87379E 6.92710N.jpg",
+      "lookalikes": ["Dhaka", "Chittagong", "Kathmandu"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "columbus-ohio",
+      "name": "Columbus, Ohio",
+      "file": "ISS-23 Columbus, Ohio.jpg",
+      "lookalikes": ["Detroit", "Indianapolis", "Jacksonville"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "copenhagen",
+      "name": "Copenhagen",
+      "file": "Copenhagen 12.57744E 55.66605N.jpg",
+      "lookalikes": ["Oslo", "Stockholm", "Bergen"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cork",
+      "name": "Cork",
+      "file": "ISS-56 Cork, Ireland with the River Lee and surrounding areas.jpg",
+      "lookalikes": ["Dublin", "Edinburgh", "Glasgow"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "curitiba",
+      "name": "Curitiba",
+      "file": "ISS-67 City lights of Curitiba, Brazil.jpg",
+      "lookalikes": ["Fortaleza", "Maceió", "Manaus"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dakar",
+      "name": "Dakar",
+      "file": "Dakar 2.jpg",
+      "lookalikes": ["Abidjan", "Douala", "Lagos"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dalian",
+      "name": "Dalian",
+      "file": "Dalian, China, satellite image, LandSat-5, 2010-08-03.jpg",
+      "lookalikes": ["Guangzhou", "Hangzhou", "Macau"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dallas",
+      "name": "Dallas",
+      "file": "ISS-46 Dallas, Texas.jpg",
+      "lookalikes": ["El Paso", "Fort Worth", "Houston"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "damascus",
+      "name": "Damascus",
+      "file": "Damascus, Syria.JPG",
+      "lookalikes": ["Jerusalem", "Aleppo", "Amman"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dammam",
+      "name": "Dammam",
+      "file": "ISS-62 Dammam, Eastern Province of Saudi Arabia.jpg",
+      "lookalikes": ["Basra", "Baghdad", "Kuwait City"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "darwin",
+      "name": "Darwin",
+      "file": "Van Diemen Gulf & Darwin, Australia (35099989186).jpg",
+      "lookalikes": ["Hobart", "Perth", "Gold Coast"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "detroit",
+      "name": "Detroit",
+      "file": "Landsat 4 First Light Image of Detroit.png",
+      "lookalikes": ["Indianapolis", "Jacksonville", "Kansas City"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dhaka",
+      "name": "Dhaka",
+      "file": "Dhaka oli 202279 lrg.jpg",
+      "lookalikes": ["Chittagong", "Kathmandu", "Colombo"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "durban",
+      "name": "Durban",
+      "file": "Durban, South Africa by Planet Labs, Port of Durban.jpg",
+      "lookalikes": ["Antananarivo", "Maputo", "Port Louis"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dushanbe",
+      "name": "Dushanbe",
+      "file": "Dushanbe, Tajikistan (satellite view).jpg",
+      "lookalikes": ["Baku", "Yerevan", "Tbilisi"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "edinburgh",
+      "name": "Edinburgh",
+      "file": "Edinburgh observed by ASTER on Terra satellite.jpg",
+      "lookalikes": ["Glasgow", "Leeds", "Limerick"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "edmonton",
+      "name": "Edmonton",
+      "file": "ISS-56 Edmonton, Alberta with North Saskatchewan River.jpg",
+      "lookalikes": ["Halifax", "London, Ontario", "Ottawa"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "eindhoven",
+      "name": "Eindhoven",
+      "file": "Eindhoven-5.48E-51.44N.jpg",
+      "lookalikes": ["Tilburg", "Breda", "Enschede"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "el-paso",
+      "name": "El Paso",
+      "file": "El Paso, Texas (ASTER).jpg",
+      "lookalikes": ["Fort Worth", "Houston", "San Antonio"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "fortaleza",
+      "name": "Fortaleza",
+      "file": "Fortaleza LANDSAT 7.JPG",
+      "lookalikes": ["Maceió", "Manaus", "Porto Alegre"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "gaborone",
+      "name": "Gaborone",
+      "file": "Gaborone 25.92305E 24.68895S.jpg",
+      "lookalikes": ["Kampala", "Khartoum", "Kigali"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "geneva",
+      "name": "Geneva",
+      "file": "Lake-Geneva-west-satellite-v1.jpg",
+      "lookalikes": ["Prague", "Vienna", "Zurich"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ghent",
+      "name": "Ghent",
+      "file": "ISS075-E-10499 - View of Belgium - Gent (Ghent) - Wetteren - Schelde - Donkmeer (cropped).jpg",
+      "lookalikes": ["Utrecht", "The Hague", "Rotterdam"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "guadalajara",
+      "name": "Guadalajara",
+      "file": "World Cup Fever in Guadalajara (1226773 - oli 20260427).jpg",
+      "lookalikes": ["Monterrey", "Tijuana", "Mexico City"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "guatemala-city",
+      "name": "Guatemala City",
+      "file": "Guatemala City Metropolitan Area Satellite view.jpg",
+      "lookalikes": ["Havana", "Kingston, Jamaica", "Panama City"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hangzhou",
+      "name": "Hangzhou",
+      "file": "Hangzhou, China—home to approximately 13 million people (iss073e0420079).jpg",
+      "lookalikes": ["Macau", "Nanjing", "Qingdao"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "havana",
+      "name": "Havana",
+      "file": "Old Havana, Cuba (3096).jpg",
+      "lookalikes": ["Kingston, Jamaica", "Panama City", "Paramaribo"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "honolulu",
+      "name": "Honolulu",
+      "file": "Honolulu (satellite photograph - 22 12 2009).jpg",
+      "lookalikes": ["Suva", "Papeete", "Nouméa"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "houston",
+      "name": "Houston",
+      "file": "Large Houston Landsat.jpg",
+      "lookalikes": ["San Antonio", "Austin", "Dallas"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hue",
+      "name": "Hue",
+      "file": "Aster Hue City.jpg",
+      "lookalikes": ["Kota Kinabalu", "Kuching", "Luang Prabang"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "indianapolis",
+      "name": "Indianapolis",
+      "file": "NASA Satellite Captures Super Bowl Cities - Indianapolis (6813844367).jpg",
+      "lookalikes": ["Jacksonville", "Kansas City", "Madison"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "jacksonville",
+      "name": "Jacksonville",
+      "file": "Large Jacksonville Landsat.PNG",
+      "lookalikes": ["Kansas City", "Madison", "Memphis"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kansas-city",
+      "name": "Kansas City",
+      "file": "Kansas City Natural Color Landsat.jpg",
+      "lookalikes": ["Madison", "Memphis", "Milwaukee"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kathmandu",
+      "name": "Kathmandu",
+      "file": "Kathmandu, Nepal Astronaut Imagery.JPG",
+      "lookalikes": ["Colombo", "Dhaka", "Chittagong"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "khartoum",
+      "name": "Khartoum",
+      "file": "Iss064e004061 (Nov 11, 2020) --- This nighttime shot from the International Space Station shows Khartoum, the capital of Sudan, surrounded by the Nile, Blue Nile and White Nile Rivers.jpg",
+      "lookalikes": ["Kigali", "Lusaka", "Windhoek"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kigali",
+      "name": "Kigali",
+      "file": "Kigali, Rwanda (satellite view).jpg",
+      "lookalikes": ["Lusaka", "Windhoek", "Harare"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kingston-jamaica",
+      "name": "Kingston, Jamaica",
+      "file": "Kingston, Jamaica.JPG",
+      "lookalikes": ["Panama City", "Paramaribo", "Port of Spain"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kolkata",
+      "name": "Kolkata",
+      "file": "Large Kolkata Landsat.jpg",
+      "lookalikes": ["Hyderabad, India", "Bhopal", "Lucknow"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kyoto",
+      "name": "Kyoto",
+      "file": "Kyoto, Japan (satellite view) croped.jpg",
+      "lookalikes": ["Nagasaki", "Nagoya", "Sendai"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "la-paz",
+      "name": "La Paz",
+      "file": "La Paz, Bolivia (lapaz).jpg",
+      "lookalikes": ["Lima", "Medellín", "Quito"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lahore",
+      "name": "Lahore",
+      "file": "Lahore, Pakistan, home to approximately 14 8 million people (iss073e0763605).jpg",
+      "lookalikes": ["Rawalpindi", "Islamabad", "Kabul"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "leipzig",
+      "name": "Leipzig",
+      "file": "Leipzig-1970-11-25.jpg",
+      "lookalikes": ["Dresden", "Chemnitz", "Halle"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "libreville",
+      "name": "Libreville",
+      "file": "Libreville & Estuary of the Komo River, Gabon.jpg",
+      "lookalikes": ["Luanda", "Yaoundé", "Accra"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lille",
+      "name": "Lille",
+      "file": "ISS075-E-10476 - View of France - Lille - Roubaix (cropped).jpg",
+      "lookalikes": ["Lyon", "Marseille", "Nantes"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "liverpool",
+      "name": "Liverpool",
+      "file": "Liverpool Bay.png",
+      "lookalikes": ["Manchester", "Newcastle upon Tyne", "Oxford"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ljubljana",
+      "name": "Ljubljana",
+      "file": "Ljubljana 22.jpg",
+      "lookalikes": ["Bucharest", "Belgrade", "Bishkek"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lodz",
+      "name": "Łódź",
+      "file": "Łódź and vicinities, Poland, LandSat-5 false color satellite image, 2011-09-26.jpg",
+      "lookalikes": ["Poznań", "Warsaw", "Gdansk"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "luanda",
+      "name": "Luanda",
+      "file": "Luanda 13.23266E 8.80761S.jpg",
+      "lookalikes": ["Yaoundé", "Accra", "Dakar"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lucknow",
+      "name": "Lucknow",
+      "file": "The city lights of Lucknow, India (iss069e010770).jpg",
+      "lookalikes": ["Mumbai", "Delhi", "Chennai"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lusaka",
+      "name": "Lusaka",
+      "file": "Lusaka, Zambia.JPG",
+      "lookalikes": ["Windhoek", "Harare", "Pretoria"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "luxembourg-city",
+      "name": "Luxembourg City",
+      "file": "Luxembourg City- a capital shaped by valleys (P-068879-00-28).tiff",
+      "lookalikes": ["Geneva", "Prague", "Vienna"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon",
+      "file": "ISS-61 Rhône river, Réservoir du Grande-Large, Lyon in France.jpg",
+      "lookalikes": ["Marseille", "Nantes", "Strasbourg"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "macau",
+      "name": "Macau",
+      "file": "Geography of Macau.png",
+      "lookalikes": ["Nanjing", "Qingdao", "Shenzhen"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "maceio",
+      "name": "Maceió",
+      "file": "Capitais do Brasil - Capital Cities of Brazil - Maceió-AL (36163980442).jpg",
+      "lookalikes": ["Manaus", "Porto Alegre", "Recife"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "madison",
+      "name": "Madison",
+      "file": "Madison, Wisconsin from the ISS 2003.10.12.jpg",
+      "lookalikes": ["Memphis", "Milwaukee", "Minneapolis"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "malaga",
+      "name": "Málaga",
+      "file": "(Málaga) Strait of Gibraltar, Mediterranean Sea (cropped).jpg",
+      "lookalikes": ["Valencia", "Seville", "Barcelona"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "managua",
+      "name": "Managua",
+      "file": "Managua, Nicaragua (satellite view).jpg",
+      "lookalikes": ["San Salvador", "Tegucigalpa", "Guatemala City"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "manama",
+      "name": "Manama",
+      "file": "Manama, Bahrain.jpg",
+      "lookalikes": ["Dammam", "Basra", "Baghdad"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "manaus",
+      "name": "Manaus",
+      "file": "Manaus, Brazil (ASTER).jpg",
+      "lookalikes": ["Porto Alegre", "Recife", "São Paulo"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "maputo",
+      "name": "Maputo",
+      "file": "Delagoa bay.jpg",
+      "lookalikes": ["Port Louis", "Durban", "Antananarivo"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "marseille",
+      "name": "Marseille",
+      "file": "Marseille from ISS 2017.jpg",
+      "lookalikes": ["Nantes", "Strasbourg", "Toulouse"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "mashhad",
+      "name": "Mashhad",
+      "file": "Mashhad iran.jpg",
+      "lookalikes": ["Mecca", "Medina", "Muscat"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "mecca",
+      "name": "Mecca",
+      "file": "Mecca seen from international space station.png",
+      "lookalikes": ["Medina", "Muscat", "Tehran"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "medellin",
+      "name": "Medellín",
+      "file": "Medellin 75.58031W 6.24761N.jpg",
+      "lookalikes": ["Quito", "Arequipa", "Cusco"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "medina",
+      "name": "Medina",
+      "file": "Medina from ISS 2017.jpg",
+      "lookalikes": ["Muscat", "Tehran", "Riyadh"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "memphis",
+      "name": "Memphis",
+      "file": "ISS-60 Downtown Memphis, Tennessee on the Mississippi River.jpg",
+      "lookalikes": ["Milwaukee", "Minneapolis", "Nashville"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "milan",
+      "name": "Milan",
+      "file": "Milan from the ISS in 2012 (iau1510b).tif",
+      "lookalikes": ["Naples", "Palermo", "Trieste"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "milwaukee",
+      "name": "Milwaukee",
+      "file": "Milwaukee Miller Park brewer satellite view.png",
+      "lookalikes": ["Minneapolis", "Nashville", "Oklahoma City"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "minneapolis",
+      "name": "Minneapolis",
+      "file": "Landsat minneapolis 03282000.jpg",
+      "lookalikes": ["Nashville", "Oklahoma City", "Orlando"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "mombasa",
+      "name": "Mombasa",
+      "file": "Mombasa-Nasa-ISS.jpg",
+      "lookalikes": ["Dar es Salaam", "Zanzibar City", "Maputo"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "monterrey",
+      "name": "Monterrey",
+      "file": "ISS-35 Night image of Monterrey, Mexico.jpg",
+      "lookalikes": ["Tijuana", "Mexico City", "Puebla"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "montevideo",
+      "name": "Montevideo",
+      "file": "Montevideo, Uruguay, city and vicinities, LandSat-5 satellite image, near natural colors, 2011-08-21.jpg",
+      "lookalikes": ["Rosario, Argentina", "Córdoba, Argentina", "Mendoza"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nagasaki",
+      "name": "Nagasaki",
+      "file": "Nagasaki, Japan.jpg",
+      "lookalikes": ["Nagoya", "Sendai", "Tokyo"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nashville",
+      "name": "Nashville",
+      "file": "ISS-66 Nashville, Tennessee and Cumberland River.jpg",
+      "lookalikes": ["Oklahoma City", "Orlando", "St. Louis"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nicosia",
+      "name": "Nicosia",
+      "file": "Satellite picture of Nicosia.jpg",
+      "lookalikes": ["Valletta", "Riga", "Reykjavík"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "noumea",
+      "name": "Nouméa",
+      "file": "Nouméa, New Caledonia.jpg",
+      "lookalikes": ["Honolulu", "Suva", "Papeete"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "oklahoma-city",
+      "name": "Oklahoma City",
+      "file": "Iss071e516947 (Aug. 18, 2024) --- Oklahoma City.jpg",
+      "lookalikes": ["Orlando", "St. Louis", "Tampa"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "oslo",
+      "name": "Oslo",
+      "file": "Oslo area.jpg",
+      "lookalikes": ["Stockholm", "Bergen", "Trondheim"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ottawa",
+      "name": "Ottawa",
+      "file": "ISS-63 Ottawa River with Rideau and Gatineau Rivers in Ottawa, Canada.jpg",
+      "lookalikes": ["Québec City", "Winnipeg", "Montreal"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "panama-city",
+      "name": "Panama City",
+      "file": "Panama City and Canal.jpg",
+      "lookalikes": ["Paramaribo", "Port of Spain", "San Juan, Puerto Rico"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "paramaribo",
+      "name": "Paramaribo",
+      "file": "Paramaribo, Suriname (satellite view).jpg",
+      "lookalikes": [
+        "Port of Spain",
+        "San Juan, Puerto Rico",
+        "San José, Costa Rica"
+      ],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "perth",
+      "name": "Perth",
+      "file": "Perth, Australia, is split by the Swan River (iss074e0376130).jpg",
+      "lookalikes": ["Gold Coast", "Sydney", "Melbourne"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "philadelphia",
+      "name": "Philadelphia",
+      "file": "Large Philadelphia Landsat (1).jpg",
+      "lookalikes": [
+        "Portsmouth, Virginia",
+        "Richmond, Virginia",
+        "Rochester, New York"
+      ],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "file": "Phoenix-aster (ASTER).jpg",
+      "lookalikes": ["Tucson", "Denver", "Santa Fe"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "port-of-spain",
+      "name": "Port of Spain",
+      "file": "Port-of-Spain, Trinidad and Tobago.JPG",
+      "lookalikes": [
+        "San Juan, Puerto Rico",
+        "San José, Costa Rica",
+        "Santo Domingo"
+      ],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "port-said",
+      "name": "Port Said",
+      "file": "Suez Canal, Port Said - ISS 2.jpg",
+      "lookalikes": ["Suez", "Alexandria", "Damietta"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "porto-alegre",
+      "name": "Porto Alegre",
+      "file": "Porto Alegre (May 8, 2024).jpg",
+      "lookalikes": ["Recife", "São Paulo", "Belém"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "porto",
+      "name": "Porto",
+      "file": "ISS-32 Nighttime image of Portugal featuring Porto and Vila Nova de Gaia.jpg",
+      "lookalikes": ["Coimbra", "Lisbon", "Faro"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "portsmouth-virginia",
+      "name": "Portsmouth, Virginia",
+      "file": "Newport news norfolk portsmouth.jpg",
+      "lookalikes": ["Richmond, Virginia", "Rochester, New York", "Boston"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "prague",
+      "name": "Prague",
+      "file": "Prague, Czech Republic Astronaut Image.jpg",
+      "lookalikes": ["Vienna", "Zurich", "Bern"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "qingdao",
+      "name": "Qingdao",
+      "file": "Qingdao in 1968 by CORONA2 satellite.jpg",
+      "lookalikes": ["Shenzhen", "Tianjin", "Xiamen"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "quebec-city",
+      "name": "Québec City",
+      "file": "Quebec City from satellite (6 September 2016).jpg",
+      "lookalikes": ["Winnipeg", "Montreal", "Toronto"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "quito",
+      "name": "Quito",
+      "file": "The city lights of Quito, Ecuador, the South American nation's capital (iss072e398817).jpg",
+      "lookalikes": ["Arequipa", "Cusco", "Bogotá"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rabat",
+      "name": "Rabat",
+      "file": "Rabat, Morocco.JPG",
+      "lookalikes": ["Fez", "Agadir", "Benghazi"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rawalpindi",
+      "name": "Rawalpindi",
+      "file": "Islamabad and Rawalpindi, Pakistan (3921).jpg",
+      "lookalikes": ["Islamabad", "Kabul", "Karachi"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "recife",
+      "name": "Recife",
+      "file": "ISS Recife, Brazil(2).jpg",
+      "lookalikes": ["São Paulo", "Belém", "Belo Horizonte"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "reykjavik",
+      "name": "Reykjavík",
+      "file": "Reykjavik, Iceland (ASTER).jpg",
+      "lookalikes": ["Tallinn", "Vilnius", "Nicosia"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rosario-argentina",
+      "name": "Rosario, Argentina",
+      "file": "Rosario, Argentina.jpg",
+      "lookalikes": ["Córdoba, Argentina", "Mendoza", "Buenos Aires"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sacramento",
+      "name": "Sacramento",
+      "file": "Sacramento California.jpg",
+      "lookalikes": ["Los Angeles", "San Francisco", "San Diego"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "samarkand",
+      "name": "Samarkand",
+      "file": "Samarkand city and vicinities, Uzbekistan, LandSat-8 near natural colors satellite image, 25-OCT-2015.jpg",
+      "lookalikes": ["Dushanbe", "Baku", "Yerevan"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tijuana",
+      "name": "Tijuana",
+      "file": "ISS-51 Tijuana, Mexico and San Diego, California.jpg",
+      "lookalikes": ["Mexico City", "Puebla", "Cancún"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "san-jose-costa-rica",
+      "name": "San José, Costa Rica",
+      "file": "San Jose, Costa Rica Astronaut Image.jpg",
+      "lookalikes": ["Santo Domingo", "Managua", "San Salvador"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "san-salvador",
+      "name": "San Salvador",
+      "file": "San Salvador, El Salvador.jpg",
+      "lookalikes": ["Tegucigalpa", "Guatemala City", "Havana"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "santa-barbara",
+      "name": "Santa Barbara",
+      "file": "Santa Barbara, California-satellite photo.jpeg",
+      "lookalikes": ["Sacramento", "Los Angeles", "San Francisco"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "santa-fe",
+      "name": "Santa Fe",
+      "file": "Santa Fe mountains from space.jpg",
+      "lookalikes": ["Salt Lake City", "Albuquerque", "Phoenix"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "santo-domingo",
+      "name": "Santo Domingo",
+      "file": "Santo Domingo, Dominican Republic (ASTER).jpg",
+      "lookalikes": ["Managua", "San Salvador", "Tegucigalpa"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sao-paulo",
+      "name": "São Paulo",
+      "file": "São Paulo satellite image, Landsat-5 2010-04-18 (cropped).jpg",
+      "lookalikes": ["Belém", "Belo Horizonte", "Brasilia"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "st-louis",
+      "name": "St. Louis",
+      "file": "ISS-38 Night image of St. Louis.jpg",
+      "lookalikes": ["Tampa", "Tulsa", "Pittsburgh"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "strasbourg",
+      "name": "Strasbourg",
+      "file": "Strasbourg Nasa.jpg",
+      "lookalikes": ["Toulouse", "Paris", "Bordeaux"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tashkent",
+      "name": "Tashkent",
+      "file": "Tashkent, Uzbekistan, city and vicinities, satellite image LandSat-5,2010-06-30.jpg",
+      "lookalikes": ["Samarkand", "Dushanbe", "Baku"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tbilisi",
+      "name": "Tbilisi",
+      "file": "Tbilisi - NASA photo.JPG",
+      "lookalikes": ["Tashkent", "Samarkand", "Dushanbe"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tegucigalpa",
+      "name": "Tegucigalpa",
+      "file": "Tegucigalpa, Honduras.JPG",
+      "lookalikes": ["Guatemala City", "Havana", "Kingston, Jamaica"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tehran",
+      "name": "Tehran",
+      "file": "Tehran, Iran.JPG",
+      "lookalikes": ["Riyadh", "Jeddah", "Sharjah"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tianjin",
+      "name": "Tianjin",
+      "file": "ISS-60 Tianjin, Chinese port city.jpg",
+      "lookalikes": ["Xiamen", "Xi’an", "Beijing"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tirana",
+      "name": "Tirana",
+      "file": "Tirana, Albania (satellite view).jpg",
+      "lookalikes": ["Zagreb", "Ljubljana", "Bucharest"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "toulouse",
+      "name": "Toulouse",
+      "file": "Toulouse SPOT 1159.jpg",
+      "lookalikes": ["Paris", "Bordeaux", "Lille"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tripoli",
+      "name": "Tripoli",
+      "file": "ISS-53 Tripoli, Libya.jpg",
+      "lookalikes": ["Tunis", "Algiers", "Rabat"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tucson",
+      "name": "Tucson",
+      "file": "Tucson, Arizona, and its Surroundings (2120).jpg",
+      "lookalikes": ["Denver", "Santa Fe", "Salt Lake City"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tulsa",
+      "name": "Tulsa",
+      "file": "Iss064e009722 (Dec 4, 2020) --- Tulsa, Oklahoma, split by the Arkansas River, was pictured from the International Space Station as it orbited 262 miles above.jpg",
+      "lookalikes": ["Pittsburgh", "Atlanta", "Charleston, West Virginia"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ulaanbaatar",
+      "name": "Ulaanbaatar",
+      "file": "Ulaanbaatar, Mongolia (ASTER).jpg",
+      "lookalikes": ["Astana", "Almaty", "Bishkek"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "utrecht",
+      "name": "Utrecht",
+      "file": "Utrecht 5.11045E 52.08776N.jpg",
+      "lookalikes": ["The Hague", "Rotterdam", "Antwerp"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "valencia",
+      "name": "Valencia",
+      "file": "ISS-64 Valencia, Spain.jpg",
+      "lookalikes": ["Seville", "Barcelona", "Bilbao"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "vilnius",
+      "name": "Vilnius",
+      "file": "Vilnius 22.jpg",
+      "lookalikes": ["Nicosia", "Valletta", "Riga"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "warsaw",
+      "name": "Warsaw",
+      "file": "Warsaw - Warszawa - Landsat 8 - OLI instrument - 2013-09-08.jpg",
+      "lookalikes": ["Gdansk", "Wroclaw", "Kraków"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "xiamen",
+      "name": "Xiamen",
+      "file": "ISS-60 Xiamen on China's southeast coast (cropped).jpg",
+      "lookalikes": ["Xi’an", "Beijing", "Shanghai"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "yerevan",
+      "name": "Yerevan",
+      "file": "Yerevan, Armenia Astronaut Image.jpg",
+      "lookalikes": ["Tbilisi", "Tashkent", "Samarkand"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "zagreb",
+      "name": "Zagreb",
+      "file": "Zagreb, Croatia.jpg",
+      "lookalikes": ["Ljubljana", "Bucharest", "Belgrade"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
     }
   ],
   "skylinerot": [
@@ -842,6 +2244,2016 @@
       "file": "Karachi Skyline 2025.jpg",
       "distractors": ["mumbai", "delhi", "dubai"],
       "detailFocus": [50, 55]
+    },
+    {
+      "id": "aarhus",
+      "name": "Aarhus",
+      "file": "Your rainbow panorama på taget af ARoS Aarhus Kunstmuseum.jpg",
+      "lookalikes": ["Copenhagen", "Oslo", "Stockholm"],
+      "detailFocus": [50, 60],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "abidjan",
+      "name": "Abidjan",
+      "file": "Abidjan Skyline - 2.jpg",
+      "lookalikes": ["Douala", "Lagos", "Libreville"],
+      "detailFocus": [50, 84],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "adelaide",
+      "name": "Adelaide",
+      "file": "Adelaide skyline, December 2022.jpg",
+      "lookalikes": ["Brisbane", "Canberra", "Darwin"],
+      "detailFocus": [50, 24],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "agadir",
+      "name": "Agadir",
+      "file": "Panorama Marina Agadir 2020.jpg",
+      "lookalikes": ["Benghazi", "Tripoli", "Tunis"],
+      "detailFocus": [50, 63],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "antananarivo",
+      "name": "Antananarivo",
+      "file": "Panorama of Antananarivo (3953594664).jpg",
+      "lookalikes": ["Maputo", "Port Louis", "Durban"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "antwerp",
+      "name": "Antwerp",
+      "file": "Panorama-view-Antwerp.jpg",
+      "lookalikes": ["Bruges", "Brussels", "Ghent"],
+      "detailFocus": [50, 100],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "arequipa",
+      "name": "Arequipa",
+      "file": "Arequipa Panorama Cityscape.jpg",
+      "lookalikes": ["Cusco", "Bogotá", "Cali"],
+      "detailFocus": [50, 97],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "asuncion",
+      "name": "Asunción",
+      "file": "Panorama nuevo centro de Asunción.png",
+      "lookalikes": ["Montevideo", "Rosario, Argentina", "Córdoba, Argentina"],
+      "detailFocus": [50, 41],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "aswan",
+      "name": "Aswan",
+      "file": "Aswan Nile Panorama R02.jpg",
+      "lookalikes": ["Cairo", "Luxor", "Alexandria"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "baku",
+      "name": "Baku",
+      "file": "Baku Skyline (221090125).jpeg",
+      "lookalikes": ["Yerevan", "Tbilisi", "Tashkent"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "baltimore",
+      "name": "Baltimore",
+      "file": "Baltimore Inner Harbor Skyline Night Panorama.jpg",
+      "lookalikes": ["Hartford", "Norfolk, Virginia", "Philadelphia"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bandung",
+      "name": "Bandung",
+      "file": "Bandung Pasupati Skyline.jpg",
+      "lookalikes": ["Cebu City", "Da Nang", "Hue"],
+      "detailFocus": [50, 100],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "beirut",
+      "name": "Beirut",
+      "file": "Beirut skyline, Beirut, Lebanon.jpg",
+      "lookalikes": ["Damascus", "Jerusalem", "Aleppo"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "belem",
+      "name": "Belém",
+      "file": "Belém Brazil panorama 01.jpg",
+      "lookalikes": ["Belo Horizonte", "Brasilia", "Curitiba"],
+      "detailFocus": [50, 16],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "belo-horizonte",
+      "name": "Belo Horizonte",
+      "file": "Panorama de Belo Horizonte 2.0.jpg",
+      "lookalikes": ["Brasilia", "Curitiba", "Fortaleza"],
+      "detailFocus": [50, 7],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bergen",
+      "name": "Bergen",
+      "file": "Bergen city centre and surroundings Panorama edited.jpg",
+      "lookalikes": ["Trondheim", "Tampere", "Helsinki"],
+      "detailFocus": [50, 63],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bhopal",
+      "name": "Bhopal",
+      "file": "Katara Hills, Suburbs of Bhopal, India 6.jpg",
+      "lookalikes": ["Lucknow", "Mumbai", "Delhi"],
+      "detailFocus": [90, 63],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bilbao",
+      "name": "Bilbao",
+      "file": "Mirando Hacia Bilbao (241189283).jpeg",
+      "lookalikes": ["Granada", "Málaga", "Valencia"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "birmingham",
+      "name": "Birmingham",
+      "file": "Panorama of Birmingham.jpg",
+      "lookalikes": ["Bristol", "Cardiff", "Cork"],
+      "detailFocus": [50, 65],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bishkek",
+      "name": "Bishkek",
+      "file": "Bishkek City.jpg",
+      "lookalikes": ["Sofia", "Skopje", "Sarajevo"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bologna",
+      "name": "Bologna",
+      "file": "Bologna, panorama (W).jpg",
+      "lookalikes": ["Como, Italy", "Florence", "Genoa"],
+      "detailFocus": [50, 33],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "file": "Panorama of Bristol (cropped).jpg",
+      "lookalikes": ["Cardiff", "Cork", "Dublin"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bruges",
+      "name": "Bruges",
+      "file": "Panorama-view-Bruges.jpg",
+      "lookalikes": ["Brussels", "Ghent", "Utrecht"],
+      "detailFocus": [50, 93],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "brussels",
+      "name": "Brussels",
+      "file": "Brussels panorama (9376295145).jpg",
+      "lookalikes": ["Ghent", "Utrecht", "The Hague"],
+      "detailFocus": [50, 63],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bucharest",
+      "name": "Bucharest",
+      "file": "Bucharest - view from Hotel Epoque pano 01.jpg",
+      "lookalikes": ["Belgrade", "Bishkek", "Sofia"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "busan",
+      "name": "Busan",
+      "file": "Gwangandaegyo Bridge in Busan, South Korea (iau2207b).tiff",
+      "lookalikes": ["Daegu", "Daejeon", "Gwangju"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "calgary",
+      "name": "Calgary",
+      "file": "Calgary Skyline Panorama Sunset From Nose Hill (Oct-27-2018).jpg",
+      "lookalikes": ["Edmonton", "Halifax", "London, Ontario"],
+      "detailFocus": [50, 50],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cali",
+      "name": "Cali",
+      "file": "Teatro Municipal de Cali -Panorama-.JPG",
+      "lookalikes": ["Guayaquil", "La Paz", "Lima"],
+      "detailFocus": [50, 40],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "caracas",
+      "name": "Caracas",
+      "file": "Panoramic view of Caracas night.jpg",
+      "lookalikes": ["Bogotá", "Medellín", "Quito"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cebu-city",
+      "name": "Cebu City",
+      "file": "Panorama-Cebu-City.jpg",
+      "lookalikes": ["Da Nang", "Hue", "Kota Kinabalu"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chennai",
+      "name": "Chennai",
+      "file": "Chennai Skyline Anna Salai.jpg",
+      "lookalikes": ["Kochi", "Kolkata", "Hyderabad, India"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chittagong",
+      "name": "Chittagong",
+      "file": "Jamboree Park with Agrabad commercial area in background Chittagong panorama 1.jpg",
+      "lookalikes": ["Kathmandu", "Colombo", "Dhaka"],
+      "detailFocus": [50, 97],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "christchurch",
+      "name": "Christchurch",
+      "file": "Panorama of northern parts of Christchurch Central City, New Zealand.jpg",
+      "lookalikes": ["Dunedin", "Queenstown", "Wellington"],
+      "detailFocus": [0, 24],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "coimbra",
+      "name": "Coimbra",
+      "file": "Coimbra November 2012-1.jpg",
+      "lookalikes": ["Lisbon", "Faro", "Porto"],
+      "detailFocus": [50, 37],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "colombo",
+      "name": "Colombo",
+      "file": "Colombo aerial Pano (30073905755).jpg",
+      "lookalikes": ["Dhaka", "Chittagong", "Kathmandu"],
+      "detailFocus": [50, 84],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rosario-argentina",
+      "name": "Rosario, Argentina",
+      "file": "Monumento a la Bandera Argentina y panorama de Rosario 2009-11-04.jpg",
+      "lookalikes": ["Córdoba, Argentina", "Mendoza", "Buenos Aires"],
+      "detailFocus": [50, 3],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cordoba-argentina",
+      "name": "Córdoba, Argentina",
+      "file": "Skyline of Nueva Cordoba neighborhood Cordoba city, Argentina 2013-02-24.jpg",
+      "lookalikes": ["Mendoza", "Buenos Aires", "Asunción"],
+      "detailFocus": [50, 100],
+      "thumbnailWidth": 1500,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "cork",
+      "name": "Cork",
+      "file": "View of Cork City from Bell's Field, September 2025 02.jpg",
+      "lookalikes": ["Dublin", "Edinburgh", "Glasgow"],
+      "detailFocus": [50, 93],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "curitiba",
+      "name": "Curitiba",
+      "file": "Curitiba skyline (Nov 28, 2005).jpg",
+      "lookalikes": ["Fortaleza", "Maceió", "Manaus"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cusco",
+      "name": "Cusco",
+      "file": "Cusco skyline - October 2025.jpg",
+      "lookalikes": ["Bogotá", "Cali", "Guayaquil"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "da-nang",
+      "name": "Da Nang",
+      "file": "Bright Da Nang skyline (Unsplash).jpg",
+      "lookalikes": ["Hue", "Kota Kinabalu", "Kuching"],
+      "detailFocus": [50, 76],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "daegu",
+      "name": "Daegu",
+      "file": "Daegu Apartments Panorama.jpg",
+      "lookalikes": ["Daejeon", "Gwangju", "Seoul"],
+      "detailFocus": [50, 16],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dakar",
+      "name": "Dakar",
+      "file": "Dakar - Panorama urbain.jpg",
+      "lookalikes": ["Abidjan", "Douala", "Lagos"],
+      "detailFocus": [50, 37],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dallas",
+      "name": "Dallas",
+      "file": "Dallas Skyline at Dusk.jpg",
+      "lookalikes": ["El Paso", "Fort Worth", "Houston"],
+      "detailFocus": [50, 71],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "damascus",
+      "name": "Damascus",
+      "file": "Syria, Panorama of Damascus at sunset.jpg",
+      "lookalikes": ["Jerusalem", "Aleppo", "Amman"],
+      "detailFocus": [50, 100],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "detroit",
+      "name": "Detroit",
+      "file": "Detroit Skyline Panorama from Riverwalk 2026-04-28 1251.jpg",
+      "lookalikes": ["Indianapolis", "Jacksonville", "Kansas City"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dortmund",
+      "name": "Dortmund",
+      "file": "Panorama Skyline Dortmund.jpg",
+      "lookalikes": ["Dresden", "Düsseldorf", "Stuttgart"],
+      "detailFocus": [50, 0],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "douala",
+      "name": "Douala",
+      "file": "Panorama-Douala-20141203 154218-PANO.jpg",
+      "lookalikes": ["Lagos", "Libreville", "Luanda"],
+      "detailFocus": [50, 41],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dublin",
+      "name": "Dublin",
+      "file": "Cityscape At Sunset Dublin Ireland Cityscape Photography (179394129).jpeg",
+      "lookalikes": ["Edinburgh", "Glasgow", "Leeds"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dunedin",
+      "name": "Dunedin",
+      "file": "Dunedin cbd skyline.jpg",
+      "lookalikes": ["Queenstown", "Wellington", "Auckland"],
+      "detailFocus": [50, 76],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dushanbe",
+      "name": "Dushanbe",
+      "file": "Panorama of Dushanbe.jpg",
+      "lookalikes": ["Baku", "Yerevan", "Tbilisi"],
+      "detailFocus": [50, 41],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dusseldorf",
+      "name": "Düsseldorf",
+      "file": "Düsseldorf, Medienhafen -- 2015 -- 8143-7.jpg",
+      "lookalikes": ["Stuttgart", "Frankfurt", "Hamburg"],
+      "detailFocus": [50, 37],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "edmonton",
+      "name": "Edmonton",
+      "file": "Walterdale Bridge into downtown Edmonton, Alberta, 2026-09-26.jpg",
+      "lookalikes": ["Halifax", "London, Ontario", "Ottawa"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "el-paso",
+      "name": "El Paso",
+      "file": "Skyline Juárez-El Paso.jpg",
+      "lookalikes": ["Fort Worth", "Houston", "San Antonio"],
+      "detailFocus": [50, 40],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "erbil",
+      "name": "Erbil",
+      "file": "Citadel of Erbil - panorama (2).jpg",
+      "lookalikes": ["Isfahan", "Mashhad", "Mecca"],
+      "detailFocus": [50, 46],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "como-italy",
+      "name": "Como, Italy",
+      "file": "Brunate - Panorama dal Faro Voltiano.jpg",
+      "lookalikes": ["Florence", "Genoa", "Milan"],
+      "detailFocus": [50, 100],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "geneva",
+      "name": "Geneva",
+      "file": "Geneva from Mount Salève.jpg",
+      "lookalikes": ["Prague", "Vienna", "Zurich"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "genoa",
+      "name": "Genoa",
+      "file": "Genoa - panorama 2.jpg",
+      "lookalikes": ["Milan", "Naples", "Palermo"],
+      "detailFocus": [50, 76],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ghent",
+      "name": "Ghent",
+      "file": "Panorama of Ghent, Belgium.jpg",
+      "lookalikes": ["Utrecht", "The Hague", "Rotterdam"],
+      "detailFocus": [50, 76],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "glasgow",
+      "name": "Glasgow",
+      "file": "Glasgow - aerial - panorama - 2025-04-17 04.jpg",
+      "lookalikes": ["Leeds", "Limerick", "Liverpool"],
+      "detailFocus": [50, 63],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "gold-coast",
+      "name": "Gold Coast",
+      "file": "The southwards panorama of Gold Coast taken from Q1 Skypoint onMar 13, 2019.jpeg",
+      "lookalikes": ["Sydney", "Melbourne", "Adelaide"],
+      "detailFocus": [50, 63],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "granada",
+      "name": "Granada",
+      "file": "Night panorama of Granada.jpg",
+      "lookalikes": ["Málaga", "Valencia", "Seville"],
+      "detailFocus": [50, 93],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "groningen",
+      "name": "Groningen",
+      "file": "Groningen skyline.jpg",
+      "lookalikes": ["Leeuwarden", "Assen", "Zwolle"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "guangzhou",
+      "name": "Guangzhou",
+      "file": "Guangzhou dusk panorama.jpg",
+      "lookalikes": ["Hangzhou", "Macau", "Nanjing"],
+      "detailFocus": [88, 35],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "guayaquil",
+      "name": "Guayaquil",
+      "file": "Guayaquil Panorama (6719953183).jpg",
+      "lookalikes": ["La Paz", "Lima", "Medellín"],
+      "detailFocus": [75, 55],
+      "thumbnailWidth": 1500,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "gwangju",
+      "name": "Gwangju",
+      "file": "Gwangju city - view apts.jpg",
+      "lookalikes": ["Seoul", "Incheon", "Busan"],
+      "detailFocus": [50, 93],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "halifax",
+      "name": "Halifax",
+      "file": "2022-08-15 01 Wide angle view of Halifax skyline, Nova Scotia, Canada.jpg",
+      "lookalikes": ["London, Ontario", "Ottawa", "Québec City"],
+      "detailFocus": [50, 50],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hartford",
+      "name": "Hartford",
+      "file": "Hartford Winter Panorama (5383570658).jpg",
+      "lookalikes": [
+        "Norfolk, Virginia",
+        "Philadelphia",
+        "Portsmouth, Virginia"
+      ],
+      "detailFocus": [0, 80],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "helsinki",
+      "name": "Helsinki",
+      "file": "Finland, Uusimaa, Helsinki - Basin of Hietalahti WMID4792869.jpg",
+      "lookalikes": ["Aarhus", "Copenhagen", "Oslo"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hobart",
+      "name": "Hobart",
+      "file": "Hobart from Mount Wellington Panorama 1.jpg",
+      "lookalikes": ["Perth", "Gold Coast", "Sydney"],
+      "detailFocus": [50, 97],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "honolulu",
+      "name": "Honolulu",
+      "file": "Waikiki, Honolulu Panorama (16191692896).jpg",
+      "lookalikes": ["Suva", "Papeete", "Nouméa"],
+      "detailFocus": [50, 41],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "houston",
+      "name": "Houston",
+      "file": "Houston skyline panorama.jpg",
+      "lookalikes": ["San Antonio", "Austin", "Dallas"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "jacksonville",
+      "name": "Jacksonville",
+      "file": "Jacksonville Skyline Night Panorama Digon3.jpg",
+      "lookalikes": ["Kansas City", "Madison", "Memphis"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "jeddah",
+      "name": "Jeddah",
+      "file": "Jeddah North Skyline.png",
+      "lookalikes": ["Sharjah", "Erbil", "Isfahan"],
+      "detailFocus": [50, 84],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "juneau",
+      "name": "Juneau",
+      "file": "Downtown Juneau, Alaska at night.jpg",
+      "lookalikes": ["Seattle", "Portland, Oregon", "Anchorage"],
+      "detailFocus": [50, 70],
+      "thumbnailWidth": 1500,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "kabul",
+      "name": "Kabul",
+      "file": "Kabul-Pano By Dani.jpg",
+      "lookalikes": ["Karachi", "Lahore", "Rawalpindi"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kampala",
+      "name": "Kampala",
+      "file": "Kampala sunset 20221101.jpg",
+      "lookalikes": ["Khartoum", "Kigali", "Lusaka"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kaohsiung",
+      "name": "Kaohsiung",
+      "file": "Kaohsiung, Taiwan night cityscape panorama 2016.jpg",
+      "lookalikes": ["Taichung", "Tainan", "Taipei"],
+      "detailFocus": [50, 100],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kobe",
+      "name": "Kobe",
+      "file": "Views from Venus Bridge in Kobe 002.jpg",
+      "lookalikes": ["Kyoto", "Nagasaki", "Nagoya"],
+      "detailFocus": [50, 97],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kochi",
+      "name": "Kochi",
+      "file": "Panorama of MG Road near Kochi Shipyard.jpg",
+      "lookalikes": ["Kolkata", "Hyderabad, India", "Bhopal"],
+      "detailFocus": [100, 55],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kolkata",
+      "name": "Kolkata",
+      "file": "Kolkata skyline from Howrah cropped.jpg",
+      "lookalikes": ["Hyderabad, India", "Bhopal", "Lucknow"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kota-kinabalu",
+      "name": "Kota Kinabalu",
+      "file": "Panorama of Greater Kota Kinabalu.jpg",
+      "lookalikes": ["Kuching", "Luang Prabang", "Phnom Penh"],
+      "detailFocus": [50, 71],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "krakow",
+      "name": "Kraków",
+      "file": "Kraków skyline at dusk with sightseeing balloon (2024).jpg",
+      "lookalikes": ["Łódź", "Poznań", "Warsaw"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kuching",
+      "name": "Kuching",
+      "file": "Panorama of Kuching.jpg",
+      "lookalikes": ["Luang Prabang", "Phnom Penh", "Semarang"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kuwait-city",
+      "name": "Kuwait City",
+      "file": "Kuwait City skyline (39710595225).jpg",
+      "lookalikes": ["Manama", "Dammam", "Basra"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "la-paz",
+      "name": "La Paz",
+      "file": "Panorama La Paz, Bolivia (24473584779).jpg",
+      "lookalikes": ["Lima", "Medellín", "Quito"],
+      "detailFocus": [50, 50],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lagos",
+      "name": "Lagos",
+      "file": "Lagos skyline with marina.jpg",
+      "lookalikes": ["Libreville", "Luanda", "Yaoundé"],
+      "detailFocus": [50, 93],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "leeds",
+      "name": "Leeds",
+      "file": "New Station Street Panorama, Leeds - geograph.org.uk - 1365747.jpg",
+      "lookalikes": ["Limerick", "Liverpool", "Manchester"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "limerick",
+      "name": "Limerick",
+      "file": "Panorama of Georgian Architecture - Limerick - Ireland (29681690638).jpg",
+      "lookalikes": ["Liverpool", "Manchester", "Newcastle upon Tyne"],
+      "detailFocus": [50, 40],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "liverpool",
+      "name": "Liverpool",
+      "file": "Liverpool Waterfront Sunrise.jpg",
+      "lookalikes": ["Manchester", "Newcastle upon Tyne", "Oxford"],
+      "detailFocus": [50, 50],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ljubljana",
+      "name": "Ljubljana",
+      "file": "Ljubljana - night skyline.jpg",
+      "lookalikes": ["Bucharest", "Belgrade", "Bishkek"],
+      "detailFocus": [50, 20],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "london-ontario",
+      "name": "London, Ontario",
+      "file": "London Ontario Skyline Panorama.jpg",
+      "lookalikes": ["Ottawa", "Québec City", "Winnipeg"],
+      "detailFocus": [50, 76],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "luanda",
+      "name": "Luanda",
+      "file": "Panorama baixa Luanda.JPG",
+      "lookalikes": ["Yaoundé", "Accra", "Dakar"],
+      "detailFocus": [50, 84],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "luang-prabang",
+      "name": "Luang Prabang",
+      "file": "Luang Prabang pano Wikimedia Commons.jpg",
+      "lookalikes": ["Phnom Penh", "Semarang", "Surabaya"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "luxembourg-city",
+      "name": "Luxembourg City",
+      "file": "Luxembourg City Landscape Cityscape Panorama.jpg",
+      "lookalikes": ["Geneva", "Prague", "Vienna"],
+      "detailFocus": [50, 50],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon",
+      "file": "Skyline Lyon.jpg",
+      "lookalikes": ["Marseille", "Nantes", "Strasbourg"],
+      "detailFocus": [50, 35],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "macau",
+      "name": "Macau",
+      "file": "Panorama of Macau Peninsula2021.jpg",
+      "lookalikes": ["Nanjing", "Qingdao", "Shenzhen"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "madison",
+      "name": "Madison",
+      "file": "Madison, WI skyline panorama from WI capitol.jpg",
+      "lookalikes": ["Memphis", "Milwaukee", "Minneapolis"],
+      "detailFocus": [80, 55],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "malaga",
+      "name": "Málaga",
+      "file": "Malaga Night Panorama.jpg",
+      "lookalikes": ["Valencia", "Seville", "Barcelona"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "manama",
+      "name": "Manama",
+      "file": "Manama Manama Skyline 13.jpg",
+      "lookalikes": ["Dammam", "Basra", "Baghdad"],
+      "detailFocus": [50, 60],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "manaus",
+      "name": "Manaus",
+      "file": "Skyline Manaus City.jpg",
+      "lookalikes": ["Porto Alegre", "Recife", "São Paulo"],
+      "detailFocus": [50, 37],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "marseille",
+      "name": "Marseille",
+      "file": "Marseille Vieux Port Night.jpg",
+      "lookalikes": ["Nantes", "Strasbourg", "Toulouse"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hyderabad-india",
+      "name": "Hyderabad, India",
+      "file": "Indian Mecca Masjid.jpg",
+      "lookalikes": ["Bhopal", "Lucknow", "Mumbai"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "medellin",
+      "name": "Medellín",
+      "file": "Medellin Panorama.jpg",
+      "lookalikes": ["Quito", "Arequipa", "Cusco"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "memphis",
+      "name": "Memphis",
+      "file": "Memphis skyline from the air.jpg",
+      "lookalikes": ["Milwaukee", "Minneapolis", "Nashville"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "mendoza",
+      "name": "Mendoza",
+      "file": "Vista del microcentro de Mendoza.jpg",
+      "lookalikes": ["Buenos Aires", "Asunción", "Montevideo"],
+      "detailFocus": [50, 40],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "milan",
+      "name": "Milan",
+      "file": "Milan skyline skyscrapers of Porta Nuova business district (cropped).jpg",
+      "lookalikes": ["Naples", "Palermo", "Trieste"],
+      "detailFocus": [50, 84],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "milwaukee",
+      "name": "Milwaukee",
+      "file": "Milwaukee Wisconsin pano.jpg",
+      "lookalikes": ["Minneapolis", "Nashville", "Oklahoma City"],
+      "detailFocus": [50, 71],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "monterrey",
+      "name": "Monterrey",
+      "file": "Monterrey pano campestre (18135627388).jpg",
+      "lookalikes": ["Tijuana", "Mexico City", "Puebla"],
+      "detailFocus": [77, 77],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nagasaki",
+      "name": "Nagasaki",
+      "file": "Nagasaki night pano from Glover Garden.jpg",
+      "lookalikes": ["Nagoya", "Sendai", "Tokyo"],
+      "detailFocus": [50, 63],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nagoya",
+      "name": "Nagoya",
+      "file": "Nagoya Night View.jpg",
+      "lookalikes": ["Sendai", "Tokyo", "Osaka"],
+      "detailFocus": [50, 84],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nanjing",
+      "name": "Nanjing",
+      "file": "Nanjing Panorama.jpg",
+      "lookalikes": ["Qingdao", "Shenzhen", "Tianjin"],
+      "detailFocus": [50, 71],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nantes",
+      "name": "Nantes",
+      "file": "Château Nantes inondation 2026 - panorama - 03.jpg",
+      "lookalikes": ["Strasbourg", "Toulouse", "Paris"],
+      "detailFocus": [50, 30],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "naples",
+      "name": "Naples",
+      "file": "Panorama view of bay and the city Naples, Campania, Italy, May 2005 (52104979928).jpg",
+      "lookalikes": ["Palermo", "Trieste", "Turin"],
+      "detailFocus": [50, 37],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nashville",
+      "name": "Nashville",
+      "file": "Nashville pano Opry Broadway.jpg",
+      "lookalikes": ["Oklahoma City", "Orlando", "St. Louis"],
+      "detailFocus": [50, 40],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "newcastle-upon-tyne",
+      "name": "Newcastle upon Tyne",
+      "file": "Newcastle-upon-Tyne-bridges-and-skyline panorama.jpg",
+      "lookalikes": ["Oxford", "Birmingham", "Bristol"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nicosia",
+      "name": "Nicosia",
+      "file": "Nicosia panorama in evening.JPG",
+      "lookalikes": ["Valletta", "Riga", "Reykjavík"],
+      "detailFocus": [50, 29],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "orlando",
+      "name": "Orlando",
+      "file": "Orlando Panorama.jpg",
+      "lookalikes": ["St. Louis", "Tampa", "Tulsa"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "oxford",
+      "name": "Oxford",
+      "file": "Oxford Skyline Panorama from St Mary's Church - Oct 2006 (banner esVoy).jpg",
+      "lookalikes": ["Birmingham", "Bristol", "Cardiff"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "palermo",
+      "name": "Palermo",
+      "file": "Palermo square – Panorama (Andreas Mischok via Poly Haven).jpg",
+      "lookalikes": ["Trieste", "Turin", "Verona"],
+      "detailFocus": [50, 33],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "panama-city",
+      "name": "Panama City",
+      "file": "Panama City Skyline 180107.jpg",
+      "lookalikes": ["Paramaribo", "Port of Spain", "San Juan, Puerto Rico"],
+      "detailFocus": [50, 55],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "philadelphia",
+      "name": "Philadelphia",
+      "file": "Philadelphia from South Street Bridge July 2016 panorama 2.jpg",
+      "lookalikes": [
+        "Portsmouth, Virginia",
+        "Richmond, Virginia",
+        "Rochester, New York"
+      ],
+      "detailFocus": [50, 33],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "phnom-penh",
+      "name": "Phnom Penh",
+      "file": "Skyline of Phnom Penh.jpg",
+      "lookalikes": ["Semarang", "Surabaya", "Bandung"],
+      "detailFocus": [50, 50],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pittsburgh",
+      "name": "Pittsburgh",
+      "file": "Pittsburgh skyline panorama daytime.jpg",
+      "lookalikes": ["Atlanta", "Charleston, West Virginia", "Cleveland"],
+      "detailFocus": [50, 41],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "port-louis",
+      "name": "Port Louis",
+      "file": "Port Louis Waterfront Panorama (4920283511).jpg",
+      "lookalikes": ["Durban", "Antananarivo", "Maputo"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "port-of-spain",
+      "name": "Port of Spain",
+      "file": "Port of Spain with Queen's Park Savannah panorama.jpg",
+      "lookalikes": [
+        "San Juan, Puerto Rico",
+        "San José, Costa Rica",
+        "Santo Domingo"
+      ],
+      "detailFocus": [50, 50],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "qingdao",
+      "name": "Qingdao",
+      "file": "Qingdao Cityscape.jpg",
+      "lookalikes": ["Shenzhen", "Tianjin", "Xiamen"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "quebec-city",
+      "name": "Québec City",
+      "file": "Château Frontenac after a freezing rain day in Quebec city.jpg",
+      "lookalikes": ["Winnipeg", "Montreal", "Toronto"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "reykjavik",
+      "name": "Reykjavík",
+      "file": "Panorama of Reykjavík and Hallgrímskirkja.jpg",
+      "lookalikes": ["Tallinn", "Vilnius", "Nicosia"],
+      "detailFocus": [50, 37],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "richmond-virginia",
+      "name": "Richmond, Virginia",
+      "file": "Richmond Virginia Skyline (3160434684).jpg",
+      "lookalikes": ["Rochester, New York", "Boston", "New York"],
+      "detailFocus": [50, 40],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "salt-lake-city",
+      "name": "Salt Lake City",
+      "file": "Salt Lake City Panorama.jpg",
+      "lookalikes": ["Albuquerque", "Phoenix", "Tucson"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "san-diego",
+      "name": "San Diego",
+      "file": "San Diego Reflecting Pond.jpg",
+      "lookalikes": ["Fresno", "Santa Barbara", "Sacramento"],
+      "detailFocus": [50, 50],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "san-juan-puerto-rico",
+      "name": "San Juan, Puerto Rico",
+      "file": "Skyline of San Juan, Puerto Rico (2016).jpg",
+      "lookalikes": ["San José, Costa Rica", "Santo Domingo", "Managua"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sao-paulo",
+      "name": "São Paulo",
+      "file": "Panoramic view of Ibirapuera Park, São Paulo, Brazil.jpg",
+      "lookalikes": ["Belém", "Belo Horizonte", "Brasilia"],
+      "detailFocus": [50, 97],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sendai",
+      "name": "Sendai",
+      "file": "Sendai City Panorama from Atago Shrine 2010-06-06.jpg",
+      "lookalikes": ["Tokyo", "Osaka", "Hiroshima"],
+      "detailFocus": [50, 97],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sharjah",
+      "name": "Sharjah",
+      "file": "Sharjah Skyline on Noor Mosque road.jpg",
+      "lookalikes": ["Erbil", "Isfahan", "Mashhad"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "shenzhen",
+      "name": "Shenzhen",
+      "file": "The panorama of Futian Shenzhen.jpg",
+      "lookalikes": ["Tianjin", "Xiamen", "Xi’an"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "skopje",
+      "name": "Skopje",
+      "file": "Skopje panorama 2.jpg",
+      "lookalikes": ["Sarajevo", "Tirana", "Zagreb"],
+      "detailFocus": [50, 71],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "stuttgart",
+      "name": "Stuttgart",
+      "file": "Stuttgart Panorama Pragsattel.jpg",
+      "lookalikes": ["Frankfurt", "Hamburg", "Munich"],
+      "detailFocus": [50, 16],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sucre",
+      "name": "Sucre",
+      "file": "20170805 Bolivia 1128+31 Pano crop Sucre sRGB (37926300676).jpg",
+      "lookalikes": ["Cochabamba", "Potosí", "La Paz"],
+      "detailFocus": [93, 7],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tabriz",
+      "name": "Tabriz",
+      "file": "Panorama of Tabriz.jpg",
+      "lookalikes": ["Tehran", "Isfahan", "Shiraz"],
+      "detailFocus": [50, 50],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tainan",
+      "name": "Tainan",
+      "file": "Panorama of Day Tainan.jpg",
+      "lookalikes": ["Taipei", "Kaohsiung", "Taichung"],
+      "detailFocus": [50, 97],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tallinn",
+      "name": "Tallinn",
+      "file": "Tallinn-panorama-2011.jpg",
+      "lookalikes": ["Vilnius", "Nicosia", "Valletta"],
+      "detailFocus": [50, 63],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tampa",
+      "name": "Tampa",
+      "file": "Red Bull Flugtag near downtown Tampa, Florida on July 19, 2008 (panorama).jpg",
+      "lookalikes": ["Tulsa", "Pittsburgh", "Atlanta"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tampere",
+      "name": "Tampere",
+      "file": "Tampere savupiiput panorama 150616.png",
+      "lookalikes": ["Helsinki", "Aarhus", "Copenhagen"],
+      "detailFocus": [50, 63],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tegucigalpa",
+      "name": "Tegucigalpa",
+      "file": "A panorama of Tegucigalpa, Honduras.jpg",
+      "lookalikes": ["Guatemala City", "Havana", "Kingston, Jamaica"],
+      "detailFocus": [50, 100],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tehran",
+      "name": "Tehran",
+      "file": "Tehran in a clean day.jpg",
+      "lookalikes": ["Riyadh", "Jeddah", "Sharjah"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tianjin",
+      "name": "Tianjin",
+      "file": "Tianjin city panorama-20150523-RM-100530.jpg",
+      "lookalikes": ["Xiamen", "Xi’an", "Beijing"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "toulouse",
+      "name": "Toulouse",
+      "file": "Panorama from pont Saint-Pierre in Toulouse - 2012-08-31.jpg",
+      "lookalikes": ["Paris", "Bordeaux", "Lille"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "trieste",
+      "name": "Trieste",
+      "file": "Trieste, veduta da nord 03.jpg",
+      "lookalikes": ["Turin", "Verona", "Bologna"],
+      "detailFocus": [76, 67],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "trondheim",
+      "name": "Trondheim",
+      "file": "Trondheim, panorama fra Byåsen.jpg",
+      "lookalikes": ["Tampere", "Helsinki", "Aarhus"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "turin",
+      "name": "Turin",
+      "file": "Turin banner1.jpg",
+      "lookalikes": ["Verona", "Bologna", "Como, Italy"],
+      "detailFocus": [50, 100],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ulaanbaatar",
+      "name": "Ulaanbaatar",
+      "file": "New Ulaanbaatar skyline (7341288738).jpg",
+      "lookalikes": ["Astana", "Almaty", "Bishkek"],
+      "detailFocus": [50, 71],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "valletta",
+      "name": "Valletta",
+      "file": "Panorama of Valletta.jpg",
+      "lookalikes": ["Riga", "Reykjavík", "Tallinn"],
+      "detailFocus": [50, 76],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "varanasi",
+      "name": "Varanasi",
+      "file": "Varanasi, panorama města.jpg",
+      "lookalikes": ["Lucknow", "Prayagraj", "Patna"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "verona",
+      "name": "Verona",
+      "file": "Panorama Verona di notte.jpg",
+      "lookalikes": ["Bologna", "Como, Italy", "Florence"],
+      "detailFocus": [50, 93],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "vilnius",
+      "name": "Vilnius",
+      "file": "Vilnius - Panorama 02.jpg",
+      "lookalikes": ["Nicosia", "Valletta", "Riga"],
+      "detailFocus": [50, 76],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "xiamen",
+      "name": "Xiamen",
+      "file": "Xiamen night cityscape 2018 - Flickr - Jaykhuang.jpg",
+      "lookalikes": ["Xi’an", "Beijing", "Shanghai"],
+      "detailFocus": [50, 97],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "xian",
+      "name": "Xi’an",
+      "file": "51514-Xian-Pano (27759087230).jpg",
+      "lookalikes": ["Beijing", "Shanghai", "Dalian"],
+      "detailFocus": [50, 3],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "yaounde",
+      "name": "Yaoundé",
+      "file": "Vue sur Yaoundé depuis le mont Fébé en octobre 1972.jpg",
+      "lookalikes": ["Accra", "Dakar", "Abidjan"],
+      "detailFocus": [50, 60],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "yerevan",
+      "name": "Yerevan",
+      "file": "Mount Ararat and the Yerevan skyline.jpg",
+      "lookalikes": ["Tbilisi", "Tashkent", "Samarkand"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "zagreb",
+      "name": "Zagreb",
+      "file": "Panorama Zagreb Rakete.JPG",
+      "lookalikes": ["Ljubljana", "Bucharest", "Belgrade"],
+      "detailFocus": [0, 41],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "atlanta",
+      "name": "Atlanta",
+      "file": "Panorama of the Atlanta skyline viewed from the Jackson Street Bridge, June 2015.jpg",
+      "lookalikes": [
+        "Charleston, West Virginia",
+        "Cleveland",
+        "Columbus, Ohio"
+      ],
+      "detailFocus": [16, 28],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "cardiff",
+      "name": "Cardiff",
+      "file": "Cardiff Panorama.jpg",
+      "lookalikes": ["Cork", "Dublin", "Edinburgh"],
+      "detailFocus": [50, 71],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "cleveland",
+      "name": "Cleveland",
+      "file": "Cleveland Skyline (27346820161).jpg",
+      "lookalikes": ["Columbus, Ohio", "Detroit", "Indianapolis"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "daejeon",
+      "name": "Daejeon",
+      "file": "Cityscape of Daejeon from Gyejoksan.jpg",
+      "lookalikes": ["Gwangju", "Seoul", "Incheon"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "denver",
+      "name": "Denver",
+      "file": "Denver Skyline Panorama from Barnum Park.jpg",
+      "lookalikes": ["Santa Fe", "Salt Lake City", "Albuquerque"],
+      "detailFocus": [50, 40],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "dhaka",
+      "name": "Dhaka",
+      "file": "Cityscape of Dhaka.PANO.jpg",
+      "lookalikes": ["Chittagong", "Kathmandu", "Colombo"],
+      "detailFocus": [33, 59],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "fes",
+      "name": "Fez",
+      "file": "Panorama of Fes (5364676502).jpg",
+      "lookalikes": ["Agadir", "Benghazi", "Tripoli"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "florence",
+      "name": "Florence",
+      "file": "Panorama of the Florence skyline at sunset.jpg",
+      "lookalikes": ["Genoa", "Milan", "Naples"],
+      "detailFocus": [50, 76],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "fresno",
+      "name": "Fresno",
+      "file": "Downtown Fresno (2).JPG",
+      "lookalikes": ["Santa Barbara", "Sacramento", "Los Angeles"],
+      "detailFocus": [50, 50],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "hiroshima",
+      "name": "Hiroshima",
+      "file": "Hiroshima Castle panorama view.jpg",
+      "lookalikes": ["Kobe", "Kyoto", "Nagasaki"],
+      "detailFocus": [85, 0],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "indianapolis",
+      "name": "Indianapolis",
+      "file": "Panorama of downtown Indianapolis skyline, looking northeast.jpg",
+      "lookalikes": ["Jacksonville", "Kansas City", "Madison"],
+      "detailFocus": [50, 41],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "kathmandu",
+      "name": "Kathmandu",
+      "file": "Kathmandu valley Horizon view.jpg",
+      "lookalikes": ["Colombo", "Dhaka", "Chittagong"],
+      "detailFocus": [50, 100],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "lahore",
+      "name": "Lahore",
+      "file": "Wazir Khan Mosque panorama - Lahore 2016.jpg",
+      "lookalikes": ["Rawalpindi", "Islamabad", "Kabul"],
+      "detailFocus": [50, 84],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "lodz",
+      "name": "Łódź",
+      "file": "Lodz panorama-srodmiescie.jpg",
+      "lookalikes": ["Poznań", "Warsaw", "Gdansk"],
+      "detailFocus": [50, 54],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "norfolk-virginia",
+      "name": "Norfolk, Virginia",
+      "file": "Norfolk, Virginia skyline.jpg",
+      "lookalikes": [
+        "Philadelphia",
+        "Portsmouth, Virginia",
+        "Richmond, Virginia"
+      ],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "ottawa",
+      "name": "Ottawa",
+      "file": "Ottawa Parliament Panorama.jpg",
+      "lookalikes": ["Québec City", "Winnipeg", "Montreal"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "perth",
+      "name": "Perth",
+      "file": "Perth (AU), View from Kings Park -- 2019 -- 0525-30.jpg",
+      "lookalikes": ["Gold Coast", "Sydney", "Melbourne"],
+      "detailFocus": [50, 100],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "file": "Phoenix Skyline.110701.jpg",
+      "lookalikes": ["Tucson", "Denver", "Santa Fe"],
+      "detailFocus": [50, 97],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "portland-oregon",
+      "name": "Portland, Oregon",
+      "file": "Portland, Oregon skyline Pano 2006 - Flickr Dawn Patrol.jpg",
+      "lookalikes": ["Anchorage", "Juneau", "Seattle"],
+      "detailFocus": [50, 41],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "poznan",
+      "name": "Poznań",
+      "file": "Panorama Poznań Łazarz 3.jpg",
+      "lookalikes": ["Warsaw", "Gdansk", "Wroclaw"],
+      "detailFocus": [50, 93],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "queenstown",
+      "name": "Queenstown",
+      "file": "Queenstown Panorama 02.jpg",
+      "lookalikes": ["Wellington", "Auckland", "Christchurch"],
+      "detailFocus": [0, 100],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "quito",
+      "name": "Quito",
+      "file": "Vista de Quito desde El Panecillo, Ecuador, 2015-07-22, DD 25-29 PAN.JPG",
+      "lookalikes": ["Arequipa", "Cusco", "Bogotá"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "riga",
+      "name": "Riga",
+      "file": "Riga Skyline Panorama, Latvia - Diliff.jpg",
+      "lookalikes": ["Reykjavík", "Tallinn", "Vilnius"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "rochester-new-york",
+      "name": "Rochester, New York",
+      "file": "High Falls of the Genesee panorama, Rochester, New York - 20190331.jpg",
+      "lookalikes": ["Boston", "New York", "Baltimore"],
+      "detailFocus": [50, 46],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "sacramento",
+      "name": "Sacramento",
+      "file": "Sacramento River Docks Panorama (26069889862).jpg",
+      "lookalikes": ["Los Angeles", "San Francisco", "San Diego"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "san-antonio",
+      "name": "San Antonio",
+      "file": "Downtown San Antonio Skyline Panorama.jpg",
+      "lookalikes": ["Austin", "Dallas", "El Paso"],
+      "detailFocus": [50, 89],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "san-salvador",
+      "name": "San Salvador",
+      "file": "San Salvador Panorama 2013.jpg",
+      "lookalikes": ["Tegucigalpa", "Guatemala City", "Havana"],
+      "detailFocus": [50, 59],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "semarang",
+      "name": "Semarang",
+      "file": "Panorama kota Semarang.jpg",
+      "lookalikes": ["Surabaya", "Bandung", "Cebu City"],
+      "detailFocus": [80, 60],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "seville",
+      "name": "Seville",
+      "file": "Panorama at the Plaza de España in Seville, Spain.jpg",
+      "lookalikes": ["Barcelona", "Bilbao", "Granada"],
+      "detailFocus": [50, 76],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "strasbourg",
+      "name": "Strasbourg",
+      "file": "Panorama, Strasbourg.jpg",
+      "lookalikes": ["Toulouse", "Paris", "Bordeaux"],
+      "detailFocus": [50, 41],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "surabaya",
+      "name": "Surabaya",
+      "file": "Panorama Sawah dan Surabaya Barat.jpg",
+      "lookalikes": ["Bandung", "Cebu City", "Da Nang"],
+      "detailFocus": [0, 50],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "the-hague",
+      "name": "The Hague",
+      "file": "The Hague Skyline Part I.jpg",
+      "lookalikes": ["Rotterdam", "Antwerp", "Bruges"],
+      "detailFocus": [50, 84],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "ushuaia",
+      "name": "Ushuaia",
+      "file": "AR-Ushuaia-pano-2.jpg",
+      "lookalikes": ["Punta Arenas", "Puerto Montt", "Valparaíso"],
+      "detailFocus": [50, 67],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "utrecht",
+      "name": "Utrecht",
+      "file": "Panorama of Utrecht.jpeg",
+      "lookalikes": ["The Hague", "Rotterdam", "Antwerp"],
+      "detailFocus": [50, 93],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "valparaiso",
+      "name": "Valparaíso",
+      "file": "Skyline of Valparaiso from Alegre Hill (West view Panorama 01 - Flat projection).jpg",
+      "lookalikes": ["Viña del Mar", "Concepción", "Puerto Montt"],
+      "detailFocus": [50, 80],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "windhoek",
+      "name": "Windhoek",
+      "file": "Windhoek Panorama Three Circles 20190518.jpg",
+      "lookalikes": ["Harare", "Pretoria", "Gaborone"],
+      "detailFocus": [50, 76],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
+    },
+    {
+      "id": "winnipeg",
+      "name": "Winnipeg",
+      "file": "Winnipeg panorama skyline.jpg",
+      "lookalikes": ["Montreal", "Toronto", "Vancouver"],
+      "detailFocus": [50, 63],
+      "thumbnailWidth": 2000,
+      "format": "webp",
+      "webpQuality": 87
     }
   ],
   "zoomrot": [
@@ -1366,6 +4778,2882 @@
       "file": "Peeler 01 Pengo.jpg",
       "detailFocus": [50, 50],
       "lookalikes": ["Razor", "Cheese slicer", "Bottle opener"]
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "file": "A_converter_free-bass_piano-accordion_and_a_Russian_bayan.jpg",
+      "detailFocus": [24, 20],
+      "lookalikes": ["Concertina", "Bandoneon", "Melodica"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "adjustable-spanner",
+      "name": "Adjustable spanner",
+      "file": "Adjustablewrenches.jpg",
+      "lookalikes": ["Socket wrench", "Combination spanners", "Locking pliers"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "almond",
+      "name": "Almond",
+      "file": "Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+      "lookalikes": ["Brazil nut", "Macadamia nut", "Pistachio"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "aloe-vera",
+      "name": "Aloe vera",
+      "file": "Aloe_vera_flower_inset.png",
+      "lookalikes": ["Agave", "Haworthia", "Gasteria"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "amethyst",
+      "name": "Amethyst",
+      "file": "Amatista_Laye_2.jpg",
+      "lookalikes": ["Quartz", "Fluorite", "Calcite"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "anchor",
+      "name": "Anchor",
+      "file": "Kotwica_SS_Poznań.JPG",
+      "lookalikes": ["Grappling hook", "Mooring cleat", "Bollard"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ant",
+      "name": "Ant",
+      "file": "Red_Ant_-_March_2025.jpg",
+      "lookalikes": ["Termite", "Aphid", "Flea"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "artichoke",
+      "name": "Artichoke",
+      "file": "Artichoke_J1.jpg",
+      "lookalikes": ["Brussels sprout", "Romanesco broccoli", "Broccoli"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "aubergine",
+      "name": "Aubergine",
+      "file": "Solanum_melongena_24_08_2012_(1).JPG",
+      "lookalikes": ["Zucchini", "Cucumber", "Bottle gourd"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bagel",
+      "name": "Bagel",
+      "file": "Bagel_with_sesame_3.jpg",
+      "lookalikes": ["Pretzel", "Doughnut", "Brioche"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "baguette",
+      "name": "Baguette",
+      "file": "Baguettes,_Paris,_France_-_panoramio.jpg",
+      "lookalikes": ["Ciabatta", "Sourdough loaf", "Breadstick"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ballpoint-pen",
+      "name": "Ballpoint pen",
+      "file": "03-BICcristal2008-03-26.jpg",
+      "lookalikes": ["Fountain pen", "Rollerball pen", "Fineliner"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bark",
+      "name": "Bark",
+      "file": "黑松_Pinus_thunbergii_20211007185113_01.jpg",
+      "lookalikes": ["Cork", "Petrified wood", "Driftwood"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "barley",
+      "name": "Barley",
+      "file": "Barley_(Hordeum_vulgare)_-_United_States_National_Arboretum_-_24_May_2009.jpg",
+      "lookalikes": ["Oat", "Rye", "Wheat"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "basil",
+      "name": "Basil",
+      "file": "Ocimum_basilicum_8zz.jpg",
+      "lookalikes": ["Oregano", "Mint", "Sage"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bay-leaf",
+      "name": "Bay leaf",
+      "file": "Bay_Leaves.JPG",
+      "lookalikes": ["Kaffir lime leaf", "Curry leaf", "Eucalyptus leaf"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "beetroot",
+      "name": "Beetroot",
+      "file": "Detroitdarkredbeets.png",
+      "lookalikes": ["Turnip", "Radish", "Parsnip"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "belt",
+      "name": "Belt",
+      "file": "Germany_Belt-and-Buckle-02.jpg",
+      "lookalikes": ["Strap", "Harness", "Lanyard"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bicycle-bell",
+      "name": "Bicycle bell",
+      "file": "Silver_Bicycle_bell_on_bicycle.jpg",
+      "lookalikes": ["Bicycle horn", "Bike light", "Bicycle reflector"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bicycle-pedal",
+      "name": "Bicycle pedal",
+      "file": "13-01-06-fahrradkram-05.jpg",
+      "lookalikes": ["Foot peg", "Crank arm", "Pedal cleat"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bicycle-pump",
+      "name": "Bicycle pump",
+      "file": "Bike_pump.jpg",
+      "lookalikes": ["Air compressor", "Ball pump", "Grease gun"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "binoculars",
+      "name": "Binoculars",
+      "file": "Binocular_with_8x_magnification_and_42_mm_lens_diameter.jpg",
+      "lookalikes": ["Monocular", "Opera glasses", "Rangefinder"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "blackberry",
+      "name": "Blackberry",
+      "file": "Ripe,_ripening,_and_green_blackberries.jpg",
+      "lookalikes": ["Raspberry", "Blackcurrant", "Blueberry"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "blackcurrant",
+      "name": "Blackcurrant",
+      "file": "Ribes_nigrum_a1.JPG",
+      "lookalikes": ["Blackberry", "Raspberry", "Blueberry"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "blueberry",
+      "name": "Blueberry",
+      "file": "Blueberries.jpg",
+      "lookalikes": ["Blackberry", "Raspberry", "Blackcurrant"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bolt",
+      "name": "Bolt",
+      "file": "Bolt-with-nut.jpg",
+      "lookalikes": ["Screw", "Rivet", "Nail"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bottle-cap",
+      "name": "Bottle cap",
+      "file": "Kronenkorken_01_KMJ.jpg",
+      "lookalikes": ["Jar lid", "Cork", "Stopper"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bow-tie",
+      "name": "Bow tie",
+      "file": "Bow-tie-colour-isolated.jpg",
+      "lookalikes": ["Necktie", "Cravat", "Ascot tie"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "broom",
+      "name": "Broom",
+      "file": "BroomsforSale.jpg",
+      "lookalikes": ["Mop", "Squeegee", "Feather duster"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "brussels-sprout",
+      "name": "Brussels sprout",
+      "file": "Brussels_sprout_closeup.jpg",
+      "lookalikes": ["Artichoke", "Romanesco broccoli", "Broccoli"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "bumblebee",
+      "name": "Bumblebee",
+      "file": "Bombus_lapidarius_-_Melilotus_officinalis_-_Tallinn.jpg",
+      "lookalikes": ["Honey bee", "Hoverfly", "Wasp"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "butternut-squash",
+      "name": "Butternut squash",
+      "file": "Cucurbita_moschata_Butternut_2012_G2.jpg",
+      "lookalikes": ["Pumpkin", "Acorn squash", "Spaghetti squash"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "c-clamp",
+      "name": "C clamp",
+      "file": "G-clamp.jpg",
+      "lookalikes": ["Bench vise", "Spring clamp", "Bar clamp"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "calculator",
+      "name": "Calculator",
+      "file": "Casio_calculator_JS-20WK_in_201901_002.jpg",
+      "lookalikes": ["Remote control", "Mobile phone", "Game controller"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "camera-lens",
+      "name": "Camera lens",
+      "file": "Photographic_lenses_front_view.jpg",
+      "lookalikes": ["Magnifying glass", "Lens adapter", "Filter ring"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "can-opener",
+      "name": "Can opener",
+      "file": "Kitchen-Modern-Can-Opener.jpg",
+      "lookalikes": ["Bottle opener", "Tin snips", "Corkscrew"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "candle",
+      "name": "Candle",
+      "file": "LA2_Skultuna_kontorsljusstake.jpg",
+      "lookalikes": ["Incense stick", "Wax seal", "Oil lamp"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "capacitor",
+      "name": "Capacitor",
+      "file": "Capacitors_(7189597135).jpg",
+      "lookalikes": ["Resistor", "Inductor", "Thermistor"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "carabiner",
+      "name": "Carabiner",
+      "file": "Assorted_Biners.jpg",
+      "lookalikes": ["Maillon", "Shackle", "Buckle"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cardamom",
+      "name": "Cardamom",
+      "file": "02017_0119_Kardamom,_Winter_in_den_Beskiden.jpg",
+      "lookalikes": ["Nutmeg", "Clove", "Allspice"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cashew-fruit",
+      "name": "Cashew fruit",
+      "file": "Cashew_apples.jpg",
+      "detailFocus": [49, 40],
+      "lookalikes": ["Rose apple", "Quince", "Loquat"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "casserole",
+      "name": "Macaroni casserole",
+      "file": "Makaronilaatikko.jpg",
+      "lookalikes": ["Lasagna", "Shepherd’s pie", "Potato gratin"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cassette-tape",
+      "name": "Cassette tape",
+      "file": "Compactcassette.jpg",
+      "lookalikes": [
+        "Microcassette",
+        "Digital audio tape",
+        "8-track cartridge"
+      ],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "castanets",
+      "name": "Castanets",
+      "file": "Castagnetten,_BK-NM-11430-78.jpg",
+      "lookalikes": ["Maraca", "Cymbal", "Triangle instrument"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "celery",
+      "name": "Celery",
+      "file": "Celery_1.jpg",
+      "lookalikes": ["Leek", "Spring onion", "Asparagus"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "centipede",
+      "name": "Centipede",
+      "file": "Chilopoda_collage.png",
+      "detailFocus": [25, 30],
+      "lookalikes": ["Millipede", "Velvet worm", "Bristle worm"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chain",
+      "name": "Chain",
+      "file": "Broad_chain_closeup.jpg",
+      "lookalikes": ["Cable", "Wire rope", "Link belt"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "charcoal",
+      "name": "Charcoal",
+      "file": "Charcoal_8.jpg",
+      "lookalikes": ["Coal", "Pumice", "Scoria"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cherry",
+      "name": "Cherry",
+      "file": "Cherry_season_(48216568227).jpg",
+      "lookalikes": ["Grape", "Gooseberry", "Redcurrant"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chess-bishop",
+      "name": "Chess bishop",
+      "file": "Chess_piece_-_White_bishop.JPG",
+      "lookalikes": ["Chess king", "Chess knight", "Chess pawn"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chess-king",
+      "name": "Chess king",
+      "file": "Chess_piece_-_White_king.jpg",
+      "lookalikes": ["Chess bishop", "Chess knight", "Chess pawn"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chess-knight",
+      "name": "Chess knight",
+      "file": "Chess_piece_-_White_knight.JPG",
+      "lookalikes": ["Chess bishop", "Chess king", "Chess pawn"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chess-pawn",
+      "name": "Chess pawn",
+      "file": "Chess_piece_-_White_pawn.JPG",
+      "lookalikes": ["Chess bishop", "Chess king", "Chess knight"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chess-queen",
+      "name": "Chess queen",
+      "file": "Chess_piece_-_White_queen.jpg",
+      "lookalikes": ["Chess bishop", "Chess king", "Chess knight"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chess-rook",
+      "name": "Chess rook",
+      "file": "Chess_piece_-_White_rook.JPG",
+      "lookalikes": ["Chess bishop", "Chess king", "Chess knight"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chocolate-bar",
+      "name": "Chocolate bar",
+      "file": "Green_and_Black's_dark_chocolate_bar_2.jpg",
+      "lookalikes": ["Wafer biscuit", "Brownie", "Fudge"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "chopsticks",
+      "name": "Chopsticks",
+      "file": "Many-chopsticks.jpg",
+      "lookalikes": ["Skewers", "Fondue forks", "Knitting needles"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cicada",
+      "name": "Cicada",
+      "file": "Cicada_-_Neotibicen_linnei,_Woodbridge,_Virginia.jpg",
+      "lookalikes": ["Leafhopper", "Froghopper", "Treehopper"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "citrus-reamer",
+      "name": "Citrus reamer",
+      "file": "2022-12-15-Zitronenpresse-3452.jpg",
+      "lookalikes": ["Funnel", "Filter holder", "Piping nozzle"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "clarinet",
+      "name": "Clarinet",
+      "file": "Leitner+Kraus_410_320.png",
+      "lookalikes": ["Oboe", "Recorder", "Bassoon"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "clipboard",
+      "name": "Clipboard",
+      "file": "Wood-clipboard.jpg",
+      "lookalikes": ["Writing board", "Document holder", "Drawing board"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "clog",
+      "name": "Clog",
+      "file": "Klompen_(Dutch_Clogs),_Wooden_Shoes_Museum_in_Drenthe.jpg",
+      "lookalikes": ["Wellington boot", "Espadrille", "Moccasin"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "coal",
+      "name": "Coal",
+      "file": "Bituminous_Coal.JPG",
+      "lookalikes": ["Graphite", "Shale", "Jet"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "coffee-grinder",
+      "name": "Coffee grinder",
+      "file": "Poppy_seed_grinder_Jupiter_560.jpg",
+      "lookalikes": ["Pepper mill", "Food processor", "Blender"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "compass",
+      "name": "Compass",
+      "file": "2016_Busola.JPG",
+      "lookalikes": ["Barometer", "Altimeter", "Clinometer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "copper-wire",
+      "name": "Copper wire",
+      "file": "Lautsprecherkabel_Makro_nah.jpg",
+      "lookalikes": ["Magnet wire", "Steel wire", "Aluminum wire"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "coral",
+      "name": "Coral",
+      "file": "Coral_Outcrop_Flynn_Reef.jpg",
+      "lookalikes": ["Bryozoan", "Calcareous sponge", "Hydrocoral"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cotton-swab",
+      "name": "Cotton swab",
+      "file": "White_menbo.jpg",
+      "lookalikes": ["Ear curette", "Applicator brush", "Foam swab"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "couscous",
+      "name": "Couscous",
+      "file": "Moroccan_cuscus,_from_Casablanca,_September_2018.jpg",
+      "lookalikes": ["Bulgur", "Millet", "Semolina"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cranberry",
+      "name": "Cranberry",
+      "file": "Cranberry_bog.jpg",
+      "lookalikes": ["Blackberry", "Raspberry", "Blackcurrant"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "croissant",
+      "name": "Croissant",
+      "file": "Croissant-Petr_Kratochvil.jpg",
+      "lookalikes": ["Pain au chocolat", "Palmier", "Danish pastry"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "file": "ARS_cucumber.jpg",
+      "lookalikes": ["Aubergine", "Zucchini", "Bottle gourd"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "cymbal",
+      "name": "Cymbal",
+      "file": "ZildjianCustomRide.jpg",
+      "lookalikes": ["Castanets", "Maraca", "Triangle instrument"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dandelion-flower",
+      "name": "Dandelion flower",
+      "file": "DandelionFlower.jpg",
+      "lookalikes": ["Daisy", "Cat's ear flower", "Hawkbit"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "file": "Darts_in_a_dartboard.jpg",
+      "lookalikes": ["Crossbow bolt", "Arrow", "Blowgun dart"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "date-fruit",
+      "name": "Date fruit",
+      "file": "Dates005.jpg",
+      "lookalikes": ["Dried fig", "Prune", "Raisin"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "diode",
+      "name": "Diode",
+      "file": "Diode-closeup.jpg",
+      "lookalikes": ["Transistor", "Resistor", "Fuse"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dragonfly",
+      "name": "Dragonfly",
+      "file": "Red_grasshawk_(Neurothemis_fluctuans)_male_Phuket_2.jpg",
+      "lookalikes": ["Damselfly", "Lacewing", "Dobsonfly"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "drill-bit",
+      "name": "Drill bit",
+      "file": "Drillbits.jpg",
+      "lookalikes": ["Router bit", "Countersink", "Reamer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "drinking-straw",
+      "name": "Drinking straw",
+      "file": "Eight_drinking_straws_(4273846588).jpg",
+      "lookalikes": ["Pipette", "Glass stirring rod", "Cocktail stirrer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "durian",
+      "name": "Durian",
+      "file": "Durian_in_black.jpg",
+      "lookalikes": ["Mango", "Papaya", "Jackfruit"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dustpan",
+      "name": "Dustpan",
+      "file": "Stofferenblik.jpg",
+      "lookalikes": ["Crumb tray", "Ash shovel", "Hand shovel"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "earthworm",
+      "name": "Earthworm",
+      "file": "Eisenia_foetida_R.H._(8).JPG",
+      "lookalikes": ["Leech", "Roundworm", "Ribbon worm"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "egg-slicer",
+      "name": "Egg slicer",
+      "file": "Eierschneider.jpg",
+      "lookalikes": ["Avocado slicer", "Cheese slicer", "Mandoline"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "electric-motor",
+      "name": "Electric motor",
+      "file": "VEM_motor_Wernigerode.png",
+      "lookalikes": ["Dynamo", "Alternator", "Transformer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "electrical-socket",
+      "name": "Electrical socket",
+      "file": "French-power-socket.jpg",
+      "lookalikes": ["Electrical switch", "Network outlet", "USB wall outlet"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "embroidery-hoop",
+      "name": "Embroidery hoop",
+      "file": "Borduurring.jpg",
+      "lookalikes": ["Quilting hoop", "Loom", "Embroidery frame"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "erlenmeyer-flask",
+      "name": "Erlenmeyer flask",
+      "file": "250_mL_Erlenmeyer_flask.jpg",
+      "lookalikes": ["Florence flask", "Volumetric flask", "Beaker"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "espadrille",
+      "name": "Espadrille",
+      "file": "Alpargatas_oliva.jpg",
+      "lookalikes": ["Clog", "Wellington boot", "Moccasin"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ethernet-cable",
+      "name": "Ethernet cable",
+      "file": "Ethernet_connector.webp",
+      "lookalikes": ["Telephone cable", "USB cable", "Console cable"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "eyelash-curler",
+      "name": "Eyelash curler",
+      "file": "Wimpernzange.jpg",
+      "lookalikes": ["Tweezers", "Cuticle scissors", "Brow trimmer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "farfalle",
+      "name": "Farfalle",
+      "file": "Farfalle_Pasta.JPG",
+      "lookalikes": ["Penne", "Fusilli", "Rigatoni"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "fedora",
+      "name": "Fedora",
+      "file": "A_fedora_hat,_made_by_Borsalino.jpg",
+      "lookalikes": ["Homburg", "Bowler hat", "Pork pie hat"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "fennel-plant",
+      "name": "Fennel plant",
+      "file": "Foeniculum_July_2011-1a.jpg",
+      "lookalikes": ["Dill plant", "Caraway plant", "Cumin plant"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "file-tool",
+      "name": "File tool",
+      "file": "File_(tool).jpg",
+      "lookalikes": ["Rasp", "Chisel", "Surform"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "film-roll",
+      "name": "Film roll",
+      "file": "Undeveloped_35_mm_film.jpg",
+      "lookalikes": [
+        "Microfilm reel",
+        "Magnetic tape reel",
+        "Cinema film reel"
+      ],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "flask",
+      "name": "Hip flask",
+      "file": "Hip_Flask_7985.jpg",
+      "lookalikes": ["Canteen", "Perfume bottle", "Cigarette case"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "floppy-disk",
+      "name": "Floppy disk",
+      "file": "Floppy_disk_2009_G1.jpg",
+      "lookalikes": ["Zip disk", "MiniDisc", "Data cartridge"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hoverfly",
+      "name": "Hoverfly",
+      "file": "Bessenbandzweefvlieg_Vrouwtje_(2).JPG",
+      "lookalikes": ["Bumblebee", "Honey bee", "Wasp"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "football-ball",
+      "name": "Soccer ball",
+      "file": "Adidas_Trionda_ball.jpg",
+      "lookalikes": ["Rugby ball", "Basketball", "Volleyball"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "fortune-cookie",
+      "name": "Fortune cookie",
+      "file": "Fortune_cookies.jpg",
+      "lookalikes": ["Tuile", "Macaron", "Madeleine"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "fountain-pen",
+      "name": "Fountain pen",
+      "file": "Fountain_pen_writing_(literacy).jpg",
+      "lookalikes": ["Ballpoint pen", "Rollerball pen", "Fineliner"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "french-horn",
+      "name": "French horn",
+      "file": "Yamaha_Horn_YHR-667V.tif",
+      "lookalikes": ["Trumpet", "Trombone", "Tuba"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "french-press",
+      "name": "French press",
+      "file": "French_press_2020.jpg",
+      "lookalikes": ["Moka pot", "Percolator", "Drip coffee maker"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "frisbee",
+      "name": "Frisbee",
+      "file": "Frisbee_090719.jpg",
+      "lookalikes": ["Aerobie", "Flying ring", "Disc golf disc"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "funnel",
+      "name": "Funnel",
+      "file": "Kitchen_Funnel.jpg",
+      "lookalikes": ["Measuring cup", "Pastry nozzle", "Citrus reamer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "game-controller",
+      "name": "Game controller",
+      "file": "SNES-Controller-in-Hand.jpg",
+      "lookalikes": ["Remote control", "Calculator", "Mobile phone"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "garlic-press",
+      "name": "Garlic press",
+      "file": "Garlic_Press_and_Garlic.jpg",
+      "lookalikes": ["Nutcracker", "Potato ricer", "Lime squeezer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "gauze",
+      "name": "Gauze",
+      "file": "Sad_Arcadia_Child_Under_Veil.jpg",
+      "lookalikes": ["Adhesive bandage", "Medical tape", "Wound dressing"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "gloves",
+      "name": "Gloves",
+      "file": "Centre_de_Documentació_Museu_Tèxtil_de_Terrassa-_Reserves-_Teixits-_Guants002.JPG",
+      "lookalikes": ["Mittens", "Oven mitts", "Boxing gloves"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "golf-ball",
+      "name": "Golf ball",
+      "file": "Golfball.jpg",
+      "lookalikes": ["Table tennis ball", "Tennis ball", "Billiard ball"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "graduated-cylinder",
+      "name": "Graduated cylinder",
+      "file": "Different_types_of_graduated_cylinder-_10ml,_25ml,_50ml_and_100_ml_graduated_cylinder.jpg",
+      "lookalikes": ["Syringe", "Pipette", "Dropper"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "granite",
+      "name": "Granite",
+      "file": "Bianco_Sardo_Granit_mit_polierter_Oberfläche.jpg",
+      "lookalikes": ["Obsidian", "Slate", "Basalt"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "grape",
+      "name": "Grape",
+      "file": "Grapes,_Rostov-on-Don,_Russia.jpg",
+      "lookalikes": ["Cherry", "Gooseberry", "Redcurrant"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "grapefruit",
+      "name": "Grapefruit",
+      "file": "Grapefruits_-_whole-halved-segments.jpg",
+      "lookalikes": ["Orange", "Pomelo", "Lemon"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "file": "Graphite-233436.jpg",
+      "lookalikes": ["Coal", "Shale", "Jet"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "grasshopper",
+      "name": "Grasshopper",
+      "file": "American_Bird_Grasshopper.jpg",
+      "lookalikes": ["Praying mantis", "Stick insect", "Katydid"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "guava",
+      "name": "Guava",
+      "file": "Guava_pink_fruit.jpg",
+      "lookalikes": ["Apple", "Pear", "Plum"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "gummy-bear",
+      "name": "Gummy bear",
+      "file": "Oursons_gélatine_marché_Rouffignac.jpg",
+      "lookalikes": ["Marshmallow", "Jelly bean", "Sugar cube"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hdmi-connector",
+      "name": "HDMI connector",
+      "file": "HDMI-Connector.jpg",
+      "lookalikes": ["DisplayPort connector", "USB connector", "DVI connector"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hair-clip",
+      "name": "Hair clip",
+      "file": "Haarspangen.jpg",
+      "lookalikes": ["Safety pin", "Hairbrush", "Bow tie"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "handsaw",
+      "name": "Handsaw",
+      "file": "Pily_platnice.jpg",
+      "lookalikes": ["Hacksaw", "Backsaw", "Coping saw"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "harmonica",
+      "name": "Harmonica",
+      "file": "16-hole_chrom_10-hole_diatonic.jpg",
+      "lookalikes": ["Melodica", "Ocarina", "Panpipes"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "over-ear-headphones",
+      "name": "Over-ear headphones",
+      "file": "Słuchawki_referencyjne_K-701_firmy_AKG.jpg",
+      "lookalikes": ["On-ear headphones", "Ear defenders", "Audio headset"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hex-key",
+      "name": "Hex key",
+      "file": "Set_of_eight_hex_allen_keys_on_ring_on_table.jpg",
+      "lookalikes": ["Torx key", "Screwdriver", "Socket wrench"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hinge",
+      "name": "Hinge",
+      "file": "Carrollton_New_Orleans_hinge_brass_inside.jpg",
+      "lookalikes": ["Bracket", "Hasp", "Latch"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hockey-puck",
+      "name": "Hockey puck",
+      "file": "Ice_hockey_puck_-_2.jpg",
+      "lookalikes": ["Poker chip", "Tiddlywink", "Coaster"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hole-punch",
+      "name": "Hole punch",
+      "file": "3_perforators.jpg",
+      "lookalikes": ["Stapler", "Eyelet setter", "Paper drill"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "honey-bee",
+      "name": "Honey bee",
+      "file": "The_Lone_Pollinator.jpg",
+      "lookalikes": ["Bumblebee", "Hoverfly", "Wasp"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "honeycomb",
+      "name": "Honeycomb",
+      "file": "Honey_comb.jpg",
+      "lookalikes": ["Pumice", "Coral", "Paper wasp nest"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "honeydew-melon",
+      "name": "Honeydew melon",
+      "file": "Honeydew.jpg",
+      "lookalikes": ["Cantaloupe", "Galia melon", "Watermelon"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "hook-and-eye-closure",
+      "name": "Hook and eye closure",
+      "file": "Hook_and_eye_clasp.JPG",
+      "lookalikes": ["Snap fastener", "Button", "Zipper"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ice-cream-cone",
+      "name": "Ice cream cone",
+      "file": "Strawberry_ice_cream_cone_(5076899310).jpg",
+      "lookalikes": ["Waffle cone", "Pastry horn", "Cannoli"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ice-cubes",
+      "name": "Ice cubes",
+      "file": "Ice_cubes_openphoto.jpg",
+      "lookalikes": ["Rock salt", "Clear quartz", "Glass fragments"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "iris-flower",
+      "name": "Iris flower",
+      "file": "Iris_sanguinea_cultivar,_Wakehurst_Place,_UK_-_Diliff.jpg",
+      "lookalikes": ["Lily", "Gladiolus", "Daylily"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "jackfruit",
+      "name": "Jackfruit",
+      "file": "The_jackfruit_is_holding_on_to_the_tree.jpg",
+      "lookalikes": ["Mango", "Papaya", "Durian"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "jelly-bean",
+      "name": "Jelly bean",
+      "file": "JellyBellyPile.JPG",
+      "lookalikes": ["Marshmallow", "Gummy bear", "Sugar cube"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "jigsaw-puzzle",
+      "name": "Jigsaw puzzle",
+      "file": "Jigsaw_puzzle_01_by_Scouten.jpg",
+      "lookalikes": ["Rubik cube", "Sliding puzzle", "Puzzle box"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kale",
+      "name": "Kale",
+      "file": "Boerenkool.jpg",
+      "lookalikes": ["Lettuce", "Spinach", "Red cabbage"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "kettle",
+      "name": "Kettle",
+      "file": "Bernadotte_Wasserkessel.jpg",
+      "lookalikes": ["Teapot", "Coffee pot", "Samovar"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "knitting-needle",
+      "name": "Knitting needle",
+      "file": "Knitting_needles_2.jpg",
+      "lookalikes": ["Crochet hook", "Cable needle", "Tatting shuttle"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "led",
+      "name": "LED",
+      "file": "RBG-LED.jpg",
+      "lookalikes": ["Photodiode", "Phototransistor", "Indicator lamp"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "ladybird",
+      "name": "Ladybird",
+      "file": "Coccinella-septempunctata-15-fws.jpg",
+      "lookalikes": ["Leaf beetle", "Shield bug", "Carpet beetle"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "leek",
+      "name": "Leek",
+      "file": "Leek_on_white_background_-_0947.jpg",
+      "lookalikes": ["Celery", "Spring onion", "Asparagus"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lentil",
+      "name": "Lentil",
+      "file": "3_types_of_lentil.png",
+      "lookalikes": ["Pea", "Pinto bean", "Kidney bean"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lettuce",
+      "name": "Lettuce",
+      "file": "Iceberg_lettuce_in_SB.jpg",
+      "lookalikes": ["Kale", "Spinach", "Red cabbage"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lichen",
+      "name": "Lichen",
+      "file": "Letharia_vulpina_JHollinger_crop.jpg",
+      "lookalikes": ["Moss", "Liverwort", "Algae"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lily",
+      "name": "Lily",
+      "file": "Lilium_candidum_1.jpg",
+      "lookalikes": ["Iris flower", "Gladiolus", "Daylily"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lollipop",
+      "name": "Lollipop",
+      "file": "Farbenfrohe_Lollipops,_Austria.jpg",
+      "lookalikes": ["Cake pop", "Candy cane", "Toffee apple"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lotus",
+      "name": "Lotus",
+      "file": "Sacred_lotus_Nelumbo_nucifera.jpg",
+      "lookalikes": ["Water lily", "Water poppy", "Spatterdock"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "lychee",
+      "name": "Lychee",
+      "file": "Litchi_chinensis_fruits.JPG",
+      "lookalikes": ["Rambutan", "Longan", "Mangosteen"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "macadamia-nut",
+      "name": "Macadamia nut",
+      "file": "Macadamia_nuts_on_tree.JPG",
+      "lookalikes": ["Almond", "Brazil nut", "Pistachio"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "mandolin",
+      "name": "Mandolin",
+      "file": "Mandolin_MET_DP169023_(2).jpg",
+      "lookalikes": ["Ukulele", "Banjo", "Lute"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "mango",
+      "name": "Mango",
+      "file": "Mangos_-_single_and_halved.jpg",
+      "lookalikes": ["Papaya", "Durian", "Jackfruit"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "maple-leaf",
+      "name": "Maple leaf",
+      "file": "Acer_pseudoplatanus_002.jpg",
+      "lookalikes": ["Sycamore leaf", "Sweetgum leaf", "Plane leaf"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "maraca",
+      "name": "Maraca",
+      "file": "Maracas.jpg",
+      "lookalikes": ["Castanets", "Cymbal", "Triangle instrument"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "marigold",
+      "name": "Marigold",
+      "file": "Tagetes_erecta_chendumalli_chedi.jpg",
+      "lookalikes": ["Chrysanthemum", "Calendula", "Dahlia"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "marshmallow",
+      "name": "Marshmallow",
+      "file": "White_Marshmallows.jpg",
+      "lookalikes": ["Jelly bean", "Gummy bear", "Sugar cube"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "match",
+      "name": "Match",
+      "file": "Friction_d'une_allumette.jpg",
+      "lookalikes": ["Toothpick", "Incense stick", "Cotton swab"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "measuring-cup",
+      "name": "Measuring cup",
+      "file": "Simple_Measuring_Cup.jpg",
+      "lookalikes": ["Measuring jug", "Beaker", "Measuring cylinder"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "microphone",
+      "name": "Microphone",
+      "file": "Shure_mikrofon_55S.jpg",
+      "lookalikes": ["Loudspeaker", "Webcam", "Voice recorder"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "microscope-slide",
+      "name": "Microscope slide",
+      "file": "MicroscopeSlides.jpg",
+      "lookalikes": ["Petri dish", "Cuvette", "Glass prism"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "millipede",
+      "name": "Millipede",
+      "file": "Millipede_collage.jpg",
+      "detailFocus": [35, 55],
+      "lookalikes": ["Centipede", "Velvet worm", "Bristle worm"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "mittens",
+      "name": "Mittens",
+      "file": "Southern_Sami_Mittens_Norway.JPG",
+      "lookalikes": ["Oven mitts", "Hand warmers", "Boxing gloves"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "moka-pot",
+      "name": "Moka pot",
+      "file": "Moka_Express_Bialetti.png",
+      "lookalikes": ["French press", "Percolator", "Drip coffee maker"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "mop",
+      "name": "Mop",
+      "file": "Mop,_three_different_mop_handles.jpg",
+      "lookalikes": ["Broom", "Squeegee", "Floor brush"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "mortar-and-pestle",
+      "name": "Mortar and pestle",
+      "file": "White-Mortar-and-Pestle.jpg",
+      "lookalikes": ["Grinding bowl", "Spice mill", "Mixing bowl"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "moss",
+      "name": "Moss",
+      "file": "Tionesta-ac-moss2.jpg",
+      "detailFocus": [40, 75],
+      "lookalikes": ["Lichen", "Liverwort", "Algae"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "moth",
+      "name": "Moth",
+      "file": "Autographa_gamma_en_Trachelospermum_jasminoides_-_02.jpg",
+      "lookalikes": ["Butterfly", "Skipper butterfly", "Caddisfly"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "mustard-seed",
+      "name": "Mustard seed",
+      "file": "Mustard.png",
+      "lookalikes": ["Poppy seed", "Sesame", "Coriander seed"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nail-clipper",
+      "name": "Nail clipper",
+      "file": "Nail-clippers-variety.jpg",
+      "lookalikes": ["Cuticle nipper", "Toenail scissors", "Pliers"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nautilus",
+      "name": "Nautilus",
+      "file": "Nautilus_pompilius_(detail).jpg",
+      "lookalikes": ["Cuttlefish", "Chambered ammonite", "Ram's horn squid"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "necktie",
+      "name": "Necktie",
+      "file": "Memphis_tie_1A.JPG",
+      "detailFocus": [50, 45],
+      "lookalikes": ["Bow tie", "Cravat", "Ascot tie"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "notebook",
+      "name": "Notebook",
+      "file": "Notebooks.jpg",
+      "lookalikes": ["Ring binder", "Photo album", "Calendar"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "nutmeg",
+      "name": "Nutmeg",
+      "file": "Biji_Pala_Bubuk.jpg",
+      "detailFocus": [45, 30],
+      "lookalikes": ["Cardamom", "Clove", "Allspice"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "oat",
+      "name": "Oat",
+      "file": "AvenaSativa3.jpg",
+      "lookalikes": ["Barley", "Rye", "Wheat"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "oboe",
+      "name": "Oboe",
+      "file": "Oboe_Patricola_Artista_PT1.jpg",
+      "lookalikes": ["Clarinet", "Recorder", "Bassoon"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "file": "Lipari-Obsidienne_(5).jpg",
+      "lookalikes": ["Granite", "Slate", "Basalt"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "okra",
+      "name": "Okra",
+      "file": "Hong_Kong_Okra_Aug_25_2012.JPG",
+      "lookalikes": ["Green bean", "Sugar snap pea", "Chili pepper"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "orchid",
+      "name": "Orchid",
+      "file": "Plant_Orchid_Cymbidium_aloifolium_P1110661_05_-_cropped.jpg",
+      "lookalikes": ["Snapdragon", "Foxglove", "Hellebore"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "oregano",
+      "name": "Oregano",
+      "file": "Origanum_vulgare_-_harilik_pune.jpg",
+      "lookalikes": ["Basil", "Mint", "Sage"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "paint-roller",
+      "name": "Paint roller",
+      "file": "Farbroller.jpg",
+      "lookalikes": ["Paintbrush", "Wallpaper roller", "Bristle brush"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pancake",
+      "name": "Pancake",
+      "file": "Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
+      "lookalikes": ["Waffle", "Crêpe", "Crumpet"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "passion-flower",
+      "name": "Passion flower",
+      "file": "Passiflora_edulis_forma_flavicarpa.jpg",
+      "lookalikes": ["Clematis", "Nigella", "Spider flower"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pea",
+      "name": "Pea",
+      "file": "Doperwt_rijserwt_peulen_Pisum_sativum.jpg",
+      "lookalikes": ["Pinto bean", "Lentil", "Kidney bean"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pecan-tree",
+      "name": "Pecan tree",
+      "file": "Carya_illinoinensis.jpg",
+      "lookalikes": ["Walnut tree", "Hickory tree", "Chestnut tree"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "penne",
+      "name": "Penne",
+      "file": "Pennelisce_closeup.png",
+      "lookalikes": ["Farfalle", "Fusilli", "Rigatoni"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "persimmon",
+      "name": "Persimmon",
+      "file": "Fuyu_persimmon_fruits,_one_cut_open.jpg",
+      "lookalikes": ["Apple", "Pear", "Plum"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "petri-dish",
+      "name": "Petri dish",
+      "file": "Antonio_e_Biagio_e_Cesare_Arrigo_Petri_dish.jpg",
+      "lookalikes": ["Watch glass", "Evaporating dish", "Crystallizing dish"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pincushion",
+      "name": "Pincushion",
+      "file": "Klettnadelkissen.jpg",
+      "lookalikes": ["Needle holder", "Wrist rest", "Pin dish"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pine-tree",
+      "name": "Pine tree",
+      "file": "Pinus_jeffreyi_at_Lassen_Volcanic_National_Park.jpg",
+      "lookalikes": ["Spruce tree", "Fir tree", "Cedar tree"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pinto-bean",
+      "name": "Pinto bean",
+      "file": "Pinto_Beans_Seeds.jpg",
+      "lookalikes": ["Pea", "Lentil", "Kidney bean"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pipette",
+      "name": "Pipette",
+      "file": "Pipette_gallery.jpg",
+      "detailFocus": [23, 45],
+      "lookalikes": ["Burette", "Hypodermic syringe", "Hydrometer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pistachio",
+      "name": "Pistachio",
+      "file": "Pistachio_vera.jpg",
+      "lookalikes": ["Almond", "Brazil nut", "Macadamia nut"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pizza-cutter",
+      "name": "Pizza cutter",
+      "file": "Pizza-slicer.jpg",
+      "lookalikes": ["Pastry wheel", "Rotary cutter", "Glass cutter"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "playing-card",
+      "name": "Playing card",
+      "file": "AcetoFive.JPG",
+      "lookalikes": ["Tarot card", "Domino", "Mahjong tile"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "plum",
+      "name": "Plum",
+      "file": "Plums_African_Rose_-_whole,_halved_and_slice.jpg",
+      "lookalikes": ["Apple", "Pear", "Apricot"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "plumb-bob",
+      "name": "Plumb bob",
+      "file": "Plumb_bob.jpg",
+      "lookalikes": ["Spirit level", "Laser level", "Straightedge"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "plunger",
+      "name": "Plunger",
+      "file": "Plopper.jpg",
+      "lookalikes": ["Sink stopper", "Toilet brush", "Suction cup"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pocket-watch",
+      "name": "Pocket watch",
+      "file": "Pocket_Watch_(Savonette).jpg",
+      "lookalikes": ["Stopwatch", "Fob compass", "Pendant watch"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "poker-chip",
+      "name": "Poker chip",
+      "file": "IsthmusCityChips.jpg",
+      "lookalikes": ["Hockey puck", "Tiddlywink", "Coaster"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "popcorn-kernels",
+      "name": "Popcorn kernels",
+      "file": "Popcorn_-_Studio_-_2011.jpg",
+      "lookalikes": ["Dried peas", "Chickpeas", "Pearl barley"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "poppy",
+      "name": "Poppy",
+      "file": "Poppies_in_the_Sunset_on_Lake_Geneva.jpg",
+      "lookalikes": ["Anemone", "Cosmos", "Buttercup"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "poppy-seed",
+      "name": "Poppy seed",
+      "file": "Poppy_seeds.jpg",
+      "lookalikes": ["Mustard seed", "Sesame", "Coriander seed"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "potato",
+      "name": "Potato",
+      "file": "Patates.jpg",
+      "lookalikes": ["Sweet potato", "Yam", "Taro"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "potato-chip",
+      "name": "Potato chip",
+      "file": "Potato-Chips.jpg",
+      "lookalikes": ["Tortilla chip", "Prawn cracker", "Plantain chip"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "praying-mantis",
+      "name": "Praying mantis",
+      "file": "Mantis_(European).jpg",
+      "lookalikes": ["Stick insect", "Katydid", "Grasshopper"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pretzel",
+      "name": "Pretzel",
+      "file": "BrezelnSalz02_(cropped).JPG",
+      "lookalikes": ["Bagel", "Doughnut", "Brioche"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pulley",
+      "name": "Pulley",
+      "file": "PulleyShip.JPG",
+      "lookalikes": ["Gear", "Sprocket", "Flywheel"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pumpkin",
+      "name": "Pumpkin",
+      "file": "FrenchMarketPumpkinsB.jpg",
+      "lookalikes": ["Butternut squash", "Acorn squash", "Spaghetti squash"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "pyrite",
+      "name": "Pyrite",
+      "file": "Pyrite_-_Huanzala_mine,_Huallanca,_Bolognesi,_Ancash,_Peru.jpg",
+      "lookalikes": ["Chalcopyrite", "Marcasite", "Galena"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "quartz",
+      "name": "Quartz",
+      "file": "Quartz_Brésil.jpg",
+      "lookalikes": ["Amethyst", "Fluorite", "Calcite"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "quinoa-plant",
+      "name": "Quinoa plant",
+      "file": "Reismelde.jpg",
+      "lookalikes": ["Barley", "Oat", "Rye"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "radish",
+      "name": "Radish",
+      "file": "Radish_3371103037_4ab07db0bf_o.jpg",
+      "lookalikes": ["Beetroot", "Turnip", "Parsnip"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "raspberry",
+      "name": "Raspberry",
+      "file": "Raspberries_(Rubus_idaeus).jpg",
+      "lookalikes": ["Blackberry", "Blackcurrant", "Blueberry"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "razor",
+      "name": "Razor",
+      "file": "Quattro_Titanium_Energy.jpg",
+      "lookalikes": ["Hair clipper", "Trimmer", "Electric shaver"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "recorder",
+      "name": "Recorder",
+      "file": "VariousRecorderFlutes.jpg",
+      "lookalikes": ["Clarinet", "Oboe", "Bassoon"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "red-cabbage",
+      "name": "Red cabbage",
+      "file": "Brassica_oleracea_var_capitata_Rubyball.jpg",
+      "lookalikes": ["Kale", "Lettuce", "Spinach"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "remote-control",
+      "name": "Remote control",
+      "file": "Nuon-N2000-Remote-Control.jpg",
+      "lookalikes": ["Calculator", "Mobile phone", "Game controller"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "resistor",
+      "name": "Resistor",
+      "file": "Electronic-Axial-Lead-Resistors-Array.png",
+      "lookalikes": ["Capacitor", "Inductor", "Thermistor"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rice-plant",
+      "name": "Rice plant",
+      "file": "20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg",
+      "lookalikes": ["Barley", "Oat", "Rye"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rope",
+      "name": "Rope",
+      "file": "Cordage_en_chanvre.jpg",
+      "lookalikes": ["Chain", "Bungee cord", "Wire cable"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "file": "Rosa_rubiginosa_1.jpg",
+      "lookalikes": ["Peony", "Camellia", "Ranunculus"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rosemary",
+      "name": "Rosemary",
+      "file": "Rosemary_in_bloom.JPG",
+      "lookalikes": ["Thyme", "Tarragon", "Savory"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rubber-band",
+      "name": "Rubber band",
+      "file": "Rubber_bands.jpg",
+      "lookalikes": ["O-ring", "Coiled spring", "Elastic cord"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rubber-stamp",
+      "name": "Rubber stamp",
+      "file": "Censored_stamp.jpg",
+      "lookalikes": ["Embossing stamp", "Wax seal", "Label maker"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rubik-cube",
+      "name": "Rubik cube",
+      "file": "Rubiks_cube_solved.jpg",
+      "lookalikes": ["Jigsaw puzzle", "Sliding puzzle", "Puzzle box"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rye",
+      "name": "Rye",
+      "file": "Ear_of_rye.jpg",
+      "lookalikes": ["Barley", "Oat", "Wheat"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sim-card",
+      "name": "SIM card",
+      "file": "SIM-Karte_von_Telefónica_O2_Europe_-_Standard_und_Micro.jpg",
+      "lookalikes": ["MicroSD card", "Smart card", "RFID tag"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "saffron",
+      "name": "Saffron",
+      "file": "Saffron_-_premium_spice.jpg",
+      "lookalikes": ["Dried chili threads", "Safflower", "Paprika"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "rock-salt",
+      "name": "Rock salt",
+      "file": "Rock_salt_(halitite)_(Billianwala_Salt_Member,_Salt_Range_Formation,_Ediacaran_to_Lower_Cambrian;_Khewra_Salt_Mine,_Salt_Range,_Pakistan)_14.jpg",
+      "lookalikes": ["Gypsum", "Calcite", "Quartz"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sand-dollar",
+      "name": "Sand dollar",
+      "file": "Clypeaster_reticulatus.jpg",
+      "lookalikes": ["Limpet shell", "Scallop shell", "Biscuit star"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sandpaper",
+      "name": "Sandpaper",
+      "file": "Schleifpapier_verschiedene_Sorten.jpg",
+      "lookalikes": ["Emery cloth", "Abrasive mesh", "Scouring pad"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "saxophone",
+      "name": "Saxophone",
+      "file": "Eight_saxophone_sizes_smaller.png",
+      "lookalikes": ["Bass clarinet", "Sarrusophone", "Contrabassoon"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "scarf",
+      "name": "Scarf",
+      "file": "100%_Kaschmir_Wolle_vonk_kaschmirprodukte.de.jpg",
+      "lookalikes": ["Shawl", "Stole", "Bandana"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "scorpion",
+      "name": "Scorpion",
+      "file": "Scorpion_Photograph_By_Shantanu_Kuveskar.jpg",
+      "lookalikes": ["Spider", "Harvestman", "Whip scorpion"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sea-sponge",
+      "name": "Sea sponge",
+      "file": "Sponges_in_Caribbean_Sea,_Cayman_Islands.jpg",
+      "lookalikes": ["Sea squirt", "Sea anemone", "Bryozoan"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sea-urchin",
+      "name": "Sea urchin",
+      "file": "Tripneustes_ventricosus_(West_Indian_Sea_Egg-top)_and_Echinometra_viridis_(Reef_Urchin_-_bottom).jpg",
+      "detailFocus": [35, 45],
+      "lookalikes": ["Sand dollar", "Sea cucumber", "Sea biscuit"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "shoelace",
+      "name": "Shoelace",
+      "file": "Shoelaces_20050719_001.jpg",
+      "lookalikes": ["Drawstring", "Cord", "Ribbon"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "shuttlecock",
+      "name": "Shuttlecock",
+      "file": "Shuttlecocks_Yonex_Aerosensa_20.jpg",
+      "lookalikes": ["Badminton racket", "Tennis shuttle", "Jianzi"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sieve",
+      "name": "Sieve",
+      "file": "Laboratory_sieves_BMK.jpg",
+      "lookalikes": ["Colander", "Food mill", "Flour sifter"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sitar",
+      "name": "Sitar",
+      "file": "Sitar,_late_19th_Century.jpg",
+      "lookalikes": ["Tanpura", "Sarod", "Veena"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "slate",
+      "name": "Slate",
+      "file": "Slate_(Knife_Lake_Formation,_metamorphism_at_2.7_Ga,_Neoarchean;_Rt._135_roadcut,_Gilbert,_Minnesota,_USA)_3_(23140002749).jpg",
+      "lookalikes": ["Obsidian", "Granite", "Basalt"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "snap-fastener",
+      "name": "Snap fastener",
+      "file": "Druckknopf.jpg",
+      "lookalikes": ["Hook and eye closure", "Button", "Buckle"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "file": "Snowflake_(lumehelves).jpg",
+      "lookalikes": ["Frost crystal", "Ice needle", "Hailstone"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "soap",
+      "name": "Soap",
+      "file": "Handmade_soap_cropped_and_simplified.jpg",
+      "lookalikes": ["Wax block", "Bath bomb", "Shampoo bar"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sock",
+      "name": "Sock",
+      "file": "HandKnittedWhiteLaceSock.jpg",
+      "lookalikes": ["Stocking", "Leg warmer", "Ankle sleeve"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "socket-wrench",
+      "name": "Socket wrench",
+      "file": "Socket_wrench_and_sockets.JPG",
+      "lookalikes": [
+        "Adjustable spanner",
+        "Combination spanners",
+        "Locking pliers"
+      ],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "spaghetti",
+      "name": "Spaghetti",
+      "file": "Spaghettoni.jpg",
+      "lookalikes": ["Linguine", "Vermicelli", "Bucatini"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "spider",
+      "name": "Spider",
+      "file": "Araneus_diadematus_(Clerck,_1757).JPG",
+      "lookalikes": ["Scorpion", "Harvestman", "Whip scorpion"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "spinach",
+      "name": "Spinach",
+      "file": "Spinacia_oleracea_Spinazie_bloeiend.jpg",
+      "lookalikes": ["Kale", "Lettuce", "Red cabbage"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "spinning-top",
+      "name": "Spinning top",
+      "file": "A_tough_gang_of_Spinning_Tops_(cropped).jpg",
+      "lookalikes": ["Yo-yo", "Diabolo", "Kendama"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "spirit-level",
+      "name": "Spirit level",
+      "file": "DetalleNivelDeBurbuja.jpg",
+      "lookalikes": ["Plumb bob", "Laser level", "Straightedge"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "spoon",
+      "name": "Spoon",
+      "file": "Soup_Spoon.jpg",
+      "lookalikes": ["Spork", "Ladle", "Measuring spoon"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "squeegee",
+      "name": "Squeegee",
+      "file": "2005_squeegee_sponge_chalk.jpg",
+      "lookalikes": ["Broom", "Mop", "Floor brush"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "starfish",
+      "name": "Starfish",
+      "file": "Starfish_montage.png",
+      "detailFocus": [75, 25],
+      "lookalikes": ["Brittle star", "Basket star", "Sun star"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "stethoscope",
+      "name": "Stethoscope",
+      "file": "Stethoscope-2.png",
+      "lookalikes": ["Otoscope", "Sphygmomanometer", "Reflex hammer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "stopwatch",
+      "name": "Stopwatch",
+      "file": "Stoppuhr_digital_noBG.jpg",
+      "lookalikes": ["Pocket watch", "Fob compass", "Pendant watch"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "suction-cup",
+      "name": "Suction cup",
+      "file": "Suction_cup_1.jpg",
+      "lookalikes": ["Plunger", "Drain unblocker", "Sink stopper"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sugar-cube",
+      "name": "Sugar cube",
+      "file": "Würfelzucker_--_2018_--_3582.jpg",
+      "lookalikes": ["Marshmallow", "Jelly bean", "Gummy bear"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sulfur",
+      "name": "Sulfur",
+      "file": "Sulfur_-_El_Desierto_mine,_San_Pablo_de_Napa,_Daniel_Campos_Province,_Potosí,_Bolivia.jpg",
+      "lookalikes": ["Orpiment", "Realgar", "Yellow calcite"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sundial",
+      "name": "Sundial",
+      "file": "MootHallSundial.JPG",
+      "lookalikes": ["Astrolabe", "Sextant", "Armillary sphere"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "sweet-potato",
+      "name": "Sweet potato",
+      "file": "Ipomoea_batatas_006.JPG",
+      "lookalikes": ["Potato", "Yam", "Taro"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "syringe",
+      "name": "Syringe",
+      "file": "Syringe2.jpg",
+      "lookalikes": ["Pipette", "Graduated cylinder", "Dropper"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tape-dispenser",
+      "name": "Tape dispenser",
+      "file": "Tesaabroller.JPG",
+      "lookalikes": ["Adhesive roller", "Correction tape", "Label dispenser"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "teabag",
+      "name": "Teabag",
+      "file": "Tea_bags.jpg",
+      "lookalikes": ["Coffee pod", "Tea infuser", "Spice sachet"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "teapot",
+      "name": "Teapot",
+      "file": "Black_tea_pot_cropped.jpg",
+      "lookalikes": ["Kettle", "Coffee pot", "Samovar"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "telescope",
+      "name": "Telescope",
+      "file": "100inchHooker.jpg",
+      "lookalikes": ["Spotting scope", "Microscope", "Telephoto lens"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "test-tube",
+      "name": "Test tube",
+      "file": "Two_small_test_tubes_held_in_spring_clamps.jpg",
+      "lookalikes": ["Centrifuge tube", "Culture tube", "Boiling tube"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "thermometer",
+      "name": "Thermometer",
+      "file": "Mercury_Thermometer.jpg",
+      "lookalikes": ["Hydrometer", "Barometer", "Hygrometer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "thermos",
+      "name": "Thermos",
+      "file": "Thermos.JPG",
+      "lookalikes": ["Hip flask", "Watering can", "Coffee pot"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "thyme",
+      "name": "Thyme",
+      "file": "Thyme-Bundle.jpg",
+      "lookalikes": ["Rosemary", "Tarragon", "Savory"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "file": "Tomato_je.jpg",
+      "lookalikes": ["Tamarillo", "Persimmon", "Bell pepper"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tongs",
+      "name": "Tongs",
+      "file": "Kitchen-tongs.png",
+      "lookalikes": ["Pliers", "Tweezers", "Salad servers"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "transistor",
+      "name": "Transistor",
+      "file": "Transbauformen.jpg",
+      "detailFocus": [48, 30],
+      "lookalikes": ["Diode", "Resistor", "Fuse"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "triangle-instrument",
+      "name": "Triangle instrument",
+      "file": "Triangle_001.jpg",
+      "lookalikes": ["Castanets", "Maraca", "Cymbal"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "trombone",
+      "name": "Trombone",
+      "file": "Yamaha_Tenor_trombone_YSL-891Z_(re-crop).jpg",
+      "lookalikes": ["French horn", "Trumpet", "Tuba"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "trowel",
+      "name": "Trowel",
+      "file": "Masons_trowel.jpg",
+      "lookalikes": ["Garden fork", "Putty knife", "Weeding knife"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "trumpet",
+      "name": "Trumpet",
+      "file": "Yamaha_Trumpet_YTR-8335LA_crop.jpg",
+      "lookalikes": ["French horn", "Trombone", "Tuba"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tuba",
+      "name": "Tuba",
+      "file": "Yamaha_Bass_tuba_YFB-822.tif",
+      "lookalikes": ["French horn", "Trumpet", "Trombone"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tulip",
+      "name": "Tulip",
+      "file": "צבעונים.JPG",
+      "lookalikes": ["Crocus", "Daffodil", "Magnolia flower"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "turmeric-flower",
+      "name": "Turmeric flower",
+      "file": "Turmeric_inflorescence.jpg",
+      "lookalikes": ["Ginger flower", "Canna flower", "Heliconia"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "turnip",
+      "name": "Turnip",
+      "file": "Turnip_2622027.jpg",
+      "lookalikes": ["Beetroot", "Radish", "Parsnip"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "tweezers",
+      "name": "Tweezers",
+      "file": "Tweezers_made_of_martensitic_stainless_steel_JIS_SUS410.jpg",
+      "lookalikes": ["Eyelash curler", "Cuticle scissors", "Brow trimmer"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "umbrella",
+      "name": "Umbrella",
+      "file": "M0354_000727-005_1.jpg",
+      "lookalikes": ["Parasol", "Rain canopy", "Sunshade"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "venus-flytrap",
+      "name": "Venus flytrap",
+      "file": "Venus_Flytrap_showing_trigger_hairs.jpg",
+      "lookalikes": ["Sundew", "Pitcher plant", "Butterwort"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "vinyl-record",
+      "name": "Vinyl record",
+      "file": "Vinilos_distintos_tamaños.jpg",
+      "lookalikes": ["Compact disc", "LaserDisc", "Acetate disc"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "waffle",
+      "name": "Waffle",
+      "file": "Waffles_with_Strawberries.jpg",
+      "lookalikes": ["Pancake", "Crêpe", "Crumpet"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "wall-plug",
+      "name": "Wall plug",
+      "file": "Wall_plugs_plastic_(cropped).jpg",
+      "lookalikes": ["Sleeve anchor", "Drywall anchor", "Expansion bolt"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "wash-bottle",
+      "name": "Wash bottle",
+      "file": "Lab_wash-bottles_water_EtOH.jpg",
+      "lookalikes": ["Reagent bottle", "Dropper bottle", "Squeeze bottle"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "metal-washers",
+      "name": "Metal washers",
+      "file": "Washers.agr.jpg",
+      "lookalikes": ["Spacers", "Grommets", "O-rings"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "wristwatch",
+      "name": "Wristwatch",
+      "file": "Rolex_Oyster_Perpetual_with_a_\"Jubliee\"_dial.jpg",
+      "lookalikes": ["Fitness tracker", "Bracelet", "Smartwatch"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "water-lily",
+      "name": "Water lily",
+      "file": "Nymphaea_nouchali5.JPG",
+      "lookalikes": ["Lotus", "Water poppy", "Spatterdock"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "wax-crayon",
+      "name": "Wax crayon",
+      "file": "Crayones_cera.jpg",
+      "lookalikes": ["Oil pastel", "Chalk pastel", "Colored pencil"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "wellington-boot",
+      "name": "Wellington boot",
+      "file": "Sievi_Boots_(2).jpg",
+      "lookalikes": ["Clog", "Espadrille", "Moccasin"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "wheat",
+      "name": "Wheat",
+      "file": "Vehnäpelto_6.jpg",
+      "lookalikes": ["Barley", "Oat", "Rye"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "whisk",
+      "name": "Whisk",
+      "file": "Schneebesen1.JPG",
+      "lookalikes": ["Potato masher", "Milk frother", "Dough hook"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "wine-glass",
+      "name": "Wine glass",
+      "file": "Twisted_stem_glass.JPG",
+      "lookalikes": ["Goblet", "Champagne flute", "Brandy snifter"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "wire-brush",
+      "name": "Wire brush",
+      "file": "Staalbostels_Roterend.JPG",
+      "lookalikes": ["Toothbrush", "Paintbrush", "Steel wool"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "wok",
+      "name": "Wok",
+      "file": "Wok_cooking.jpg",
+      "lookalikes": ["Frying pan", "Sauté pan", "Paella pan"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "wood-plane",
+      "name": "Wood plane",
+      "file": "JackPlane3.jpg",
+      "lookalikes": ["Spokeshave", "Scraper", "Hand sander"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "combination-spanners",
+      "name": "Combination spanners",
+      "file": "Gedore_No._7_combination_wrenches_6–19_mm.jpg",
+      "lookalikes": ["Adjustable spanner", "Socket wrench", "Locking pliers"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "yarn",
+      "name": "Yarn",
+      "file": "Yarn_at_Folklife_-_Stierch.jpg",
+      "lookalikes": ["Twine", "Embroidery floss", "Wool roving"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "yo-yo",
+      "name": "Yo-yo",
+      "file": "Yo-Yo-Plastic-Toy-Green.jpg",
+      "lookalikes": ["Spinning top", "Diabolo", "Kendama"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "zucchini",
+      "name": "Zucchini",
+      "file": "CSA-Striped-Zucchini.jpg",
+      "lookalikes": ["Aubergine", "Cucumber", "Bottle gourd"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "adhesive-bandage",
+      "name": "Adhesive bandage",
+      "file": "Plåster - Adhesive bandage - 2025.jpg",
+      "lookalikes": ["Gauze", "Medical tape", "Wound dressing"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "baseball",
+      "name": "Baseball",
+      "file": "Minnesota Twins's baseball ball.jpg",
+      "lookalikes": ["Cricket ball", "Softball", "Rounders ball"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "beanie",
+      "name": "Beanie",
+      "file": "Beanie hat by Polo Ralph Lauren.jpg",
+      "lookalikes": ["Beret", "Fedora", "Balaclava"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "billiard-ball",
+      "name": "Billiard ball",
+      "file": "Billiard ball (26035208723).jpg",
+      "lookalikes": ["Golf ball", "Table tennis ball", "Tennis ball"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "brazil-nut",
+      "name": "Brazil nut",
+      "file": "Brazil nut.Israel.jpg",
+      "lookalikes": ["Almond", "Macadamia nut", "Pistachio"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "coil-spring",
+      "name": "Coil spring",
+      "file": "Coil Spring.JPG",
+      "lookalikes": ["Torsion spring", "Leaf spring", "Wave spring"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "correction-tape",
+      "name": "Correction tape",
+      "file": "Correction tape by Jinuo 20230316 191713.jpg",
+      "lookalikes": ["Tape dispenser", "Adhesive roller", "Label dispenser"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "crochet-hook",
+      "name": "Crochet hook",
+      "file": "Wave Crochet Hook.jpg",
+      "lookalikes": ["Knitting needle", "Cable needle", "Tatting shuttle"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "door-handle",
+      "name": "Door handle",
+      "file": "Door Handle 7.jpg",
+      "lookalikes": ["Door knocker", "Deadbolt", "Letterbox"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "door-knocker",
+      "name": "Door knocker",
+      "file": "Door Knocker,Udaipur City Palace, Rajasthan.jpg",
+      "lookalikes": ["Doorbell", "Letterbox", "Escutcheon"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "dragon-fruit",
+      "name": "Dragon fruit",
+      "file": "Dragon fruit in Bangladesh.jpg",
+      "lookalikes": ["Passion fruit", "Horned melon", "Guava"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
+    },
+    {
+      "id": "earbuds",
+      "name": "Earbuds",
+      "file": "Sennheiser earphones.jpg",
+      "lookalikes": ["Hearing aids", "Earplugs", "In-ear monitors"],
+      "thumbnailWidth": 1000,
+      "format": "webp",
+      "webpQuality": 85
     }
   ]
 }

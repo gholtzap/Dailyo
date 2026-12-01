@@ -1,4 +1,5 @@
 import type { Challenge, Network, QuizItem } from "../types.js";
+import { releasedPool } from "../games/pool-version.js";
 let dailyFormatter: Intl.DateTimeFormat;
 export function dailyDate() {
   dailyFormatter ??= new Intl.DateTimeFormat("en-CA", {
@@ -152,5 +153,5 @@ export function quizPool(items: QuizItem[], kind: string, seed: string) {
     )?.[1];
   return kind === "vocabulary" && date && date <= "2026-11-27"
     ? items.slice(0, 30)
-    : items;
+    : releasedPool(kind, items, seed);
 }

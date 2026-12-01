@@ -838,11 +838,7 @@ window.addEventListener(
 
 function scoreSummary() {
   const total = scores.reduce((sum, score) => sum + score, 0);
-  const best = Math.max(...scores);
-  const labels = games
-    .filter((_, i) => scores[i] === best)
-    .map((game) => gameName(game.label));
-  return { total, bestRun: best ? `${best} in ${labels.join(", ")}` : "" };
+  return { total };
 }
 
 function showPersonalBest(total: number) {
@@ -858,23 +854,29 @@ function showPersonalBest(total: number) {
 }
 
 function shareText() {
-  const title = selected
-    ? `dailyo Rush · ${gameName(selected.label)}`
-    : "dailyo Rush";
-  const { total, bestRun } = scoreSummary();
-  const score = `${total} correct${!selected && bestRun ? ` · ${bestRun}` : ""}`;
-  const rows = selected
-    ? []
-    : [
-        "",
-        ...games.map(
-          ({ label }, i) => `${gameName(label)} · ${scores[i]} correct`,
-        ),
-      ];
+  const { total } = scoreSummary();
+  const day = new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    month: "short",
+    day: "numeric",
+  }).format(new Date(`${date}T00:00:00Z`));
+  const rows = games
+    .map((game, i) => ({ game, score: scores[i] }))
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        individualRushGames.indexOf(a.game) -
+          individualRushGames.indexOf(b.game),
+    )
+    .map(
+      ({ game, score }) =>
+        `${score ? `${game.shareSquare.repeat(score)} ` : ""}${gameName(game.label)} · ${score}`,
+    );
   const path = selected ? `/rush/${slug}/` : "/rush/";
   return [
-    `${title} · ${date}`,
-    score,
+    `dailyo · Rush · ${day}`,
+    `${total} correct`,
+    "",
     ...rows,
     "",
     `${SHARE_ORIGIN}${path}?date=${date}`,

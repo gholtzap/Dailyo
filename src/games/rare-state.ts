@@ -1,6 +1,7 @@
 import { shuffle } from "../daily/puzzles.js";
 import {
   rareCategories,
+  rareTriviaCategories,
   type RareCategory,
   type RareAnswer,
 } from "./rare-data.js";
@@ -42,11 +43,16 @@ export type RareEvent =
 // v1; new practice seeds name their bank so reloads cannot silently change it.
 export const rareConsumerLaunch = "2026-12-01";
 export const rareConsumerPracticePrefix = "practice:everyday1-";
+export const rareExpandedLaunch = "2026-12-02";
+export const rareExpandedPracticePrefix = "practice:expanded1-";
 export const newRarePracticeSeed = () =>
-  `${rareConsumerPracticePrefix}${crypto.randomUUID()}`;
+  `${rareExpandedPracticePrefix}${crypto.randomUUID()}`;
 export function rareDeck(seed: string) {
   const daily = /^\d{4}-\d{2}-\d{2}$/.test(seed) && seed >= rareConsumerLaunch;
-  if (!daily && !seed.startsWith(rareConsumerPracticePrefix))
+  const expanded =
+    (/^\d{4}-\d{2}-\d{2}$/.test(seed) && seed >= rareExpandedLaunch) ||
+    seed.startsWith(rareExpandedPracticePrefix);
+  if (!daily && !seed.startsWith(rareConsumerPracticePrefix) && !expanded)
     return shuffle(rareCategories, `rare:v1:${seed}`).slice(0, rareRounds);
   const ordinal = Math.floor(
     (Date.parse(`${seed}T00:00:00Z`) -
@@ -73,8 +79,11 @@ export function rareDeck(seed: string) {
   );
   const other = (group: "nature" | "entertainment" | "wildcard") =>
     pick(
-      rareConsumerCategories.filter((c) => c.group === group),
-      group,
+      [
+        ...rareConsumerCategories,
+        ...(expanded ? rareTriviaCategories : []),
+      ].filter((c) => c.group === group),
+      expanded && group === "wildcard" ? "wildcard-expanded1" : group,
     );
   return [
     everyday[0],
