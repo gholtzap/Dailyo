@@ -1,4 +1,6 @@
 import { shuffle } from "../../daily/puzzles.js";
+import { releasedPool } from "../pool-version.js";
+import { additionalGroups } from "./group-data.js";
 export interface WordGroup {
   name: string;
   words: string[];
@@ -73,11 +75,12 @@ const categories: WordGroup[] = [
   },
   { name: "Dog breeds", words: ["BEAGLE", "POODLE", "COLLIE", "BOXER"] },
   { name: "Types of hat", words: ["BERET", "FEDORA", "BEANIE", "BOWLER"] },
+  ...additionalGroups,
 ];
 export function makeGroups(seed: string): GroupsPuzzle {
   const groups: WordGroup[] = [];
   const used = new Set<string>();
-  for (const group of shuffle(categories, seed)) {
+  for (const group of shuffle(releasedPool("groups", categories, seed), seed)) {
     if (group.words.some((w) => used.has(w))) continue;
     groups.push(group);
     group.words.forEach((w) => used.add(w));

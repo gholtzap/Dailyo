@@ -1,3 +1,4 @@
+import { additionalRareCategories } from "./rare-category-data.js";
 // Original prompts and editorial difficulty bands. Scores are fixed, not
 // estimates of how often other players submitted an answer.
 export type RareAnswer = { name: string; aliases: string[]; points: number };
@@ -172,3 +173,11 @@ export const rareCategories: RareCategory[] = [
     ],
   ),
 ];
+
+// The published editions remain immutable; new trivia fills only the wildcard slot.
+export const rareTriviaCategories: RareCategory[] =
+  additionalRareCategories.map(({ id, prompt, source, bands }) => ({
+    ...category(`trivia-${id}`, prompt, source, bands),
+    group: "wildcard",
+    topic: "trivia",
+  }));

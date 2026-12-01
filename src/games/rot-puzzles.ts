@@ -164,7 +164,9 @@ export function preparePuzzles(kind: string, raw: JsonValue): RotData {
           typeof row[1] === "string" &&
           row[1].trim(),
       ) ||
-      !distinct((raw as YearEvent[]).map((row) => row[0]))
+      new Set((raw as YearEvent[]).map((row) => row[0])).size <
+        roundCount + 2 ||
+      !distinct((raw as YearEvent[]).map((row) => row[1].trim().toLowerCase()))
     )
       throw new Error("Invalid timeline");
     return { kind: "yearrot", items: raw as YearEvent[] };
@@ -210,6 +212,26 @@ export function preparePuzzles(kind: string, raw: JsonValue): RotData {
   return { kind: "borderrot", graph, items };
 }
 
+function uniqueYears(events: YearEvent[]): YearEvent[] {
+  const years = new Set<number>();
+  return events.filter(([year]) => {
+    if (years.has(year)) return false;
+    years.add(year);
+    return true;
+  });
+}
+
+// All event variants participate in the seeded shuffle. Keep one per year in
+// each run so the timeline, future questions and Rush offsets remain unambiguous.
+export function puzzleDeck(kind: string, data: RotData, seed: string) {
+  if (data.kind === "shaperot") return seededDeck(seed, shapePool(data));
+  const deck = seededDeck<Place | YearEvent | string[]>(
+    seed,
+    releasedPool<Place | YearEvent | string[]>(kind, data.items, seed),
+  );
+  return kind === "yearrot" ? uniqueYears(deck as YearEvent[]) : deck;
+}
+
 export function makeSet(
   kind: string,
   data: RotData,
@@ -222,14 +244,7 @@ export function makeSet(
       offset,
       offset + roundCount,
     );
-  const deck = seededDeck<Place | YearEvent | string[]>(
-    seed,
-    releasedPool<Place | YearEvent | string[]>(
-      kind,
-      data.items as (Place | YearEvent | string[])[],
-      seed,
-    ),
-  );
+  const deck = puzzleDeck(kind, data, seed);
   const questions = deck.slice(offset, offset + roundCount);
   if (kind === "yearrot") {
     const anchors = [0, 1].map(
@@ -243,7 +258,7 @@ export function makeSet(
           event,
           timeline: [...anchors, ...previous].sort((a, b) => a[0] - b[0]),
         };
-      const available = (data.items as YearEvent[])
+      const available = uniqueYears(data.items as YearEvent[])
         .filter(
           (row) => !(questions as YearEvent[]).some((q) => q[0] === row[0]),
         )

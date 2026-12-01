@@ -1,6 +1,5 @@
 import { loadDataset } from "../data.js";
 import { turnQuestion } from "./question-turn.js";
-import { releasedPool } from "./pool-version.js";
 import { designDuration, designValue } from "../design.js";
 import { gameName } from "../game-names.js";
 import type { Mode, RotGame, Coordinate } from "../types.js";
@@ -27,6 +26,7 @@ import {
   borderGraph,
   EARTH_RADIUS_KM,
   makeSet,
+  puzzleDeck,
   newSession,
   phase,
   rankingPuzzle,
@@ -1811,9 +1811,7 @@ async function start() {
   if (rushRound !== null) {
     const seed = rushSeed(kind);
     const pool =
-      data.kind === "shaperot"
-        ? shapePool(data)
-        : releasedPool<Place | YearEvent | string[]>(kind, data.items, seed);
+      data.kind === "shaperot" ? shapePool(data) : puzzleDeck(kind, data, seed);
     const position = rushRound % pool.length;
     const index = position % roundCount;
     const question = makeSet(kind, data, seed, position - index)[index];

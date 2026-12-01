@@ -113,7 +113,7 @@ try {
       await page.evaluate(
         () => JSON.parse(localStorage.getItem("dailyo:rare:v1:practice")).seed,
       ),
-      /^practice:everyday1-/,
+      /^practice:expanded1-/,
     );
     const seen = new Set();
     for (const seed of seeds) {

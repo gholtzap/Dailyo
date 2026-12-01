@@ -1,0 +1,7275 @@
+{
+  "2026-12-01": [
+    {
+      "id": "vegetables",
+      "group": "everyday",
+      "topic": "kitchen",
+      "prompt": "Name a vegetable used in cooking.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Carrot",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Potato",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Onion",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Broccoli",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Pea",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Spinach",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Cabbage",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Tomato",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Pepper",
+          "aliases": ["Bell pepper", "Capsicum"],
+          "points": 25
+        },
+        {
+          "name": "Corn",
+          "aliases": ["Sweetcorn"],
+          "points": 25
+        },
+        {
+          "name": "Bean",
+          "aliases": ["Green bean"],
+          "points": 25
+        },
+        {
+          "name": "Cauliflower",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Leek",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Celery",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Garlic",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Mushroom",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Eggplant",
+          "aliases": ["Aubergine"],
+          "points": 50
+        },
+        {
+          "name": "Zucchini",
+          "aliases": ["Courgette"],
+          "points": 50
+        },
+        {
+          "name": "Pumpkin",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sweet potato",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Asparagus",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Beetroot",
+          "aliases": ["Beet"],
+          "points": 50
+        },
+        {
+          "name": "Turnip",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Brussels sprout",
+          "aliases": ["Brussel sprout"],
+          "points": 50
+        },
+        {
+          "name": "Kale",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Cucumber",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Parsnip",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Radish",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Artichoke",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Fennel",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Okra",
+          "aliases": ["Lady finger", "Ladies fingers"],
+          "points": 75
+        },
+        {
+          "name": "Bok choy",
+          "aliases": ["Pak choi"],
+          "points": 75
+        },
+        {
+          "name": "Chard",
+          "aliases": ["Swiss chard"],
+          "points": 75
+        },
+        {
+          "name": "Rutabaga",
+          "aliases": ["Swede"],
+          "points": 75
+        },
+        {
+          "name": "Butternut squash",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lentil",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Chickpea",
+          "aliases": ["Garbanzo bean"],
+          "points": 75
+        },
+        {
+          "name": "Shallot",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Celeriac",
+          "aliases": ["Celery root"],
+          "points": 100
+        },
+        {
+          "name": "Kohlrabi",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Romanesco",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Salsify",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Daikon",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Water chestnut",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bamboo shoot",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Lotus root",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cassava",
+          "aliases": ["Yuca"],
+          "points": 100
+        },
+        {
+          "name": "Taro",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Yam",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Jicama",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Edamame",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Watercress",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Endive",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Radicchio",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Chicory",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Runner bean",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Broad bean",
+          "aliases": ["Fava bean"],
+          "points": 100
+        },
+        {
+          "name": "Snow pea",
+          "aliases": ["Mangetout"],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "mammals",
+      "group": "nature",
+      "topic": "animals",
+      "prompt": "Name a mammal.",
+      "source": {
+        "name": "Animal reference · San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals"
+      },
+      "answers": [
+        {
+          "name": "Dog",
+          "aliases": ["Puppy", "Puppies"],
+          "points": 25
+        },
+        {
+          "name": "Cat",
+          "aliases": ["Kitten"],
+          "points": 25
+        },
+        {
+          "name": "Horse",
+          "aliases": ["Pony", "Foal"],
+          "points": 25
+        },
+        {
+          "name": "Cow",
+          "aliases": ["Cattle", "Bull", "Ox", "Oxen", "Calf"],
+          "points": 25
+        },
+        {
+          "name": "Pig",
+          "aliases": ["Hog", "Boar", "Swine"],
+          "points": 25
+        },
+        {
+          "name": "Sheep",
+          "aliases": ["Lamb"],
+          "points": 25
+        },
+        {
+          "name": "Lion",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Tiger",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Elephant",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Monkey",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Bear",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Human",
+          "aliases": ["Person", "People"],
+          "points": 25
+        },
+        {
+          "name": "Rabbit",
+          "aliases": ["Bunny"],
+          "points": 25
+        },
+        {
+          "name": "Mouse",
+          "aliases": ["Mice"],
+          "points": 25
+        },
+        {
+          "name": "Giraffe",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Zebra",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Gorilla",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Chimpanzee",
+          "aliases": ["Chimp"],
+          "points": 50
+        },
+        {
+          "name": "Dolphin",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Whale",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Bat",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Rat",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Fox",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Wolf",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Deer",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Goat",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Donkey",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Kangaroo",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Koala",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Hippopotamus",
+          "aliases": ["Hippo"],
+          "points": 50
+        },
+        {
+          "name": "Rhinoceros",
+          "aliases": ["Rhino"],
+          "points": 50
+        },
+        {
+          "name": "Squirrel",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Hedgehog",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Platypus",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Otter",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Beaver",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Badger",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Weasel",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Stoat",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Ferret",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Mink",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Raccoon",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Skunk",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Seal",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Walrus",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sea lion",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Orangutan",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lemur",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sloth",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Anteater",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Armadillo",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Panda",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Red panda",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Llama",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Alpaca",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Camel",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Bison",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Buffalo",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Aardvark",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Pangolin",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Okapi",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tapir",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Quokka",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Wombat",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Echidna",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Narwhal",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Beluga",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dugong",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Manatee",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Capybara",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Chinchilla",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Degu",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Jerboa",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dormouse",
+          "aliases": ["Dormice"],
+          "points": 100
+        },
+        {
+          "name": "Shrew",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Mole",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Fossa",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Binturong",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Numbat",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bilby",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tarsier",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Aye aye",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Wolverine",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Mongoose",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Meerkat",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Hyena",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Jackal",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Coyote",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Ocelot",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Serval",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Caracal",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Snow leopard",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Lynx",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "group": "everyday",
+      "topic": "out-and-about",
+      "prompt": "Name a sport.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Football",
+          "aliases": ["Soccer"],
+          "points": 25
+        },
+        {
+          "name": "Basketball",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Tennis",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Swimming",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Baseball",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Golf",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Rugby",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Cricket",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Volleyball",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Running",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "American football",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Hockey",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Badminton",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Table tennis",
+          "aliases": ["Ping pong"],
+          "points": 50
+        },
+        {
+          "name": "Boxing",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Cycling",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Skiing",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Skating",
+          "aliases": ["Ice skating"],
+          "points": 50
+        },
+        {
+          "name": "Gymnastics",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Athletics",
+          "aliases": ["Track and field"],
+          "points": 50
+        },
+        {
+          "name": "Wrestling",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Surfing",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Rowing",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Diving",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Netball",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Softball",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Fencing",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Archery",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Squash",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lacrosse",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Handball",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Water polo",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Curling",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Bobsleigh",
+          "aliases": ["Bobsled"],
+          "points": 75
+        },
+        {
+          "name": "Weightlifting",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Judo",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Karate",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Taekwondo",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Triathlon",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Marathon",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sailing",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Climbing",
+          "aliases": ["Rock climbing"],
+          "points": 75
+        },
+        {
+          "name": "Skateboarding",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Snowboarding",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sepak takraw",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Hurling",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Kabaddi",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Pelota",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Korfball",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Boccia",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Petanque",
+          "aliases": ["Pétanque"],
+          "points": 100
+        },
+        {
+          "name": "Croquet",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Polo",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Skeleton",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Luge",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Biathlon",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Orienteering",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Ultimate",
+          "aliases": ["Ultimate frisbee"],
+          "points": 100
+        },
+        {
+          "name": "Pickleball",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Padel",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Rounders",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Darts",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Snooker",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bowls",
+          "aliases": ["Lawn bowls"],
+          "points": 100
+        },
+        {
+          "name": "Billiards",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Equestrian",
+          "aliases": ["Horse riding"],
+          "points": 100
+        },
+        {
+          "name": "Canoeing",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Kayaking",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Discus",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Shot put",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Javelin",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "High jump",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Long jump",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Pole vault",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "instruments",
+      "group": "entertainment",
+      "topic": "music",
+      "prompt": "Name a musical instrument.",
+      "source": {
+        "name": "Instrument reference · The Met",
+        "url": "https://www.metmuseum.org/art/collection/search?department=Musical+Instruments"
+      },
+      "answers": [
+        {
+          "name": "Guitar",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Piano",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Drum",
+          "aliases": ["Drums", "Drum kit"],
+          "points": 25
+        },
+        {
+          "name": "Violin",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Flute",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Trumpet",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Saxophone",
+          "aliases": ["Sax"],
+          "points": 25
+        },
+        {
+          "name": "Clarinet",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Recorder",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Keyboard",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Cello",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Harp",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Trombone",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Tuba",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Ukulele",
+          "aliases": ["Ukelele"],
+          "points": 50
+        },
+        {
+          "name": "Banjo",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Harmonica",
+          "aliases": ["Mouth organ"],
+          "points": 50
+        },
+        {
+          "name": "Accordion",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Tambourine",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Triangle",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Xylophone",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Organ",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Bass guitar",
+          "aliases": ["Bass"],
+          "points": 50
+        },
+        {
+          "name": "Double bass",
+          "aliases": ["Upright bass"],
+          "points": 50
+        },
+        {
+          "name": "Viola",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Oboe",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Bassoon",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "French horn",
+          "aliases": ["Horn"],
+          "points": 75
+        },
+        {
+          "name": "Piccolo",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Mandolin",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sitar",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Bagpipes",
+          "aliases": ["Bagpipe"],
+          "points": 75
+        },
+        {
+          "name": "Bongo",
+          "aliases": ["Bongos"],
+          "points": 75
+        },
+        {
+          "name": "Conga",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Marimba",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Vibraphone",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Glockenspiel",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Castanet",
+          "aliases": ["Castanets"],
+          "points": 75
+        },
+        {
+          "name": "Djembe",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Steel drum",
+          "aliases": ["Steel pan"],
+          "points": 75
+        },
+        {
+          "name": "Theremin",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Hurdy gurdy",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Ocarina",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bass clarinet",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cor anglais",
+          "aliases": ["English horn"],
+          "points": 100
+        },
+        {
+          "name": "Bass flute",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Contrabassoon",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Sousaphone",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Euphonium",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cornet",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Flugelhorn",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dulcimer",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Zither",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Balalaika",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Erhu",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Koto",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Shamisen",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Kalimba",
+          "aliases": ["Thumb piano", "Mbira"],
+          "points": 100
+        },
+        {
+          "name": "Didgeridoo",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bodhran",
+          "aliases": ["Bodhrán"],
+          "points": 100
+        },
+        {
+          "name": "Guiro",
+          "aliases": ["Güiro"],
+          "points": 100
+        },
+        {
+          "name": "Otamatone",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Concertina",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Melodica",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Clavichord",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Harpsichord",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Celesta",
+          "aliases": ["Celeste"],
+          "points": 100
+        },
+        {
+          "name": "Lute",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Lyre",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Rebec",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Serpent",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "clothing",
+      "group": "everyday",
+      "topic": "home",
+      "prompt": "Name an item of clothing or footwear.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Shirt",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "T-shirt",
+          "aliases": ["Tee shirt", "Tee"],
+          "points": 25
+        },
+        {
+          "name": "Jeans",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Trousers",
+          "aliases": ["Pants"],
+          "points": 25
+        },
+        {
+          "name": "Dress",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Skirt",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Sock",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Shoe",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Coat",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Jacket",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Hat",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Sweater",
+          "aliases": ["Jumper"],
+          "points": 25
+        },
+        {
+          "name": "Shorts",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Hoodie",
+          "aliases": ["Hooded sweatshirt"],
+          "points": 50
+        },
+        {
+          "name": "Cardigan",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Scarf",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Glove",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Boot",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sandal",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Slipper",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sneaker",
+          "aliases": ["Trainer"],
+          "points": 50
+        },
+        {
+          "name": "Suit",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Blouse",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Vest",
+          "aliases": ["Waistcoat"],
+          "points": 50
+        },
+        {
+          "name": "Underwear",
+          "aliases": ["Underpants"],
+          "points": 50
+        },
+        {
+          "name": "Bra",
+          "aliases": ["Brassiere"],
+          "points": 50
+        },
+        {
+          "name": "Pajamas",
+          "aliases": ["Pyjamas"],
+          "points": 50
+        },
+        {
+          "name": "Tie",
+          "aliases": ["Necktie"],
+          "points": 50
+        },
+        {
+          "name": "Belt",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Dungarees",
+          "aliases": ["Overalls"],
+          "points": 75
+        },
+        {
+          "name": "Jumpsuit",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Leggings",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Tights",
+          "aliases": ["Pantyhose"],
+          "points": 75
+        },
+        {
+          "name": "Dressing gown",
+          "aliases": ["Bathrobe", "Robe"],
+          "points": 75
+        },
+        {
+          "name": "Poncho",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Raincoat",
+          "aliases": ["Mac", "Mackintosh"],
+          "points": 75
+        },
+        {
+          "name": "Wellington boots",
+          "aliases": ["Wellingtons", "Wellies", "Welly boots", "Gumboots"],
+          "points": 75
+        },
+        {
+          "name": "Swimsuit",
+          "aliases": ["Swimming costume", "Bathing suit"],
+          "points": 75
+        },
+        {
+          "name": "Bikini",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Beret",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Turban",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sari",
+          "aliases": ["Saree"],
+          "points": 75
+        },
+        {
+          "name": "Kimono",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Kilt",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Cummerbund",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cravat",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Spats",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Galoshes",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Balaclava",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Camisole",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Petticoat",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bolero",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Kaftan",
+          "aliases": ["Caftan"],
+          "points": 100
+        },
+        {
+          "name": "Espadrille",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Clog",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Gilet",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Anorak",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Parka",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Apron",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Wetsuit",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Mittens",
+          "aliases": ["Mitten"],
+          "points": 100
+        },
+        {
+          "name": "Leotard",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tutu",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Sarong",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Hijab",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dirndl",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bow tie",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "pairs",
+      "group": "wildcard",
+      "topic": "objects",
+      "prompt": "Name something usually found in pairs.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Shoe",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Sock",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Glove",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Eye",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Ear",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Earring",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Boot",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Slipper",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Chopstick",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Mittens",
+          "aliases": ["Mitten"],
+          "points": 25
+        },
+        {
+          "name": "Scissors",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Glasses",
+          "aliases": ["Spectacles"],
+          "points": 25
+        },
+        {
+          "name": "Binoculars",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Trousers",
+          "aliases": ["Pants"],
+          "points": 25
+        },
+        {
+          "name": "Pliers",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Tweezers",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Twins",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Dice",
+          "aliases": ["Die"],
+          "points": 25
+        },
+        {
+          "name": "Salt and pepper shakers",
+          "aliases": ["Salt shaker", "Pepper shaker"],
+          "points": 25
+        },
+        {
+          "name": "Cufflink",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sandal",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sneaker",
+          "aliases": ["Trainer"],
+          "points": 50
+        },
+        {
+          "name": "Ski",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Skate",
+          "aliases": ["Ice skate"],
+          "points": 50
+        },
+        {
+          "name": "Roller skate",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Contact lens",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Headphone",
+          "aliases": ["Headphones"],
+          "points": 50
+        },
+        {
+          "name": "Earbud",
+          "aliases": ["Earbuds", "Earphone"],
+          "points": 50
+        },
+        {
+          "name": "Eyebrow",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Eyelash",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Leg",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Arm",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Hand",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Foot",
+          "aliases": ["Feet"],
+          "points": 50
+        },
+        {
+          "name": "Bookend",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Drumstick",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Knitting needle",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Bicycle pedal",
+          "aliases": ["Pedal"],
+          "points": 75
+        },
+        {
+          "name": "Windshield wiper",
+          "aliases": ["Windscreen wiper", "Wiper"],
+          "points": 75
+        },
+        {
+          "name": "Shoelace",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Curtain",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Pillow",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Wing",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Tusk",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Antler",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Horn",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Kidney",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lung",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Ski pole",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Maraca",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Castanet",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Nunchaku",
+          "aliases": ["Nunchucks"],
+          "points": 100
+        },
+        {
+          "name": "Cymbal",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Barbell collar",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bicycle wheel",
+          "aliases": ["Bike wheel"],
+          "points": 100
+        },
+        {
+          "name": "Crutch",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Oar",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Suspender",
+          "aliases": ["Brace"],
+          "points": 100
+        },
+        {
+          "name": "Collar stay",
+          "aliases": ["Collar stiffener"],
+          "points": 100
+        },
+        {
+          "name": "Epaulette",
+          "aliases": ["Epaulet"],
+          "points": 100
+        },
+        {
+          "name": "Shoulder pad",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Flipper",
+          "aliases": ["Swim fin", "Swimming fin"],
+          "points": 100
+        },
+        {
+          "name": "Boxing glove",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Oven glove",
+          "aliases": ["Oven mitt"],
+          "points": 100
+        },
+        {
+          "name": "Gardening glove",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Ballet shoe",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tap shoe",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dance shoe",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Toe separator",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "wheels",
+      "group": "everyday",
+      "topic": "leisure",
+      "prompt": "Name something with a wheel or wheels.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Car",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Bicycle",
+          "aliases": ["Bike"],
+          "points": 25
+        },
+        {
+          "name": "Bus",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Truck",
+          "aliases": ["Lorry"],
+          "points": 25
+        },
+        {
+          "name": "Train",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Motorcycle",
+          "aliases": ["Motorbike"],
+          "points": 25
+        },
+        {
+          "name": "Scooter",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Skateboard",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Wheelchair",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Tractor",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Taxi",
+          "aliases": ["Cab"],
+          "points": 25
+        },
+        {
+          "name": "Shopping cart",
+          "aliases": ["Shopping trolley"],
+          "points": 50
+        },
+        {
+          "name": "Suitcase",
+          "aliases": ["Rolling suitcase"],
+          "points": 50
+        },
+        {
+          "name": "Wheelbarrow",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Roller skate",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Pram",
+          "aliases": ["Stroller", "Pushchair", "Buggy"],
+          "points": 50
+        },
+        {
+          "name": "Office chair",
+          "aliases": ["Desk chair"],
+          "points": 50
+        },
+        {
+          "name": "Van",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Toy car",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Unicycle",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Tricycle",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Golf cart",
+          "aliases": ["Golf buggy"],
+          "points": 50
+        },
+        {
+          "name": "Ambulance",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Fire engine",
+          "aliases": ["Fire truck"],
+          "points": 50
+        },
+        {
+          "name": "Pizza cutter",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Ferris wheel",
+          "aliases": ["Big wheel"],
+          "points": 75
+        },
+        {
+          "name": "Potter’s wheel",
+          "aliases": ["Pottery wheel"],
+          "points": 75
+        },
+        {
+          "name": "Spinning wheel",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sewing machine",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lawn mower",
+          "aliases": ["Lawnmower"],
+          "points": 75
+        },
+        {
+          "name": "Hand truck",
+          "aliases": ["Sack truck", "Dolly"],
+          "points": 75
+        },
+        {
+          "name": "Hospital bed",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Roller coaster",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Wheelie bin",
+          "aliases": ["Wheeled bin"],
+          "points": 75
+        },
+        {
+          "name": "Inline skate",
+          "aliases": ["Rollerblade"],
+          "points": 75
+        },
+        {
+          "name": "Go kart",
+          "aliases": ["Kart"],
+          "points": 75
+        },
+        {
+          "name": "Forklift",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Measuring wheel",
+          "aliases": ["Surveyors wheel"],
+          "points": 100
+        },
+        {
+          "name": "Roulette wheel",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Water wheel",
+          "aliases": ["Watermill"],
+          "points": 100
+        },
+        {
+          "name": "Grinding wheel",
+          "aliases": ["Grindstone"],
+          "points": 100
+        },
+        {
+          "name": "Ship’s wheel",
+          "aliases": ["Steering wheel"],
+          "points": 100
+        },
+        {
+          "name": "Rotary cutter",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Mobility scooter",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Steamroller",
+          "aliases": ["Road roller"],
+          "points": 100
+        },
+        {
+          "name": "Combine harvester",
+          "aliases": ["Combine"],
+          "points": 100
+        },
+        {
+          "name": "Baggage cart",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Creeper",
+          "aliases": ["Mechanics creeper"],
+          "points": 100
+        },
+        {
+          "name": "Serving trolley",
+          "aliases": ["Tea trolley"],
+          "points": 100
+        },
+        {
+          "name": "Piano",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Vacuum cleaner",
+          "aliases": ["Hoover"],
+          "points": 100
+        },
+        {
+          "name": "Computer mouse",
+          "aliases": ["Mouse"],
+          "points": 100
+        },
+        {
+          "name": "Clock",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Watch",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Gear",
+          "aliases": ["Cog", "Cogwheel"],
+          "points": 100
+        },
+        {
+          "name": "Printer",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Office printer",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bicycle trailer",
+          "aliases": ["Bike trailer"],
+          "points": 100
+        },
+        {
+          "name": "Caravan",
+          "aliases": ["Camper", "Trailer"],
+          "points": 100
+        },
+        {
+          "name": "Food truck",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    }
+  ],
+  "practice:everyday1-browser-0": [
+    {
+      "id": "wheels",
+      "group": "everyday",
+      "topic": "leisure",
+      "prompt": "Name something with a wheel or wheels.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Car",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Bicycle",
+          "aliases": ["Bike"],
+          "points": 25
+        },
+        {
+          "name": "Bus",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Truck",
+          "aliases": ["Lorry"],
+          "points": 25
+        },
+        {
+          "name": "Train",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Motorcycle",
+          "aliases": ["Motorbike"],
+          "points": 25
+        },
+        {
+          "name": "Scooter",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Skateboard",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Wheelchair",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Tractor",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Taxi",
+          "aliases": ["Cab"],
+          "points": 25
+        },
+        {
+          "name": "Shopping cart",
+          "aliases": ["Shopping trolley"],
+          "points": 50
+        },
+        {
+          "name": "Suitcase",
+          "aliases": ["Rolling suitcase"],
+          "points": 50
+        },
+        {
+          "name": "Wheelbarrow",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Roller skate",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Pram",
+          "aliases": ["Stroller", "Pushchair", "Buggy"],
+          "points": 50
+        },
+        {
+          "name": "Office chair",
+          "aliases": ["Desk chair"],
+          "points": 50
+        },
+        {
+          "name": "Van",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Toy car",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Unicycle",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Tricycle",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Golf cart",
+          "aliases": ["Golf buggy"],
+          "points": 50
+        },
+        {
+          "name": "Ambulance",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Fire engine",
+          "aliases": ["Fire truck"],
+          "points": 50
+        },
+        {
+          "name": "Pizza cutter",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Ferris wheel",
+          "aliases": ["Big wheel"],
+          "points": 75
+        },
+        {
+          "name": "Potter’s wheel",
+          "aliases": ["Pottery wheel"],
+          "points": 75
+        },
+        {
+          "name": "Spinning wheel",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sewing machine",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lawn mower",
+          "aliases": ["Lawnmower"],
+          "points": 75
+        },
+        {
+          "name": "Hand truck",
+          "aliases": ["Sack truck", "Dolly"],
+          "points": 75
+        },
+        {
+          "name": "Hospital bed",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Roller coaster",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Wheelie bin",
+          "aliases": ["Wheeled bin"],
+          "points": 75
+        },
+        {
+          "name": "Inline skate",
+          "aliases": ["Rollerblade"],
+          "points": 75
+        },
+        {
+          "name": "Go kart",
+          "aliases": ["Kart"],
+          "points": 75
+        },
+        {
+          "name": "Forklift",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Measuring wheel",
+          "aliases": ["Surveyors wheel"],
+          "points": 100
+        },
+        {
+          "name": "Roulette wheel",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Water wheel",
+          "aliases": ["Watermill"],
+          "points": 100
+        },
+        {
+          "name": "Grinding wheel",
+          "aliases": ["Grindstone"],
+          "points": 100
+        },
+        {
+          "name": "Ship’s wheel",
+          "aliases": ["Steering wheel"],
+          "points": 100
+        },
+        {
+          "name": "Rotary cutter",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Mobility scooter",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Steamroller",
+          "aliases": ["Road roller"],
+          "points": 100
+        },
+        {
+          "name": "Combine harvester",
+          "aliases": ["Combine"],
+          "points": 100
+        },
+        {
+          "name": "Baggage cart",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Creeper",
+          "aliases": ["Mechanics creeper"],
+          "points": 100
+        },
+        {
+          "name": "Serving trolley",
+          "aliases": ["Tea trolley"],
+          "points": 100
+        },
+        {
+          "name": "Piano",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Vacuum cleaner",
+          "aliases": ["Hoover"],
+          "points": 100
+        },
+        {
+          "name": "Computer mouse",
+          "aliases": ["Mouse"],
+          "points": 100
+        },
+        {
+          "name": "Clock",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Watch",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Gear",
+          "aliases": ["Cog", "Cogwheel"],
+          "points": 100
+        },
+        {
+          "name": "Printer",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Office printer",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bicycle trailer",
+          "aliases": ["Bike trailer"],
+          "points": 100
+        },
+        {
+          "name": "Caravan",
+          "aliases": ["Camper", "Trailer"],
+          "points": 100
+        },
+        {
+          "name": "Food truck",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "sea-animals",
+      "group": "nature",
+      "topic": "animals",
+      "prompt": "Name an animal that lives in the sea.",
+      "source": {
+        "name": "Animal reference · San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals"
+      },
+      "answers": [
+        {
+          "name": "Fish",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Shark",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Whale",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Dolphin",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Octopus",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Crab",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Jellyfish",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Seal",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Turtle",
+          "aliases": ["Sea turtle"],
+          "points": 25
+        },
+        {
+          "name": "Starfish",
+          "aliases": ["Sea star"],
+          "points": 25
+        },
+        {
+          "name": "Seahorse",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Squid",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Lobster",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Shrimp",
+          "aliases": ["Prawn"],
+          "points": 50
+        },
+        {
+          "name": "Clownfish",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Stingray",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Manta ray",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sea lion",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Walrus",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Penguin",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Coral",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Eel",
+          "aliases": ["Moray eel"],
+          "points": 50
+        },
+        {
+          "name": "Mussel",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Oyster",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Clam",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Salmon",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Cod",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Haddock",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Herring",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sardine",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Anchovy",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Mackerel",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Porpoise",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Cuttlefish",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sea cucumber",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sea urchin",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Anemone",
+          "aliases": ["Sea anemone"],
+          "points": 75
+        },
+        {
+          "name": "Nautilus",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Barracuda",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Swordfish",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Tuna",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Marlin",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sailfish",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Pufferfish",
+          "aliases": ["Puffer fish"],
+          "points": 75
+        },
+        {
+          "name": "Lionfish",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Anglerfish",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sunfish",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Orca",
+          "aliases": ["Killer whale"],
+          "points": 75
+        },
+        {
+          "name": "Sponge",
+          "aliases": ["Sea sponge"],
+          "points": 75
+        },
+        {
+          "name": "Scallop",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Abalone",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Halibut",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Plaice",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Flounder",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sole",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sea bass",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Red snapper",
+          "aliases": ["Snapper"],
+          "points": 75
+        },
+        {
+          "name": "Grouper",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Wrasse",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Parrotfish",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Flying fish",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Great white shark",
+          "aliases": ["Great white"],
+          "points": 75
+        },
+        {
+          "name": "Hammerhead",
+          "aliases": ["Hammerhead shark"],
+          "points": 75
+        },
+        {
+          "name": "Whale shark",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Humpback whale",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Blue whale",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sperm whale",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Bottlenose dolphin",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sea trout",
+          "aliases": ["Trout"],
+          "points": 75
+        },
+        {
+          "name": "Nudibranch",
+          "aliases": ["Sea slug"],
+          "points": 100
+        },
+        {
+          "name": "Sea hare",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Leafy sea dragon",
+          "aliases": ["Sea dragon"],
+          "points": 100
+        },
+        {
+          "name": "Mantis shrimp",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Pistol shrimp",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Horseshoe crab",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Spider crab",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Hermit crab",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Krill",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Copepod",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Barnacle",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Limpet",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Whelk",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cockle",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Razor clam",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Sea squirt",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Brittle star",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Feather star",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Comb jelly",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Vampire squid",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dumbo octopus",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Goblin shark",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Frilled shark",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Oarfish",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Blobfish",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Hagfish",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Lamprey",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dugong",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Manatee",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Sea otter",
+          "aliases": ["Otter"],
+          "points": 100
+        },
+        {
+          "name": "Narwhal",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Minke whale",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Fin whale",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Winkle",
+          "aliases": ["Periwinkle"],
+          "points": 100
+        },
+        {
+          "name": "Scampi",
+          "aliases": ["Langoustine"],
+          "points": 100
+        },
+        {
+          "name": "Wolffish",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dogfish",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Skate",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Ray",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "cleaning",
+      "group": "everyday",
+      "topic": "home",
+      "prompt": "Name something used to clean a home.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Vacuum cleaner",
+          "aliases": ["Vacuum", "Hoover"],
+          "points": 25
+        },
+        {
+          "name": "Broom",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Mop",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Bucket",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Sponge",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Duster",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Cloth",
+          "aliases": ["Cleaning cloth"],
+          "points": 25
+        },
+        {
+          "name": "Bleach",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Soap",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Water",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Detergent",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Dustpan",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Brush",
+          "aliases": ["Scrubbing brush"],
+          "points": 50
+        },
+        {
+          "name": "Washing up liquid",
+          "aliases": ["Dish soap", "Dishwashing liquid"],
+          "points": 50
+        },
+        {
+          "name": "Window cleaner",
+          "aliases": ["Glass cleaner"],
+          "points": 50
+        },
+        {
+          "name": "Disinfectant",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Washing machine",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Dishwasher",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Rubber gloves",
+          "aliases": ["Cleaning gloves"],
+          "points": 50
+        },
+        {
+          "name": "Paper towel",
+          "aliases": ["Kitchen roll"],
+          "points": 50
+        },
+        {
+          "name": "Feather duster",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Squeegee",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Steam cleaner",
+          "aliases": ["Steam mop"],
+          "points": 75
+        },
+        {
+          "name": "Carpet cleaner",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Furniture polish",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Baking soda",
+          "aliases": ["Bicarbonate of soda"],
+          "points": 75
+        },
+        {
+          "name": "Vinegar",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Toilet cleaner",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Drain cleaner",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Scouring pad",
+          "aliases": ["Scourer"],
+          "points": 75
+        },
+        {
+          "name": "Lint roller",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Pressure washer",
+          "aliases": ["Power washer"],
+          "points": 75
+        },
+        {
+          "name": "Microfiber cloth",
+          "aliases": ["Microfibre cloth"],
+          "points": 100
+        },
+        {
+          "name": "Chamois",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Soda crystals",
+          "aliases": ["Washing soda"],
+          "points": 100
+        },
+        {
+          "name": "Descaler",
+          "aliases": ["Limescale remover"],
+          "points": 100
+        },
+        {
+          "name": "Oven cleaner",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Grout brush",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bottle brush",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cobweb brush",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dusting wand",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Robot vacuum",
+          "aliases": ["Robot hoover", "Roomba"],
+          "points": 100
+        },
+        {
+          "name": "Carpet sweeper",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Scrubbing machine",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Toilet brush",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Shoe brush",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Toothbrush",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Lemon",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "superpowers",
+      "group": "entertainment",
+      "topic": "imagination",
+      "prompt": "Name a fictional superpower.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Flying",
+          "aliases": ["Flight"],
+          "points": 25
+        },
+        {
+          "name": "Invisibility",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Super strength",
+          "aliases": ["Superhuman strength", "Strength"],
+          "points": 25
+        },
+        {
+          "name": "Super speed",
+          "aliases": ["Speed"],
+          "points": 25
+        },
+        {
+          "name": "Teleportation",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Mind reading",
+          "aliases": ["Telepathy"],
+          "points": 25
+        },
+        {
+          "name": "Time travel",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Immortality",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Telekinesis",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Shapeshifting",
+          "aliases": ["Shape shifting"],
+          "points": 50
+        },
+        {
+          "name": "Healing",
+          "aliases": ["Regeneration", "Healing factor"],
+          "points": 50
+        },
+        {
+          "name": "X ray vision",
+          "aliases": ["Xray vision"],
+          "points": 50
+        },
+        {
+          "name": "Laser vision",
+          "aliases": ["Heat vision", "Laser eyes"],
+          "points": 50
+        },
+        {
+          "name": "Super hearing",
+          "aliases": ["Enhanced hearing"],
+          "points": 50
+        },
+        {
+          "name": "Breathing underwater",
+          "aliases": ["Underwater breathing"],
+          "points": 50
+        },
+        {
+          "name": "Force field",
+          "aliases": ["Forcefield"],
+          "points": 50
+        },
+        {
+          "name": "Size changing",
+          "aliases": ["Size manipulation"],
+          "points": 50
+        },
+        {
+          "name": "Super intelligence",
+          "aliases": ["Enhanced intelligence"],
+          "points": 50
+        },
+        {
+          "name": "Super jumping",
+          "aliases": ["Super jump", "Super leap"],
+          "points": 50
+        },
+        {
+          "name": "Super breath",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Freeze breath",
+          "aliases": ["Ice breath"],
+          "points": 50
+        },
+        {
+          "name": "Night vision",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Echolocation",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Weather control",
+          "aliases": ["Weather manipulation"],
+          "points": 75
+        },
+        {
+          "name": "Fire control",
+          "aliases": ["Fire manipulation", "Pyrokinesis"],
+          "points": 75
+        },
+        {
+          "name": "Ice control",
+          "aliases": ["Ice manipulation", "Cryokinesis"],
+          "points": 75
+        },
+        {
+          "name": "Water control",
+          "aliases": ["Water manipulation", "Hydrokinesis"],
+          "points": 75
+        },
+        {
+          "name": "Electricity control",
+          "aliases": ["Electrokinesis"],
+          "points": 75
+        },
+        {
+          "name": "Animal communication",
+          "aliases": ["Talking to animals"],
+          "points": 75
+        },
+        {
+          "name": "Mind control",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Precognition",
+          "aliases": ["Seeing the future"],
+          "points": 75
+        },
+        {
+          "name": "Clairvoyance",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Intangibility",
+          "aliases": ["Phasing", "Walking through walls"],
+          "points": 75
+        },
+        {
+          "name": "Elasticity",
+          "aliases": ["Stretching", "Stretchy body"],
+          "points": 75
+        },
+        {
+          "name": "Density control",
+          "aliases": ["Density manipulation"],
+          "points": 100
+        },
+        {
+          "name": "Gravity control",
+          "aliases": ["Gravity manipulation"],
+          "points": 100
+        },
+        {
+          "name": "Magnetism",
+          "aliases": ["Magnetic powers"],
+          "points": 100
+        },
+        {
+          "name": "Probability manipulation",
+          "aliases": ["Luck manipulation", "Super luck"],
+          "points": 100
+        },
+        {
+          "name": "Duplication",
+          "aliases": ["Cloning"],
+          "points": 100
+        },
+        {
+          "name": "Power absorption",
+          "aliases": ["Power stealing"],
+          "points": 100
+        },
+        {
+          "name": "Power mimicry",
+          "aliases": ["Copying powers"],
+          "points": 100
+        },
+        {
+          "name": "Sonic scream",
+          "aliases": ["Sonic blast"],
+          "points": 100
+        },
+        {
+          "name": "Plant control",
+          "aliases": ["Plant manipulation"],
+          "points": 100
+        },
+        {
+          "name": "Technopathy",
+          "aliases": ["Machine control"],
+          "points": 100
+        },
+        {
+          "name": "Astral projection",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dream manipulation",
+          "aliases": ["Dream control"],
+          "points": 100
+        },
+        {
+          "name": "Illusion",
+          "aliases": ["Illusions", "Illusion casting"],
+          "points": 100
+        },
+        {
+          "name": "Light manipulation",
+          "aliases": ["Light control"],
+          "points": 100
+        },
+        {
+          "name": "Shadow manipulation",
+          "aliases": ["Shadow control"],
+          "points": 100
+        },
+        {
+          "name": "Time stop",
+          "aliases": ["Stopping time", "Freezing time"],
+          "points": 100
+        },
+        {
+          "name": "Rewinding time",
+          "aliases": ["Time rewind"],
+          "points": 100
+        },
+        {
+          "name": "Portal creation",
+          "aliases": ["Creating portals"],
+          "points": 100
+        },
+        {
+          "name": "Super smell",
+          "aliases": ["Enhanced smell"],
+          "points": 100
+        },
+        {
+          "name": "Wall crawling",
+          "aliases": ["Wall climbing"],
+          "points": 100
+        },
+        {
+          "name": "Web shooting",
+          "aliases": ["Shooting webs"],
+          "points": 100
+        },
+        {
+          "name": "Invulnerability",
+          "aliases": ["Indestructibility"],
+          "points": 100
+        },
+        {
+          "name": "Energy absorption",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Energy projection",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Resurrection",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Necromancy",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "group": "everyday",
+      "topic": "kitchen",
+      "prompt": "Name a type of pasta.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Spaghetti",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Penne",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Macaroni",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Lasagne",
+          "aliases": ["Lasagna"],
+          "points": 25
+        },
+        {
+          "name": "Ravioli",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Fusilli",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Tagliatelle",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Linguine",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Farfalle",
+          "aliases": ["Bow tie pasta", "Bow ties"],
+          "points": 50
+        },
+        {
+          "name": "Rigatoni",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Fettuccine",
+          "aliases": ["Fettucine"],
+          "points": 50
+        },
+        {
+          "name": "Tortellini",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Cannelloni",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Orzo",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Vermicelli",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Conchiglie",
+          "aliases": ["Shell pasta", "Pasta shells"],
+          "points": 50
+        },
+        {
+          "name": "Pappardelle",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Bucatini",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Orecchiette",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Ziti",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Manicotti",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Angel hair",
+          "aliases": ["Capellini"],
+          "points": 75
+        },
+        {
+          "name": "Rotini",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Cavatappi",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Ditalini",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Gnocchi",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Mafaldine",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Strozzapreti",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Radiatori",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Gemelli",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cavatelli",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Trofie",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Paccheri",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Anelli",
+          "aliases": ["Anellini"],
+          "points": 100
+        },
+        {
+          "name": "Acini di pepe",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Campanelle",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Rotelle",
+          "aliases": ["Wagon wheel pasta"],
+          "points": 100
+        },
+        {
+          "name": "Fregola",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Pici",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tortelloni",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Agnolotti",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Casarecce",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "pairs",
+      "group": "wildcard",
+      "topic": "objects",
+      "prompt": "Name something usually found in pairs.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Shoe",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Sock",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Glove",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Eye",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Ear",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Earring",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Boot",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Slipper",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Chopstick",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Mittens",
+          "aliases": ["Mitten"],
+          "points": 25
+        },
+        {
+          "name": "Scissors",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Glasses",
+          "aliases": ["Spectacles"],
+          "points": 25
+        },
+        {
+          "name": "Binoculars",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Trousers",
+          "aliases": ["Pants"],
+          "points": 25
+        },
+        {
+          "name": "Pliers",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Tweezers",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Twins",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Dice",
+          "aliases": ["Die"],
+          "points": 25
+        },
+        {
+          "name": "Salt and pepper shakers",
+          "aliases": ["Salt shaker", "Pepper shaker"],
+          "points": 25
+        },
+        {
+          "name": "Cufflink",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sandal",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sneaker",
+          "aliases": ["Trainer"],
+          "points": 50
+        },
+        {
+          "name": "Ski",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Skate",
+          "aliases": ["Ice skate"],
+          "points": 50
+        },
+        {
+          "name": "Roller skate",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Contact lens",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Headphone",
+          "aliases": ["Headphones"],
+          "points": 50
+        },
+        {
+          "name": "Earbud",
+          "aliases": ["Earbuds", "Earphone"],
+          "points": 50
+        },
+        {
+          "name": "Eyebrow",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Eyelash",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Leg",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Arm",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Hand",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Foot",
+          "aliases": ["Feet"],
+          "points": 50
+        },
+        {
+          "name": "Bookend",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Drumstick",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Knitting needle",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Bicycle pedal",
+          "aliases": ["Pedal"],
+          "points": 75
+        },
+        {
+          "name": "Windshield wiper",
+          "aliases": ["Windscreen wiper", "Wiper"],
+          "points": 75
+        },
+        {
+          "name": "Shoelace",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Curtain",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Pillow",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Wing",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Tusk",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Antler",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Horn",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Kidney",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lung",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Ski pole",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Maraca",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Castanet",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Nunchaku",
+          "aliases": ["Nunchucks"],
+          "points": 100
+        },
+        {
+          "name": "Cymbal",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Barbell collar",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bicycle wheel",
+          "aliases": ["Bike wheel"],
+          "points": 100
+        },
+        {
+          "name": "Crutch",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Oar",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Suspender",
+          "aliases": ["Brace"],
+          "points": 100
+        },
+        {
+          "name": "Collar stay",
+          "aliases": ["Collar stiffener"],
+          "points": 100
+        },
+        {
+          "name": "Epaulette",
+          "aliases": ["Epaulet"],
+          "points": 100
+        },
+        {
+          "name": "Shoulder pad",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Flipper",
+          "aliases": ["Swim fin", "Swimming fin"],
+          "points": 100
+        },
+        {
+          "name": "Boxing glove",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Oven glove",
+          "aliases": ["Oven mitt"],
+          "points": 100
+        },
+        {
+          "name": "Gardening glove",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Ballet shoe",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tap shoe",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dance shoe",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Toe separator",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "group": "everyday",
+      "topic": "out-and-about",
+      "prompt": "Name a form of transport.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Car",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Bus",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Train",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Bicycle",
+          "aliases": ["Bike"],
+          "points": 25
+        },
+        {
+          "name": "Airplane",
+          "aliases": ["Aeroplane", "Plane"],
+          "points": 25
+        },
+        {
+          "name": "Boat",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Taxi",
+          "aliases": ["Cab"],
+          "points": 25
+        },
+        {
+          "name": "Motorcycle",
+          "aliases": ["Motorbike"],
+          "points": 25
+        },
+        {
+          "name": "Walking",
+          "aliases": ["Walk"],
+          "points": 25
+        },
+        {
+          "name": "Truck",
+          "aliases": ["Lorry"],
+          "points": 25
+        },
+        {
+          "name": "Tram",
+          "aliases": ["Streetcar"],
+          "points": 50
+        },
+        {
+          "name": "Ferry",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Helicopter",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Scooter",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Subway",
+          "aliases": ["Metro", "Underground", "Tube"],
+          "points": 50
+        },
+        {
+          "name": "Van",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Skateboard",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Roller skates",
+          "aliases": ["Roller skating"],
+          "points": 50
+        },
+        {
+          "name": "Horse",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Coach",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sailboat",
+          "aliases": ["Sailing boat", "Yacht"],
+          "points": 50
+        },
+        {
+          "name": "Canoe",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Kayak",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Gondola",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Rickshaw",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Tuk tuk",
+          "aliases": ["Auto rickshaw"],
+          "points": 75
+        },
+        {
+          "name": "Cable car",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Hot air balloon",
+          "aliases": ["Balloon"],
+          "points": 75
+        },
+        {
+          "name": "Monorail",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Hovercraft",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Snowmobile",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sled",
+          "aliases": ["Sledge"],
+          "points": 75
+        },
+        {
+          "name": "Jet ski",
+          "aliases": ["Personal watercraft"],
+          "points": 75
+        },
+        {
+          "name": "Wheelchair",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Unicycle",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Funicular",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Pedalo",
+          "aliases": ["Paddle boat", "Pedal boat"],
+          "points": 100
+        },
+        {
+          "name": "Hydrofoil",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Catamaran",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Zeppelin",
+          "aliases": ["Airship", "Blimp"],
+          "points": 100
+        },
+        {
+          "name": "Pogo stick",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Segway",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dog sled",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Horse and carriage",
+          "aliases": ["Carriage"],
+          "points": 100
+        },
+        {
+          "name": "Hang glider",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Paraglider",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Chairlift",
+          "aliases": ["Ski lift"],
+          "points": 100
+        },
+        {
+          "name": "Skis",
+          "aliases": ["Skiing"],
+          "points": 100
+        },
+        {
+          "name": "Submarine",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Space shuttle",
+          "aliases": ["Spaceship"],
+          "points": 100
+        },
+        {
+          "name": "Camel",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Donkey",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Elephant",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tractor",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    }
+  ],
+  "practice:everyday1-save": [
+    {
+      "id": "transport",
+      "group": "everyday",
+      "topic": "out-and-about",
+      "prompt": "Name a form of transport.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Car",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Bus",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Train",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Bicycle",
+          "aliases": ["Bike"],
+          "points": 25
+        },
+        {
+          "name": "Airplane",
+          "aliases": ["Aeroplane", "Plane"],
+          "points": 25
+        },
+        {
+          "name": "Boat",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Taxi",
+          "aliases": ["Cab"],
+          "points": 25
+        },
+        {
+          "name": "Motorcycle",
+          "aliases": ["Motorbike"],
+          "points": 25
+        },
+        {
+          "name": "Walking",
+          "aliases": ["Walk"],
+          "points": 25
+        },
+        {
+          "name": "Truck",
+          "aliases": ["Lorry"],
+          "points": 25
+        },
+        {
+          "name": "Tram",
+          "aliases": ["Streetcar"],
+          "points": 50
+        },
+        {
+          "name": "Ferry",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Helicopter",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Scooter",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Subway",
+          "aliases": ["Metro", "Underground", "Tube"],
+          "points": 50
+        },
+        {
+          "name": "Van",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Skateboard",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Roller skates",
+          "aliases": ["Roller skating"],
+          "points": 50
+        },
+        {
+          "name": "Horse",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Coach",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sailboat",
+          "aliases": ["Sailing boat", "Yacht"],
+          "points": 50
+        },
+        {
+          "name": "Canoe",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Kayak",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Gondola",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Rickshaw",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Tuk tuk",
+          "aliases": ["Auto rickshaw"],
+          "points": 75
+        },
+        {
+          "name": "Cable car",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Hot air balloon",
+          "aliases": ["Balloon"],
+          "points": 75
+        },
+        {
+          "name": "Monorail",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Hovercraft",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Snowmobile",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sled",
+          "aliases": ["Sledge"],
+          "points": 75
+        },
+        {
+          "name": "Jet ski",
+          "aliases": ["Personal watercraft"],
+          "points": 75
+        },
+        {
+          "name": "Wheelchair",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Unicycle",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Funicular",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Pedalo",
+          "aliases": ["Paddle boat", "Pedal boat"],
+          "points": 100
+        },
+        {
+          "name": "Hydrofoil",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Catamaran",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Zeppelin",
+          "aliases": ["Airship", "Blimp"],
+          "points": 100
+        },
+        {
+          "name": "Pogo stick",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Segway",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dog sled",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Horse and carriage",
+          "aliases": ["Carriage"],
+          "points": 100
+        },
+        {
+          "name": "Hang glider",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Paraglider",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Chairlift",
+          "aliases": ["Ski lift"],
+          "points": 100
+        },
+        {
+          "name": "Skis",
+          "aliases": ["Skiing"],
+          "points": 100
+        },
+        {
+          "name": "Submarine",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Space shuttle",
+          "aliases": ["Spaceship"],
+          "points": 100
+        },
+        {
+          "name": "Camel",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Donkey",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Elephant",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tractor",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "flowers",
+      "group": "nature",
+      "topic": "plants",
+      "prompt": "Name a flower.",
+      "source": {
+        "name": "Plant reference · Kew",
+        "url": "https://powo.science.kew.org/"
+      },
+      "answers": [
+        {
+          "name": "Rose",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Daisy",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Sunflower",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Tulip",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Daffodil",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Lily",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Orchid",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Lavender",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Poppy",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Dandelion",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Buttercup",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Bluebell",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Carnation",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Chrysanthemum",
+          "aliases": ["Mum"],
+          "points": 50
+        },
+        {
+          "name": "Marigold",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Violet",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Pansy",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Iris",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Peony",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Hydrangea",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Hibiscus",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Magnolia",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Jasmine",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Gardenia",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Snowdrop",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Crocus",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Primrose",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Foxglove",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Honeysuckle",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Lilac",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Anemone",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Delphinium",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Snapdragon",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sweet pea",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Geranium",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Begonia",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Petunia",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Fuchsia",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Dahlia",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Zinnia",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Cosmos",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Wisteria",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Clematis",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Camellia",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Azalea",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Rhododendron",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lotus",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Water lily",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Forget me not",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lily of the valley",
+          "aliases": ["Lilies of the valley"],
+          "points": 75
+        },
+        {
+          "name": "Hellebore",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Aquilegia",
+          "aliases": ["Columbine"],
+          "points": 100
+        },
+        {
+          "name": "Alstroemeria",
+          "aliases": ["Peruvian lily"],
+          "points": 100
+        },
+        {
+          "name": "Agapanthus",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Hollyhock",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Verbena",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Scabious",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Nasturtium",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cornflower",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Wallflower",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Stock",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Lupin",
+          "aliases": ["Lupine"],
+          "points": 100
+        },
+        {
+          "name": "Freesia",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Gladiolus",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Ranunculus",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Lisianthus",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Nigella",
+          "aliases": ["Love in a mist"],
+          "points": 100
+        },
+        {
+          "name": "Borage",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Yarrow",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Echinacea",
+          "aliases": ["Coneflower"],
+          "points": 100
+        },
+        {
+          "name": "Monkshood",
+          "aliases": ["Aconite"],
+          "points": 100
+        },
+        {
+          "name": "Dianthus",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Salvia",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Aster",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Amaryllis",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bougainvillea",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bird of paradise",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Protea",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Apple blossom",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cherry blossom",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "clothing",
+      "group": "everyday",
+      "topic": "home",
+      "prompt": "Name an item of clothing or footwear.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Shirt",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "T-shirt",
+          "aliases": ["Tee shirt", "Tee"],
+          "points": 25
+        },
+        {
+          "name": "Jeans",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Trousers",
+          "aliases": ["Pants"],
+          "points": 25
+        },
+        {
+          "name": "Dress",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Skirt",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Sock",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Shoe",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Coat",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Jacket",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Hat",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Sweater",
+          "aliases": ["Jumper"],
+          "points": 25
+        },
+        {
+          "name": "Shorts",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Hoodie",
+          "aliases": ["Hooded sweatshirt"],
+          "points": 50
+        },
+        {
+          "name": "Cardigan",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Scarf",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Glove",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Boot",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sandal",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Slipper",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sneaker",
+          "aliases": ["Trainer"],
+          "points": 50
+        },
+        {
+          "name": "Suit",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Blouse",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Vest",
+          "aliases": ["Waistcoat"],
+          "points": 50
+        },
+        {
+          "name": "Underwear",
+          "aliases": ["Underpants"],
+          "points": 50
+        },
+        {
+          "name": "Bra",
+          "aliases": ["Brassiere"],
+          "points": 50
+        },
+        {
+          "name": "Pajamas",
+          "aliases": ["Pyjamas"],
+          "points": 50
+        },
+        {
+          "name": "Tie",
+          "aliases": ["Necktie"],
+          "points": 50
+        },
+        {
+          "name": "Belt",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Dungarees",
+          "aliases": ["Overalls"],
+          "points": 75
+        },
+        {
+          "name": "Jumpsuit",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Leggings",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Tights",
+          "aliases": ["Pantyhose"],
+          "points": 75
+        },
+        {
+          "name": "Dressing gown",
+          "aliases": ["Bathrobe", "Robe"],
+          "points": 75
+        },
+        {
+          "name": "Poncho",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Raincoat",
+          "aliases": ["Mac", "Mackintosh"],
+          "points": 75
+        },
+        {
+          "name": "Wellington boots",
+          "aliases": ["Wellingtons", "Wellies", "Welly boots", "Gumboots"],
+          "points": 75
+        },
+        {
+          "name": "Swimsuit",
+          "aliases": ["Swimming costume", "Bathing suit"],
+          "points": 75
+        },
+        {
+          "name": "Bikini",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Beret",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Turban",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Sari",
+          "aliases": ["Saree"],
+          "points": 75
+        },
+        {
+          "name": "Kimono",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Kilt",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Cummerbund",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cravat",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Spats",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Galoshes",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Balaclava",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Camisole",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Petticoat",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bolero",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Kaftan",
+          "aliases": ["Caftan"],
+          "points": 100
+        },
+        {
+          "name": "Espadrille",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Clog",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Gilet",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Anorak",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Parka",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Apron",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Wetsuit",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Mittens",
+          "aliases": ["Mitten"],
+          "points": 100
+        },
+        {
+          "name": "Leotard",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tutu",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Sarong",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Hijab",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dirndl",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bow tie",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "superpowers",
+      "group": "entertainment",
+      "topic": "imagination",
+      "prompt": "Name a fictional superpower.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Flying",
+          "aliases": ["Flight"],
+          "points": 25
+        },
+        {
+          "name": "Invisibility",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Super strength",
+          "aliases": ["Superhuman strength", "Strength"],
+          "points": 25
+        },
+        {
+          "name": "Super speed",
+          "aliases": ["Speed"],
+          "points": 25
+        },
+        {
+          "name": "Teleportation",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Mind reading",
+          "aliases": ["Telepathy"],
+          "points": 25
+        },
+        {
+          "name": "Time travel",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Immortality",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Telekinesis",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Shapeshifting",
+          "aliases": ["Shape shifting"],
+          "points": 50
+        },
+        {
+          "name": "Healing",
+          "aliases": ["Regeneration", "Healing factor"],
+          "points": 50
+        },
+        {
+          "name": "X ray vision",
+          "aliases": ["Xray vision"],
+          "points": 50
+        },
+        {
+          "name": "Laser vision",
+          "aliases": ["Heat vision", "Laser eyes"],
+          "points": 50
+        },
+        {
+          "name": "Super hearing",
+          "aliases": ["Enhanced hearing"],
+          "points": 50
+        },
+        {
+          "name": "Breathing underwater",
+          "aliases": ["Underwater breathing"],
+          "points": 50
+        },
+        {
+          "name": "Force field",
+          "aliases": ["Forcefield"],
+          "points": 50
+        },
+        {
+          "name": "Size changing",
+          "aliases": ["Size manipulation"],
+          "points": 50
+        },
+        {
+          "name": "Super intelligence",
+          "aliases": ["Enhanced intelligence"],
+          "points": 50
+        },
+        {
+          "name": "Super jumping",
+          "aliases": ["Super jump", "Super leap"],
+          "points": 50
+        },
+        {
+          "name": "Super breath",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Freeze breath",
+          "aliases": ["Ice breath"],
+          "points": 50
+        },
+        {
+          "name": "Night vision",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Echolocation",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Weather control",
+          "aliases": ["Weather manipulation"],
+          "points": 75
+        },
+        {
+          "name": "Fire control",
+          "aliases": ["Fire manipulation", "Pyrokinesis"],
+          "points": 75
+        },
+        {
+          "name": "Ice control",
+          "aliases": ["Ice manipulation", "Cryokinesis"],
+          "points": 75
+        },
+        {
+          "name": "Water control",
+          "aliases": ["Water manipulation", "Hydrokinesis"],
+          "points": 75
+        },
+        {
+          "name": "Electricity control",
+          "aliases": ["Electrokinesis"],
+          "points": 75
+        },
+        {
+          "name": "Animal communication",
+          "aliases": ["Talking to animals"],
+          "points": 75
+        },
+        {
+          "name": "Mind control",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Precognition",
+          "aliases": ["Seeing the future"],
+          "points": 75
+        },
+        {
+          "name": "Clairvoyance",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Intangibility",
+          "aliases": ["Phasing", "Walking through walls"],
+          "points": 75
+        },
+        {
+          "name": "Elasticity",
+          "aliases": ["Stretching", "Stretchy body"],
+          "points": 75
+        },
+        {
+          "name": "Density control",
+          "aliases": ["Density manipulation"],
+          "points": 100
+        },
+        {
+          "name": "Gravity control",
+          "aliases": ["Gravity manipulation"],
+          "points": 100
+        },
+        {
+          "name": "Magnetism",
+          "aliases": ["Magnetic powers"],
+          "points": 100
+        },
+        {
+          "name": "Probability manipulation",
+          "aliases": ["Luck manipulation", "Super luck"],
+          "points": 100
+        },
+        {
+          "name": "Duplication",
+          "aliases": ["Cloning"],
+          "points": 100
+        },
+        {
+          "name": "Power absorption",
+          "aliases": ["Power stealing"],
+          "points": 100
+        },
+        {
+          "name": "Power mimicry",
+          "aliases": ["Copying powers"],
+          "points": 100
+        },
+        {
+          "name": "Sonic scream",
+          "aliases": ["Sonic blast"],
+          "points": 100
+        },
+        {
+          "name": "Plant control",
+          "aliases": ["Plant manipulation"],
+          "points": 100
+        },
+        {
+          "name": "Technopathy",
+          "aliases": ["Machine control"],
+          "points": 100
+        },
+        {
+          "name": "Astral projection",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dream manipulation",
+          "aliases": ["Dream control"],
+          "points": 100
+        },
+        {
+          "name": "Illusion",
+          "aliases": ["Illusions", "Illusion casting"],
+          "points": 100
+        },
+        {
+          "name": "Light manipulation",
+          "aliases": ["Light control"],
+          "points": 100
+        },
+        {
+          "name": "Shadow manipulation",
+          "aliases": ["Shadow control"],
+          "points": 100
+        },
+        {
+          "name": "Time stop",
+          "aliases": ["Stopping time", "Freezing time"],
+          "points": 100
+        },
+        {
+          "name": "Rewinding time",
+          "aliases": ["Time rewind"],
+          "points": 100
+        },
+        {
+          "name": "Portal creation",
+          "aliases": ["Creating portals"],
+          "points": 100
+        },
+        {
+          "name": "Super smell",
+          "aliases": ["Enhanced smell"],
+          "points": 100
+        },
+        {
+          "name": "Wall crawling",
+          "aliases": ["Wall climbing"],
+          "points": 100
+        },
+        {
+          "name": "Web shooting",
+          "aliases": ["Shooting webs"],
+          "points": 100
+        },
+        {
+          "name": "Invulnerability",
+          "aliases": ["Indestructibility"],
+          "points": 100
+        },
+        {
+          "name": "Energy absorption",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Energy projection",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Resurrection",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Necromancy",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "toys",
+      "group": "everyday",
+      "topic": "leisure",
+      "prompt": "Name a toy.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Doll",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Teddy bear",
+          "aliases": ["Teddy"],
+          "points": 25
+        },
+        {
+          "name": "Stuffed animal",
+          "aliases": ["Soft toy", "Stuffed toy", "Plushie"],
+          "points": 25
+        },
+        {
+          "name": "Board game",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Toy dinosaur",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Toy gun",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Ball",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Toy car",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Lego",
+          "aliases": ["Building bricks", "Building blocks"],
+          "points": 25
+        },
+        {
+          "name": "Yo yo",
+          "aliases": ["Yoyo"],
+          "points": 25
+        },
+        {
+          "name": "Kite",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Puzzle",
+          "aliases": ["Jigsaw puzzle"],
+          "points": 25
+        },
+        {
+          "name": "Train set",
+          "aliases": ["Toy train"],
+          "points": 25
+        },
+        {
+          "name": "Action figure",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Toy digger",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Toy farm",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Toy helicopter",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Spinning top",
+          "aliases": ["Top"],
+          "points": 50
+        },
+        {
+          "name": "Marble",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Skipping rope",
+          "aliases": ["Jump rope"],
+          "points": 50
+        },
+        {
+          "name": "Hula hoop",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Toy soldier",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Dollhouse",
+          "aliases": ["Dolls house"],
+          "points": 50
+        },
+        {
+          "name": "Play dough",
+          "aliases": ["Play doh", "Modelling dough"],
+          "points": 50
+        },
+        {
+          "name": "Rubik’s cube",
+          "aliases": ["Rubik cube"],
+          "points": 50
+        },
+        {
+          "name": "Water pistol",
+          "aliases": ["Water gun"],
+          "points": 50
+        },
+        {
+          "name": "Frisbee",
+          "aliases": ["Flying disc"],
+          "points": 50
+        },
+        {
+          "name": "Toy robot",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Rocking horse",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Toy truck",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Toy airplane",
+          "aliases": ["Toy aeroplane"],
+          "points": 50
+        },
+        {
+          "name": "Slinky",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Kaleidoscope",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Jack in the box",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Etch a sketch",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Diabolo",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Juggling ball",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Finger puppet",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Hand puppet",
+          "aliases": ["Puppet"],
+          "points": 75
+        },
+        {
+          "name": "Toy drum",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Toy piano",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Toy boat",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Wind up toy",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Spinning wheel toy",
+          "aliases": ["Pinwheel"],
+          "points": 75
+        },
+        {
+          "name": "Rattle",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Shape sorter",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Toy kitchen",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Cup and ball",
+          "aliases": ["Kendama"],
+          "points": 100
+        },
+        {
+          "name": "Jacob’s ladder",
+          "aliases": ["Jacobs ladder"],
+          "points": 100
+        },
+        {
+          "name": "Thaumatrope",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Zoetrope",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Magic lantern",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Spirograph",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Newton’s cradle",
+          "aliases": ["Newton cradle"],
+          "points": 100
+        },
+        {
+          "name": "Pogo stick",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Space hopper",
+          "aliases": ["Hopper ball"],
+          "points": 100
+        },
+        {
+          "name": "Fidget spinner",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Fidget cube",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Pop it",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Magnetic tiles",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Meccano",
+          "aliases": ["Erector set"],
+          "points": 100
+        },
+        {
+          "name": "Model railway",
+          "aliases": ["Model railroad"],
+          "points": 100
+        },
+        {
+          "name": "Toy telescope",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Toy microscope",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Toy cash register",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tiddlywinks",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Jacks",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Wooden animal",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Handmade doll",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bubbles",
+          "aliases": ["Bubble wand"],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "pairs",
+      "group": "wildcard",
+      "topic": "objects",
+      "prompt": "Name something usually found in pairs.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Shoe",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Sock",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Glove",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Eye",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Ear",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Earring",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Boot",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Slipper",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Chopstick",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Mittens",
+          "aliases": ["Mitten"],
+          "points": 25
+        },
+        {
+          "name": "Scissors",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Glasses",
+          "aliases": ["Spectacles"],
+          "points": 25
+        },
+        {
+          "name": "Binoculars",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Trousers",
+          "aliases": ["Pants"],
+          "points": 25
+        },
+        {
+          "name": "Pliers",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Tweezers",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Twins",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Dice",
+          "aliases": ["Die"],
+          "points": 25
+        },
+        {
+          "name": "Salt and pepper shakers",
+          "aliases": ["Salt shaker", "Pepper shaker"],
+          "points": 25
+        },
+        {
+          "name": "Cufflink",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sandal",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Sneaker",
+          "aliases": ["Trainer"],
+          "points": 50
+        },
+        {
+          "name": "Ski",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Skate",
+          "aliases": ["Ice skate"],
+          "points": 50
+        },
+        {
+          "name": "Roller skate",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Contact lens",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Headphone",
+          "aliases": ["Headphones"],
+          "points": 50
+        },
+        {
+          "name": "Earbud",
+          "aliases": ["Earbuds", "Earphone"],
+          "points": 50
+        },
+        {
+          "name": "Eyebrow",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Eyelash",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Leg",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Arm",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Hand",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Foot",
+          "aliases": ["Feet"],
+          "points": 50
+        },
+        {
+          "name": "Bookend",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Drumstick",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Knitting needle",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Bicycle pedal",
+          "aliases": ["Pedal"],
+          "points": 75
+        },
+        {
+          "name": "Windshield wiper",
+          "aliases": ["Windscreen wiper", "Wiper"],
+          "points": 75
+        },
+        {
+          "name": "Shoelace",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Curtain",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Pillow",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Wing",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Tusk",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Antler",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Horn",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Kidney",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lung",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Ski pole",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Maraca",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Castanet",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Nunchaku",
+          "aliases": ["Nunchucks"],
+          "points": 100
+        },
+        {
+          "name": "Cymbal",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Barbell collar",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bicycle wheel",
+          "aliases": ["Bike wheel"],
+          "points": 100
+        },
+        {
+          "name": "Crutch",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Oar",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Suspender",
+          "aliases": ["Brace"],
+          "points": 100
+        },
+        {
+          "name": "Collar stay",
+          "aliases": ["Collar stiffener"],
+          "points": 100
+        },
+        {
+          "name": "Epaulette",
+          "aliases": ["Epaulet"],
+          "points": 100
+        },
+        {
+          "name": "Shoulder pad",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Flipper",
+          "aliases": ["Swim fin", "Swimming fin"],
+          "points": 100
+        },
+        {
+          "name": "Boxing glove",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Oven glove",
+          "aliases": ["Oven mitt"],
+          "points": 100
+        },
+        {
+          "name": "Gardening glove",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Ballet shoe",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tap shoe",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Dance shoe",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Toe separator",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    },
+    {
+      "id": "fruit",
+      "group": "everyday",
+      "topic": "kitchen",
+      "prompt": "Name a fruit people eat.",
+      "source": {
+        "name": "Word reference · Cambridge Dictionary",
+        "url": "https://dictionary.cambridge.org/dictionary/english/"
+      },
+      "answers": [
+        {
+          "name": "Apple",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Banana",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Orange",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Grape",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Strawberry",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Pear",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Peach",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Pineapple",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Mango",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Watermelon",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Lemon",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Cherry",
+          "aliases": [],
+          "points": 25
+        },
+        {
+          "name": "Plum",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Apricot",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Kiwi",
+          "aliases": ["Kiwifruit"],
+          "points": 50
+        },
+        {
+          "name": "Lime",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Grapefruit",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Raspberry",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Blueberry",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Blackberry",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Coconut",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Melon",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Cantaloupe",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Nectarine",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Tangerine",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Mandarin",
+          "aliases": ["Mandarin orange"],
+          "points": 50
+        },
+        {
+          "name": "Avocado",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Tomato",
+          "aliases": [],
+          "points": 50
+        },
+        {
+          "name": "Pomegranate",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Passion fruit",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Lychee",
+          "aliases": ["Litchi"],
+          "points": 75
+        },
+        {
+          "name": "Fig",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Date",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Guava",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Papaya",
+          "aliases": ["Pawpaw"],
+          "points": 75
+        },
+        {
+          "name": "Dragon fruit",
+          "aliases": ["Pitaya"],
+          "points": 75
+        },
+        {
+          "name": "Cranberry",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Gooseberry",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Blackcurrant",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Redcurrant",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Clementine",
+          "aliases": [],
+          "points": 75
+        },
+        {
+          "name": "Honeydew",
+          "aliases": ["Honeydew melon"],
+          "points": 75
+        },
+        {
+          "name": "Persimmon",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Quince",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Star fruit",
+          "aliases": ["Carambola"],
+          "points": 100
+        },
+        {
+          "name": "Rambutan",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Durian",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Jackfruit",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Breadfruit",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Kumquat",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Pomelo",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Mulberry",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Loganberry",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Boysenberry",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Loquat",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Soursop",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Mangosteen",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Ugli fruit",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Plantain",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Tamarind",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Physalis",
+          "aliases": ["Cape gooseberry"],
+          "points": 100
+        },
+        {
+          "name": "Salak",
+          "aliases": ["Snake fruit"],
+          "points": 100
+        },
+        {
+          "name": "Olive",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Cucumber",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Bell pepper",
+          "aliases": ["Pepper", "Capsicum"],
+          "points": 100
+        },
+        {
+          "name": "Eggplant",
+          "aliases": ["Aubergine"],
+          "points": 100
+        },
+        {
+          "name": "Zucchini",
+          "aliases": ["Courgette"],
+          "points": 100
+        },
+        {
+          "name": "Pumpkin",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Squash",
+          "aliases": [],
+          "points": 100
+        },
+        {
+          "name": "Okra",
+          "aliases": [],
+          "points": 100
+        }
+      ]
+    }
+  ]
+}
