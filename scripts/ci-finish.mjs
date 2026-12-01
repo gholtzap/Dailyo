@@ -40,7 +40,11 @@ const required = [
 const stopAt = Date.now() + 180000;
 let checks;
 while (Date.now() < stopAt) {
-  const { jobs } = await get(`${attemptEndpoint}/jobs?per_page=100`);
+  // The endpoint advertises a 60-second cache lifetime. Give each status poll
+  // a distinct URL as well as no-cache headers; keep elapsed-time accounting.
+  const { jobs } = await get(
+    `${attemptEndpoint}/jobs?per_page=100&_fresh=${Date.now()}`,
+  );
   checks = required.map((name) => jobs.find((job) => job.name === name));
   if (checks.some((job) => job && job.run_attempt !== attempt))
     throw new Error("CI jobs belong to another attempt");

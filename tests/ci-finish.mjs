@@ -9,6 +9,7 @@ const root = mkdtempSync(join(tmpdir(), "ci-finish-")),
 let mode = "success",
   calls = 0;
 const cacheHeaders = [];
+const statusPolls = [];
 const server = createServer((req, res) => {
   cacheHeaders.push(req.headers["cache-control"]);
   res.setHeader("content-type", "application/json");
@@ -19,6 +20,9 @@ const server = createServer((req, res) => {
   }
   if (req.url.includes("/jobs?")) {
     calls++;
+    const poll = new URL(req.url, "http://fixture").searchParams.get("_fresh");
+    assert.ok(poll && /^\d+$/.test(poll), "Status poll needs a fresh URL");
+    statusPolls.push(poll);
     const jobs = ["proofs", "api", "x64-ui", "browser (1)"].map((name) => ({
       name,
       run_attempt: mode.startsWith("rerun-")
@@ -70,6 +74,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 async function probe(scenario, expected) {
   mode = scenario;
   calls = 0;
+  statusPolls.length = 0;
   const result = await new Promise((resolve) => {
     const child = spawn(process.execPath, [script], {
       cwd: root,
@@ -92,8 +97,10 @@ async function probe(scenario, expected) {
     cacheHeaders.every((value) => value === "no-cache"),
     "Live gate requests must revalidate cacheable job status responses",
   );
-  if (scenario === "missing-then-success")
+  if (scenario === "missing-then-success") {
     assert.ok(calls >= 2, "A missing required job cannot pass");
+    assert.equal(new Set(statusPolls).size, statusPolls.length);
+  }
 }
 try {
   for (const scenario of ["success", "missing-then-success", "rerun-success"])
