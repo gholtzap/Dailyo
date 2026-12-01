@@ -43,7 +43,14 @@ if (actualWorld) {
   durationsMs[world.at(-1)] ??= 5000;
 }
 const split = {
-  "node tests/rare-game.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
+  "node tests/rare-game.mjs": [
+    ...[390, 1440].flatMap((width) =>
+      ["light", "dark"].map(
+        (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+      ),
+    ),
+    "--ci-shared",
+  ],
   "node tests/board-directory.mjs": [390, 1440].map(
     (width) => `--ci-width=${width}`,
   ),
@@ -135,6 +142,14 @@ if (scripts["test:e2e"].includes("node tests/app-layout.mjs")) {
           durationsMs["node tests/app-layout.mjs"] / 3) /
         individualRushGames.length;
 }
+for (const width of [390, 1440])
+  for (const scheme of ["light", "dark"])
+    durationsMs[
+      `node tests/rare-game.mjs --ci-width=${width} --ci-color-scheme=${scheme}`
+    ] ??=
+      (durationsMs[`node tests/rare-game.mjs --ci-width=${width}`] ??
+        durationsMs["node tests/rare-game.mjs"] / 2) / 2;
+durationsMs["node tests/rare-game.mjs --ci-shared"] ??= 10000;
 for (const width of [390, 1440])
   for (const scheme of ["light", "dark"])
     durationsMs[

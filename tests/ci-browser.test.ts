@@ -170,7 +170,7 @@ test("browser shards cover every package command once and preserve child failure
       ].sort(),
       "Every playtest viewport and shared recovery journey must run exactly once",
     );
-    for (const name of ["rare-game", "board-directory"])
+    for (const name of ["board-directory"])
       assert.deepEqual(
         visited
           .filter((row) => row[0] === name)
@@ -182,6 +182,17 @@ test("browser shards cover every package command once and preserve child failure
     for (const [name, expected] of [
       ["board-failures", ["--ci-width=390", "--ci-width=1440", "--ci-shared"]],
       ["rot-games", ["--ci-width=390", "--ci-width=1440", "--ci-shared"]],
+      [
+        "rare-game",
+        [
+          ...[390, 1440].flatMap((width) =>
+            ["light", "dark"].map(
+              (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+            ),
+          ),
+          "--ci-shared",
+        ],
+      ],
       [
         "gesture-inputs",
         [390, 1440].flatMap((width) =>
