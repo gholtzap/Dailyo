@@ -634,7 +634,7 @@ try {
     );
   }
   await fs.writeFile(
-    "test-results/rush-shares.json",
+    `test-results/rush-shares-${widths.join("-")}.json`,
     JSON.stringify(shares, null, 2),
   );
   if (lint) {
