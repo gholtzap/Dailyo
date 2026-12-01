@@ -83,6 +83,9 @@ try {
       assert.ok(target.width >= 44 && target.height >= 44);
       const submit = await child.locator(".price-submit").boundingBox();
       const skip = await page.locator("#rush-next").boundingBox();
+      assert.equal(await page.locator("#rush-next").innerText(), "Skip");
+      assert.equal(skip.width, 44);
+      assert.equal(skip.height, 44);
       assert.ok(submit.y + submit.height <= viewport.height);
       assert.ok(
         Math.abs(skip.y - submit.y) < 16 && skip.x >= submit.x + submit.width,
@@ -218,6 +221,37 @@ try {
         await child.getByRole("button", { name: "Close", exact: true }).click();
         await page.getByRole("button", { name: "Resume", exact: true }).click();
       }
+      // A visible Skip still ends this individual Rush and reaches its recap.
+      await page.addInitScript(() => {
+        if (
+          window.parent !== window ||
+          !sessionStorage.getItem("test:skip-run")
+        )
+          return;
+        sessionStorage.removeItem("test:skip-run");
+        sessionStorage.setItem(
+          "dailyo:rush:run:pricerot",
+          JSON.stringify({
+            date: "2026-11-28",
+            games: "pricerot",
+            runId: "00000000-0000-4000-8000-000000000001",
+            index: 0,
+            round: 0,
+            remaining: 0,
+            scores: [0],
+            streak: 0,
+          }),
+        );
+        sessionStorage.removeItem("dailyo:rush:draft");
+      });
+      await page.evaluate(() => sessionStorage.setItem("test:skip-run", "1"));
+      await page.reload();
+      await child.locator(".price-submit").waitFor();
+      await page
+        .getByRole("button", { name: "Skip game", exact: true })
+        [viewport.width < 600 ? "tap" : "click"]();
+      await page.locator("#feed-recap").waitFor();
+      assert.equal(await page.locator("#rush-score").innerText(), "0 correct");
       assert.deepEqual(errors, []);
       await page.close();
     }

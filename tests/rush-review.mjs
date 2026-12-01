@@ -46,21 +46,11 @@ try {
       name: "Skip game",
       exact: true,
     });
-    assert.equal(await skipButton.locator(".action-glyph").count(), 1);
-    {
-      await skipButton.hover();
-      await page.locator("#rush-next-tooltip").waitFor();
-      const skipTipBounds = await page
-        .locator("#rush-next-tooltip")
-        .boundingBox();
-      assert.ok(
-        skipTipBounds.x >= 0 && skipTipBounds.x + skipTipBounds.width <= width,
-      );
-
-      await inspect("skip-tooltip");
-      await skipButton.press("Escape");
-      assert.equal(await page.locator("#rush-next-tooltip").isVisible(), false);
-    }
+    assert.equal(await skipButton.innerText(), "Skip");
+    assert.equal(await skipButton.locator(".action-glyph").count(), 0);
+    await skipButton.hover();
+    assert.equal(await page.locator("#rush-next-tooltip").isVisible(), false);
+    await inspect("visible-skip-label");
     await setPrice(child(), q.item.cents / 100);
     await child().getByRole("button", { name: "Lock in" }).click();
     await page
