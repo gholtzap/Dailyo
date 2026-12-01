@@ -238,13 +238,16 @@ export function makeSet(
   seed: string,
   offset = 0,
   difficulty: PracticeDifficulty = "standard",
+  preparedDeck?: Array<RotData["items"][number]>,
 ): RotQuestion[] {
   if (data.kind === "shaperot")
-    return seededDeck(seed, shapePool(data, difficulty)).slice(
-      offset,
-      offset + roundCount,
-    );
-  const deck = puzzleDeck(kind, data, seed);
+    return (
+      (preparedDeck as ShapeRow[] | undefined) ??
+      seededDeck(seed, shapePool(data, difficulty))
+    ).slice(offset, offset + roundCount);
+  const deck = (preparedDeck ?? puzzleDeck(kind, data, seed)) as (
+    Place | YearEvent | string[]
+  )[];
   const questions = deck.slice(offset, offset + roundCount);
   if (kind === "yearrot") {
     const anchors = [0, 1].map(

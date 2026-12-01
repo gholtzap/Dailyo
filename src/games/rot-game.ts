@@ -34,7 +34,6 @@ import {
   roundCount,
   scoreAnswer,
   scoreSet,
-  shapePool,
   transition,
 } from "./rot-puzzles.js";
 import {
@@ -1810,11 +1809,17 @@ async function start() {
       : null;
   if (rushRound !== null) {
     const seed = rushSeed(kind);
-    const pool =
-      data.kind === "shaperot" ? shapePool(data) : puzzleDeck(kind, data, seed);
+    const pool = puzzleDeck(kind, data, seed);
     const position = rushRound % pool.length;
     const index = position % roundCount;
-    const question = makeSet(kind, data, seed, position - index)[index];
+    const question = makeSet(
+      kind,
+      data,
+      seed,
+      position - index,
+      "standard",
+      pool,
+    )[index];
     const saved = readRushDraft<RotState>();
     sessions.daily = {
       questions: [question],
