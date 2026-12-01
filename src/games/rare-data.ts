@@ -3,6 +3,8 @@
 export type RareAnswer = { name: string; aliases: string[]; points: number };
 export type RareCategory = {
   id: string;
+  group?: "everyday" | "nature" | "entertainment" | "wildcard";
+  topic?: string;
   prompt: string;
   source: { name: string; url: string };
   answers: RareAnswer[];

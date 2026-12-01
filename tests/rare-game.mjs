@@ -16,7 +16,7 @@ const reports = [],
   receipts = [];
 const ciWidth = process.argv.find((arg) => arg.startsWith("--ci-width="));
 const variant = ciWidth ? `-${ciWidth.split("=")[1]}` : "";
-const day = "2026-11-30",
+const day = "2026-12-01",
   dailyKey = `dailyo:rare:v1:daily:${day}`;
 const widths = process.argv.includes("--quick") ? [390] : ciWidths([390, 1440]);
 function luminance(rgb) {
@@ -551,7 +551,7 @@ try {
         .getByRole("button", { name: "Start dive", exact: true })
         .waitFor();
       await inspect("recovered");
-      await page.clock.setSystemTime(new Date("2026-12-01T17:00:00Z"));
+      await page.clock.setSystemTime(new Date("2026-12-02T17:00:00Z"));
       await page.evaluate(() =>
         document.dispatchEvent(new Event("visibilitychange")),
       );
@@ -560,7 +560,7 @@ try {
         .click();
       assert.equal(
         await page.locator("#rare-title").textContent(),
-        rareDeck("2026-12-01")[0].prompt,
+        rareDeck("2026-12-02")[0].prompt,
       );
       assert.deepEqual(errors, []);
       receipts.push({

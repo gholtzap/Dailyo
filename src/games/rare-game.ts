@@ -8,6 +8,8 @@ import {
 } from "../daily/bridge.js";
 import {
   rareDeck,
+  newRarePracticeSeed,
+  rareConsumerPracticePrefix,
   rareMaximum,
   rareRounds,
   rareSeconds,
@@ -77,9 +79,19 @@ function load(fresh = false) {
       : typeof saved?.seed === "string" &&
           /^practice:[\w-]{1,100}$/.test(saved.seed)
         ? saved.seed
-        : `practice:${crypto.randomUUID()}`;
+        : newRarePracticeSeed();
   deck = rareDeck(seed);
   state = restoreRare(deck, saved?.state, Date.now());
+  // Only validated, unstarted practice screens move to the current edition.
+  // Issued questions, drafts and completed scores stay on their original bank.
+  if (
+    mode === "practice" &&
+    state.phase === "ready" &&
+    !seed.startsWith(rareConsumerPracticePrefix)
+  ) {
+    seed = newRarePracticeSeed();
+    deck = rareDeck(seed);
+  }
   save();
 }
 function button(label: string, action: () => void, kind = "secondary") {
