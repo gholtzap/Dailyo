@@ -103,6 +103,7 @@ let data: RotData,
     anchors: Record<string, Coordinate>;
   } | null;
 const mapObservers = new Set<ResizeObserver>();
+const mapPaints = new Set<number>();
 let mapSequence = 0;
 let mapGeometry: BorderGeometry | null = null;
 let countryNames = new Map<string, string>();
@@ -490,12 +491,12 @@ function drawMap(
         ? { x: Number(state.draft[0]) + 180, y: 90 - Number(state.draft[1]) }
         : { ...initial.center };
   const maxZoom = reviewing ? 64 : 16;
-  function viewSize() {
-    const box = map.getBoundingClientRect(),
-      aspect = box.width && box.height ? box.width / box.height : 2;
+  function viewSize(box = map.getBoundingClientRect()) {
+    const aspect = box.width && box.height ? box.width / box.height : 2;
     const width = Math.max(360, 180 * aspect) / zoom;
     return { width, height: width / aspect };
   }
+  let pendingPaint = 0;
   function renderView() {
     const { width, height } = viewSize();
     center.x = reviewing
@@ -511,6 +512,18 @@ function drawMap(
       "viewBox",
       `${center.x - width / 2} ${center.y - height / 2} ${width} ${height}`,
     );
+    if (!pendingPaint) {
+      pendingPaint = requestAnimationFrame(() => {
+        mapPaints.delete(pendingPaint);
+        pendingPaint = 0;
+        if (map.isConnected) paintView();
+      });
+      mapPaints.add(pendingPaint);
+    }
+  }
+  function paintView() {
+    const box = map.getBoundingClientRect();
+    const { width, height } = viewSize(box);
     if (reviewing)
       for (const shift of wrapShifts) {
         const existing = map.querySelector(`[data-map-wrap="${shift}"]`);
@@ -523,7 +536,7 @@ function drawMap(
       }
     // The draft pin is one of these markers once it is on the map; the
     // city it is measured against is drawn larger.
-    const unit = width / (map.getBoundingClientRect().width || 360);
+    const unit = width / (box.width || 360);
     for (const marker of map.querySelectorAll(".rot-pin"))
       marker.setAttribute(
         "r",
@@ -615,7 +628,7 @@ function drawMap(
       a.right + labelGap > b.left &&
       a.top < b.bottom + labelGap &&
       a.bottom + labelGap > b.top;
-    const scale = width / (map.getBoundingClientRect().width || 360),
+    const scale = width / (box.width || 360),
       font = Number.parseFloat(designValue("--font-size-12")) * scale;
     if (zoom >= (reviewing ? 2 : 4) && mapGeometry) {
       const occupied: { x: number; y: number; width: number }[] = [];
@@ -1739,6 +1752,8 @@ function hostIdle() {
 function draw() {
   flushPosition();
   window.frameElement?.classList.remove("feed-map-expanded");
+  for (const paint of mapPaints) cancelAnimationFrame(paint);
+  mapPaints.clear();
   for (const observer of mapObservers) observer.disconnect();
   mapObservers.clear();
   settings?.sync(difficulty, mode === "practice");

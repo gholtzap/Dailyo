@@ -150,7 +150,35 @@ try {
     });
     await page.mouse.move(marker.x, marker.y);
     await page.mouse.down();
-    await page.mouse.move(marker.x + 16, marker.y - 12, { steps: 4 });
+    const labelPaints = await page.evaluate(async ({ x, y }) => {
+      const map = document.querySelector(".rot-picking");
+      const labels = document.querySelector(".rot-map-labels");
+      const replace = labels.replaceChildren;
+      let paints = 0;
+      labels.replaceChildren = function (...nodes) {
+        paints++;
+        return replace.apply(this, nodes);
+      };
+      for (let i = 1; i <= 20; i++)
+        map.dispatchEvent(
+          new PointerEvent("pointermove", {
+            bubbles: true,
+            pointerId: 1,
+            pointerType: "mouse",
+            buttons: 1,
+            clientX: x + (16 * i) / 20,
+            clientY: y - (12 * i) / 20,
+          }),
+        );
+      await new Promise(requestAnimationFrame);
+      labels.replaceChildren = replace;
+      return paints;
+    }, marker);
+    assert.equal(
+      labelPaints,
+      1,
+      "A burst of pin movements paints labels once per animation frame",
+    );
     assert.equal(
       await page.evaluate(() => window.pinWrites),
       0,
