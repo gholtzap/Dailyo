@@ -1,4 +1,5 @@
 import { setActionLabel } from "../action-control.js";
+import { enableDatasetCache } from "../data.js";
 import {
   readProgress,
   saveProgress,
@@ -17,6 +18,8 @@ import { lineupGames, readLineup, saveLineup } from "./lineup.js";
 import { openLineupEditor } from "./lineup-editor.js";
 import type { DailyMessage } from "../types.js";
 import { dailyDate } from "./bridge.js";
+
+enableDatasetCache();
 
 // The player's own games, in the order they play them each day.
 let games = lineupGames(readLineup());
