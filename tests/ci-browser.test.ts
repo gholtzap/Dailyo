@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -56,6 +56,8 @@ test("browser shards cover every package command once and preserve child failure
           "node tests/board-failures.mjs": 12,
           "node tests/retired-games.mjs": 12,
           "node tests/app-layout.mjs": 12,
+          "node tests/gesture-inputs.mjs": 12,
+          "node tests/rot-games.mjs": 12,
         },
       }),
     );
@@ -72,6 +74,8 @@ test("browser shards cover every package command once and preserve child failure
       "board-failures",
       "retired-games",
       "app-layout",
+      "gesture-inputs",
+      "rot-games",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
@@ -109,6 +113,8 @@ test("browser shards cover every package command once and preserve child failure
             "board-failures",
             "retired-games",
             "app-layout",
+            "gesture-inputs",
+            "rot-games",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -174,7 +180,16 @@ test("browser shards cover every package command once and preserve child failure
         `${name} must run each viewport exactly once`,
       );
     for (const [name, expected] of [
-      ["board-failures", ["--ci-width=390", "--ci-width=1440"]],
+      ["board-failures", ["--ci-width=390", "--ci-width=1440", "--ci-shared"]],
+      ["rot-games", ["--ci-width=390", "--ci-width=1440", "--ci-shared"]],
+      [
+        "gesture-inputs",
+        [390, 1440].flatMap((width) =>
+          ["light", "dark"].map(
+            (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+          ),
+        ),
+      ],
       [
         "app-layout",
         [320, 390, 1440].flatMap((width) =>

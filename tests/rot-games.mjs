@@ -1,3 +1,4 @@
+import { ciWidths, ciShared } from "./ci-parts.mjs";
 import { assertEditorialUI } from "./editorial-helpers.mjs";
 import { gameName } from "../dist/game-names.js";
 import fs from "node:fs/promises";
@@ -414,40 +415,47 @@ assert.deepEqual(
 // These historic seeds target named-city regressions in the preserved pool.
 
 try {
-  const astana = await browser.newPage();
-  await astana.clock.setFixedTime(new Date("2020-03-29T16:00:00Z"));
-  await astana.goto(`${base}/maprot/`);
-  await astana.getByRole("button", { name: "Reset view", exact: true }).click();
-  for (let i = 0; i < 2; i++) {
-    await astana.locator(".rot-map").press("ArrowRight");
-    await astana.getByRole("button", { name: "Check pin" }).click();
-    await astana.getByRole("button", { name: "Next" }).click();
-  }
-  assert.equal(await astana.locator("#round-title").innerText(), "Find Astana");
-  await astana.close();
+  if (ciShared()) {
+    const astana = await browser.newPage();
+    await astana.clock.setFixedTime(new Date("2020-03-29T16:00:00Z"));
+    await astana.goto(`${base}/maprot/`);
+    await astana
+      .getByRole("button", { name: "Reset view", exact: true })
+      .click();
+    for (let i = 0; i < 2; i++) {
+      await astana.locator(".rot-map").press("ArrowRight");
+      await astana.getByRole("button", { name: "Check pin" }).click();
+      await astana.getByRole("button", { name: "Next" }).click();
+    }
+    assert.equal(
+      await astana.locator("#round-title").innerText(),
+      "Find Astana",
+    );
+    await astana.close();
 
-  const suva = await browser.newPage();
-  await suva.clock.setFixedTime(new Date("2020-01-17T16:00:00Z"));
-  await suva.goto(`${base}/maprot/`);
-  await suva.getByRole("button", { name: "Reset view", exact: true }).click();
-  assert.equal(await suva.locator("#round-title").innerText(), "Find Suva");
-  const map = suva.locator(".rot-map");
-  await map.scrollIntoViewIfNeeded();
-  const nearDateLine = await map.evaluate((svg) => {
-    const p = new DOMPoint(1, 108).matrixTransform(svg.getScreenCTM());
-    return { x: p.x, y: p.y };
-  });
-  await suva.mouse.click(nearDateLine.x, nearDateLine.y);
-  await suva.getByRole("button", { name: "Check pin" }).click();
-  await checkMapResult(map, 20);
-  assert.equal(await map.locator(".rot-land").count(), 2);
-  await suva.close();
+    const suva = await browser.newPage();
+    await suva.clock.setFixedTime(new Date("2020-01-17T16:00:00Z"));
+    await suva.goto(`${base}/maprot/`);
+    await suva.getByRole("button", { name: "Reset view", exact: true }).click();
+    assert.equal(await suva.locator("#round-title").innerText(), "Find Suva");
+    const map = suva.locator(".rot-map");
+    await map.scrollIntoViewIfNeeded();
+    const nearDateLine = await map.evaluate((svg) => {
+      const p = new DOMPoint(1, 108).matrixTransform(svg.getScreenCTM());
+      return { x: p.x, y: p.y };
+    });
+    await suva.mouse.click(nearDateLine.x, nearDateLine.y);
+    await suva.getByRole("button", { name: "Check pin" }).click();
+    await checkMapResult(map, 20);
+    assert.equal(await map.locator(".rot-land").count(), 2);
+    await suva.close();
 
-  await checkMainTerritories();
-  for (const viewport of policy.viewports) {
-    await checkTimelineMotion(viewport);
-    await checkCityMotion(viewport);
-    await checkBorderMotion(viewport);
+    await checkMainTerritories();
+    for (const viewport of policy.viewports) {
+      await checkTimelineMotion(viewport);
+      await checkCityMotion(viewport);
+      await checkBorderMotion(viewport);
+    }
   }
   for (const [kind, play] of Object.entries(answer)) {
     const data = preparePuzzles(
@@ -469,7 +477,9 @@ try {
       assert.ok(!data.graph.get("MA").neighbours.includes("ES"));
       assert.ok(!data.graph.get("RS").neighbours.includes("AL"));
     }
-    for (const viewport of policy.viewports) {
+    for (const viewport of policy.viewports.filter((v) =>
+      ciWidths([390, 1440]).includes(v.width),
+    )) {
       const mobile = viewport.width < 700;
       const context = await browser.newContext({
         viewport,
@@ -602,38 +612,43 @@ try {
       await context.close();
     }
   }
-  // With motion on, Next turns to the following Borders question like a card
-  // and still leaves the new round focused.
-  const turning = await browser.newPage({
-    viewport: { width: 390, height: 844 },
-  });
-  const turnErrors = collectErrors(turning);
-  await turning.addInitScript(() =>
-    Object.defineProperty(Navigator.prototype, "webdriver", {
-      get: () => false,
-    }),
-  );
-  await turning.goto(`${base}/borderrot/`);
-  await turning
-    .getByRole("button", { name: "Show shortest route", exact: true })
-    .click();
-  const answered = await turning.locator("#round-title").innerText();
-  await turning.getByRole("button", { name: "Next", exact: true }).click();
-  if (await turning.evaluate(() => "startViewTransition" in document)) {
-    await turning.waitForFunction(
-      () => "turning" in document.documentElement.dataset,
+  if (ciShared()) {
+    // With motion on, Next turns to the following Borders question like a card
+    // and still leaves the new round focused.
+    const turning = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+    });
+    const turnErrors = collectErrors(turning);
+    await turning.addInitScript(() =>
+      Object.defineProperty(Navigator.prototype, "webdriver", {
+        get: () => false,
+      }),
     );
-    await turning.waitForFunction(
-      () => !("turning" in document.documentElement.dataset),
+    await turning.goto(`${base}/borderrot/`);
+    await turning
+      .getByRole("button", { name: "Show shortest route", exact: true })
+      .click();
+    const answered = await turning.locator("#round-title").innerText();
+    await turning.getByRole("button", { name: "Next", exact: true }).click();
+    if (await turning.evaluate(() => "startViewTransition" in document)) {
+      await turning.waitForFunction(
+        () => "turning" in document.documentElement.dataset,
+      );
+      await turning.waitForFunction(
+        () => !("turning" in document.documentElement.dataset),
+      );
+    }
+    assert.notEqual(
+      await turning.locator("#round-title").innerText(),
+      answered,
     );
+    assert.equal(
+      await turning.evaluate(() => document.activeElement?.id),
+      "round-title",
+    );
+    assert.deepEqual(turnErrors, []);
+    await turning.close();
   }
-  assert.notEqual(await turning.locator("#round-title").innerText(), answered);
-  assert.equal(
-    await turning.evaluate(() => document.activeElement?.id),
-    "round-title",
-  );
-  assert.deepEqual(turnErrors, []);
-  await turning.close();
 } finally {
   await browser.close();
   if (ui) {

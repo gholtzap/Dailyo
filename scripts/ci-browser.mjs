@@ -74,8 +74,18 @@ const split = {
       (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
     ),
   ),
-  "node tests/board-failures.mjs": [390, 1440].map(
-    (width) => `--ci-width=${width}`,
+  "node tests/board-failures.mjs": [
+    ...[390, 1440].map((width) => `--ci-width=${width}`),
+    "--ci-shared",
+  ],
+  "node tests/rot-games.mjs": [
+    ...[390, 1440].map((width) => `--ci-width=${width}`),
+    "--ci-shared",
+  ],
+  "node tests/gesture-inputs.mjs": [390, 1440].flatMap((width) =>
+    ["light", "dark"].map(
+      (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
+    ),
   ),
   "node tests/puzzle-pools-browser.mjs": [390, 1440].flatMap((width) =>
     ["skyrot", "skylinerot", "zoomrot"].flatMap((game) =>

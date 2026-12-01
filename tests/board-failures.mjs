@@ -1,4 +1,4 @@
-import { ciWidths } from "./ci-parts.mjs";
+import { ciWidths, ciShared } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
@@ -310,346 +310,364 @@ try {
     });
     await page.close();
   }
-  // The last letter or digit plays the solve wave, then settles to the
-  // same page a reload shows, with the grid where it was.
-  for (const game of ["crossword", "sudoku"]) {
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-    });
-    await context.addInitScript(() =>
-      Object.defineProperty(Navigator.prototype, "webdriver", {
-        get: () => false,
-      }),
-    );
-    const page = await context.newPage();
-    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
-    await page.goto(`${base}/${game}/`);
-    await page.locator(".puzzle-grid").waitFor();
-    const puzzle = makeBoard(game, day);
-    const top = () =>
-      page.evaluate(
-        () =>
-          document.querySelector(".puzzle-grid").getBoundingClientRect().top +
-          scrollY,
+  if (ciShared()) {
+    // The last letter or digit plays the solve wave, then settles to the
+    // same page a reload shows, with the grid where it was.
+    for (const game of ["crossword", "sudoku"]) {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+      });
+      await context.addInitScript(() =>
+        Object.defineProperty(Navigator.prototype, "webdriver", {
+          get: () => false,
+        }),
       );
-    const start = await top();
-    for (let i = 0; i < puzzle.solution.length; i++) {
-      const square = page.locator(`[data-cell="${i}"]`);
-      if (game === "crossword" && puzzle.solution[i] !== "#")
-        await square.fill(puzzle.solution[i]);
-      if (game === "sudoku" && !puzzle.initial[i]) {
-        await square.focus();
-        await square.press(puzzle.solution[i]);
+      const page = await context.newPage();
+      await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+      await page.goto(`${base}/${game}/`);
+      await page.locator(".puzzle-grid").waitFor();
+      const puzzle = makeBoard(game, day);
+      const top = () =>
+        page.evaluate(
+          () =>
+            document.querySelector(".puzzle-grid").getBoundingClientRect().top +
+            scrollY,
+        );
+      const start = await top();
+      for (let i = 0; i < puzzle.solution.length; i++) {
+        const square = page.locator(`[data-cell="${i}"]`);
+        if (game === "crossword" && puzzle.solution[i] !== "#")
+          await square.fill(puzzle.solution[i]);
+        if (game === "sudoku" && !puzzle.initial[i]) {
+          await square.focus();
+          await square.press(puzzle.solution[i]);
+        }
       }
-    }
-    assert.ok(
-      await page.evaluate(() => document.getAnimations().length > 0),
-      `The ${game} solve must animate`,
-    );
-    await page.evaluate(() =>
-      Promise.all(document.getAnimations().map((a) => a.finished)),
-    );
-    assert.ok(Math.abs((await top()) - start) <= 4, "Solving moved the grid");
-    const layout = () =>
-      page.evaluate(() => ({
-        verdict: document.querySelector("#puzzle-title").textContent,
-        squares: [
-          ...document.querySelectorAll(
-            "#quiz :is(.round-verdict-row, .puzzle-input, .rot-actions)",
-          ),
-        ].map((n) => {
-          const r = n.getBoundingClientRect();
-          return [
-            Math.round(r.x),
-            Math.round(r.y),
-            Math.round(r.width),
-            getComputedStyle(n).backgroundColor,
-            getComputedStyle(n).opacity,
-          ];
-        }),
-      }));
-    const settled = await layout();
-    assert.equal(settled.verdict, "Solved");
-    await page.reload();
-    await page.locator(".puzzle-grid").waitFor();
-    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
-    assert.deepEqual(await layout(), settled);
-    receipts.push({ width: 390, checks: [`${game} solve motion settles`] });
-    await context.close();
-  }
-  // Crowns: the last crown crowns each region in turn and settles to the
-  // reloaded page. The board carries no tooltip, and shown crowns are plain.
-  {
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      hasTouch: true,
-      isMobile: true,
-    });
-    await context.addInitScript(() =>
-      Object.defineProperty(Navigator.prototype, "webdriver", {
-        get: () => false,
-      }),
-    );
-    const page = await context.newPage();
-    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
-    await page.goto(`${base}/crowns/`);
-    await page.locator(".puzzle-grid").waitFor();
-    const puzzle = makeBoard("crowns", day);
-    for (const i of puzzle.solution)
-      await page.locator(`[data-cell="${i}"]`).tap();
-    assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
-    await page.evaluate(() =>
-      Promise.all(document.getAnimations().map((a) => a.finished)),
-    );
-    const layout = () =>
-      page.evaluate(() => ({
-        verdict: document.querySelector("#puzzle-title").textContent,
-        crowns: [...document.querySelectorAll(".crowns-crown")].map((n) => {
-          const r = n.getBoundingClientRect();
-          return [
-            Math.round(r.x),
-            Math.round(r.y),
-            Math.round(r.width),
-            getComputedStyle(n).opacity,
-          ];
-        }),
-      }));
-    const settled = await layout();
-    assert.equal(settled.verdict, "Solved");
-    assert.equal(settled.crowns.length, 6);
-    await page.reload();
-    await page.locator(".puzzle-grid").waitFor();
-    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
-    assert.deepEqual(await layout(), settled);
-    assert.equal(await page.locator(".puzzle-tooltip").count(), 0);
-    await page.getByRole("button", { name: "Practice", exact: true }).click();
-    await page.locator(".puzzle-cell").first().tap();
-    await page.locator(".puzzle-assistance summary").click();
-    await page.getByRole("button", { name: "Show answer" }).click();
-    await page
-      .locator("#puzzle-title")
-      .filter({ hasText: "Answer shown" })
-      .waitFor();
-    assert.equal(await page.locator(".crowns-crown").count(), 6);
-    assert.equal(await page.locator(".is-picked").count(), 0);
-    receipts.push({
-      width: 390,
-      checks: [
-        "crowns solve motion settles",
-        "no tooltip",
-        "plain shown crowns",
-      ],
-    });
-    await context.close();
-  }
-  // Path: the last square traces the route green and settles to the
-  // reloaded page; a tap leaves no tooltip over the board.
-  {
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      hasTouch: true,
-      isMobile: true,
-    });
-    await context.addInitScript(() =>
-      Object.defineProperty(Navigator.prototype, "webdriver", {
-        get: () => false,
-      }),
-    );
-    const page = await context.newPage();
-    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
-    await page.goto(`${base}/path/`);
-    await page.locator(".puzzle-grid").waitFor();
-    const puzzle = makeBoard("path", day);
-    await page.locator(`[data-cell="${puzzle.solution[0]}"]`).tap();
-    assert.equal(await page.locator(".puzzle-tooltip:visible").count(), 0);
-    for (const i of puzzle.solution.slice(1))
-      await page.locator(`[data-cell="${i}"]`).tap();
-    assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
-    await page.evaluate(() =>
-      Promise.all(document.getAnimations().map((a) => a.finished)),
-    );
-    const layout = () =>
-      page.evaluate(() => ({
-        verdict: document.querySelector("#puzzle-title").textContent,
-        cells: [...document.querySelectorAll(".path-grid .puzzle-cell")].map(
-          (n) => [n.dataset.step, getComputedStyle(n).backgroundColor],
-        ),
-      }));
-    const settled = await layout();
-    assert.equal(settled.verdict, "Solved");
-    await page.reload();
-    await page.locator(".puzzle-grid").waitFor();
-    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
-    assert.deepEqual(await layout(), settled);
-    receipts.push({
-      width: 390,
-      checks: ["path trace settles", "no tooltip after tap"],
-    });
-    await context.close();
-  }
-  // Word grid: a swap flies both tiles; a wrong swap earns no praise, and a
-  // solve settles to the reloaded page.
-  {
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-    });
-    await context.addInitScript(() =>
-      Object.defineProperty(Navigator.prototype, "webdriver", {
-        get: () => false,
-      }),
-    );
-    const page = await context.newPage();
-    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
-    await page.goto(`${base}/wordgrid/`);
-    await page.locator(".puzzle-grid").waitFor();
-    const words = makeBoard("wordgrid", day);
-    const values = [...words.initial];
-    const swap = async (a, b) => {
-      await page.locator(`[data-cell="${a}"]`).click();
-      await page.locator(`[data-cell="${b}"]`).click();
-      [values[a], values[b]] = [values[b], values[a]];
-    };
-    const open = values.flatMap((v, i) =>
-      v !== "#" && v !== words.solution[i] ? [i] : [],
-    );
-    const [a, b] = open.flatMap((x) =>
-      open
-        .filter(
-          (y) =>
-            x < y &&
-            values[x] !== values[y] &&
-            values[x] !== words.solution[y] &&
-            values[y] !== words.solution[x],
-        )
-        .map((y) => [x, y]),
-    )[0];
-    await swap(a, b);
-    assert.ok(
-      await page.evaluate(() => document.getAnimations().length > 0),
-      "A swap must move its tiles",
-    );
-    await page.waitForTimeout(200);
-    assert.equal(
-      await page.locator(".juice-toast").count(),
-      0,
-      "A wrong swap must not be praised",
-    );
-    await swap(a, b);
-    for (let i = 0; i < 25; i++) {
-      if (words.solution[i] === "#" || values[i] === words.solution[i])
-        continue;
-      const j = values.findIndex(
-        (v, k) => k !== i && v === words.solution[i] && v !== words.solution[k],
+      assert.ok(
+        await page.evaluate(() => document.getAnimations().length > 0),
+        `The ${game} solve must animate`,
       );
-      await swap(i, j);
-    }
-    await page.evaluate(() =>
-      Promise.all(document.getAnimations().map((x) => x.finished)),
-    );
-    const layout = () =>
-      page.evaluate(() => ({
-        verdict: document.querySelector("#puzzle-title").textContent,
-        tiles: [...document.querySelectorAll(".word-grid .puzzle-cell")].map(
-          (n) => {
+      await page.evaluate(() =>
+        Promise.all(document.getAnimations().map((a) => a.finished)),
+      );
+      assert.ok(Math.abs((await top()) - start) <= 4, "Solving moved the grid");
+      const layout = () =>
+        page.evaluate(() => ({
+          verdict: document.querySelector("#puzzle-title").textContent,
+          squares: [
+            ...document.querySelectorAll(
+              "#quiz :is(.round-verdict-row, .puzzle-input, .rot-actions)",
+            ),
+          ].map((n) => {
             const r = n.getBoundingClientRect();
             return [
               Math.round(r.x),
               Math.round(r.y),
+              Math.round(r.width),
               getComputedStyle(n).backgroundColor,
+              getComputedStyle(n).opacity,
             ];
-          },
-        ),
-      }));
-    const settled = await layout();
-    assert.equal(settled.verdict, "Solved");
-    await page.reload();
-    await page.locator(".puzzle-grid").waitFor();
-    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
-    assert.deepEqual(await layout(), settled);
-    receipts.push({
-      width: 390,
-      checks: ["swap motion", "no praise for a wrong swap", "solve settles"],
-    });
-    await context.close();
-  }
-  // With motion on, the player's own last move plays the Groups result;
-  // once it settles the page matches the static result exactly.
-  for (const ending of ["solved", "lost"]) {
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-    });
-    await context.addInitScript(() =>
-      Object.defineProperty(Navigator.prototype, "webdriver", {
-        get: () => false,
-      }),
-    );
-    const page = await context.newPage();
-    await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
-    await page.goto(`${base}/groups/`);
-    await page.locator(".puzzle-grid").waitFor();
-    const groups = makeBoard("groups", day);
-    const guess = async (words) => {
-      for (const word of words)
-        await page
-          .locator(`[data-cell="${groups.items.indexOf(word)}"]`)
-          .click();
-      await page.getByRole("button", { name: "Submit group" }).click();
-    };
-    await guess(groups.groups[0].words);
-    if (ending === "solved")
-      for (const group of groups.groups.slice(1)) await guess(group.words);
-    else
-      for (let n = 0; n < 4; n++) {
-        await guess([
-          ...groups.groups.slice(1).map((g) => g.words[n]),
-          groups.groups[1].words[(n + 1) % 4],
-        ]);
-        if (n < 3)
-          await page.getByRole("button", { name: "Deselect all" }).click();
-      }
-    assert.ok(
-      await page.evaluate(() => document.getAnimations().length > 0),
-      `The ${ending} Groups result must animate`,
-    );
-    await page.evaluate(() =>
-      Promise.all(document.getAnimations().map((a) => a.finished)),
-    );
-    const layout = () =>
-      page.evaluate(() => ({
-        verdict: document.querySelector("#puzzle-title").textContent,
-        flight: document.querySelectorAll(".groups-flight").length,
-        bars: [
-          ...document.querySelectorAll(
-            "#quiz :is(.round-verdict-row, .puzzle-found, .rot-actions)",
-          ),
-        ].map((n) => {
-          const r = n.getBoundingClientRect();
-          return [
-            n.className,
-            Math.round(r.x),
-            Math.round(r.y),
-            Math.round(r.width),
-            Math.round(r.height),
-            getComputedStyle(n).opacity,
-          ];
+          }),
+        }));
+      const settled = await layout();
+      assert.equal(settled.verdict, "Solved");
+      await page.reload();
+      await page.locator(".puzzle-grid").waitFor();
+      assert.equal(
+        await page.evaluate(() => document.getAnimations().length),
+        0,
+      );
+      assert.deepEqual(await layout(), settled);
+      receipts.push({ width: 390, checks: [`${game} solve motion settles`] });
+      await context.close();
+    }
+    // Crowns: the last crown crowns each region in turn and settles to the
+    // reloaded page. The board carries no tooltip, and shown crowns are plain.
+    {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        hasTouch: true,
+        isMobile: true,
+      });
+      await context.addInitScript(() =>
+        Object.defineProperty(Navigator.prototype, "webdriver", {
+          get: () => false,
         }),
-      }));
-    const settled = await layout();
-    assert.equal(
-      settled.verdict,
-      ending === "solved" ? "Solved" : "Not solved",
-    );
-    assert.equal(settled.flight, 0, "Flying tiles must remove themselves");
-    await page.reload();
-    await page.locator(".puzzle-found").first().waitFor();
-    assert.equal(
-      await page.evaluate(() => document.getAnimations().length),
-      0,
-      "A restored result must not replay",
-    );
-    assert.deepEqual(await layout(), settled);
-    receipts.push({ width: 390, checks: [`groups ${ending} motion settles`] });
-    await context.close();
+      );
+      const page = await context.newPage();
+      await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+      await page.goto(`${base}/crowns/`);
+      await page.locator(".puzzle-grid").waitFor();
+      const puzzle = makeBoard("crowns", day);
+      for (const i of puzzle.solution)
+        await page.locator(`[data-cell="${i}"]`).tap();
+      assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
+      await page.evaluate(() =>
+        Promise.all(document.getAnimations().map((a) => a.finished)),
+      );
+      const layout = () =>
+        page.evaluate(() => ({
+          verdict: document.querySelector("#puzzle-title").textContent,
+          crowns: [...document.querySelectorAll(".crowns-crown")].map((n) => {
+            const r = n.getBoundingClientRect();
+            return [
+              Math.round(r.x),
+              Math.round(r.y),
+              Math.round(r.width),
+              getComputedStyle(n).opacity,
+            ];
+          }),
+        }));
+      const settled = await layout();
+      assert.equal(settled.verdict, "Solved");
+      assert.equal(settled.crowns.length, 6);
+      await page.reload();
+      await page.locator(".puzzle-grid").waitFor();
+      assert.equal(
+        await page.evaluate(() => document.getAnimations().length),
+        0,
+      );
+      assert.deepEqual(await layout(), settled);
+      assert.equal(await page.locator(".puzzle-tooltip").count(), 0);
+      await page.getByRole("button", { name: "Practice", exact: true }).click();
+      await page.locator(".puzzle-cell").first().tap();
+      await page.locator(".puzzle-assistance summary").click();
+      await page.getByRole("button", { name: "Show answer" }).click();
+      await page
+        .locator("#puzzle-title")
+        .filter({ hasText: "Answer shown" })
+        .waitFor();
+      assert.equal(await page.locator(".crowns-crown").count(), 6);
+      assert.equal(await page.locator(".is-picked").count(), 0);
+      receipts.push({
+        width: 390,
+        checks: [
+          "crowns solve motion settles",
+          "no tooltip",
+          "plain shown crowns",
+        ],
+      });
+      await context.close();
+    }
+    // Path: the last square traces the route green and settles to the
+    // reloaded page; a tap leaves no tooltip over the board.
+    {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        hasTouch: true,
+        isMobile: true,
+      });
+      await context.addInitScript(() =>
+        Object.defineProperty(Navigator.prototype, "webdriver", {
+          get: () => false,
+        }),
+      );
+      const page = await context.newPage();
+      await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+      await page.goto(`${base}/path/`);
+      await page.locator(".puzzle-grid").waitFor();
+      const puzzle = makeBoard("path", day);
+      await page.locator(`[data-cell="${puzzle.solution[0]}"]`).tap();
+      assert.equal(await page.locator(".puzzle-tooltip:visible").count(), 0);
+      for (const i of puzzle.solution.slice(1))
+        await page.locator(`[data-cell="${i}"]`).tap();
+      assert.ok(await page.evaluate(() => document.getAnimations().length > 0));
+      await page.evaluate(() =>
+        Promise.all(document.getAnimations().map((a) => a.finished)),
+      );
+      const layout = () =>
+        page.evaluate(() => ({
+          verdict: document.querySelector("#puzzle-title").textContent,
+          cells: [...document.querySelectorAll(".path-grid .puzzle-cell")].map(
+            (n) => [n.dataset.step, getComputedStyle(n).backgroundColor],
+          ),
+        }));
+      const settled = await layout();
+      assert.equal(settled.verdict, "Solved");
+      await page.reload();
+      await page.locator(".puzzle-grid").waitFor();
+      assert.equal(
+        await page.evaluate(() => document.getAnimations().length),
+        0,
+      );
+      assert.deepEqual(await layout(), settled);
+      receipts.push({
+        width: 390,
+        checks: ["path trace settles", "no tooltip after tap"],
+      });
+      await context.close();
+    }
+    // Word grid: a swap flies both tiles; a wrong swap earns no praise, and a
+    // solve settles to the reloaded page.
+    {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+      });
+      await context.addInitScript(() =>
+        Object.defineProperty(Navigator.prototype, "webdriver", {
+          get: () => false,
+        }),
+      );
+      const page = await context.newPage();
+      await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+      await page.goto(`${base}/wordgrid/`);
+      await page.locator(".puzzle-grid").waitFor();
+      const words = makeBoard("wordgrid", day);
+      const values = [...words.initial];
+      const swap = async (a, b) => {
+        await page.locator(`[data-cell="${a}"]`).click();
+        await page.locator(`[data-cell="${b}"]`).click();
+        [values[a], values[b]] = [values[b], values[a]];
+      };
+      const open = values.flatMap((v, i) =>
+        v !== "#" && v !== words.solution[i] ? [i] : [],
+      );
+      const [a, b] = open.flatMap((x) =>
+        open
+          .filter(
+            (y) =>
+              x < y &&
+              values[x] !== values[y] &&
+              values[x] !== words.solution[y] &&
+              values[y] !== words.solution[x],
+          )
+          .map((y) => [x, y]),
+      )[0];
+      await swap(a, b);
+      assert.ok(
+        await page.evaluate(() => document.getAnimations().length > 0),
+        "A swap must move its tiles",
+      );
+      await page.waitForTimeout(200);
+      assert.equal(
+        await page.locator(".juice-toast").count(),
+        0,
+        "A wrong swap must not be praised",
+      );
+      await swap(a, b);
+      for (let i = 0; i < 25; i++) {
+        if (words.solution[i] === "#" || values[i] === words.solution[i])
+          continue;
+        const j = values.findIndex(
+          (v, k) =>
+            k !== i && v === words.solution[i] && v !== words.solution[k],
+        );
+        await swap(i, j);
+      }
+      await page.evaluate(() =>
+        Promise.all(document.getAnimations().map((x) => x.finished)),
+      );
+      const layout = () =>
+        page.evaluate(() => ({
+          verdict: document.querySelector("#puzzle-title").textContent,
+          tiles: [...document.querySelectorAll(".word-grid .puzzle-cell")].map(
+            (n) => {
+              const r = n.getBoundingClientRect();
+              return [
+                Math.round(r.x),
+                Math.round(r.y),
+                getComputedStyle(n).backgroundColor,
+              ];
+            },
+          ),
+        }));
+      const settled = await layout();
+      assert.equal(settled.verdict, "Solved");
+      await page.reload();
+      await page.locator(".puzzle-grid").waitFor();
+      assert.equal(
+        await page.evaluate(() => document.getAnimations().length),
+        0,
+      );
+      assert.deepEqual(await layout(), settled);
+      receipts.push({
+        width: 390,
+        checks: ["swap motion", "no praise for a wrong swap", "solve settles"],
+      });
+      await context.close();
+    }
+    // With motion on, the player's own last move plays the Groups result;
+    // once it settles the page matches the static result exactly.
+    for (const ending of ["solved", "lost"]) {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+      });
+      await context.addInitScript(() =>
+        Object.defineProperty(Navigator.prototype, "webdriver", {
+          get: () => false,
+        }),
+      );
+      const page = await context.newPage();
+      await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+      await page.goto(`${base}/groups/`);
+      await page.locator(".puzzle-grid").waitFor();
+      const groups = makeBoard("groups", day);
+      const guess = async (words) => {
+        for (const word of words)
+          await page
+            .locator(`[data-cell="${groups.items.indexOf(word)}"]`)
+            .click();
+        await page.getByRole("button", { name: "Submit group" }).click();
+      };
+      await guess(groups.groups[0].words);
+      if (ending === "solved")
+        for (const group of groups.groups.slice(1)) await guess(group.words);
+      else
+        for (let n = 0; n < 4; n++) {
+          await guess([
+            ...groups.groups.slice(1).map((g) => g.words[n]),
+            groups.groups[1].words[(n + 1) % 4],
+          ]);
+          if (n < 3)
+            await page.getByRole("button", { name: "Deselect all" }).click();
+        }
+      assert.ok(
+        await page.evaluate(() => document.getAnimations().length > 0),
+        `The ${ending} Groups result must animate`,
+      );
+      await page.evaluate(() =>
+        Promise.all(document.getAnimations().map((a) => a.finished)),
+      );
+      const layout = () =>
+        page.evaluate(() => ({
+          verdict: document.querySelector("#puzzle-title").textContent,
+          flight: document.querySelectorAll(".groups-flight").length,
+          bars: [
+            ...document.querySelectorAll(
+              "#quiz :is(.round-verdict-row, .puzzle-found, .rot-actions)",
+            ),
+          ].map((n) => {
+            const r = n.getBoundingClientRect();
+            return [
+              n.className,
+              Math.round(r.x),
+              Math.round(r.y),
+              Math.round(r.width),
+              Math.round(r.height),
+              getComputedStyle(n).opacity,
+            ];
+          }),
+        }));
+      const settled = await layout();
+      assert.equal(
+        settled.verdict,
+        ending === "solved" ? "Solved" : "Not solved",
+      );
+      assert.equal(settled.flight, 0, "Flying tiles must remove themselves");
+      await page.reload();
+      await page.locator(".puzzle-found").first().waitFor();
+      assert.equal(
+        await page.evaluate(() => document.getAnimations().length),
+        0,
+        "A restored result must not replay",
+      );
+      assert.deepEqual(await layout(), settled);
+      receipts.push({
+        width: 390,
+        checks: [`groups ${ending} motion settles`],
+      });
+      await context.close();
+    }
   }
 } finally {
   await browser.close();
