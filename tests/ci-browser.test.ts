@@ -95,7 +95,7 @@ test("browser shards cover every package command once and preserve child failure
       assert.equal(
         spawnSync(
           process.execPath,
-          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=4"],
+          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=3"],
           { cwd: root },
         ).status,
         0,
@@ -257,7 +257,7 @@ test("browser shards cover every package command once and preserve child failure
         ).status,
         0,
       );
-    // Exercise the complete selector matrix with production's four workers.
+    // Exercise the complete selector matrix with production's three workers.
     // Queue mechanics use enough cheap commands to exceed every worker count,
     // without paying for the full selector cross-product again in each mode.
     const queued = Array.from({ length: 12 }, (_, index) => `queue-${index}`);
