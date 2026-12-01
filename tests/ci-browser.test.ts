@@ -555,8 +555,8 @@ test("browser shards cover every package command once and preserve child failure
   }
 });
 
-// Failure: a four/five-driver plan oversubscribes a smaller runner or drops work.
-test("browser execution respects CPU capacity without omitting planned work", async () => {
+// Failures: unbounded driver overlap, small-runner oversubscription, or omitted work.
+test("browser execution bounds I/O overlap without omitting planned work", async () => {
   const root = await mkdtemp(join(tmpdir(), "dailyo-ci-cpus-"));
   try {
     await mkdir(join(root, "scripts"));
@@ -605,31 +605,46 @@ test("browser execution respects CPU capacity without omitting planned work", as
         `import {appendFile} from 'node:fs/promises'; await appendFile('visited', '${name}\\n');`,
       );
     const cpuLimit = join(root, "cpu-limit.mjs");
-    await writeFile(
-      cpuLimit,
-      "import os from 'node:os'; import {syncBuiltinESMExports} from 'node:module'; os.availableParallelism=()=>2; syncBuiltinESMExports();",
-    );
-    assert.equal(
-      spawnSync("node", ["scripts/ci-browser.mjs", "--shard=1/1", "--jobs=5"], {
-        cwd: root,
-        env: { ...process.env, NODE_OPTIONS: `--import=${cpuLimit}` },
-      }).status,
-      0,
-    );
-    const receipt = JSON.parse(
-      await readFile(join(root, "test-results/ci-browser-1.json"), "utf8"),
-    );
-    assert.equal(receipt.workers, 2);
-    assert.equal(receipt.lanes.length, 2);
-    assert.equal(receipt.plannedLanes.length, 5);
-    assert.deepEqual(
-      receipt.results.map((row: { command: string }) => row.command).sort(),
-      [...commands.slice(0, 4), `${commands[4]} one`].sort(),
-    );
-    assert.deepEqual(
-      (await readFile(join(root, "visited"), "utf8")).trim().split("\n").sort(),
-      names,
-    );
+    for (const [cpus, workers] of [
+      [1, 1],
+      [2, 2],
+      [4, 5],
+      [8, 5],
+    ]) {
+      await rm(join(root, "visited"), { force: true });
+      await writeFile(
+        cpuLimit,
+        `import os from 'node:os'; import {syncBuiltinESMExports} from 'node:module'; os.availableParallelism=()=>${cpus}; syncBuiltinESMExports();`,
+      );
+      assert.equal(
+        spawnSync(
+          "node",
+          ["scripts/ci-browser.mjs", "--shard=1/1", "--jobs=5"],
+          {
+            cwd: root,
+            env: { ...process.env, NODE_OPTIONS: `--import=${cpuLimit}` },
+          },
+        ).status,
+        0,
+      );
+      const receipt = JSON.parse(
+        await readFile(join(root, "test-results/ci-browser-1.json"), "utf8"),
+      );
+      assert.equal(receipt.workers, workers);
+      assert.equal(receipt.lanes.length, workers);
+      assert.equal(receipt.plannedLanes.length, 5);
+      assert.deepEqual(
+        receipt.results.map((row: { command: string }) => row.command).sort(),
+        [...commands.slice(0, 4), `${commands[4]} one`].sort(),
+      );
+      assert.deepEqual(
+        (await readFile(join(root, "visited"), "utf8"))
+          .trim()
+          .split("\n")
+          .sort(),
+        names,
+      );
+    }
   } finally {
     await rm(root, { recursive: true, force: true });
   }

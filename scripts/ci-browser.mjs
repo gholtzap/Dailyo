@@ -327,7 +327,10 @@ const fixtureStart = performance.now();
 if (process.env.CI_STAGE_DATA === "1") await import("./stage-data.mjs");
 const fixtureDurationMs = performance.now() - fixtureStart;
 const cpuStart = cpus();
-const activeWorkers = Math.min(jobs, availableParallelism());
+const cpuCapacity = availableParallelism();
+// Browser drivers also wait for assets and rendered frames. Permit one waiting
+// driver on four-core or larger machines; small runners retain a strict cap.
+const activeWorkers = Math.min(jobs, cpuCapacity + (cpuCapacity >= 4 ? 1 : 0));
 let minimumFreeMemory = freemem();
 const memorySampler = setInterval(() => {
   minimumFreeMemory = Math.min(minimumFreeMemory, freemem());
@@ -338,7 +341,7 @@ const receipt = {
   index,
   count,
   workers: activeWorkers,
-  cpus: availableParallelism(),
+  cpus: cpuCapacity,
   memoryBytes: totalmem(),
   ...shards[index - 1],
   plannedLanes: shards[index - 1].lanes,
