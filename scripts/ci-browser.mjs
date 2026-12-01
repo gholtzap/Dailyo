@@ -9,12 +9,15 @@ import { availableParallelism, totalmem, cpus, freemem } from "node:os";
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const match = process.argv[2]?.match(/^--shard=(\d+)\/(\d+)$/);
+const args = process.argv.slice(2);
+const planOnly = args.at(-1) === "--plan";
+if (planOnly) args.pop();
+const match = args[0]?.match(/^--shard=(\d+)\/(\d+)$/);
 assert.ok(
-  match && [3, 4].includes(process.argv.length),
-  "Use --shard=index/count [--jobs=1|2|3|4|5|6|7|8]",
+  match && [1, 2].includes(args.length),
+  "Use --shard=index/count [--jobs=1|2|3|4|5|6|7|8] [--plan]",
 );
-const jobsArg = process.argv[3] ?? "--jobs=1";
+const jobsArg = args[1] ?? "--jobs=1";
 assert.match(jobsArg, /^--jobs=[1-8]$/);
 const jobs = Number(jobsArg.split("=")[1]);
 const index = Number(match[1]),
@@ -322,6 +325,10 @@ const shards = Array.from({ length: count }, (_, i) => {
     estimatedMs: Math.max(...workers.map((lane) => lane.estimatedMs)),
   };
 });
+if (planOnly) {
+  console.log(JSON.stringify({ index, count, ...shards[index - 1] }));
+  process.exit(0);
+}
 mkdirSync("test-results", { recursive: true });
 const fixtureStart = performance.now();
 if (process.env.CI_STAGE_DATA === "1") await import("./stage-data.mjs");

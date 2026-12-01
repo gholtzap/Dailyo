@@ -99,20 +99,34 @@ test("browser shards cover every package command once and preserve child failure
       join(root, "dist/daily/rush-games.js"),
       'export const individualRushGames = [{label:"flags"},{label:"orderrot"}]; export const rushGames = individualRushGames;',
     );
-    for (let shard = 1; shard <= 3; shard++)
-      assert.equal(
-        spawnSync(
-          process.execPath,
-          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=5"],
-          { cwd: root },
-        ).status,
-        0,
+    const planned: string[][] = [];
+    for (let shard = 1; shard <= 3; shard++) {
+      const result = spawnSync(
+        process.execPath,
+        ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=5", "--plan"],
+        {
+          cwd: root,
+          encoding: "utf8",
+          env: { ...process.env, CI_STAGE_DATA: "1" },
+        },
       );
-    const visited = (await readFile(join(root, "visited"), "utf8"))
-      .trim()
-      .split("\n")
-      .map((line) => JSON.parse(line) as string[])
-      .sort();
+      assert.equal(result.status, 0, result.stderr);
+      const plan = JSON.parse(result.stdout);
+      assert.equal(plan.index, shard);
+      assert.equal(plan.count, 3);
+      for (const command of plan.commands as string[]) {
+        const [program, file, ...args] = command.split(" ");
+        assert.equal(program, "node");
+        assert.match(file!, /^tests\/[\w-]+\.mjs$/);
+        planned.push([file!.slice(6, -4), ...args]);
+      }
+    }
+    await assert.rejects(
+      readFile(join(root, "visited")),
+      "Plan inspection must not dispatch children or prepare fixtures",
+    );
+    const visited = planned.sort();
+    await writeFile(join(root, "visited"), "");
     assert.deepEqual(
       visited.filter(
         (row) =>
