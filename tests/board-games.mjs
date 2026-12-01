@@ -20,6 +20,11 @@ const safari = process.argv.includes("--webkit");
 const browser = await (safari ? webkit : chromium).launch();
 const only = process.argv.find((a) => a.startsWith("--game="))?.split("=")[1];
 async function solve(page, puzzle) {
+  // Leave the Help button before using the game's global typing shortcut.
+  if (puzzle.kind === "hive" || puzzle.kind === "wordguess")
+    await page
+      .locator(puzzle.kind === "hive" ? ".hive-entry" : ".wordguess-grid")
+      .click();
   if (puzzle.kind === "hive")
     for (const word of puzzle.answers) {
       await page.keyboard.type(word.toLowerCase());
