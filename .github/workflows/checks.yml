@@ -56,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # Must equal the browser matrix size; ci-finish.mjs fails on a mismatch.
-          CI_BROWSER_SHARDS: 30
+          CI_BROWSER_SHARDS: 34
         run: node scripts/ci-finish.mjs
 
   proofs:
@@ -133,6 +133,10 @@ jobs:
             28,
             29,
             30,
+            31,
+            32,
+            33,
+            34,
           ]
         include:
           - shard: 0
@@ -362,7 +366,7 @@ jobs:
             sleep 0.1
           done
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
-          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/30 --jobs=5
+          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/34 --jobs=5
       - name: Verify affected UI and dark defaults on x64 Chromium
         if: matrix.x64_ui == true
         env:
