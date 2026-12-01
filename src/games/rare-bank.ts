@@ -517,6 +517,23 @@ export function rareAnswerForms(
       "hobbies",
     ].includes(category.id)
   )
-    forms.push(...forms.map(plural));
+    forms.push(
+      ...forms
+        .map(plural)
+        .filter(
+          (form) =>
+            !category.edition ||
+            !category.answers.some(
+              (other) =>
+                other !== answer &&
+                [other.name, ...other.aliases].some(
+                  (explicit) => explicit.toLowerCase() === form.toLowerCase(),
+                ),
+            ),
+        ),
+    );
   return forms;
 }
+
+// Shared authoring primitive; the issued everyday1 entries above remain frozen.
+export { question as defineRareQuestion, dictionary as rareWordReference };

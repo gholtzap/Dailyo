@@ -213,54 +213,76 @@ motion shows results immediately. The dive log keeps all seven answers and
 sources available for review.
 
 Scores are editorial difficulty ratings, not measured response frequencies.
-The frozen `everyday1` edition has 40 questions and 2,805 answer concepts plus regional
-names, plurals and spelling variants. Each seven-question dive contains four
-everyday questions (one each from kitchen, home, getting around and leisure),
-one nature question, one entertainment question and one wildcard. It starts
-with an everyday question. Daily rotation avoids adjacent repeated questions; Practice uses the same mix with a fresh seed.
+The `calendar1` edition has 210 questions and 10,744 answer entries plus regional
+names, plurals and spelling variants: 120 everyday, 30 nature, 30 entertainment,
+and 30 wildcards. Everyday questions span food, home, clothing and the body,
+work and school, travel, outdoors, leisure, technology, celebrations and shopping.
 
-The `everyday1` edition starts with the December 1, 2026 Daily. The `expanded1`
-edition adds 130 closed or dated trivia questions to the wildcard pool, keeping
-four everyday questions and the nature/entertainment slots. New Practice dives
-use it immediately; Daily uses it from December 2. Versioned saved dives keep
-their original questions, matching rules and scores. Previously issued Daily
-puzzles and started or completed legacy Practice games retain the original
-ten-category bank. Presentation animations never change scores. Daily resets
-at midnight in New York.
+`src/games/rare-calendar.ts` pins seven question IDs to each date from December 3, 2026
+through January 1, 2027. This 30-day calendar repeats until a later dated edition
+replaces it. Everyone sees the same ordered questions on a given New York date.
+Every rolling 30-day window contains all 210 questions exactly once. Each dive
+has four different everyday subjects plus one nature, entertainment and wildcard
+round. Everyday subjects do not recur on consecutive days, and related nature,
+entertainment and wildcard families are separated across adjacent dates, including
+the end-to-start boundary. Daily resets at midnight in New York.
 
-Answer sets are original editorial lists, with reference links for terminology;
-they are not exhaustive exports from those references. New questions accept
-common regional names, noun plurals and leading articles. A single-letter
-insertion, deletion, substitution or adjacent transposition is accepted only
-for inputs and candidates of at least five characters, with one possible
-answer. Known answers from other categories and inputs containing digits do not
-receive typo correction. Stored results use the canonical name. The legacy bank
-keeps its original matching rules.
+The November 30 Daily and original ten-category Practice games keep the legacy
+bank. December 1 and `practice:everyday1-` saves retain the frozen 40-question
+edition in `rare-bank.ts`. December 2 and `practice:expanded1-` saves retain the
+intermediate trivia expansion. December 3 onward uses the calendar. New Practice dives
+use `practice:calendar1-` seeds immediately; unstarted old Practice screens move
+to the new edition. Started games, drafts, completed results and scores retain
+their original questions and matching rules.
 
-`src/games/rare-bank.ts` is the frozen consumer edition `everyday1`; the original
-`rare-data.ts` bank stays available for issued games. Future content or score
-revisions need a new edition and cutover date, not edits to issued editions.
-The four score bands are editorial familiarity estimates, not survey results.
+Practice selects a complete balanced dive from the entire calendar, preferring
+questions absent from this browser's recent history. Starting a calendar Daily
+or Practice reserves its seven question IDs; reload, mode changes and opening an
+unstarted screen do not reserve again. History retains the most recent 203 IDs
+(29 dives), so new Practice can use all 210 questions before repeating. The selected
+IDs are saved with the Practice seed: restoring a game never recalculates its
+questions from a changed history. Clearing browser storage clears that history;
+unavailable storage does not block play. No account or server history is added.
 
-Before broadening this bank, run moderated playtests with 20–30 casual players.
-For each question record an anonymous participant ID, time to first valid answer,
-blank/pass, any rejected answer later judged valid, and whether the reveal was
-satisfying. Start with an 80% within-five-seconds target for everyday prompts;
-treat that as a target until measured. Review the question wording and missing
-answers before changing scores. Freeze any resulting revision under a new
-edition so a published daily result cannot change. Automated coverage below
-verifies matching and game behavior; it does not substitute for that playtest.
+| Current state                   | Action                | Result                                          |
+| ------------------------------- | --------------------- | ----------------------------------------------- |
+| Unstarted old Practice          | Load                  | New calendar Practice, no history reservation   |
+| Unstarted calendar Practice     | Start                 | Playing; pin questions and reserve once         |
+| Started or completed game       | Reload or switch mode | Restore the same questions, draft and score     |
+| Completed Practice              | New dive              | New seed and least-recent balanced question set |
+| Corrupted calendar question IDs | Load                  | Reset safely to an unstarted dive               |
+
+Answer sets are original editorial lists; reference links identify terminology,
+not exhaustive source exports. Matching accepts common names, noun plurals and
+leading articles. Conservative single-edit typo correction requires at least
+five characters and one unambiguous answer; known words from other categories
+and digit-containing inputs do not receive typo correction. Explicit aliases
+take priority over conflicting generated plurals in calendar1. Stored results
+use canonical names. Legacy editions keep their previous matching behavior.
+
+`rare-expansion.ts` owns the additional questions and calendar metadata. Do not
+edit issued banks or calendar entries to grow future content. Publish a new
+edition and cutover date so saved and shared results remain stable.
+
+Casual-player calibration remains outstanding. Use 20–30 moderated participants
+to record time to first valid answer, blanks/passes, rejected answers later judged
+valid, and satisfaction with the reveal. The initial target is 80% finding an
+answer within five seconds on everyday questions; this is a target, not a measured
+result. Automated data checks and browser journeys do not replace that playtest.
 
 Original artwork and generation prompts are recorded in
 [the Oddfish art notes](design/oddfish-art.md).
 
-Run `bun run test:e2e:rare` against the local site for the mobile/desktop,
-keyboard, timer, restoration, sharing and UI-policy journeys. Evidence is saved
-to `test-results/rare-game/`. The additional bank browser test submits independent
-inputs to all 40 questions on mobile and desktop and restores v1 saves; its
-screenshots and repeatable receipt are in `test-results/rare-bank/`.
-`bun test ./tests/rare-bank.test.ts` checks all answer forms, ambiguous matches,
-90 days of balanced rotation and the original issued puzzle identities.
+Run `bun run test:e2e:rare` against the local site. `rare-game.mjs` covers the
+mobile/desktop, theme, keyboard, timer, reload, sharing and UI-policy journeys;
+`rare-bank-browser.mjs` restores all 40 previous questions plus legacy saves;
+`rare-calendar-browser.mjs` submits independent examples to every new question
+on mobile and desktop, then checks 31 Practice selections and pinned-save recovery.
+Receipts and screenshots are under `test-results/rare-game/`, `rare-bank/` and
+`rare-calendar/`. CI partitions all 30 dates and both viewports, with separate
+Practice-history cases; it keeps the same full coverage.
+`bun test ./tests/rare-bank.test.ts` checks all answer forms, ambiguity, 365 rolling
+calendar windows, Practice repeat avoidance and issued-game compatibility.
 
 - **From above** identifies cities from overhead NASA photography. Daily and Practice reveal wider views after misses; Rush gives one guess.
 - **Prices** estimates recorded US supermarket prices before tax, with the exact package size, retailer, currency, and snapshot date displayed. Images are locally bundled photographs of the exact products. Items without sourced product photographs are excluded from Daily, Practice, and Rush. Rush accepts estimates within 20%.

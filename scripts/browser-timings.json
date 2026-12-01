@@ -1,6 +1,6 @@
 {
   "sourceSha": "ec3677965bc1ce6e97178f9c89ee3522f3d7fcb4",
-  "measurement": "Full GitHub run 46564243152, 32 standard four-core runners, three workers each, expanded banks and all 96 photo partitions. Keep failures visible: ordering snapshots and deferred pin rendering failed; 3,300 photo cases passed. Refresh every successful command from the complete receipts. Photo partitions now avoid redundant input stability waits after explicit readiness checks; use 75% of the previous photo duration as a scheduling estimate until the new pointer path is measured on GitHub. These adjusted weights are estimates, not new hosted results. All other weights are observed durations. The budget and correctness conditions are unchanged.",
+  "measurement": "Full GitHub run 46564243152, 32 standard four-core runners, three workers each, expanded banks and all 96 photo partitions. Keep failures visible: ordering snapshots and deferred pin rendering failed; 3,300 photo cases passed. Refresh every successful command from the complete receipts. Photo partitions now avoid redundant input stability waits after explicit readiness checks; use 75% of the previous photo duration as a scheduling estimate until the new pointer path is measured on GitHub. These adjusted weights are estimates, not new hosted results. All other weights are observed durations. The budget and correctness conditions are unchanged. Main be03df2a adds 14 calendar/history selectors. Their incoming Mac mini measurements are retained as local scheduling estimates, not hosted results.",
   "durationsMs": {
     "node tests/puzzle-pools-browser.mjs": 113231.803143,
     "node tests/second-playtest.mjs": 28391.858299,
@@ -499,7 +499,21 @@
     "node tests/content-expansion.mjs --ci-width=1440 --ci-color-scheme=dark --ci-group=boards": 6311.2716599999985,
     "node tests/content-expansion.mjs --ci-width=390 --ci-color-scheme=dark --ci-group=knowledge": 7262.676920000002,
     "node tests/content-expansion.mjs --ci-width=390 --ci-color-scheme=dark --ci-group=boards": 7922.8521610000025,
-    "node tests/content-expansion.mjs --ci-width=390 --ci-color-scheme=light --ci-group=photos": 7446.509492000001
+    "node tests/content-expansion.mjs --ci-width=390 --ci-color-scheme=light --ci-group=photos": 7446.509492000001,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=1": 4800.406,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=2": 4931.692,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=0": 4958.232,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=3": 4855.201,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=4": 4789.887,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-calendar=5": 4869.147,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=0": 2820.114,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=1": 2843.731,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=2": 2825.603,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=3": 2788.48,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=4": 2683.059,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-calendar=5": 2689.681,
+    "node tests/rare-calendar-browser.mjs --ci-width=390 --ci-history": 17211.564,
+    "node tests/rare-calendar-browser.mjs --ci-width=1440 --ci-history": 17073.91
   },
   "additionalMeasurements": [
     {
