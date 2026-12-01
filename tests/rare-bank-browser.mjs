@@ -83,6 +83,21 @@ while (remaining.size) {
   seeds.push(seed);
   for (const c of gain) remaining.delete(c.id);
 }
+const partArg = process.argv.find((arg) => arg.startsWith("--ci-part="));
+const partMatch = partArg?.match(/^--ci-part=(\d+)\/(\d+)$/);
+if (partArg) assert.ok(partMatch, "Use --ci-part=index/count");
+const part = partMatch ? Number(partMatch[1]) : 1;
+const parts = partMatch ? Number(partMatch[2]) : 1;
+assert.ok(
+  part >= 1 && part <= parts && parts <= seeds.length,
+  "Select a nonempty bank partition",
+);
+const selectedSeeds = seeds.filter((_, index) => index % parts === part - 1);
+const expectedIds = new Set(
+  selectedSeeds.flatMap((seed) =>
+    rareDeck(seed).map((category) => category.id),
+  ),
+);
 const browser = await chromium.launch();
 const receipts = [];
 try {
@@ -97,26 +112,29 @@ try {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.clock.install({ time: new Date("2026-12-01T17:00:00Z") });
     await page.goto(`${base}/rare/?practice=1`);
-    // An unopened legacy ready screen has no work to preserve: Start dive
-    // should introduce the new bank, not strand this player on old questions.
-    await page.evaluate(() =>
-      localStorage.setItem(
-        "dailyo:rare:v1:practice",
-        JSON.stringify({
-          seed: "practice:old-ready",
-          state: { phase: "ready" },
-        }),
-      ),
-    );
-    await page.reload();
-    assert.match(
-      await page.evaluate(
-        () => JSON.parse(localStorage.getItem("dailyo:rare:v1:practice")).seed,
-      ),
-      /^practice:everyday1-/,
-    );
+    if (part === 1) {
+      // An unopened legacy ready screen has no work to preserve: Start dive
+      // should introduce the new bank, not strand this player on old questions.
+      await page.evaluate(() =>
+        localStorage.setItem(
+          "dailyo:rare:v1:practice",
+          JSON.stringify({
+            seed: "practice:old-ready",
+            state: { phase: "ready" },
+          }),
+        ),
+      );
+      await page.reload();
+      assert.match(
+        await page.evaluate(
+          () =>
+            JSON.parse(localStorage.getItem("dailyo:rare:v1:practice")).seed,
+        ),
+        /^practice:everyday1-/,
+      );
+    }
     const seen = new Set();
-    for (const seed of seeds) {
+    for (const seed of selectedSeeds) {
       await page.evaluate(
         (seed) =>
           localStorage.setItem(
@@ -138,7 +156,7 @@ try {
           .waitFor();
         if (!seen.has(category.id))
           await page.screenshot({
-            path: `${output}/${width}-${category.id}-question.png`,
+            path: `${output}/${width}-part-${part}-${category.id}-question.png`,
           });
         await page
           .getByRole("textbox", { name: "Your answer", exact: true })
@@ -166,7 +184,7 @@ try {
         );
         if (!seen.has(category.id)) {
           await page.screenshot({
-            path: `${output}/${width}-${category.id}-answer.png`,
+            path: `${output}/${width}-part-${part}-${category.id}-answer.png`,
           });
           receipts.push({
             width,
@@ -200,85 +218,100 @@ try {
         })
         .waitFor();
     }
-    assert.equal(seen.size, 40);
-    // An issued v1 practice must retain its questions, draft and score after v2.
-    await page.evaluate(() =>
-      localStorage.setItem(
-        "dailyo:rare:v1:practice",
-        JSON.stringify({
-          seed: "practice:keep-my-dive",
-          state: {
-            phase: "playing",
-            results: [{ answer: "Delaware", reason: "answer" }],
-            deadline: Date.now() + 25000,
-            draft: "Malta",
-            notice: "",
-          },
-        }),
-      ),
-    );
-    await page.reload();
-    await page
-      .getByRole("heading", {
-        name: "Name an EU country (January 2025).",
-        exact: true,
-      })
-      .waitFor();
-    assert.equal(
+    assert.deepEqual(seen, expectedIds);
+    if (part === 1) {
+      // An issued v1 practice must retain its questions, draft and score after v2.
+      await page.evaluate(() =>
+        localStorage.setItem(
+          "dailyo:rare:v1:practice",
+          JSON.stringify({
+            seed: "practice:keep-my-dive",
+            state: {
+              phase: "playing",
+              results: [{ answer: "Delaware", reason: "answer" }],
+              deadline: Date.now() + 25000,
+              draft: "Malta",
+              notice: "",
+            },
+          }),
+        ),
+      );
+      await page.reload();
+      await page
+        .getByRole("heading", {
+          name: "Name an EU country (January 2025).",
+          exact: true,
+        })
+        .waitFor();
+      assert.equal(
+        await page
+          .getByRole("textbox", { name: "Your answer", exact: true })
+          .inputValue(),
+        "Malta",
+      );
+      assert.equal(await page.locator("#rare-depth").textContent(), "1,000m");
       await page
         .getByRole("textbox", { name: "Your answer", exact: true })
-        .inputValue(),
-      "Malta",
-    );
-    assert.equal(await page.locator("#rare-depth").textContent(), "1,000m");
-    await page
-      .getByRole("textbox", { name: "Your answer", exact: true })
-      .press("Enter");
-    await page.reload();
-    await page.getByRole("heading", { name: "Malta", exact: true }).waitFor();
-    assert.equal(await page.locator("#rare-depth").textContent(), "2,000m");
-    // Issued daily results still render against the exact original seven banks.
-    await page.clock.setSystemTime(new Date("2026-11-30T17:00:00Z"));
-    await page.evaluate(() =>
-      localStorage.setItem(
-        "dailyo:rare:v1:daily:2026-11-30",
-        JSON.stringify({
-          seed: "2026-11-30",
-          state: {
-            phase: "complete",
-            results: [
-              "Nu",
-              "Ox",
-              "Zepto",
-              "Antlia",
-              "Delaware",
-              "Nunavut",
-              "All's Well That Ends Well",
-            ].map((answer) => ({ answer, reason: "answer" })),
-          },
-        }),
-      ),
-    );
-    await page.getByRole("button", { name: "Daily", exact: true }).click();
-    await page.goto(`${base}/rare/`);
-    await page
-      .getByRole("heading", { name: "7,000m deep", exact: true })
-      .waitFor();
-    assert.equal(
-      await page.locator(".rare-final-score").textContent(),
-      "700 / 700 points",
-    );
+        .press("Enter");
+      await page.reload();
+      await page.getByRole("heading", { name: "Malta", exact: true }).waitFor();
+      assert.equal(await page.locator("#rare-depth").textContent(), "2,000m");
+      // Issued daily results still render against the exact original seven banks.
+      await page.clock.setSystemTime(new Date("2026-11-30T17:00:00Z"));
+      await page.evaluate(() =>
+        localStorage.setItem(
+          "dailyo:rare:v1:daily:2026-11-30",
+          JSON.stringify({
+            seed: "2026-11-30",
+            state: {
+              phase: "complete",
+              results: [
+                "Nu",
+                "Ox",
+                "Zepto",
+                "Antlia",
+                "Delaware",
+                "Nunavut",
+                "All's Well That Ends Well",
+              ].map((answer) => ({ answer, reason: "answer" })),
+            },
+          }),
+        ),
+      );
+      await page.getByRole("button", { name: "Daily", exact: true }).click();
+      await page.goto(`${base}/rare/`);
+      await page
+        .getByRole("heading", { name: "7,000m deep", exact: true })
+        .waitFor();
+      assert.equal(
+        await page.locator(".rare-final-score").textContent(),
+        "700 / 700 points",
+      );
+    }
     assert.deepEqual(errors, []);
+    console.log(
+      "RARE_BANK_COVERAGE " +
+        JSON.stringify({
+          width,
+          part,
+          parts,
+          seeds: selectedSeeds,
+          ids: [...seen].sort(),
+          legacy: part === 1,
+        }),
+    );
     await context.close();
   }
 } finally {
   await browser.close();
   await fs.writeFile(
-    `${output}/receipt-${process.argv.find((a) => a.startsWith("--ci-width="))?.split("=")[1] ?? "all"}.json`,
+    `${output}/receipt-${process.argv.find((a) => a.startsWith("--ci-width="))?.split("=")[1] ?? "all"}-part-${part}-of-${parts}.json`,
     JSON.stringify(
       {
         command: `TRAINROT_TEST_URL=${base} node tests/rare-bank-browser.mjs`,
-        seeds,
+        seeds: selectedSeeds,
+        part,
+        parts,
         receipts,
       },
       null,

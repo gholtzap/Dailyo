@@ -94,7 +94,7 @@ test("browser shards cover every package command once and preserve child failure
       assert.equal(
         spawnSync(
           process.execPath,
-          ["scripts/ci-browser.mjs", `--shard=${shard}/3`],
+          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=3"],
           { cwd: root },
         ).status,
         0,
@@ -176,7 +176,7 @@ test("browser shards cover every package command once and preserve child failure
       ].sort(),
       "Every playtest viewport and shared recovery journey must run exactly once",
     );
-    for (const name of ["board-directory", "rare-bank-browser"])
+    for (const name of ["board-directory"])
       assert.deepEqual(
         visited
           .filter((row) => row[0] === name)
@@ -198,6 +198,12 @@ test("browser shards cover every package command once and preserve child failure
           ),
           "--ci-shared",
         ],
+      ],
+      [
+        "rare-bank-browser",
+        [390, 1440].flatMap((width) =>
+          [1, 2].map((part) => `--ci-width=${width} --ci-part=${part}/2`),
+        ),
       ],
       [
         "cities-atlas",
@@ -249,7 +255,42 @@ test("browser shards cover every package command once and preserve child failure
         ).status,
         0,
       );
-    for (const jobs of [2, 3, 4]) {
+    // Exercise the complete selector matrix with production's three workers.
+    // Queue mechanics use enough cheap commands to exceed every worker count,
+    // without paying for the full selector cross-product again in each mode.
+    const queued = Array.from({ length: 12 }, (_, index) => `queue-${index}`);
+    await writeFile(
+      join(root, "package.json"),
+      JSON.stringify({
+        type: "module",
+        scripts: {
+          "test:e2e": [
+            "node tests/a.mjs",
+            "node tests/b.mjs extra",
+            "node tests/c.mjs",
+            ...queued.map((value) => `node tests/b.mjs ${value}`),
+          ].join(" && "),
+          "test:e2e:world": "node tests/d.mjs",
+        },
+      }),
+    );
+    const weights = JSON.parse(
+      await readFile(join(root, "scripts/browser-timings.json"), "utf8"),
+    );
+    for (const value of queued)
+      weights.durationsMs[`node tests/b.mjs ${value}`] = 5;
+    await writeFile(
+      join(root, "scripts/browser-timings.json"),
+      JSON.stringify(weights),
+    );
+    const queueExpected = [
+      ["a"],
+      ["b", "extra"],
+      ["c"],
+      ...queued.map((value) => ["b", value]),
+      ...visited.filter((row) => row[0] === "d"),
+    ].sort();
+    for (const jobs of [1, 2, 3, 4]) {
       await rm(join(root, "visited"));
       for (let shard = 1; shard <= 3; shard++)
         assert.equal(
@@ -267,7 +308,7 @@ test("browser shards cover every package command once and preserve child failure
         .sort();
       assert.deepEqual(
         concurrent,
-        visited,
+        queueExpected,
         "Concurrent execution must preserve every argument and case",
       );
     }

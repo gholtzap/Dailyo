@@ -48,8 +48,8 @@ const split = {
       (scheme) => `--ci-width=${width} --ci-color-scheme=${scheme}`,
     ),
   ),
-  "node tests/rare-bank-browser.mjs": [390, 1440].map(
-    (width) => `--ci-width=${width}`,
+  "node tests/rare-bank-browser.mjs": [390, 1440].flatMap((width) =>
+    [1, 2].map((part) => `--ci-width=${width} --ci-part=${part}/2`),
   ),
   "node tests/rare-game.mjs": [
     ...[390, 1440].flatMap((width) =>
@@ -150,6 +150,13 @@ if (scripts["test:e2e"].includes("node tests/app-layout.mjs")) {
           durationsMs["node tests/app-layout.mjs"] / 3) /
         individualRushGames.length;
 }
+for (const width of [390, 1440])
+  for (const part of [1, 2])
+    durationsMs[
+      `node tests/rare-bank-browser.mjs --ci-width=${width} --ci-part=${part}/2`
+    ] ??=
+      (durationsMs[`node tests/rare-bank-browser.mjs --ci-width=${width}`] ??
+        durationsMs["node tests/rare-bank-browser.mjs"] / 2) / 2;
 for (const width of [390, 1440])
   for (const scheme of ["light", "dark"])
     durationsMs[
