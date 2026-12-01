@@ -34,7 +34,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: node_modules
           key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ hashFiles('bun.lock', 'patches/**') }}
@@ -56,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # Must equal the browser matrix size; ci-finish.mjs fails on a mismatch.
-          CI_BROWSER_SHARDS: 30
+          CI_BROWSER_SHARDS: 34
         run: node scripts/ci-finish.mjs
 
   proofs:
@@ -76,14 +76,14 @@ jobs:
           PROOF_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci-proofs.mjs
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         if: steps.proof-inputs.outputs.reuse != 'true'
         with:
           path: .cache
           key: proof-tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('verification/toolchain.json') }}
       # Bend keys its compiled Lean kernel by the pinned Lean version and kernel
       # source hash. Cache the checker binary, never a proof result.
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         if: steps.proof-inputs.outputs.reuse != 'true'
         with:
           path: ~/.bend/bendtt
@@ -133,6 +133,10 @@ jobs:
             28,
             29,
             30,
+            31,
+            32,
+            33,
+            34,
           ]
         include:
           - shard: 0
@@ -295,7 +299,7 @@ jobs:
         if: steps.node-runtime.outputs.available != 'true'
         with:
           node-version: "24"
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         id: runtime
         with:
           path: |
@@ -308,7 +312,7 @@ jobs:
           restore-keys: |
             browser-runtime-v2-${{ runner.os }}-${{ runner.arch }}-
             browser-runtime-v1-${{ runner.os }}-${{ runner.arch }}-
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         if: steps.runtime.outputs.cache-hit != 'true'
         id: dependencies
         with:
@@ -333,7 +337,7 @@ jobs:
           exit 1
       - if: steps.runtime.outputs.cache-hit != 'true'
         run: bun install --frozen-lockfile
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         if: steps.runtime.outputs.cache-matched-key == ''
         id: chromium
         with:
@@ -362,7 +366,7 @@ jobs:
             sleep 0.1
           done
           head -n 2 "$RUNNER_TEMP/trainrot-server.log"
-          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/30 --jobs=5
+          /usr/bin/time -f 'BROWSER_CPU user=%U system=%S elapsed=%e cpu=%P maxrssKiB=%M' node scripts/ci-browser.mjs --shard=${{ matrix.shard }}/34 --jobs=5
       - name: Verify affected UI and dark defaults on x64 Chromium
         if: matrix.x64_ui == true
         env:
@@ -390,7 +394,7 @@ jobs:
           wait "$motion_mobile" || status=1
           wait "$motion_desktop" || status=1
           exit "$status"
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         if: success() && steps.runtime.outputs.cache-hit != 'true'
         with:
           path: |
@@ -404,42 +408,33 @@ jobs:
         if: failure()
         with:
           name: browser-shard-${{ matrix.shard }}
-          path: test-results/ci-browser-*.json
+          path: |
+            test-results/ci-browser-*.json
+            test-results/photo-map-motion/**/*.json
           retention-days: 7
 
   api:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_USER: dailyo
-          POSTGRES_PASSWORD: dailyo-test
-          POSTGRES_DB: dailyo_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 1s
-          --health-timeout 5s
-          --health-retries 10
     steps:
-      # Git objects are content addressed and reverified against the tested tree.
-      # An older cache is safe: checkout fetches missing blobs from that commit.
-      - uses: actions/cache/restore@v4
-        id: source-objects
-        with:
-          path: |
-            .git/objects
-            .git/shallow
-          key: source-objects-v2-packed-${{ runner.os }}-${{ runner.arch }}
-          restore-keys: source-objects-v1-${{ runner.os }}-${{ runner.arch }}
+      - name: Start disposable PostgreSQL alongside source preparation
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/trainrot-postgres.exit"
+          (
+            trap 'echo $? > "$RUNNER_TEMP/trainrot-postgres.exit"' EXIT
+            docker run --detach --name trainrot-postgres \
+              --env POSTGRES_USER=dailyo --env POSTGRES_PASSWORD=dailyo-test \
+              --env POSTGRES_DB=dailyo_test --publish 5432:5432 \
+              --health-cmd pg_isready --health-interval 1s \
+              --health-timeout 5s --health-retries 10 postgres:17-alpine
+          ) > "$RUNNER_TEMP/trainrot-postgres.log" 2>&1 &
       - name: Start fetching the exact tested source snapshot
         id: tested-source
         env:
           GH_TOKEN: ${{ github.token }}
-          CI_SOURCE_OBJECT_CACHE: ${{ steps.source-objects.outputs.cache-matched-key != '' }}
+          CI_SOURCE_OBJECT_CACHE: "false"
+          CI_STAGE_DATA: "1"
         run: *fetch-tested-source
       - id: api-node-runtime
         name: Use the installed Node 24 runtime
@@ -451,18 +446,15 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: node_modules
           key: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-${{ steps.tested-source.outputs.setup-hash }}
           restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-bun-1.4.5-
-      - name: Require successful source snapshot
-        run: *wait-tested-source
+      # Package/patch setup is already pinned and available; prepare runtimes
+      # while the full source archive is verified and fixtures are generated.
       - run: bun install --frozen-lockfile
-      - run: node scripts/stage-data.mjs
-      - run: bun run build:api
-      - run: node tests/world-ranking.mjs
-      - uses: actions/cache@v4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         id: api-chromium
         with:
           path: ~/.cache/ms-playwright
@@ -470,20 +462,33 @@ jobs:
           restore-keys: chromium-shell-${{ runner.os }}-${{ runner.arch }}-
       - if: steps.api-chromium.outputs.cache-hit != 'true'
         run: node node_modules/playwright/cli.js install --only-shell chromium
+      - name: Require successful source snapshot
+        run: *wait-tested-source
+      - run: bun run build:api
+      - run: node tests/world-ranking.mjs
+      - name: Require healthy disposable PostgreSQL
+        run: |
+          set -euo pipefail
+          # Docker owns absent -> starting -> healthy/unhealthy/exited. Tests
+          # require healthy; launch failure or any terminal state fails the job.
+          while [[ ! -f "$RUNNER_TEMP/trainrot-postgres.exit" ]]; do sleep 0.1; done
+          cat "$RUNNER_TEMP/trainrot-postgres.log"
+          if [[ "$(cat "$RUNNER_TEMP/trainrot-postgres.exit")" != 0 ]]; then exit 1; fi
+          while true; do
+            state=$(docker inspect --format '{{.State.Status}}/{{.State.Health.Status}}' trainrot-postgres)
+            case "$state" in
+              running/healthy) break ;;
+              running/starting) sleep 0.2 ;;
+              *) docker logs trainrot-postgres; echo "PostgreSQL failed readiness: $state"; exit 1 ;;
+            esac
+          done
       - env:
           DATABASE_URL: postgres://dailyo:dailyo-test@127.0.0.1:5432/dailyo_test
           TRAINROT_TEST_URL: http://127.0.0.1:4174
         run: node scripts/test-score-api.mjs
-      - name: Pack the verified source object cache
-        if: success() && steps.source-objects.outputs.cache-hit != 'true'
+      - name: Remove disposable PostgreSQL
+        if: always()
         run: |
-          GIT_NO_LAZY_FETCH=1 git repack -ad --window=0
-          git prune-packed
-          git fsck --full --strict --no-reflogs "$GITHUB_SHA"
-      - uses: actions/cache/save@v4
-        if: success() && steps.source-objects.outputs.cache-hit != 'true'
-        with:
-          path: |
-            .git/objects
-            .git/shallow
-          key: ${{ steps.source-objects.outputs.cache-primary-key }}
+          if docker container inspect trainrot-postgres > /dev/null 2>&1; then
+            docker rm --force trainrot-postgres
+          fi

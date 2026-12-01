@@ -82,7 +82,8 @@ for letters in sorted({frozenset(w) for w in words if len(set(w)) == 7}, key=sor
 existing = []
 if data_path.exists():
     existing = re.search(r'hivePuzzles =\s*"([a-z ]+)"', data_path.read_text()).group(1).split()
-added = [p for p in fresh if p not in set(existing)]
+existing_set = set(existing)
+added = [p for p in fresh if p not in existing_set]
 random.Random("hive-v1").shuffle(added)
 puzzles = existing + added
 

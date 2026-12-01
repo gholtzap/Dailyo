@@ -6,7 +6,7 @@ Daily board games: [Path](https://trainrot.vercel.app/path/), [Crowns](https://t
 
 [Rush](https://trainrot.vercel.app/rush/) rotates through twelve quick games on a clock that shortens as you keep answering correctly. A miss or timeout shows the answer, then advances. Timed rounds pause while the tab is hidden or How to play is open. Each game also has its own Rush, such as [Flags Rush](https://trainrot.vercel.app/rush/flagrot/).
 
-[Anagram Rush](https://trainrot.vercel.app/rush/anagram/) makes one word from five or six letter tiles; alternate accepted anagrams count. [Number target Rush](https://trainrot.vercel.app/rush/numbertarget/) uses four small numbers to make 24, with Undo and exact fractions. Every issued Number target has a solution requiring at most one multiplication, and the clock never drops below 20 seconds. These are short Rush rounds; the multi-step board games remain Daily and Practice.
+[Anagram Rush](https://trainrot.vercel.app/rush/anagram/) makes one word from five or six letter tiles; alternate accepted anagrams count. [Number target Rush](https://trainrot.vercel.app/rush/numbertarget/) uses four small numbers to make 24, with Undo and exact fractions. Every issued Number target has a solution requiring at most one multiplication, and the clock never drops below 20 seconds. These are short Rush rounds; the multi-step board games remain Daily and Practice. Their fixed banks are generated with `bun run data:quick`; normal builds check that the generated banks match the current word lists and rules.
 
 [Daily mix](https://trainrot.vercel.app/daily/) plays the daily games you choose, in your order, in one session. It starts with Word guess, Groups, and Letter hive; **Edit games** adds, removes, and reorders any of the available daily games. It resumes from the first unfinished game, shares progress with the individual game pages, and shows a recap. Skipped games can be played from the recap.
 
@@ -103,8 +103,8 @@ checking; Bun emits the browser modules and TypeScript emits the API JavaScript.
 the pinned Oxlint dependency.
 
 CI builds the browser and backend once and requires the committed JavaScript to
-match fresh compiler output. Browser tests run across 32 shards, three browser
-processes each, balanced by recorded timings. Failed shards upload their receipts
+match fresh compiler output. Browser tests run across 34 shards, up to five browser processes each,
+balanced by recorded timings. Smaller runners cap drivers to their CPU count. Failed shards upload their receipts
 as artifacts. Proof checks reuse a successful job from the exact base commit only
 when every proof input and verifier file is unchanged. The final `verify` check
 requires source, browser, database and proof checks, and fails when total CI wall

@@ -1,4 +1,4 @@
-import { ciWidths, ciMotions } from "./ci-parts.mjs";
+import { ciWidths, ciMotions, ciGames, photoMapGames } from "./ci-parts.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium, webkit } from "playwright";
@@ -8,8 +8,9 @@ import { useLineup, base } from "./browser-helpers.mjs";
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const widths = ciWidths([390, 1440]),
   motions = ciMotions();
+const selectedGames = ciGames(photoMapGames);
 const selection = process.argv.some((arg) => arg.startsWith("--ci-"))
-  ? `/${widths.join("-")}-${motions.join("-")}`
+  ? `/${widths.join("-")}-${motions.join("-")}-${selectedGames.join("-")}`
   : "";
 const out = `test-results/photo-map-motion/${engine.name()}${selection}`;
 const browser = await engine.launch(),
@@ -42,8 +43,11 @@ async function settle(page) {
       ),
   );
 }
-function activate(control, width) {
-  return width === 390 ? control.tap() : control.click();
+function activate(control, width, measured = false) {
+  // Measured controls are already in view. Keep Playwright's own scroll out
+  // of the samples while retaining visibility, stability and hit-target checks.
+  const options = measured ? { scroll: "none" } : {};
+  return width === 390 ? control.tap(options) : control.click(options);
 }
 async function measure(page, action) {
   await page.evaluate(() => {
@@ -106,7 +110,7 @@ function verify(name, samples, keepHeight = false) {
         `${name}: result card must not collapse`,
       );
   } catch (error) {
-    failures.push(error.message);
+    failures.push(`${error.message}: ${JSON.stringify(samples)}`);
   }
 }
 async function inspect(page, name) {
@@ -128,7 +132,9 @@ try {
       await useLineup(page);
       page.setDefaultTimeout(10000);
       await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
-      for (const game of ["skyrot", "skylinerot", "zoomrot"]) {
+      for (const game of ["skyrot", "skylinerot", "zoomrot"].filter((game) =>
+        selectedGames.includes(game),
+      )) {
         await page.addInitScript(
           ({ skips, day }) => {
             if (window === parent)
@@ -183,7 +189,7 @@ try {
         await inspect(page, name + "-before");
         verify(
           name + "-retry",
-          await measure(page, () => activate(wrong, width)),
+          await measure(page, () => activate(wrong, width, true)),
         );
         await inspect(page, name + "-retry");
         assert.match(
@@ -198,7 +204,7 @@ try {
         await settle(page);
         verify(
           name + "-correct",
-          await measure(page, () => activate(correct, width)),
+          await measure(page, () => activate(correct, width, true)),
           true,
         );
         await inspect(page, name + "-correct");
@@ -219,7 +225,7 @@ try {
         "zoomrot",
         "orderrot",
         "pricerot",
-      ]) {
+      ].filter((game) => selectedGames.includes(game))) {
         const page = await browser.newPage({
           viewport: { width, height: width === 390 ? 620 : 1000 },
           colorScheme: "dark",
@@ -244,7 +250,11 @@ try {
         await settle(page);
         const name = `${width}-${reducedMotion}-practice-${game}`;
         await inspect(page, name + "-before");
-        verify(name, await measure(page, () => activate(reveal, width)), true);
+        verify(
+          name,
+          await measure(page, () => activate(reveal, width, true)),
+          true,
+        );
         await inspect(page, name + "-result");
         assert.match(
           await page.locator("#visual-feedback").innerText(),
@@ -289,48 +299,51 @@ try {
         }
         await page.close();
       }
-      const mapPage = await browser.newPage({
-        viewport: { width, height: width === 390 ? 620 : 1000 },
-        reducedMotion,
-        hasTouch: width === 390,
-        isMobile: width === 390,
-        colorScheme: "dark",
-      });
-      await mapPage.goto(`${base}/rush/maprot/`, {
-        waitUntil: "domcontentloaded",
-      });
-      const child = mapPage.frameLocator("iframe[title=maprot]");
-      const enlarge = child.getByRole("button", {
-        name: "Enlarge map",
-        exact: true,
-      });
-      await enlarge.waitFor();
-      for (let repeat = 0; repeat < 2; repeat++) {
-        await activate(enlarge, width);
-        await child.locator("dialog[open]").waitFor();
-        await settle(mapPage);
-        // Sample the close itself; opening fullscreen deliberately changes geometry.
-        const samples = await measure(mapPage, () =>
-          activate(
-            child.getByRole("button", { name: "Close", exact: true }),
-            width,
-          ),
-        );
-        receipts.push({
-          name: `${width}-${reducedMotion}-map-close-${repeat}`,
-          samples,
+      if (selectedGames.includes("maprot")) {
+        const mapPage = await browser.newPage({
+          viewport: { width, height: width === 390 ? 620 : 1000 },
+          reducedMotion,
+          hasTouch: width === 390,
+          isMobile: width === 390,
+          colorScheme: "dark",
         });
-        if (samples.some((s) => s.inner !== 0))
-          failures.push(
-            `${width}-${reducedMotion}: map-close focus scrolled the embedded frame`,
+        await mapPage.goto(`${base}/rush/maprot/`, {
+          waitUntil: "domcontentloaded",
+        });
+        const child = mapPage.frameLocator("iframe[title=maprot]");
+        const enlarge = child.getByRole("button", {
+          name: "Enlarge map",
+          exact: true,
+        });
+        await enlarge.waitFor();
+        for (let repeat = 0; repeat < 2; repeat++) {
+          await activate(enlarge, width);
+          await child.locator("dialog[open]").waitFor();
+          await settle(mapPage);
+          // Sample the close itself; opening fullscreen deliberately changes geometry.
+          const samples = await measure(mapPage, () =>
+            activate(
+              child.getByRole("button", { name: "Close", exact: true }),
+              width,
+              true,
+            ),
           );
-        assert.equal(
-          await enlarge.evaluate((n) => n === document.activeElement),
-          true,
-        );
+          receipts.push({
+            name: `${width}-${reducedMotion}-map-close-${repeat}`,
+            samples,
+          });
+          if (samples.some((s) => s.inner !== 0))
+            failures.push(
+              `${width}-${reducedMotion}: map-close focus scrolled the embedded frame`,
+            );
+          assert.equal(
+            await enlarge.evaluate((n) => n === document.activeElement),
+            true,
+          );
+        }
+        await inspect(mapPage, `${width}-${reducedMotion}-map-return`);
+        await mapPage.close();
       }
-      await inspect(mapPage, `${width}-${reducedMotion}-map-return`);
-      await mapPage.close();
     }
 } finally {
   await browser.close();
@@ -343,5 +356,5 @@ assert.deepEqual(
 );
 assert.deepEqual(failures, []);
 console.log(
-  `${engine.name()}: Daily retries, standalone results, new-round reset, keyboard focus and map-close motion passed at ${widths.join(",")}px with ${motions.join(", ")} motion preferences`,
+  `${engine.name()}: motion checks for ${selectedGames.join(", ")} passed at ${widths.join(",")}px with ${motions.join(", ")} motion preferences`,
 );

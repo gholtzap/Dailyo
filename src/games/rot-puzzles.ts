@@ -1,4 +1,4 @@
-import { releasedPool, seededDeck } from "../daily/puzzles.js";
+import { cachedRun, releasedPool, seededDeck } from "../daily/puzzles.js";
 import type { Coordinate, JsonValue } from "../types.js";
 import type {
   RotData,
@@ -223,12 +223,14 @@ function uniqueYears(events: YearEvent[]): YearEvent[] {
 // All event variants participate in the seeded shuffle. Keep one per year in
 // each run so the timeline, future questions and Rush offsets remain unambiguous.
 export function puzzleDeck(kind: string, data: RotData, seed: string) {
-  if (data.kind === "shaperot") return seededDeck(seed, shapePool(data));
-  const deck = seededDeck<Place | YearEvent | string[]>(
-    seed,
-    releasedPool<Place | YearEvent | string[]>(kind, data.items, seed),
-  );
-  return kind === "yearrot" ? uniqueYears(deck as YearEvent[]) : deck;
+  return cachedRun(data, `${kind}:${seed}`, () => {
+    if (data.kind === "shaperot") return seededDeck(seed, shapePool(data));
+    const deck = seededDeck<Place | YearEvent | string[]>(
+      seed,
+      releasedPool<Place | YearEvent | string[]>(kind, data.items, seed),
+    );
+    return kind === "yearrot" ? uniqueYears(deck as YearEvent[]) : deck;
+  });
 }
 
 export function makeSet(

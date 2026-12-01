@@ -1,4 +1,4 @@
-import { loadDataset } from "../data.js";
+import { loadDataset, loadRushPuzzle } from "../data.js";
 import { turnQuestion } from "./question-turn.js";
 import { gameName } from "../game-names.js";
 import type { Mode, QuizGame, QuizItem } from "../types.js";
@@ -177,6 +177,9 @@ function withCurrentProgress(action: () => void) {
   update();
 }
 let deckDay: string, deck: QuizItem[];
+let rushItem: QuizItem;
+let practiceDeck:
+  { seed: string; difficulty: string; items: QuizItem[] } | undefined;
 function dailyDeck() {
   if (deckDay !== day) {
     deck = quizDeck(items, kind, day);
@@ -192,15 +195,21 @@ function question() {
           ? `daily:${kind}:${day}`
           : rushSeed(kind)
         : s.seed;
+  if (
+    mode === "practice" &&
+    (practiceDeck?.seed !== seed || practiceDeck.difficulty !== difficulty)
+  )
+    practiceDeck = {
+      seed,
+      difficulty,
+      items: shuffle(practicePool(seed), seed),
+    };
   return {
     item: (mode === "daily" && rushRound === null
       ? dailyDeck()
-      : shuffle(
-          mode === "practice"
-            ? practicePool(seed)
-            : quizPool(items, kind, seed),
-          seed,
-        ))[s.index],
+      : mode === "practice"
+        ? practiceDeck!.items
+        : [rushItem])[rushRound !== null ? 0 : s.index],
     seed: `${seed}:${s.index}`,
   };
 }
@@ -531,6 +540,7 @@ async function start() {
   await waitForFeedActivation();
   day = dateToday();
   if (rushRound !== null) {
+    rushItem = await loadRushPuzzle<QuizItem>(kind, rushSeed(kind), rushRound);
     const pool = quizPool(items, kind, rushSeed(kind));
     modeState.daily = { ...blank(), index: rushRound % pool.length };
     onRushTimeout(() => choose("", question().item));

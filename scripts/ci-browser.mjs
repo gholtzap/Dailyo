@@ -1,15 +1,23 @@
 import assert from "node:assert/strict";
-import { motionPreferences, playtestViewports } from "../tests/ci-parts.mjs";
+import {
+  mobileOpeningViewports,
+  motionPreferences,
+  photoMapGames,
+  playtestViewports,
+} from "../tests/ci-parts.mjs";
 import { availableParallelism, totalmem, cpus, freemem } from "node:os";
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const match = process.argv[2]?.match(/^--shard=(\d+)\/(\d+)$/);
+const args = process.argv.slice(2);
+const planOnly = args.at(-1) === "--plan";
+if (planOnly) args.pop();
+const match = args[0]?.match(/^--shard=(\d+)\/(\d+)$/);
 assert.ok(
-  match && [3, 4].includes(process.argv.length),
-  "Use --shard=index/count [--jobs=1|2|3|4|5|6|7|8]",
+  match && [1, 2].includes(args.length),
+  "Use --shard=index/count [--jobs=1|2|3|4|5|6|7|8] [--plan]",
 );
-const jobsArg = process.argv[3] ?? "--jobs=1";
+const jobsArg = args[1] ?? "--jobs=1";
 assert.match(jobsArg, /^--jobs=[1-8]$/);
 const jobs = Number(jobsArg.split("=")[1]);
 const index = Number(match[1]),
@@ -43,6 +51,12 @@ if (actualWorld) {
   durationsMs[world.at(-1)] ??= 5000;
 }
 const split = {
+  "node tests/extra-games.mjs": [390, 1440].map(
+    (width) => `--ci-width=${width}`,
+  ),
+  "node tests/world-map-context.mjs": [390, 1440].map(
+    (width) => `--ci-width=${width}`,
+  ),
   "node tests/rush.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
   "node tests/content-expansion.mjs": [390, 1440].flatMap((width) =>
     ["light", "dark"].flatMap((scheme) =>
@@ -87,8 +101,10 @@ const split = {
     ),
   ),
   "node tests/photo-map-motion.mjs": [390, 1440].flatMap((width) =>
-    motionPreferences.map(
-      (motion) => `--ci-width=${width} --ci-motion=${motion}`,
+    motionPreferences.flatMap((motion) =>
+      photoMapGames.map(
+        (game) => `--ci-width=${width} --ci-motion=${motion} --ci-game=${game}`,
+      ),
     ),
   ),
   "node tests/second-playtest.mjs": [
@@ -168,6 +184,17 @@ const split = {
     ),
   ),
 };
+if (
+  scripts["test:e2e"].split(" && ").includes("node tests/mobile-opening.mjs")
+) {
+  const { rushGames } = await import("../dist/daily/rush-games.js");
+  split["node tests/mobile-opening.mjs"] = [
+    ...mobileOpeningViewports.map(
+      (v) => `--ci-viewport=${v.width}x${v.height}`,
+    ),
+    ...rushGames.map((game) => `--ci-shared --ci-game=${game.label}`),
+  ];
+}
 if (scripts["test:e2e"].includes("node tests/app-layout.mjs")) {
   const { individualRushGames } = await import("../dist/daily/rush-games.js");
   split["node tests/app-layout.mjs"] = [320, 390, 1440].flatMap((width) =>
@@ -298,11 +325,19 @@ const shards = Array.from({ length: count }, (_, i) => {
     estimatedMs: Math.max(...workers.map((lane) => lane.estimatedMs)),
   };
 });
+if (planOnly) {
+  console.log(JSON.stringify({ index, count, ...shards[index - 1] }));
+  process.exit(0);
+}
 mkdirSync("test-results", { recursive: true });
 const fixtureStart = performance.now();
 if (process.env.CI_STAGE_DATA === "1") await import("./stage-data.mjs");
 const fixtureDurationMs = performance.now() - fixtureStart;
 const cpuStart = cpus();
+const cpuCapacity = availableParallelism();
+// Browser drivers also wait for assets and rendered frames. Permit one waiting
+// driver on four-core or larger machines; small runners retain a strict cap.
+const activeWorkers = Math.min(jobs, cpuCapacity + (cpuCapacity >= 4 ? 1 : 0));
 let minimumFreeMemory = freemem();
 const memorySampler = setInterval(() => {
   minimumFreeMemory = Math.min(minimumFreeMemory, freemem());
@@ -312,12 +347,12 @@ const receipt = {
   fixtureDurationMs,
   index,
   count,
-  workers: jobs,
-  cpus: availableParallelism(),
+  workers: activeWorkers,
+  cpus: cpuCapacity,
   memoryBytes: totalmem(),
   ...shards[index - 1],
   plannedLanes: shards[index - 1].lanes,
-  lanes: Array.from({ length: jobs }, () => []),
+  lanes: Array.from({ length: activeWorkers }, () => []),
   results: [],
 };
 // Predictions choose the runner; ready workers share its remaining commands.

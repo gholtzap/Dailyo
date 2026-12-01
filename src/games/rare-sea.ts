@@ -24,10 +24,17 @@ export class RareSea {
   private width = 1;
   private height = 1;
   private colors: Record<string, string> = {};
+  private fontBody: string;
+  private fontAnswer: string;
+  private diveDuration: number;
   private audio: AudioContext | undefined;
   private audible = false;
   private resize: ResizeObserver;
   constructor(host: HTMLElement) {
+    const family = designValue("--font-sans");
+    this.fontBody = `${designValue("--font-weight-body")} ${designValue("--font-size-12")} ${family}`;
+    this.fontAnswer = `${designValue("--font-weight-bold")} ${designValue("--font-size-18")} ${family}`;
+    this.diveDuration = designDuration("--duration-dive");
     this.canvas.className = "rare-ocean";
     this.canvas.setAttribute("aria-hidden", "true");
     this.context = this.canvas.getContext("2d")!;
@@ -129,10 +136,7 @@ export class RareSea {
     cancelAnimationFrame(this.frame);
     if (document.hidden) return;
     if (this.start) {
-      const progress = Math.min(
-        1,
-        (time - this.start) / designDuration("--duration-dive"),
-      );
+      const progress = Math.min(1, (time - this.start) / this.diveDuration);
       const eased =
         progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
       this.depth =
@@ -235,7 +239,7 @@ export class RareSea {
       step = h / 4;
     c.strokeStyle = colors.mist;
     c.fillStyle = colors.mist;
-    c.font = `${designValue("--font-weight-body")} ${designValue("--font-size-12")} ${designValue("--font-sans")}`;
+    c.font = this.fontBody;
     const base = Math.floor(this.depth / 250) * 250;
     c.textAlign = "right";
     c.globalAlpha = 0.45;
@@ -316,7 +320,7 @@ export class RareSea {
       c.save();
       c.translate(subX, subY - subSize * 0.7);
       c.rotate(Math.sin(t * 5) * 0.04);
-      c.font = `${designValue("--font-weight-bold")} ${designValue("--font-size-18")} ${designValue("--font-sans")}`;
+      c.font = this.fontAnswer;
       c.textAlign = "center";
       c.fillStyle = colors.gold;
       c.fillText(this.view.answer, 0, 0, w * 0.7);

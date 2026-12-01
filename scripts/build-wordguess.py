@@ -95,7 +95,8 @@ existing = []
 if answers_path.exists():
     existing = re.search(r'"([a-z ]+)"', answers_path.read_text()).group(1).split()
 issued = [w for w in existing]
-added = [w for w in fresh if w not in set(issued)]
+issued_set = set(issued)
+added = [w for w in fresh if w not in issued_set]
 random.Random("wordguess-v1").shuffle(added)
 answers = issued + added
 

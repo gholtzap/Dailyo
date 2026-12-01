@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs && node tests/content-expansion.mjs && node tests/rare-calendar-browser.mjs && node tests/world-games.mjs && node tests/dark-theme.mjs && node tests/photo-layout.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs && node tests/content-expansion.mjs && node tests/rare-calendar-browser.mjs && node tests/world-games.mjs && node tests/dark-theme.mjs && node tests/photo-layout.mjs && node tests/mobile-opening.mjs && node tests/extra-games.mjs && node tests/world-map-context.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -86,6 +86,9 @@ test("browser shards cover every package command once and preserve child failure
       "world-games",
       "dark-theme",
       "photo-layout",
+      "mobile-opening",
+      "extra-games",
+      "world-map-context",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
@@ -94,22 +97,36 @@ test("browser shards cover every package command once and preserve child failure
     await mkdir(join(root, "dist/daily"), { recursive: true });
     await writeFile(
       join(root, "dist/daily/rush-games.js"),
-      'export const individualRushGames = [{label:"flags"},{label:"orderrot"}];',
+      'export const individualRushGames = [{label:"flags"},{label:"orderrot"}]; export const rushGames = individualRushGames;',
     );
-    for (let shard = 1; shard <= 3; shard++)
-      assert.equal(
-        spawnSync(
-          process.execPath,
-          ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=5"],
-          { cwd: root },
-        ).status,
-        0,
+    const planned: string[][] = [];
+    for (let shard = 1; shard <= 3; shard++) {
+      const result = spawnSync(
+        process.execPath,
+        ["scripts/ci-browser.mjs", `--shard=${shard}/3`, "--jobs=5", "--plan"],
+        {
+          cwd: root,
+          encoding: "utf8",
+          env: { ...process.env, CI_STAGE_DATA: "1" },
+        },
       );
-    const visited = (await readFile(join(root, "visited"), "utf8"))
-      .trim()
-      .split("\n")
-      .map((line) => JSON.parse(line) as string[])
-      .sort();
+      assert.equal(result.status, 0, result.stderr);
+      const plan = JSON.parse(result.stdout);
+      assert.equal(plan.index, shard);
+      assert.equal(plan.count, 3);
+      for (const command of plan.commands as string[]) {
+        const [program, file, ...args] = command.split(" ");
+        assert.equal(program, "node");
+        assert.match(file!, /^tests\/[\w-]+\.mjs$/);
+        planned.push([file!.slice(6, -4), ...args]);
+      }
+    }
+    await assert.rejects(
+      readFile(join(root, "visited")),
+      "Plan inspection must not dispatch children or prepare fixtures",
+    );
+    const visited = planned.sort();
+    await writeFile(join(root, "visited"), "");
     assert.deepEqual(
       visited.filter(
         (row) =>
@@ -133,6 +150,9 @@ test("browser shards cover every package command once and preserve child failure
             "world-games",
             "dark-theme",
             "photo-layout",
+            "mobile-opening",
+            "extra-games",
+            "world-map-context",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
@@ -214,12 +234,46 @@ test("browser shards cover every package command once and preserve child failure
         .sort(),
       [390, 1440]
         .flatMap((w) =>
-          ["no-preference", "reduce"].map(
-            (m) => `--ci-width=${w} --ci-motion=${m}`,
+          ["no-preference", "reduce"].flatMap((m) =>
+            [
+              "skyrot",
+              "skylinerot",
+              "zoomrot",
+              "orderrot",
+              "pricerot",
+              "maprot",
+            ].map(
+              (game) => `--ci-width=${w} --ci-motion=${m} --ci-game=${game}`,
+            ),
           ),
         )
         .sort(),
       "Every width and motion preference must run exactly once",
+    );
+    for (const name of ["extra-games", "world-map-context"]) {
+      assert.deepEqual(
+        visited
+          .filter((r) => r[0] === name)
+          .map((r) => r.slice(1).join(" "))
+          .sort(),
+        ["--ci-width=1440", "--ci-width=390"],
+        `${name}: both complete viewport journeys run once`,
+      );
+    }
+    assert.deepEqual(
+      visited
+        .filter((r) => r[0] === "mobile-opening")
+        .map((r) => r.slice(1).join(" "))
+        .sort(),
+      [
+        "--ci-viewport=390x568",
+        "--ci-viewport=390x620",
+        "--ci-viewport=320x568",
+        "--ci-viewport=1440x900",
+        "--ci-shared --ci-game=flags",
+        "--ci-shared --ci-game=orderrot",
+      ].sort(),
+      "Every opening viewport and eligible Rush game runs once",
     );
     assert.deepEqual(
       visited
@@ -510,6 +564,101 @@ test("browser shards cover every package command once and preserve child failure
       readFile(join(root, "visited")),
       "No browser child may run after fixture staging fails",
     );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// Failures: unbounded driver overlap, small-runner oversubscription, or omitted work.
+test("browser execution bounds I/O overlap without omitting planned work", async () => {
+  const root = await mkdtemp(join(tmpdir(), "dailyo-ci-cpus-"));
+  try {
+    await mkdir(join(root, "scripts"));
+    await mkdir(join(root, "tests"));
+    await cp(
+      resolve("scripts/ci-browser.mjs"),
+      join(root, "scripts/ci-browser.mjs"),
+    );
+    await cp(resolve("tests/ci-parts.mjs"), join(root, "tests/ci-parts.mjs"));
+    await writeFile(
+      join(root, "ui-policy.json"),
+      JSON.stringify({
+        viewports: [
+          { width: 390, height: 844 },
+          { width: 1440, height: 1000 },
+        ],
+      }),
+    );
+    const names = ["a", "b", "c", "d", "e"];
+    const commands = names.map((name) => `node tests/${name}.mjs`);
+    await writeFile(
+      join(root, "package.json"),
+      JSON.stringify({
+        type: "module",
+        scripts: {
+          "test:e2e": commands.slice(0, 4).join(" && "),
+          "test:e2e:world": commands[4],
+        },
+      }),
+    );
+    await writeFile(
+      join(root, "scripts/world-cities.json"),
+      JSON.stringify([{ slug: "one" }]),
+    );
+    await writeFile(
+      join(root, "scripts/browser-timings.json"),
+      JSON.stringify({
+        durationsMs: Object.fromEntries(
+          commands.map((command) => [command, 5]),
+        ),
+      }),
+    );
+    for (const name of names)
+      await writeFile(
+        join(root, `tests/${name}.mjs`),
+        `import {appendFile} from 'node:fs/promises'; await appendFile('visited', '${name}\\n');`,
+      );
+    const cpuLimit = join(root, "cpu-limit.mjs");
+    for (const [cpus, workers] of [
+      [1, 1],
+      [2, 2],
+      [4, 5],
+      [8, 5],
+    ]) {
+      await rm(join(root, "visited"), { force: true });
+      await writeFile(
+        cpuLimit,
+        `import os from 'node:os'; import {syncBuiltinESMExports} from 'node:module'; os.availableParallelism=()=>${cpus}; syncBuiltinESMExports();`,
+      );
+      assert.equal(
+        spawnSync(
+          "node",
+          ["scripts/ci-browser.mjs", "--shard=1/1", "--jobs=5"],
+          {
+            cwd: root,
+            env: { ...process.env, NODE_OPTIONS: `--import=${cpuLimit}` },
+          },
+        ).status,
+        0,
+      );
+      const receipt = JSON.parse(
+        await readFile(join(root, "test-results/ci-browser-1.json"), "utf8"),
+      );
+      assert.equal(receipt.workers, workers);
+      assert.equal(receipt.lanes.length, workers);
+      assert.equal(receipt.plannedLanes.length, 5);
+      assert.deepEqual(
+        receipt.results.map((row: { command: string }) => row.command).sort(),
+        [...commands.slice(0, 4), `${commands[4]} one`].sort(),
+      );
+      assert.deepEqual(
+        (await readFile(join(root, "visited"), "utf8"))
+          .trim()
+          .split("\n")
+          .sort(),
+        names,
+      );
+    }
   } finally {
     await rm(root, { recursive: true, force: true });
   }
