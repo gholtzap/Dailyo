@@ -1,6 +1,6 @@
 {
   "sourceSha": "07b8e7a4f501d94e0bcc89680c25c4bedbadd48a",
-  "measurement": "All 30 four-driver browser receipts from run 46663688566, with every command successful. Aggregate command duration was 3894420ms, down from 4725080ms in the five-driver run 46659872455; these are separate single-run cohorts, not a p95 or controlled latency claim. The unchanged feedback gate still failed at 59977ms before its 4000ms reserve. Refresh placement for the same complete workload across 40 standard four-core runners; no cases or assertions are removed.",
+  "measurement": "All 30 four-driver browser receipts from run 46663688566, with every command successful. Aggregate command duration was 3894420ms, down from 4725080ms in the five-driver run 46659872455; these are separate single-run cohorts, not a p95 or controlled latency claim. The unchanged feedback gate still failed at 59977ms before its 4000ms reserve. Refresh placement for the same complete workload across 32 standard four-core runners; no cases or assertions are removed.",
   "durationsMs": {
     "node tests/puzzle-pools-browser.mjs": 113231.803143,
     "node tests/second-playtest.mjs": 28391.858299,
