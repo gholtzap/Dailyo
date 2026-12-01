@@ -148,7 +148,9 @@ const split = {
   ),
   "node tests/world-games.mjs": [
     ...[390, 1440].map((width) => `--ci-width=${width}`),
-    "--ci-shared",
+    ...["storage", "flags", "midnight", "images"].map(
+      (name) => `--ci-shared --ci-case=${name}`,
+    ),
   ],
   "node tests/capitals.mjs": [390, 1440].map((width) => `--ci-width=${width}`),
   "node tests/photo-layout.mjs": [390, 1440].map(

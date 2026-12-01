@@ -31,7 +31,7 @@ test("browser shards cover every package command once and preserve child failure
         type: "module",
         scripts: {
           "test:e2e":
-            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs && node tests/content-expansion.mjs && node tests/rare-calendar-browser.mjs",
+            "node tests/a.mjs && node tests/b.mjs extra && node tests/c.mjs && node tests/puzzle-pools-browser.mjs && node tests/photo-map-motion.mjs && node tests/second-playtest.mjs && node tests/rare-game.mjs && node tests/board-directory.mjs && node tests/board-failures.mjs && node tests/retired-games.mjs && node tests/app-layout.mjs && node tests/gesture-inputs.mjs && node tests/rot-games.mjs && node tests/rare-bank-browser.mjs && node tests/cities-atlas.mjs && node tests/rush.mjs && node tests/content-expansion.mjs && node tests/rare-calendar-browser.mjs && node tests/world-games.mjs",
           "test:e2e:world": "node tests/d.mjs",
         },
       }),
@@ -83,6 +83,7 @@ test("browser shards cover every package command once and preserve child failure
       "rush",
       "content-expansion",
       "rare-calendar-browser",
+      "world-games",
     ])
       await writeFile(
         join(root, `tests/${name}.mjs`),
@@ -127,9 +128,24 @@ test("browser shards cover every package command once and preserve child failure
             "rush",
             "content-expansion",
             "rare-calendar-browser",
+            "world-games",
           ].includes(row[0]),
       ),
       [["a"], ["b", "extra"], ["c"]],
+    );
+    assert.deepEqual(
+      visited
+        .filter((row) => row[0] === "world-games")
+        .map((row) => row.slice(1).join(" "))
+        .sort(),
+      [
+        "--ci-width=390",
+        "--ci-width=1440",
+        ...["storage", "flags", "midnight", "images"].map(
+          (name) => `--ci-shared --ci-case=${name}`,
+        ),
+      ].sort(),
+      "Every quiz viewport and independent shared case must run exactly once",
     );
     assert.deepEqual(
       visited

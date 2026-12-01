@@ -217,6 +217,9 @@ try {
     await next.waitFor();
     await inspect("train-result", "trainrot");
     if (touch) {
+      // CDP touch input lacks Playwright's actionability checks. Wait for the
+      // result control to settle on screen before choosing swipe coordinates.
+      await next.scrollIntoViewIfNeeded();
       const area = await page.locator("#feed-continue").boundingBox();
       await swipe(
         touch,
