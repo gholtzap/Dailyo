@@ -410,21 +410,19 @@ jobs:
   api:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_USER: dailyo
-          POSTGRES_PASSWORD: dailyo-test
-          POSTGRES_DB: dailyo_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 1s
-          --health-timeout 5s
-          --health-retries 10
     steps:
+      - name: Start disposable PostgreSQL alongside source preparation
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/trainrot-postgres.exit"
+          (
+            trap 'echo $? > "$RUNNER_TEMP/trainrot-postgres.exit"' EXIT
+            docker run --detach --name trainrot-postgres \
+              --env POSTGRES_USER=dailyo --env POSTGRES_PASSWORD=dailyo-test \
+              --env POSTGRES_DB=dailyo_test --publish 5432:5432 \
+              --health-cmd pg_isready --health-interval 1s \
+              --health-timeout 5s --health-retries 10 postgres:17-alpine
+          ) > "$RUNNER_TEMP/trainrot-postgres.log" 2>&1 &
       - name: Start fetching the exact tested source snapshot
         id: tested-source
         env:
@@ -462,7 +460,29 @@ jobs:
         run: *wait-tested-source
       - run: bun run build:api
       - run: node tests/world-ranking.mjs
+      - name: Require healthy disposable PostgreSQL
+        run: |
+          set -euo pipefail
+          # Docker owns absent -> starting -> healthy/unhealthy/exited. Tests
+          # require healthy; launch failure or any terminal state fails the job.
+          while [[ ! -f "$RUNNER_TEMP/trainrot-postgres.exit" ]]; do sleep 0.1; done
+          cat "$RUNNER_TEMP/trainrot-postgres.log"
+          [[ "$(cat "$RUNNER_TEMP/trainrot-postgres.exit")" == 0 ]]
+          while true; do
+            state=$(docker inspect --format '{{.State.Status}}/{{.State.Health.Status}}' trainrot-postgres)
+            case "$state" in
+              running/healthy) break ;;
+              running/starting) sleep 0.2 ;;
+              *) docker logs trainrot-postgres; echo "PostgreSQL failed readiness: $state"; exit 1 ;;
+            esac
+          done
       - env:
           DATABASE_URL: postgres://dailyo:dailyo-test@127.0.0.1:5432/dailyo_test
           TRAINROT_TEST_URL: http://127.0.0.1:4174
         run: node scripts/test-score-api.mjs
+      - name: Remove disposable PostgreSQL
+        if: always()
+        run: |
+          if docker container inspect trainrot-postgres > /dev/null 2>&1; then
+            docker rm --force trainrot-postgres
+          fi
