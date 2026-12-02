@@ -1460,8 +1460,9 @@ body[data-game=crossword] > .main.puzzle-main { max-width: var(--layout-board); 
 }
 .crossword-layout > :not(.crossword-clues) { grid-column: 1; }
 .crossword-layout .crossword-grid { margin: 0; }
-.crossword-result { display: flex; align-items: center; min-height: var(--space-14); }
-.crossword-layout > .crossword-clues { grid-column: 2; grid-row: 1 / span 5; }
+.crossword-result { display: flex; align-items: center; min-height: var(--space-20); }
+.crossword-layout > .crossword-clues { grid-column: 2; grid-row: 1 / span 2; }
+.crossword-layout > .crossword-keys { grid-column: 2; grid-row: 3; }
 .crossword-clues .puzzle-clues { margin: 0; }
 .crossword-clues-toggle { display: none; }
 .crossword-keys { margin-top: 0; }
@@ -1476,6 +1477,7 @@ body[data-game=crossword] > .main.puzzle-main { max-width: var(--layout-board); 
   }
   .crossword-layout .crossword-grid { width: min(100%, var(--crossword-layout-mobile-board-width)); justify-self: center; }
   .crossword-layout > .crossword-clues { grid-column: 1; grid-row: auto; }
+  .crossword-layout > .crossword-keys { grid-column: 1; grid-row: auto; }
   .crossword-clues-toggle { display: block; }
   .crossword-clues:not(.is-expanded) { display: none; }
   .crossword-clues .puzzle-clues { display: none; margin-top: var(--space-4); }
