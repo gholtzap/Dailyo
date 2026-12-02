@@ -11,7 +11,10 @@ import {
   preparePuzzles,
 } from "../dist/games/rot-puzzles.js";
 import { makeBoard } from "../dist/games/board-factory.js";
-import { additionalGroups } from "../dist/games/boards/group-data.js";
+import {
+  openingGroups,
+  groupChallenges,
+} from "../dist/games/boards/group-challenges.js";
 import { rareTriviaCategories } from "../dist/games/rare-data.js";
 import {
   rareDeck,
@@ -50,7 +53,9 @@ const chooseSeed = (make, accept) => {
 const originalWords = new Set(
   (await read("scripts/word-board-prefix.json")).flat(),
 );
-const newGroups = new Set(additionalGroups.map((g) => g.name));
+const newGroups = new Set(
+  [...openingGroups, ...groupChallenges.flat()].map((g) => g.name),
+);
 const years = preparePuzzles("yearrot", await data("yearrot"));
 const oldEvents = new Set(years.items.slice(0, 200).map((r) => r[1]));
 try {
