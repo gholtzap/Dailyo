@@ -434,6 +434,10 @@ try {
       assert.equal(await page.locator(".rare-recap > li").count(), 7);
       await inspect("complete");
       await page.locator(".rare-answers summary").first().click();
+      await page
+        .locator(".rare-answers[open] .rare-answer-list li")
+        .last()
+        .waitFor({ state: "attached" });
       assert.equal(
         await page.locator(".rare-answers[open] .rare-answer-list li").count(),
         deck[0].answers.length,

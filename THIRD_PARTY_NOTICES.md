@@ -88,3 +88,5 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 ## Nunito
 
 `dist/assets/fonts/nunito-variable.woff2` is the Latin subset of the Nunito variable font (weights 200–1000) from `@fontsource-variable/nunito` 5.3.0. Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito). Licensed under the SIL Open Font License, Version 1.1; the full licence is in `dist/assets/fonts/OFL.txt`.
+
+Oddfish’s vocabulary1 answer categories derive English noun names and synonyms from [Princeton WordNet 3.0](https://wordnet.princeton.edu/), © 2010 Princeton University, under its [bundled license](games/data/WORDNET-LICENSE.txt). The generator, root senses, checksums and supplementary sources are recorded in `scripts/expand-rare-vocabulary.py` and `scripts/rare-wordnet-sources.json`. Wordfreq 3.1.1 supplies offline familiarity estimates for the fixed scoring bands.

@@ -7,6 +7,12 @@ import {
 } from "./rare-data.js";
 
 import { rareConsumerCategories, rareAnswerForms } from "./rare-bank.js";
+import {
+  rareVocabularyLaunch,
+  rareVocabularyPracticePrefix,
+  rareVocabularyDeck,
+  rareVocabularyPracticeDeck,
+} from "./rare-vocabulary.js";
 
 import {
   rareCalendarCategories,
@@ -54,8 +60,12 @@ export const rareConsumerPracticePrefix = "practice:everyday1-";
 export const rareExpandedLaunch = "2026-12-02";
 export const rareExpandedPracticePrefix = "practice:expanded1-";
 export const newRarePracticeSeed = () =>
-  `${rareCalendarPracticePrefix}${crypto.randomUUID()}`;
+  `${rareVocabularyPracticePrefix}${crypto.randomUUID()}`;
 export function rareDeck(seed: string) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(seed) && seed >= rareVocabularyLaunch)
+    return rareVocabularyDeck(seed);
+  if (seed.startsWith(rareVocabularyPracticePrefix))
+    return rareVocabularyPracticeDeck(seed, []);
   if (/^\d{4}-\d{2}-\d{2}$/.test(seed) && seed >= rareCalendarLaunch)
     return rareCalendarDeck(seed);
   if (seed.startsWith(rareCalendarPracticePrefix))
@@ -119,17 +129,26 @@ export function gradeRare(
   category: RareCategory,
   value: string,
 ): RareAnswer | undefined {
-  if (category.group) return gradeConsumer(category, value);
+  if (category.group && !category.id.startsWith("wordnet-"))
+    return gradeConsumer(category, value);
   let text = value.trim();
   if (category.id === "parks")
     text = text.replace(/\s+national\s+park(?:\s+and\s+preserve)?$/i, "");
   const key = normalizeRare(text);
-  return key
-    ? category.answers.find((a) =>
-        [a.name, ...a.aliases].some((v) => normalizeRare(v) === key),
-      )
-    : undefined;
+  if (!key) return undefined;
+  let index = dictionaryIndexes.get(category);
+  if (!index) {
+    index = new Map();
+    for (const answer of category.answers)
+      for (const form of [answer.name, ...answer.aliases]) {
+        const normalized = normalizeRare(form);
+        if (!index.has(normalized)) index.set(normalized, answer);
+      }
+    dictionaryIndexes.set(category, index);
+  }
+  return index.get(key);
 }
+const dictionaryIndexes = new WeakMap<RareCategory, Map<string, RareAnswer>>();
 const consumerKey = (value: string) =>
   normalizeRare(value.trim().replace(/^(?:a|an|the)\s+/i, ""));
 const formsByCategory = new WeakMap<RareCategory, Map<string, RareAnswer[]>>();

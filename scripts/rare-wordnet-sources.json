@@ -1,0 +1,146 @@
+{
+  "source": "Princeton WordNet 3.0",
+  "url": "https://wordnet.princeton.edu/",
+  "archiveSha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+  "outputSha256": "4114e19236a0a247bba2f13a3c1b14d10c0f091a6fccc98e732004e6d1969edb",
+  "supplements": {
+    "plant.n.02": [
+      {
+        "forms": ["sequoia", "redwood"],
+        "source": "https://www.nps.gov/redw/learn/nature/plants.htm"
+      },
+      {
+        "forms": ["Venus flytrap", "Venus's flytrap", "Venus fly trap"],
+        "source": "https://www.fws.gov/species/venus-fly-trap-dionaea-muscipula"
+      }
+    ],
+    "musical_instrument.n.01": [
+      {
+        "forms": ["didgeridoo", "didjeridu", "didgeridu"],
+        "source": "https://collection.powerhouse.com.au/object/37174"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "wordnet-animals",
+      "root": "animal.n.01",
+      "answers": 3485,
+      "accepted": 5755
+    },
+    {
+      "id": "wordnet-plants",
+      "root": "plant.n.02",
+      "answers": 3737,
+      "accepted": 7616
+    },
+    {
+      "id": "wordnet-foods",
+      "root": "food.n.01",
+      "answers": 1435,
+      "accepted": 2112
+    },
+    {
+      "id": "wordnet-drinks",
+      "root": "beverage.n.01",
+      "answers": 321,
+      "accepted": 447
+    },
+    {
+      "id": "wordnet-instruments",
+      "root": "musical_instrument.n.01",
+      "answers": 149,
+      "accepted": 282
+    },
+    {
+      "id": "wordnet-vehicles",
+      "root": "vehicle.n.01",
+      "answers": 466,
+      "accepted": 813
+    },
+    {
+      "id": "wordnet-clothing",
+      "root": "clothing.n.01",
+      "answers": 507,
+      "accepted": 871
+    },
+    {
+      "id": "wordnet-furniture",
+      "root": "furniture.n.01",
+      "answers": 177,
+      "accepted": 272
+    },
+    {
+      "id": "wordnet-tools",
+      "root": "tool.n.01",
+      "answers": 333,
+      "accepted": 514
+    },
+    {
+      "id": "wordnet-sports",
+      "root": "sport.n.01",
+      "answers": 172,
+      "accepted": 243
+    },
+    {
+      "id": "wordnet-minerals",
+      "root": "mineral.n.01",
+      "answers": 243,
+      "accepted": 335
+    },
+    {
+      "id": "wordnet-fabrics",
+      "root": "fabric.n.01",
+      "answers": 273,
+      "accepted": 363
+    },
+    {
+      "id": "wordnet-buildings",
+      "root": "building.n.01",
+      "answers": 237,
+      "accepted": 431
+    },
+    {
+      "id": "wordnet-landforms",
+      "root": "geological_formation.n.01",
+      "answers": 168,
+      "accepted": 271
+    },
+    {
+      "id": "wordnet-body-parts",
+      "root": "body_part.n.01",
+      "answers": 1618,
+      "accepted": 3006
+    },
+    {
+      "id": "wordnet-containers",
+      "root": "container.n.01",
+      "answers": 680,
+      "accepted": 1131
+    },
+    {
+      "id": "wordnet-dances",
+      "root": "dancing.n.01",
+      "answers": 101,
+      "accepted": 151
+    },
+    {
+      "id": "wordnet-games",
+      "root": "game.n.01",
+      "answers": 187,
+      "accepted": 302
+    },
+    {
+      "id": "wordnet-shapes",
+      "root": "shape.n.02",
+      "answers": 478,
+      "accepted": 788
+    },
+    {
+      "id": "wordnet-rocks",
+      "root": "rock.n.02",
+      "answers": 76,
+      "accepted": 94
+    }
+  ]
+}

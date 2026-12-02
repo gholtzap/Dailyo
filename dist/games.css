@@ -1934,7 +1934,7 @@ body[data-game=maprot] > .city-main {
 .rare-log-column[data-points="100"] i { height: var(--space-20); }
 .rare-recap { display: grid; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
 .rare-recap > li { display: grid; gap: var(--space-2); }
-.rare-answer-list { display: grid; gap: var(--space-2); margin: var(--space-2) 0; padding: 0 var(--space-2); list-style: none; }
+.rare-answer-list { --rare-answer-list-max-height: 320px; max-height: var(--rare-answer-list-max-height); overflow: auto; display: grid; gap: var(--space-2); margin: var(--space-2) 0; padding: 0 var(--space-2); list-style: none; }
 .rare-answer-list li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
 .rare-answer-list li > :last-child { flex-shrink: 0; }
 @media (max-width:700px) {

@@ -22,6 +22,12 @@ import {
 import "./help.js";
 import { RareSea } from "./rare-sea.js";
 import { reducedMotion } from "../design.js";
+import {
+  rareVocabularyPracticePrefix,
+  rareVocabularyPracticeDeck,
+  restoreVocabularyPracticeDeck,
+  rememberVocabularyPractice,
+} from "./rare-vocabulary.js";
 
 import {
   rareCalendarPracticePrefix,
@@ -79,7 +85,9 @@ function save() {
       JSON.stringify({
         seed,
         state,
-        ...(mode === "practice" && seed.startsWith(rareCalendarPracticePrefix)
+        ...(mode === "practice" &&
+        (seed.startsWith(rareCalendarPracticePrefix) ||
+          seed.startsWith(rareVocabularyPracticePrefix))
           ? { questions: deck.map((c) => c.id) }
           : {}),
       }),
@@ -96,12 +104,21 @@ function load(fresh = false) {
         ? saved.seed
         : newRarePracticeSeed();
   const calendarPractice =
-    mode === "practice" && seed.startsWith(rareCalendarPracticePrefix);
+    mode === "practice" &&
+    (seed.startsWith(rareCalendarPracticePrefix) ||
+      seed.startsWith(rareVocabularyPracticePrefix));
+  const vocabularyPractice = seed.startsWith(rareVocabularyPracticePrefix);
   const pinned = calendarPractice
-    ? restoreRarePracticeDeck(saved?.questions)
+    ? (vocabularyPractice
+        ? restoreVocabularyPracticeDeck
+        : restoreRarePracticeDeck)(saved?.questions)
     : undefined;
   deck = calendarPractice
-    ? (pinned ?? rarePracticeDeck(seed, read(practiceHistoryKey)))
+    ? (pinned ??
+      (vocabularyPractice ? rareVocabularyPracticeDeck : rarePracticeDeck)(
+        seed,
+        read(practiceHistoryKey),
+      ))
     : rareDeck(seed);
   state = restoreRare(
     deck,
@@ -113,10 +130,10 @@ function load(fresh = false) {
   if (
     mode === "practice" &&
     state.phase === "ready" &&
-    !seed.startsWith(rareCalendarPracticePrefix)
+    !seed.startsWith(rareVocabularyPracticePrefix)
   ) {
     seed = newRarePracticeSeed();
-    deck = rarePracticeDeck(seed, read(practiceHistoryKey));
+    deck = rareVocabularyPracticeDeck(seed, read(practiceHistoryKey));
   }
   save();
 }
@@ -133,12 +150,16 @@ function act(event: RareEvent, focus = true) {
   if (
     state.phase === "ready" &&
     next.phase === "playing" &&
-    deck[0]?.edition === "calendar1"
+    (deck[0]?.edition === "calendar1" || deck[0]?.edition === "vocabulary1")
   ) {
     try {
       localStorage.setItem(
         practiceHistoryKey,
-        JSON.stringify(rememberRarePractice(read(practiceHistoryKey), deck)),
+        JSON.stringify(
+          (deck[0]?.edition === "vocabulary1"
+            ? rememberVocabularyPractice
+            : rememberRarePractice)(read(practiceHistoryKey), deck),
+        ),
       );
     } catch {}
   }
@@ -194,13 +215,21 @@ function review(index: number) {
     el("summary", `All ${category.answers.length} accepted answers`),
   );
   const list = el("ul", undefined, "rare-answer-list");
-  for (const answer of [...category.answers].sort(
-    (a, b) => b.points - a.points || a.name.localeCompare(b.name),
-  )) {
-    const row = el("li");
-    row.append(el("span", answer.name), el("span", `${answer.points} pts`));
-    list.append(row);
-  }
+  list.tabIndex = 0;
+  list.setAttribute("aria-label", "Accepted answers");
+  let populated = false;
+  section.addEventListener("toggle", () => {
+    if (!section.open || populated) return;
+    populated = true;
+    const rows = [...category.answers]
+      .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
+      .map((answer) => {
+        const row = el("li");
+        row.append(el("span", answer.name), el("span", `${answer.points} pts`));
+        return row;
+      });
+    list.replaceChildren(...rows);
+  });
   const source = el("a", category.source.name);
   source.href = category.source.url;
   source.target = "_blank";

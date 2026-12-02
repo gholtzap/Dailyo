@@ -1,4 +1,4 @@
-import { rareCalendarPracticePrefix } from "../src/games/rare-calendar.js";
+import { rareVocabularyPracticePrefix } from "../src/games/rare-vocabulary.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -20,7 +20,7 @@ test("Rare expansion preserves issued editions and keeps the everyday question m
   );
   for (const [seed, expected] of Object.entries(issued))
     assert.deepEqual(rareDeck(seed), expected);
-  assert.ok(newRarePracticeSeed().startsWith(rareCalendarPracticePrefix));
+  assert.ok(newRarePracticeSeed().startsWith(rareVocabularyPracticePrefix));
   const seen = new Set<string>();
   for (let i = 0; i < 2000; i++) {
     const deck = rareDeck(`${rareExpandedPracticePrefix}content-${i}`);

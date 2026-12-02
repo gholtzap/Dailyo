@@ -6,6 +6,12 @@ import {
   rareCalendar,
   rareCalendarCategories,
 } from "../dist/games/rare-calendar.js";
+import { rareDeck } from "../dist/games/rare-state.js";
+import { rareVocabularyCategories } from "../dist/games/rare-vocabulary.js";
+const currentCalendar = rareCalendar.map((row) => ({
+  ...row,
+  questions: rareDeck(row.date).map((c) => c.id),
+}));
 const started = performance.now();
 const calendarPart = process.argv
   .find((arg) => arg.startsWith("--ci-calendar="))
@@ -15,8 +21,8 @@ const historyOnly = process.argv.includes("--ci-history");
 const rows = historyOnly
   ? []
   : calendarPart === undefined
-    ? rareCalendar
-    : rareCalendar.slice(
+    ? currentCalendar
+    : currentCalendar.slice(
         Number(calendarPart) * 5,
         Number(calendarPart) * 5 + 5,
       );
@@ -34,7 +40,21 @@ const cases = new Map(
     }),
 );
 assert.equal(cases.size, 170);
-const byId = new Map(rareCalendarCategories.map((c) => [c.id, c]));
+const byId = new Map(
+  [...rareCalendarCategories, ...rareVocabularyCategories].map((c) => [
+    c.id,
+    c,
+  ]),
+);
+for (const line of (
+  await fs.readFile("tests/fixtures/rare-vocabulary-answers.txt", "utf8")
+)
+  .trim()
+  .split("\n")) {
+  const [id, answer] = line.split("=");
+  const [input, expected] = answer.split(">");
+  cases.set(id, { input, expected });
+}
 // This journey uses reduced motion and waits for each named control. Preserve
 // physical hit testing without repeating Playwright's two-frame stability wait.
 const activate = async (control) => {
@@ -43,6 +63,7 @@ const activate = async (control) => {
   await control.click({ force: true });
 };
 const receipts = [];
+let activePage;
 const browser = await chromium.launch();
 try {
   for (const width of ciWidths([390, 1440])) {
@@ -52,6 +73,7 @@ try {
       reducedMotion: "reduce",
     });
     const page = await context.newPage();
+    activePage = page;
     page.setDefaultTimeout(10000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -217,6 +239,9 @@ try {
     assert.deepEqual(errors, []);
     await context.close();
   }
+} catch (error) {
+  console.error(await activePage?.locator("body").innerText());
+  throw error;
 } finally {
   await browser.close();
   const variant =

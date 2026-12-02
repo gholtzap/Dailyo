@@ -262,6 +262,20 @@ and digit-containing inputs do not receive typo correction. Explicit aliases
 take priority over conflicting generated plurals in calendar1. Stored results
 use canonical names. Legacy editions keep their previous matching behavior.
 
+The `vocabulary1` edition replaces 20 narrow questions with broader WordNet-backed
+prompts, adding 25,797 dictionary names and synonyms. It keeps the same balanced
+30-day rotation and topic spacing. New Practice uses `practice:words-v2-` seeds;
+Daily switches on December 4, 2026. Earlier dates and started calendar1 saves keep
+their original questions, matching and scores. Question IDs are pinned in Practice;
+repeat avoidance tracks the corresponding calendar slots across both editions.
+
+`scripts/expand-rare-vocabulary.py` generates the bundled dictionary categories;
+`scripts/rare-wordnet-sources.json` records roots, checksums and supplementary
+references. Dictionary prompts accept exact category-specific names and synonyms,
+ignoring case, spaces, accents and punctuation. The existing editorial prompts
+retain their plural and typo matching. Expanded answer lists load when opened and
+scroll within the dive log.
+
 `rare-expansion.ts` owns the additional questions and calendar metadata. Do not
 edit issued banks or calendar entries to grow future content. Publish a new
 edition and cutover date so saved and shared results remain stable.
