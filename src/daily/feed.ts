@@ -84,6 +84,44 @@ let frame: HTMLIFrameElement | null = null,
 let timeout: ReturnType<typeof setTimeout> | undefined,
   lastSkip: number | undefined;
 
+// The page keeps focus after Next/Skip. Let the active hive handle its first
+// key, then give it focus so subsequent keys follow the normal browser path.
+document.addEventListener("keydown", (event) => {
+  if (
+    phase !== "playing" ||
+    games[index]?.id !== "hive" ||
+    event.defaultPrevented ||
+    event.isComposing ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.altKey ||
+    !/^(?:[a-zA-Z]|Backspace|Enter)$/.test(event.key) ||
+    document.querySelector("dialog[open]")
+  )
+    return;
+  const target = event.target;
+  if (
+    !(target instanceof HTMLElement) ||
+    target.closest("input, textarea, select, [contenteditable]") ||
+    (event.key === "Enter" && target.closest("button, a, summary"))
+  )
+    return;
+  const child = frame?.contentDocument;
+  if (!child?.body || child.querySelector("dialog[open]")) return;
+  const forwarded = new KeyboardEvent("keydown", {
+    key: event.key,
+    shiftKey: event.shiftKey,
+    repeat: event.repeat,
+    bubbles: true,
+    cancelable: true,
+  });
+  child.body.dispatchEvent(forwarded);
+  if (forwarded.defaultPrevented) {
+    event.preventDefault();
+    frame?.focus();
+  }
+});
+
 function skipKey() {
   return `dailyo:daily-feed:skipped:${day}`;
 }

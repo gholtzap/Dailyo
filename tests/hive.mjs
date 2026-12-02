@@ -25,6 +25,8 @@ const receipts = [],
 try {
   for (const [width, colorScheme] of [
     [390, "light"],
+    [390, "dark"],
+    [1440, "light"],
     [1440, "dark"],
   ]) {
     const viewport = { width, height: width === 390 ? 844 : 1000 };
@@ -216,6 +218,80 @@ try {
     assert.equal(await page.locator(".hive-words li").count(), 0);
     await inspect("practice");
     assert.deepEqual(errors, []);
+    // Daily must accept typing before the player clicks inside its iframe.
+    const dailyContext = await browser.newContext({ viewport, colorScheme });
+    await dailyContext.addInitScript(() =>
+      localStorage.setItem(
+        "dailyo:feed:lineup",
+        JSON.stringify(["hive", "groups"]),
+      ),
+    );
+    const dailyPage = await dailyContext.newPage();
+    await dailyPage.clock.setFixedTime(new Date(day + "T17:00:00Z"));
+    await dailyPage.goto(`${base}/daily/`);
+    const hive = dailyPage.frameLocator('iframe[title="hive"]');
+    await hive.locator(".hive-cell").first().waitFor();
+    const dailyErrors = collectErrors(dailyPage);
+    await dailyPage.locator("#feed-progress").focus();
+    const dailyEntry = hive.locator(".hive-entry");
+    for (const letter of "abcdefghijklmnopqrstuvwxyz") {
+      await dailyPage.locator("#feed-progress").focus();
+      await dailyPage.keyboard.press(letter);
+      const allowed = [puzzle.center, ...puzzle.outer].includes(
+        letter.toUpperCase(),
+      );
+      assert.equal(
+        await dailyEntry.textContent(),
+        allowed ? letter.toUpperCase() : "",
+      );
+      await dailyPage.keyboard.press("Backspace");
+    }
+    // A parent-page shortcut and an open editor must keep the hive unchanged.
+    await dailyPage.locator("#feed-progress").focus();
+    await dailyPage.keyboard.press(`Control+${puzzle.center.toLowerCase()}`);
+    assert.equal(await dailyEntry.textContent(), "");
+    await dailyPage.locator("#feed-edit").click();
+    await dailyPage.getByRole("dialog").waitFor();
+    await dailyPage.keyboard.type(puzzle.center.toLowerCase());
+    assert.equal(await dailyEntry.textContent(), "");
+    await dailyPage.keyboard.press("Escape");
+    await dailyPage.getByRole("dialog").waitFor({ state: "hidden" });
+    await dailyPage.locator("#feed-progress").focus();
+    await dailyPage.keyboard.type(four.toLowerCase());
+    assert.equal(await dailyEntry.textContent(), four);
+    await dailyPage.keyboard.press("Enter");
+    await hive.locator(".hive-feedback").filter({ hasText: "+1" }).waitFor();
+    reports.push(
+      {
+        width,
+        colorScheme,
+        state: "daily-keyboard",
+        ...(await checkPage(dailyPage, policy)),
+      },
+      {
+        width,
+        colorScheme,
+        state: "daily-hive-keyboard",
+        ...(await checkPage(dailyPage.frame({ url: /\/hive\// }), policy)),
+      },
+    );
+    await dailyPage.screenshot({
+      path: `${output}/${width}-daily-keyboard.png`,
+      fullPage: true,
+    });
+    await dailyPage.locator("#feed-skip").click();
+    await dailyPage
+      .frameLocator('iframe[title="groups"]')
+      .locator(".puzzle-grid")
+      .waitFor();
+    await dailyPage.keyboard.type(puzzle.center.toLowerCase());
+    await dailyPage.locator("#feed-undo").click();
+    await hive.locator(".hive-cell").first().waitFor();
+    assert.equal(await dailyEntry.textContent(), "");
+    await dailyPage.keyboard.type(puzzle.center);
+    assert.equal(await dailyEntry.textContent(), puzzle.center);
+    assert.deepEqual(dailyErrors, []);
+    await dailyContext.close();
     receipts.push({
       width,
       colorScheme,
@@ -224,6 +300,7 @@ try {
         "large letter targets",
         "too short, missing center, not in list, already found",
         "letters outside the puzzle ignored",
+        "Daily keyboard without clicking the hive; all 26 letters filtered",
         "delete and on-screen keys",
         "1 point, length, and all-seven bonus",
         "rank steps",
