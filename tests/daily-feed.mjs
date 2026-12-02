@@ -110,7 +110,7 @@ try {
     const nav = page.getByRole("navigation", { name: "Games" });
     assert.equal(
       await nav.getByRole("link").count(),
-      feedCatalog.length + quickRushGames.length + 2,
+      feedCatalog.length + quickRushGames.length + 1,
     );
     await nav
       .getByRole("link", { name: "Subway cities", exact: true })
