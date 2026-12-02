@@ -1452,27 +1452,35 @@ body[data-game=crossword] > .main.puzzle-main { max-width: var(--layout-board); 
 .puzzle-modes .modes { margin: 0; }
 .puzzle-modes .puzzle-progress { font-size: var(--font-size-13); }
 .crossword-layout {
-  --crossword-layout-board-width: 352px;
+  --crossword-layout-board-width: 384px;
   display: grid;
   grid-template-columns: var(--crossword-layout-board-width) minmax(0, 1fr);
   align-items: start;
   gap: var(--space-4) var(--space-6);
 }
-.crossword-layout > :not(.puzzle-clues) { grid-column: 1; }
+.crossword-layout > :not(.crossword-clues) { grid-column: 1; }
 .crossword-layout .crossword-grid { margin: 0; }
 .crossword-result { display: flex; align-items: center; min-height: var(--space-14); }
-.crossword-layout .puzzle-clues { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+.crossword-layout > .crossword-clues { grid-column: 2; grid-row: 1 / span 5; }
+.crossword-clues .puzzle-clues { margin: 0; }
+.crossword-clues-toggle { display: none; }
+.crossword-keys { margin-top: 0; }
 .crossword-layout .puzzle-clue:last-child { margin-bottom: 0; }
 .crossword-layout .rot-actions { flex-wrap: nowrap; margin: 0; }
 
 .crossword-layout .rot-feedback { margin: 0; }
 @media (max-width: 700px) {
   .crossword-layout {
-    --crossword-layout-mobile-board-width: 280px;
+    --crossword-layout-mobile-board-width: 240px;
     grid-template-columns: minmax(0, 1fr);
   }
   .crossword-layout .crossword-grid { width: min(100%, var(--crossword-layout-mobile-board-width)); justify-self: center; }
-  .crossword-layout .puzzle-clues { grid-column: 1; grid-row: auto; }
+  .crossword-layout > .crossword-clues { grid-column: 1; grid-row: auto; }
+  .crossword-clues-toggle { display: block; }
+  .crossword-clues:not(.is-expanded) { display: none; }
+  .crossword-clues .puzzle-clues { display: none; margin-top: var(--space-4); }
+  .crossword-clues.is-expanded .puzzle-clues { display: grid; }
+  .crossword-keys { margin-top: 0; }
 }
 
 /* Sudoku keeps the board, number palette and checking in one working area. */
