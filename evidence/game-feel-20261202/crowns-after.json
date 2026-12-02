@@ -1,0 +1,14 @@
+{
+  "game": "crowns",
+  "version": "after",
+  "base": "a094826b",
+  "day": "2026-11-30",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "portraitReason": "Shows the complete phone puzzle and its touch controls, matching the supplied phone reference.",
+  "data": "Real pinned daily puzzle; known answers guide actual taps; no saved-state injection.",
+  "errors": [],
+  "testedHead": "d0ea090ec9780af33009d9b96dd081baffef2226"
+}

@@ -1,0 +1,14 @@
+{
+  "game": "sudoku",
+  "version": "after",
+  "base": "a094826b",
+  "day": "2026-11-30",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "portraitReason": "Shows the complete phone puzzle and its touch controls, matching the supplied phone reference.",
+  "data": "Real pinned daily puzzle; known answers guide actual taps; no saved-state injection.",
+  "errors": [],
+  "testedHead": "dc9162edba9cc5b3f78a5437b8bf6a2193a10f77"
+}
