@@ -1503,10 +1503,13 @@ body[data-game=balance] > .main.puzzle-main {
   margin-inline: auto;
 }
 .wordguess-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
-.wordguess-keys { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-6); }
-.wordguess-keys .wordguess-key:is([data-key=Enter], [data-key=Backspace]) { grid-column: span 3; }
+.wordguess-keys { display: grid; gap: var(--space-2); margin-top: var(--space-6); }
+.wordguess-key-row { --wordguess-key-row-indent: calc((100% + var(--space-2)) / 20); display: flex; gap: var(--space-2); }
+.wordguess-key-row:nth-child(2) { padding-inline: var(--wordguess-key-row-indent); }
+.wordguess-key-row .wordguess-key { flex: 1; }
+.wordguess-key-row .wordguess-key:is([data-key=Enter], [data-key=Backspace]) { flex: 1.5; }
 @media (max-width: 700px) {
-  .wordguess-keys { margin-top: var(--space-4); }
+  .wordguess-keys { margin-top: var(--space-4); margin-inline: calc(-1 * var(--space-3)); }
 }
 
 /* Letter hive: rank, the word being made, the seven hexagons, controls and

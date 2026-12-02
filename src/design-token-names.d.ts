@@ -1,5 +1,7 @@
 // Generated from design/tokens.json.
 export type DesignToken =
+  | "--letter-absent-surface"
+  | "--letter-absent-ink"
   | "--paper"
   | "--panel"
   | "--well"

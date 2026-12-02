@@ -97,6 +97,7 @@ try {
     await page
       .locator('.wordguess-row[data-row="0"] [data-mark=hit]')
       .waitFor();
+    await page.locator('.wordguess[data-phase="typing"]').waitFor();
     assert.deepEqual(await marks(page, 0), [
       "miss",
       "hit",

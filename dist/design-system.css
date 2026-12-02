@@ -6,6 +6,8 @@
   font-display: swap;
 }
 :root {
+  --letter-absent-surface: #35353b;
+  --letter-absent-ink: #c9cbd0;
   --paper: #170f40;
   --panel: #251a63;
   --well: #1c1350;

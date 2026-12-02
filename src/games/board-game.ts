@@ -27,6 +27,7 @@ import { playCrownsFinish } from "./crowns-motion.js";
 import { playPathFinish } from "./path-motion.js";
 import { playWordGrid, snapshotSwap } from "./word-grid-motion.js";
 import { playBalanceFinish } from "./balance-motion.js";
+import { popGuessLetter, revealGuess } from "./wordguess-motion.js";
 import { balanceConflicts, formatSolveTime } from "./boards/balance.js";
 import {
   scoreGuess,
@@ -81,6 +82,31 @@ let sudokuCell: number | null = null;
 let draft = "";
 // Set when a rejected guess should shake its row on the next draw.
 let rejected = false;
+// View-only submission lifecycle; accepted guesses remain owned by BoardState.
+// Current   | Event/condition     | Next       | Effect
+// typing    | submit             | checking   | Validate one attempt
+// checking  | accepted           | revealing  | Save, flip, update keys, celebrate
+// checking  | rejected/error     | typing     | Keep draft, show notice
+// checking  | edit               | typing     | Invalidate pending check
+// revealing | finished           | typing/end | Draw next row or final result
+// any       | load puzzle        | typing     | Cancel old presentation
+// checking/revealing + submit, or revealing + edit: ignore.
+let guessTurn:
+  | { phase: "typing" }
+  | {
+      phase: "checking" | "revealing";
+      attempt: AbortController;
+    } = { phase: "typing" };
+function cancelGuessTurn() {
+  if (guessTurn.phase !== "typing") guessTurn.attempt.abort();
+  guessTurn = { phase: "typing" };
+}
+function showGuessTurn() {
+  const section = quiz.querySelector<HTMLElement>(".wordguess");
+  if (!section) return;
+  section.dataset.phase = guessTurn.phase;
+  section.setAttribute("aria-busy", String(guessTurn.phase !== "typing"));
+}
 // Letter hive: the outer letters' current order, the word last found, and
 // whether the word on show was just rejected (the next letter starts anew).
 let hiveOrder: string[] = [];
@@ -166,6 +192,7 @@ function showClock() {
   if (clock && clock.textContent !== text) clock.textContent = text;
 }
 function load() {
+  cancelGuessTurn();
   sudokuCell = null;
   draft = "";
   hiveFound = "";
@@ -241,7 +268,7 @@ function trackChecks(action: BoardAction, next: BoardState) {
   } else if (action.type === "input") flagged.delete(action.index);
   else flagged.clear();
 }
-function act(action: BoardAction) {
+function act(action: BoardAction, deferDraw = false) {
   settleClock();
   const next = stepBoard(puzzle, state, action);
   if (next === state) return;
@@ -274,6 +301,7 @@ function act(action: BoardAction) {
   state = next;
   if (action.type === "reset") crosswordSelection = { clue: 0, cell: 0 };
   save();
+  if (deferDraw) return;
   draw();
   // The result is the focus target once the player's own move ends the game.
   if (ended)
@@ -818,6 +846,7 @@ function paintDraft() {
     }
     row.querySelectorAll<HTMLElement>(".wordguess-tile").forEach((tile, i) => {
       const letter = draft[i] ?? "";
+      const added = Boolean(letter && tile.textContent !== letter);
       tile.textContent = letter;
       if (letter) {
         tile.dataset.mark = "typed";
@@ -830,6 +859,7 @@ function paintDraft() {
         tile.removeAttribute("role");
         tile.removeAttribute("aria-label");
       }
+      if (added) popGuessLetter(tile);
     });
     quiz.querySelector(".puzzle-feedback")!.textContent = "";
   } else if (puzzle.kind === "hive") {
@@ -850,7 +880,12 @@ function paintDraft() {
   }
 }
 function typeLetter(key: string) {
-  if (puzzle.kind !== "wordguess" || state.phase !== "playing") return;
+  if (
+    puzzle.kind !== "wordguess" ||
+    state.phase !== "playing" ||
+    guessTurn.phase === "revealing"
+  )
+    return;
   const next =
     key === "Backspace"
       ? draft.slice(0, -1)
@@ -858,39 +893,87 @@ function typeLetter(key: string) {
         ? draft + key.toUpperCase()
         : draft;
   if (next === draft) return;
+  cancelGuessTurn();
+  showGuessTurn();
   draft = next;
   listFailed = false;
   // Editing the word answers the last notice, so it goes with the change.
   paintDraft();
 }
 async function submitGuess() {
-  if (puzzle.kind !== "wordguess" || state.phase !== "playing") return;
+  if (
+    puzzle.kind !== "wordguess" ||
+    state.phase !== "playing" ||
+    guessTurn.phase !== "typing"
+  )
+    return;
+  const attempt = new AbortController();
+  guessTurn = { phase: "checking", attempt };
+  showGuessTurn();
   const word = draft,
     current = puzzle;
   let known = false;
   if (word.length === 5 && word !== current.answer)
     try {
       known = (await loadWordList()).has(word);
-      listFailed = false;
     } catch {
+      if (attempt.signal.aborted) return;
       // The guess waits; it is neither accepted nor called unknown.
       listFailed = true;
+      cancelGuessTurn();
       draw();
       return;
     }
   // A mode or day change while the list loaded makes this guess stale.
-  if (puzzle !== current || draft !== word) return;
+  if (attempt.signal.aborted || puzzle !== current || draft !== word) return;
+  listFailed = false;
   const action: BoardAction = { type: "guess", word, known };
   const next = stepBoard(puzzle, state, action);
-  if (next.values.length > state.values.length) draft = "";
-  else rejected = true;
-  if (next === state) draw();
-  else act(action);
+  if (next.values.length <= state.values.length) {
+    cancelGuessTurn();
+    rejected = true;
+    if (next === state) draw();
+    else act(action);
+    return;
+  }
+  const row = quiz.querySelector<HTMLElement>(
+    `.wordguess-row[data-row="${state.values.length}"]`,
+  )!;
+  guessTurn = { phase: "revealing", attempt };
+  showGuessTurn();
+  draft = "";
+  // Commit before motion: reload can always restore this accepted guess.
+  act(action, true);
+  await revealGuess(
+    row,
+    scoreGuess(word, current.answer),
+    markLabels,
+    next.phase === "solved",
+    attempt.signal,
+    () => {
+      const known = letterMarks(state.values, current.answer);
+      quiz.querySelectorAll<HTMLElement>(".wordguess-key").forEach((key) => {
+        const letter = key.dataset.key!;
+        const mark = known[letter];
+        if (!mark) return;
+        key.dataset.mark = mark;
+        key.setAttribute("aria-label", `${letter}, ${markLabels[mark]}`);
+      });
+    },
+  );
+  if (attempt.signal.aborted) return;
+  cancelGuessTurn();
+  draw();
+  if (state.phase !== "playing")
+    quiz
+      .querySelector<HTMLElement>("#puzzle-title")
+      ?.focus({ preventScroll: true });
 }
 function drawWordGuess() {
   if (puzzle.kind !== "wordguess") throw new Error("Wrong board");
   const current = puzzle;
   const section = el("div", undefined, "wordguess");
+  section.dataset.phase = "typing";
   const board = el("div", undefined, "puzzle-grid wordguess-grid");
   board.setAttribute("role", "group");
   board.setAttribute("aria-label", "Word guess board");
@@ -933,27 +1016,32 @@ function drawWordGuess() {
   const keys = el("div", undefined, "wordguess-keys");
   keys.setAttribute("role", "group");
   keys.setAttribute("aria-label", "Keyboard");
-  // Alphabetical keys in rows of eight leave every key a comfortable target
-  // on a phone; the two wide keys finish the last row.
-  for (const key of [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "-", "+"]) {
-    const name = key === "+" ? "Enter" : key === "-" ? "Backspace" : key;
-    const label = key === "+" ? "Enter" : key === "-" ? "Delete" : key;
-    const control = button(
-      label,
-      () => (name === "Enter" ? void submitGuess() : typeLetter(name)),
-      "wordguess-key",
-    );
-    control.dataset.key = name;
-    // A mouse press keeps focus where it was, so the physical Enter key
-    // still submits instead of pressing the last letter again.
-    control.onmousedown = (e) => e.preventDefault();
-    const mark = known[key];
-    if (mark) {
-      control.dataset.mark = mark;
-      control.setAttribute("aria-label", `${key}, ${markLabels[mark]}`);
-    } else if (name === "Backspace")
-      control.setAttribute("aria-label", "Delete letter");
-    keys.append(control);
+  for (const letters of [
+    [..."QWERTYUIOP"],
+    [..."ASDFGHJKL"],
+    ["Enter", ..."ZXCVBNM", "Backspace"],
+  ]) {
+    const row = el("div", undefined, "wordguess-key-row");
+    for (const name of letters) {
+      const label = name === "Backspace" ? "Del" : name;
+      const control = button(
+        label,
+        () => (name === "Enter" ? void submitGuess() : typeLetter(name)),
+        "wordguess-key",
+      );
+      control.dataset.key = name;
+      // A mouse press keeps focus where it was, so the physical Enter key
+      // still submits instead of pressing the last letter again.
+      control.onmousedown = (e) => e.preventDefault();
+      const mark = known[name];
+      if (mark) {
+        control.dataset.mark = mark;
+        control.setAttribute("aria-label", `${name}, ${markLabels[mark]}`);
+      } else if (name === "Backspace")
+        control.setAttribute("aria-label", "Del, delete letter");
+      row.append(control);
+    }
+    keys.append(row);
   }
   section.append(keys);
   return section;
