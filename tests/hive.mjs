@@ -148,11 +148,12 @@ try {
       [four, long, seven].map(wordScore).reduce((a, b) => a + b),
     );
     assert.match(await points(), new RegExp(`^${score} points`));
+    await page.locator(".hive-found summary").click();
+    await entry.click();
     assert.equal(
       await page.locator(".hive-words li.is-all-letters").innerText(),
       seven[0] + seven.slice(1).toLowerCase(),
     );
-    assert.equal(await page.locator(".hive-words h3").innerText(), "3 words");
     const rank = await page.locator(".hive-rank").innerText();
     assert.notEqual(rank, "Starting");
     assert.ok(

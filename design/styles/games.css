@@ -1554,7 +1554,7 @@ body[data-game=balance] > .main.puzzle-main {
 .hive-slot[data-slot="4"] { --hive-slot-y: 1; }
 .hive-slot[data-slot="5"] { --hive-slot-x: -0.866; --hive-slot-y: 0.5; }
 .hive-slot[data-slot="6"] { --hive-slot-x: -0.866; --hive-slot-y: -0.5; }
-.hive-status { min-height: var(--space-5); }
+.hive-status { min-height: var(--space-6); }
 .hive-controls { display: flex; justify-content: center; gap: var(--space-2); }
 .hive-words {
   --hive-words-column: 112px;

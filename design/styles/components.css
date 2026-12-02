@@ -1938,7 +1938,7 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
 .hive-cell:active { transform: translateY(var(--lip-small)); }
 .hive-slot[data-slot="0"] .hive-cell { background: var(--action); color: var(--action-ink); }
 .hive-slot[data-slot="0"] .hive-cell:hover { background: var(--action-hover); }
-.hive-board.is-shuffled .hive-slot:not([data-slot="0"]) .hive-cell { animation: answer-pop var(--duration-pop) var(--ease-spring); }
+
 .hive-entry {
   display: flex;
   align-items: center;
@@ -1967,7 +1967,7 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
 .hive-words h3 { margin: 0 0 var(--space-2); color: var(--ink); font-size: var(--font-size-14); font-weight: var(--font-weight-bold); }
 .hive-words ul { margin: 0; padding: 0; list-style: none; color: var(--ink); font-size: var(--font-size-14); }
 .hive-words li.is-all-letters { color: var(--action); font-weight: var(--font-weight-black); }
-.hive-words li.is-fresh { animation: answer-pop var(--duration-pop) var(--ease-spring); }
+
 .hive-words[data-outcome=missed] ul { color: var(--muted); }
 :is(.hive-slot, .hive-cell, .hive-entry, .hive-words li) {
   @media (prefers-reduced-motion: reduce) {
@@ -2255,3 +2255,14 @@ input.rare-ocean-input::placeholder { color: var(--ocean-mist); }
 .site-more-links a[href="/rare/"]::before { mask: none; background: url('/assets/oddfish/submarine.webp') center / contain no-repeat; }
 
 .rare-notice:not(:empty) { padding: var(--space-2); border-radius: var(--radius-control); background: var(--ocean-ink); }
+
+/* The found-word tray keeps the hive in place as the list grows. */
+.hive-found { border: var(--stroke-1) solid var(--line); border-radius: var(--radius-control); }
+.hive-found summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--control-size); padding: var(--space-2) var(--space-3); cursor: pointer; font-size: var(--font-size-14); }
+.hive-found[open] summary { border-bottom: var(--stroke-1) solid var(--line); }
+.hive-latest { color: var(--success); }
+.hive-found .hive-words { --hive-words-tray-height: 120px; max-height: var(--hive-words-tray-height); overflow: auto; padding: var(--space-3); }
+.hive-entry::after { content: ''; width: var(--stroke-2); height: var(--space-6); margin-left: var(--space-1); background: var(--action); }
+
+.hive-found summary .action-glyph { margin-left: auto; flex: none; }
+.hive-found[open] summary .action-glyph { rotate: 90deg; }
