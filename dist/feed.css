@@ -957,7 +957,6 @@ body:has(iframe.feed-map-expanded[title]:not([hidden])) { overflow: hidden; }
   margin: 0;
 }
 @media (max-width: 700px) {
-  .lineup-list li { display: grid; grid-template-columns: var(--space-5) repeat(3, minmax(0, 1fr)); }
-  .lineup-name { grid-column: 2 / -1; overflow-wrap: normal; }
-  .lineup-list button[data-action=up] { grid-column: 2; }
+  .lineup-list li { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, var(--control-size)); }
+  .lineup-list li::before { display: none; }
 }
