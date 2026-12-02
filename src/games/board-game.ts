@@ -211,6 +211,17 @@ function load() {
         : practiceSeed();
   puzzle = makeBoard(seed);
   state = restoreBoard(puzzle, raw?.state);
+  // A verified v1 completion keeps its original total and answer review.
+  if (
+    puzzle.kind === "hive" &&
+    state.phase === "solved" &&
+    state.values.length < puzzle.answers.length
+  )
+    puzzle = {
+      ...puzzle,
+      answers: [...state.values].sort(),
+      maxScore: hiveScore(state.values),
+    };
   if (
     puzzle.kind === "wordguess" &&
     state.phase === "playing" &&

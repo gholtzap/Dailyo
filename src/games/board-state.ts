@@ -536,6 +536,14 @@ export function restoreBoard(p: BoardPuzzle, raw: unknown): BoardState {
       restored = next;
     }
     restored = { ...restored, notice: "" };
+    // Restore event: verified old Solved -> Solved; incomplete/forged Solved
+    // -> Playing. Revealed -> Revealed below; Playing replays its found words.
+    if (
+      saved.phase === "solved" &&
+      p.legacyAnswers.length > 0 &&
+      p.legacyAnswers.every((word) => restored.values.includes(word))
+    )
+      return { ...restored, phase: "solved" };
     return saved.phase === "revealed"
       ? stepBoard(p, restored, { type: "reveal" })
       : restored;

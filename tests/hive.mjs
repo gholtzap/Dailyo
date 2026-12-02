@@ -6,7 +6,12 @@ import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
 import { makeBoard } from "../dist/games/board-factory.js";
-import { wordScore, usesAllLetters } from "../dist/games/boards/hive.js";
+import {
+  wordScore,
+  usesAllLetters,
+  hiveRank,
+  rankThresholds,
+} from "../dist/games/boards/hive.js";
 import { base, collectErrors } from "./browser-helpers.mjs";
 
 const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
@@ -154,9 +159,12 @@ try {
     );
     assert.equal(await page.locator(".hive-words h3").innerText(), "3 words");
     const rank = await page.locator(".hive-rank").innerText();
-    assert.notEqual(rank, "Starting");
-    assert.ok(
-      (await page.locator(".hive-step.is-reached").count()) >= 1,
+    assert.equal(rank, hiveRank(puzzle, score).name);
+    assert.equal(
+      await page.locator(".hive-step.is-reached").count(),
+      rankThresholds(puzzle)
+        .slice(1)
+        .filter((r) => score >= r.points).length,
       "Reached ranks fill their steps",
     );
     await inspect("scoring");
@@ -218,6 +226,86 @@ try {
     assert.equal(await page.locator(".hive-words li").count(), 0);
     await inspect("practice");
     assert.deepEqual(errors, []);
+    // Existing v1 finds survive the dictionary upgrade; the reported ordinary
+    // words now score, while repeats and unknown words still do not.
+    const expandedDay = "2026-12-02";
+    const expandedPuzzle = makeBoard("hive", expandedDay);
+    const saveKey = `dailyo:hive:v1:daily:${expandedDay}`;
+    await page.clock.setFixedTime(new Date(`${expandedDay}T17:00:00Z`));
+    await page.evaluate(
+      ({ saveKey, expandedDay }) => {
+        localStorage.setItem("dailyo:hive:v1:mode", "daily");
+        localStorage.setItem(
+          saveKey,
+          JSON.stringify({
+            seed: expandedDay,
+            state: {
+              phase: "playing",
+              values: ["NEED"],
+              history: [],
+              selected: [],
+              found: [],
+              moves: 1,
+              mistakes: 0,
+              notice: "",
+              elapsed: 0,
+            },
+          }),
+        );
+      },
+      { saveKey, expandedDay },
+    );
+    await page.goto(`${base}/hive/`);
+    await page.locator(".hive-cell").first().waitFor();
+    assert.equal(await page.locator(".hive-words li").innerText(), "Need");
+    let upgradedScore = 1;
+    for (const word of [
+      "nerd",
+      "tent",
+      "dent",
+      "tint",
+      "niece",
+      "tinder",
+      "internet",
+    ]) {
+      await enter(word);
+      upgradedScore += wordScore(word.toUpperCase());
+      assert.match(await feedback.innerText(), /^\+\d+$/);
+      assert.match(await points(), new RegExp(`^${upgradedScore} points`));
+    }
+    await inspect("expanded-dictionary");
+    await enter("nerd");
+    assert.equal(await feedback.innerText(), "Already found");
+    await enter("nnnn");
+    assert.equal(await feedback.innerText(), "Not in word list");
+    await inspect("expanded-rejection");
+    await page.reload();
+    await page.locator(".hive-cell").first().waitFor();
+    assert.equal(await page.locator(".hive-words li").count(), 8);
+    assert.match(await points(), new RegExp(`^${upgradedScore} points`));
+    // A genuinely finished v1 puzzle stays finished; its found words remain.
+    await page.evaluate(
+      ({ saveKey, values }) => {
+        const saved = JSON.parse(localStorage.getItem(saveKey));
+        saved.state.values = values;
+        saved.state.phase = "solved";
+        localStorage.setItem(saveKey, JSON.stringify(saved));
+      },
+      { saveKey, values: expandedPuzzle.legacyAnswers },
+    );
+    await page.reload();
+    await page.locator(".hive-words[data-outcome=found]").waitFor();
+    assert.equal(await page.locator(".hive-cell").count(), 0);
+    assert.equal(await page.locator("#puzzle-title").innerText(), "Complete");
+    assert.equal(
+      await page.locator(".hive-words[data-outcome=missed]").count(),
+      0,
+    );
+    assert.equal(
+      await page.locator(".hive-words[data-outcome=found] li").count(),
+      expandedPuzzle.legacyAnswers.length,
+    );
+    await inspect("legacy-complete");
     // Daily must accept typing before the player clicks inside its iframe.
     const dailyContext = await browser.newContext({ viewport, colorScheme });
     await dailyContext.addInitScript(() =>

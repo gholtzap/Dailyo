@@ -1,30 +1,28 @@
-"""Build Letter hive's word list and puzzle deck.
+"""Build Letter hive's accepted dictionary without changing its issued deck.
 
-Usage: python3 scripts/build-hive.py <enable1.txt> <scowl-2020.12.07/final>
+Usage: python3 scripts/build-hive.py <scowl-2020.12.07/final>
+The former <enable1.txt> <scowl-final> arguments are also accepted.
 
-Words are common words from SCOWL sizes 10 and 20 (english and american lists)
-that ENABLE also accepts: four or more letters, no S, at most seven different
-letters, without offensive words or the reviewed exclusions below. Every
-accepted word is also an answer, so a missed word is always one a typical
-player could know.
+Use SCOWL's standard size-60 vocabulary, including American and British
+spellings. Read only word categories, excluding proper names, abbreviations
+and contractions. ENABLE is not a second gate: it omits ordinary modern words.
+Every accepted word is an answer; difficulty never restricts valid guesses.
 
-A puzzle is a seven-letter set from a word that uses all seven, with one centre
-letter. A set qualifies when one of its centre letters gives 20 to 60 words;
-the centre with a count closest to 35 is used. The deck order is the daily
-rotation. Rows already in src/games/boards/hive-data.ts keep their position;
-new puzzles are appended in a seeded order, so issued daily puzzles never
-change.
+The frozen v1 deck and dictionary are kept separately. Changing the deck's
+length would change date modulo deck length, even if new rows were appended.
+Retain every previously accepted word so saved finds can always be replayed.
 """
 import json
-import random
 import re
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-enable_path, scowl_dir = Path(sys.argv[1]), Path(sys.argv[2])
+if len(sys.argv) not in (2, 3):
+    raise SystemExit("Usage: python3 scripts/build-hive.py [enable1.txt] <scowl-final>")
+scowl_dir = Path(sys.argv[-1])
 data_path = root / "src/games/boards/hive-data.ts"
+legacy_path = root / "src/games/boards/hive-v1.ts"
 
 # Profanity, slurs, sexual or drug terms, insults and words too grim for a
 # daily game.
@@ -33,69 +31,43 @@ abort aborted abortion bigot bigoted bigotry bloody bugger coke condom crap
 crazy damn damnation damned damning demented derange deranged deranging
 drunk drunken genocide hell heroin idiot idiotic lunatic moron rape torture
 virgin vomit
-""".split())
-
-# Common in SCOWL but archaic, technical, abbreviated, proper, misspelled or
-# easy to confuse with a contraction. Reviewed by reading the full list.
-obscure = set("""
-baud cant catholic char datum duff fiver flied french graffito guinea hereby
-hided hitherto impend impended info inputted inputting leaved payed pended
-rend rending roman teared thee thereof therein thou unto vend vended waked
-whence wive wont bible biblical overprice cabled cabling evened orientate
+anal arse asshole bastard bitch bollock bollocks cunt dick dildo fuck fucked
+fucker fucking penis porn porno pussy shit shitty slut twat vagina wank whore
 """.split())
 
 def read(path):
     return path.read_bytes().decode("latin-1").split()
 
-enable = set(read(enable_path))
-common = {
+# SCOWL's own offensive-word lists supplement the existing editorial blocklist.
+for level in (1, 2):
+    blocked.update(w.lower() for w in read(scowl_dir.parent / "misc" / f"offensive.{level}"))
+
+vocabulary = {
     w
-    for level in (10, 20)
-    for kind in ("english", "american")
+    for level in (10, 20, 35, 40, 50, 55, 60)
+    for kind in ("english", "american", "british", "british_z")
     for w in read(scowl_dir / f"{kind}-words.{level}")
 }
+legacy = legacy_path.read_text()
+legacy_words = set(re.search(r'hiveWords =\s*"([a-z ]+)"', legacy).group(1).split())
+legacy_puzzles = re.search(r'hivePuzzles =\s*"([a-z ]+)"', legacy).group(1).split()
 words = sorted(
-    w
-    for w in common & enable
-    if re.fullmatch(r"[a-z]{4,}", w)
-    and "s" not in w
-    and len(set(w)) <= 7
-    and w not in blocked
-    and w not in obscure
+    legacy_words
+    | {
+        w for w in vocabulary
+        if re.fullmatch(r"[a-z]{4,}", w)
+        and "s" not in w
+        and len(set(w)) <= 7
+        and w not in blocked
+    }
 )
 
-by_letters = defaultdict(list)
-for w in words:
-    by_letters[frozenset(w)].append(w)
-
-fresh = []
-for letters in sorted({frozenset(w) for w in words if len(set(w)) == 7}, key=sorted):
-    within = [w for m, ws in by_letters.items() if m <= letters for w in ws]
-    best = None
-    for centre in sorted(letters):
-        n = sum(centre in w for w in within)
-        if 20 <= n <= 60 and (best is None or abs(n - 35) < abs(best[1] - 35)):
-            best = (centre, n)
-    if best:
-        fresh.append(best[0] + "".join(sorted(letters - {best[0]})))
-
-existing = []
-if data_path.exists():
-    existing = re.search(r'hivePuzzles =\s*"([a-z ]+)"', data_path.read_text()).group(1).split()
-existing_set = set(existing)
-added = [p for p in fresh if p not in existing_set]
-random.Random("hive-v1").shuffle(added)
-puzzles = existing + added
-
 data_path.write_text(
-    "// Generated by scripts/build-hive.py from SCOWL and ENABLE.\n"
+    "// Generated by scripts/build-hive.py from SCOWL 2020.12.07, size 60.\n"
     "// Every accepted word; a puzzle's answers are the words it can spell.\n"
+    'export { hivePuzzles, hiveWords as legacyHiveWords } from "./hive-v1.js";\n'
     "export const hiveWords =\n  "
     + json.dumps(" ".join(words))
     + '.split(\n    " ",\n  );\n'
-    "// Centre letter first. The order is the daily rotation: append only.\n"
-    "export const hivePuzzles =\n  "
-    + json.dumps(" ".join(puzzles))
-    + '.split(\n    " ",\n  );\n'
 )
-print(f"{len(words)} words, {len(puzzles)} puzzles ({len(added)} added)")
+print(f"{len(words)} words, {len(legacy_puzzles)} unchanged puzzles")

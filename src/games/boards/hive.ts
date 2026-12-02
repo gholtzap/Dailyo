@@ -6,6 +6,8 @@ export interface HivePuzzle {
   outer: string[];
   // Every word the puzzle accepts, alphabetical.
   answers: string[];
+  // Answers from the original dictionary, for verifying older completed saves.
+  legacyAnswers: string[];
   maxScore: number;
 }
 // A word using all seven letters earns this on top of its length.

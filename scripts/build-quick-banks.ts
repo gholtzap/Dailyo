@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { shuffle } from "../src/daily/puzzles.js";
 import { wordguessAnswers } from "../src/games/boards/wordguess-answers.js";
-import { hiveWords } from "../src/games/boards/hive-data.js";
+import { legacyHiveWords as hiveWords } from "../src/games/boards/hive-data.js";
 import type {
   AnagramPuzzle,
   NumberPuzzle,

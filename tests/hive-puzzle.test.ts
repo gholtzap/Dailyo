@@ -1,20 +1,25 @@
 import { makeHive } from "../src/games/boards/hive-generator.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import {
   wordScore,
   hiveRank,
   rankThresholds,
   usesAllLetters,
 } from "../src/games/boards/hive.js";
-import { hivePuzzles, hiveWords } from "../src/games/boards/hive-data.js";
+import {
+  hivePuzzles,
+  hiveWords,
+  legacyHiveWords,
+} from "../src/games/boards/hive-data.js";
 import {
   initialBoard,
   restoreBoard,
   stepBoard,
 } from "../src/games/board-state.js";
 
-test("every puzzle has 20 to 60 words and one that uses all seven letters", () => {
+test("every puzzle has at least 20 words and one that uses all seven letters", () => {
   assert.ok(hivePuzzles.length >= 365);
   assert.equal(new Set(hivePuzzles).size, hivePuzzles.length);
   for (const letters of hivePuzzles) {
@@ -29,10 +34,7 @@ test("every puzzle has 20 to 60 words and one that uses all seven letters", () =
     const p = makeHive(date);
     const key = p.center + [...p.outer].sort().join("");
     seen.add(key);
-    assert.ok(
-      p.answers.length >= 20 && p.answers.length <= 60,
-      `${key}: ${p.answers.length} words`,
-    );
+    assert.ok(p.answers.length >= 20, `${key}: ${p.answers.length} words`);
     assert.ok(
       p.answers.some(usesAllLetters),
       `${key} has no seven-letter word`,
@@ -50,6 +52,8 @@ test("every puzzle has 20 to 60 words and one that uses all seven letters", () =
 
 test("the word list holds no S words, short words or blocked words", () => {
   assert.equal(new Set(hiveWords).size, hiveWords.length);
+  const accepted = new Set(hiveWords);
+  for (const word of legacyHiveWords) assert.ok(accepted.has(word), word);
   for (const w of hiveWords) {
     assert.match(w, /^[a-rt-z]{4,}$/, w);
     assert.ok(new Set(w).size <= 7, w);
@@ -64,15 +68,88 @@ test("the word list holds no S words, short words or blocked words", () => {
     "genocide",
     "heroin",
     "bugger",
-    "thee",
-    "baud",
   ])
     assert.ok(!hiveWords.includes(blocked), blocked);
 });
 
+test("ordinary words and regional spellings are accepted by the dictionary", () => {
+  for (const word of [
+    "nerd",
+    "tent",
+    "dent",
+    "tint",
+    "niece",
+    "tinder",
+    "internet",
+    "email",
+    "online",
+    "meme",
+    "emoji",
+    "centre",
+    "center",
+    "rend",
+  ])
+    assert.ok(hiveWords.includes(word), word);
+  const puzzle = makeHive("2026-12-02");
+  let state = initialBoard(puzzle);
+  for (const word of [
+    "NERD",
+    "TENT",
+    "DENT",
+    "TINT",
+    "NIECE",
+    "TINDER",
+    "INTERNET",
+  ]) {
+    state = stepBoard(puzzle, state, { type: "word", word });
+    assert.ok(state.values.includes(word), `${word}: ${state.notice}`);
+  }
+  assert.equal(
+    stepBoard(puzzle, state, { type: "word", word: "NERD" }).notice,
+    "Already found",
+  );
+  assert.equal(
+    stepBoard(puzzle, state, { type: "word", word: "NNNN" }).notice,
+    "Not in word list",
+  );
+  assert.deepEqual(restoreBoard(puzzle, state).values, state.values);
+});
+
+test("expanding a dictionary preserves verified old completion without accepting a forged completion", () => {
+  const expanded = makeHive("2026-12-02");
+  const original = { ...expanded, answers: expanded.legacyAnswers };
+  let solved = initialBoard(original);
+  for (const word of original.answers)
+    solved = stepBoard(original, solved, { type: "word", word });
+  assert.ok(expanded.answers.length > original.answers.length);
+  const restored = restoreBoard(expanded, solved);
+  assert.equal(restored.phase, "solved");
+  assert.deepEqual(restored.values, solved.values);
+  assert.equal(
+    restoreBoard(expanded, { ...solved, values: solved.values.slice(1) }).phase,
+    "playing",
+  );
+  assert.equal(
+    restoreBoard(expanded, { ...solved, phase: "revealed" }).phase,
+    "revealed",
+  );
+});
+
 test("issued daily puzzles never change", () => {
+  assert.equal(
+    createHash("sha256").update(hivePuzzles.join(" ")).digest("hex"),
+    "12c8f2444e2d5d191af8f06c20a9af14581f7d315a3e2a645ab02e9094925125",
+  );
   const p = makeHive("2026-11-30");
   assert.equal(p.center + [...p.outer].sort().join(""), "ABDGINR");
+  for (const [seed, expected] of [
+    ["2026-12-01", "ABGILMN"],
+    ["2026-12-02", "NCDEIRT"],
+    ["practice:existing-hive", "GADEILN"],
+  ]) {
+    const issued = makeHive(seed);
+    assert.equal(issued.center + [...issued.outer].sort().join(""), expected);
+  }
 });
 
 test("scores: four letters earn 1, longer words their length, all seven a bonus", () => {
