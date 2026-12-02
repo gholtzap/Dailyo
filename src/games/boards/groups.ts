@@ -1,5 +1,6 @@
-import { releasedPool, shuffle } from "../../daily/puzzles.js";
+import { hash, releasedPool, shuffle } from "../../daily/puzzles.js";
 import { additionalGroups } from "./group-data.js";
+import { groupChallenges, openingGroups } from "./group-challenges.js";
 export interface WordGroup {
   name: string;
   words: string[];
@@ -77,11 +78,25 @@ const categories: WordGroup[] = [
   ...additionalGroups,
 ];
 export function makeGroups(seed: string): GroupsPuzzle {
-  const groups: WordGroup[] = [];
-  const used = new Set<string>();
-  for (const group of shuffle(releasedPool("groups", categories, seed), seed)) {
+  // Preserve issued boards and their saved guesses. New daily boards cycle
+  // through graded wordplay; practice draws from the same trios. The first
+  // group is always concrete and familiar, followed by three subtler links.
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(seed) ? seed : undefined;
+  const issued = date && date <= "2026-12-01";
+  const choice = date
+    ? Math.floor(Date.parse(date + "T00:00:00Z") / 86400000)
+    : hash(seed);
+  const groups: WordGroup[] = issued
+    ? []
+    : [...groupChallenges[choice % groupChallenges.length]];
+  const used = new Set(groups.flatMap((g) => g.words));
+  const pool = issued
+    ? releasedPool("groups", categories, seed)
+    : openingGroups;
+  for (const group of shuffle(pool, seed)) {
     if (group.words.some((w) => used.has(w))) continue;
-    groups.push(group);
+    if (issued) groups.push(group);
+    else groups.unshift(group);
     group.words.forEach((w) => used.add(w));
     if (groups.length === 4) break;
   }

@@ -1,7 +1,8 @@
 import type { WordGroup } from "./groups.js";
 
-// Original connections. Each row is one authored quartet; recombinations do not
-// count as extra content. Keep familiar meanings and avoid proper-name trivia.
+// Legacy bank, retained only to reconstruct daily boards through 2026-12-01.
+// It includes specialist vocabulary rejected by the editorial audit. New boards
+// use the reviewed complete quartets in group-challenges.ts; do not add here.
 export const additionalGroups: WordGroup[] = `
 Ocean names|ATLANTIC;PACIFIC;INDIAN;ARCTIC
 Great Lakes|SUPERIOR;MICHIGAN;HURON;ERIE

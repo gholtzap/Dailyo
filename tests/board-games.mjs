@@ -115,7 +115,7 @@ try {
           requests.push(new URL(request.url()).pathname),
         );
         page.setDefaultTimeout(10000);
-        const day = "2026-11-26";
+        const day = game.id === "groups" ? "2026-12-02" : "2026-11-26";
         await page.clock.setFixedTime(new Date(day + "T17:00:00Z"));
         await page.goto(`${base}/${game.id}/`);
         await page.locator(".puzzle-grid").waitFor();

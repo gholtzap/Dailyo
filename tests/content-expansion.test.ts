@@ -6,6 +6,11 @@ import { makeWordGrid } from "../src/games/boards/word-grid.js";
 import { makeCrossword } from "../src/games/boards/crossword.js";
 import { makeGroups } from "../src/games/boards/groups.js";
 import {
+  groupChallenges,
+  openingGroups,
+  openingCategoryNames,
+} from "../src/games/boards/group-challenges.js";
+import {
   wordBoardAt,
   wordBoardCount,
   wordClues,
@@ -238,10 +243,12 @@ test("new factual and authored decks contain unique playable entries", () => {
   }
 });
 
-test("new Groups content actually reaches generated puzzles", () => {
+test("Groups reaches every reviewed opening and graded connection", () => {
   const groups = new Map<string, string>();
+  const openings = new Set<string>();
   for (let n = 0; n < 3000; n++) {
     const puzzle = makeGroups(`practice:expanded-${n}`);
+    openings.add(puzzle.groups[0].name);
     assert.equal(new Set(puzzle.items).size, 16);
     for (const group of puzzle.groups) {
       assert.equal(group.words.length, 4);
@@ -251,7 +258,9 @@ test("new Groups content actually reaches generated puzzles", () => {
       groups.set(key, group.name);
     }
   }
-  assert.ok(groups.size >= 300, `Only ${groups.size} distinct groups`);
+  assert.deepEqual(openings, openingCategoryNames);
+  for (const group of [...openingGroups, ...groupChallenges.flat()])
+    assert.equal(groups.get([...group.words].sort().join("/")), group.name);
 });
 
 test("expanded photos retain attribution, distinct source files, and usable answer choices", () => {
