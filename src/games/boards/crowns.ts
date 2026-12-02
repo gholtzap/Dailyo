@@ -42,22 +42,38 @@ export function crownSolutions(
   visit(0, [], new Set(), new Set());
   return found;
 }
+/** Only visible placements are compared; no solution information is consulted. */
+export function crownConflicts(p: CrownPuzzle, cells: readonly number[]) {
+  const conflicts = new Map<number, Set<string>>();
+  for (const [i, a] of cells.entries())
+    for (const b of cells.slice(i + 1)) {
+      const rowA = Math.floor(a / p.size),
+        rowB = Math.floor(b / p.size);
+      const colA = a % p.size,
+        colB = b % p.size;
+      const reasons = [
+        ...(rowA === rowB ? ["same row"] : []),
+        ...(colA === colB ? ["same column"] : []),
+        ...(p.regions[a] === p.regions[b] ? ["same region"] : []),
+        ...(Math.abs(rowA - rowB) <= 1 && Math.abs(colA - colB) <= 1
+          ? ["touching"]
+          : []),
+      ];
+      if (!reasons.length) continue;
+      for (const cell of [a, b]) {
+        const labels = conflicts.get(cell) ?? new Set<string>();
+        reasons.forEach((reason) => labels.add(reason));
+        conflicts.set(cell, labels);
+      }
+    }
+  return conflicts;
+}
 export function crownsSolved(p: CrownPuzzle, cells: number[]): boolean {
   return (
     cells.length === p.size &&
     new Set(cells).size === p.size &&
     cells.every((c) => Number.isInteger(c) && c >= 0 && c < p.size * p.size) &&
-    new Set(cells.map((c) => Math.floor(c / p.size))).size === p.size &&
-    new Set(cells.map((c) => c % p.size)).size === p.size &&
-    new Set(cells.map((c) => p.regions[c])).size === p.size &&
-    cells.every((a) =>
-      cells.every(
-        (b) =>
-          a === b ||
-          Math.abs(Math.floor(a / p.size) - Math.floor(b / p.size)) > 1 ||
-          Math.abs((a % p.size) - (b % p.size)) > 1,
-      ),
-    )
+    crownConflicts(p, cells).size === 0
   );
 }
 export function makeCrowns(seed: string): CrownPuzzle {

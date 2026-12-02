@@ -53,3 +53,46 @@ export function playCrownsFinish(root: ParentNode, solved: boolean) {
   }
   playRoundVerdict(root, last);
 }
+
+/** Placement and a conflict stay tied to the square the player changed. */
+export function playCrownPlacement(
+  root: ParentNode,
+  cell: number,
+  crowned: boolean,
+) {
+  if (!revealMotionAllowed()) return;
+  const square = root.querySelector<HTMLElement>(
+    `.crowns-grid [data-cell="${cell}"]`,
+  );
+  const piece = square?.querySelector(
+    crowned ? ".crowns-crown" : ".crowns-ruled-out",
+  );
+  piece?.animate(
+    [
+      { scale: ".65", rotate: "-12deg", opacity: 0.4 },
+      { scale: "1.12", rotate: "3deg", opacity: 1, offset: 0.65 },
+      { scale: "1", rotate: "0deg" },
+    ],
+    {
+      duration: designDuration("--duration-pop"),
+      easing: designValue("--ease-out"),
+    },
+  );
+  if (square?.classList.contains("is-conflict"))
+    root
+      .querySelectorAll(".crowns-grid .is-conflict .crowns-crown")
+      .forEach((crown) =>
+        crown.animate(
+          [
+            { translate: "0 0" },
+            { translate: `-${designValue("--space-1")} 0`, offset: 0.25 },
+            { translate: `${designValue("--space-1")} 0`, offset: 0.65 },
+            { translate: "0 0" },
+          ],
+          {
+            duration: designDuration("--duration-feedback"),
+            easing: designValue("--ease-out"),
+          },
+        ),
+      );
+}
