@@ -781,6 +781,13 @@ body:has(.feed-actions[hidden]) .rush-controls {
 }
 iframe[data-content-sized] { border-radius: inherit; }
 
+@media (min-width: 1000px) {
+  .daily-feed:has(iframe:is([title=trainrot], [title=maprot]):not([hidden])) > :is(.feed-body, .feed-actions, .rush-controls) {
+    width: min(var(--layout-map), calc(100% - var(--control-size-large)));
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 700px) {
   :root[data-daily-feed]:not([data-rush]) .prompt { min-height: 0; padding: var(--space-3); margin: var(--space-2) 0 var(--space-4); }
   :root[data-daily-feed]:not([data-rush]) .flag { --flag-feed-height: 144px; height: var(--flag-feed-height); }

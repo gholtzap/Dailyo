@@ -189,6 +189,7 @@ export function createMap(
     shownNetwork = false,
     currentChallenge: Challenge | null = null;
   let pendingLabels = 0;
+  let fittedExtra: Coordinate[] = [];
   function setView(next: number[], deferLabels = false) {
     view = next;
     // Keep coordinate conversion current even when several inputs share a frame.
@@ -309,6 +310,7 @@ export function createMap(
   }
 
   function fit(challenge: Challenge, extra: Coordinate[] = []) {
+    fittedExtra = extra;
     const a = network.stations[challenge.from],
       b = network.stations[challenge.to];
     const points = (
@@ -627,10 +629,17 @@ export function createMap(
     }
     if (event.key === "Home") {
       event.preventDefault();
-      setView([...home]);
+      if (currentChallenge) fit(currentChallenge, fittedExtra);
+      else setView([...home]);
     }
   });
-  const resize = new ResizeObserver(() => setView(view));
+  const resize = new ResizeObserver(() => {
+    // The host may resize an embedded map after its first fit. Refit the home
+    // view to the settled surface, while preserving a player's pan or zoom.
+    if (currentChallenge && view.every((value, index) => value === home[index]))
+      fit(currentChallenge, fittedExtra);
+    else setView(view);
+  });
   for (const node of [
     svg,
     ...svg.parentElement!.querySelectorAll(".map-caption"),

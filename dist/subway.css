@@ -1417,3 +1417,35 @@ body[data-world-city]:not([data-world-city="nyc"]) .train-choice {
   height: var(--map-panel-rush-height);
   min-height: var(--map-panel-rush-height);
 }
+
+/* Keep embedded sizing independent of the iframe's measured height. */
+@media (min-width: 1000px) {
+  #app.game-layout {
+    --game-layout-planner-width: 448px;
+    --game-layout-stage-min-height: 480px;
+    --game-layout-stage-fluid-height: 40vw;
+    --game-layout-stage-max-height: 640px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--game-layout-planner-width);
+    min-height: clamp(var(--game-layout-stage-min-height), var(--game-layout-stage-fluid-height), var(--game-layout-stage-max-height));
+  }
+  #app > .map-panel {
+    height: auto;
+    min-height: 0;
+    contain: size;
+    border-bottom: 0;
+    border-right: var(--stroke-1) solid var(--line);
+  }
+  #app > .planner {
+    min-width: 0;
+    align-self: start;
+  }
+  #app .journey-endpoints {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  [data-rush] #app > .map-panel {
+    height: auto;
+    min-height: 0;
+  }
+}

@@ -1567,7 +1567,7 @@ body[data-game=balance] > .main.puzzle-main {
 
 /* Atlas stage. Embedded sizing depends on width, never its resizing iframe. */
 body[data-game=maprot] > .city-main {
-  max-width: var(--layout-playfield);
+  max-width: var(--layout-map);
   margin: 0 auto;
 }
 .city-main > .heading {
@@ -1592,6 +1592,7 @@ body[data-game=maprot] > .city-main {
   border-radius: 0;
 }
 :root[data-daily-feed] body[data-game=maprot] > .city-main {
+  max-width: var(--layout-map);
   padding: 0;
 }
 [data-daily-feed] .city-main .rot-map {
