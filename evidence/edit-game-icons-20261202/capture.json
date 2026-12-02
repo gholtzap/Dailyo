@@ -1,0 +1,11 @@
+{
+  "base": "a9b6d5cc690857566548453b93d8be742bb24fdb",
+  "head": "af38758380fbc1116d2244b94a01caf6efa5ad59",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "dark default",
+  "action": "Open Daily, click Edit games.",
+  "portraitReason": "Shows the phone rows and touch controls that changed."
+}
