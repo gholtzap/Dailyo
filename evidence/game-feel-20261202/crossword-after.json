@@ -10,5 +10,5 @@
   "portraitReason": "Shows the complete phone puzzle and its touch controls, matching the supplied phone reference.",
   "data": "Real pinned daily puzzle; known answers guide actual taps; no saved-state injection.",
   "errors": [],
-  "testedHead": "d192ccbcc66e450ebf26aa85d052ba91ff918b8f"
+  "testedHead": "76d845731cc90173361a286acd9bfedcb4ee6cce"
 }
