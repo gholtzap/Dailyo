@@ -22,6 +22,7 @@ import {
 import { roundVerdict, type RoundTone } from "./round-verdict.js";
 import { playGroupsMotion, snapshotTiles } from "./groups-motion.js";
 import { playCrosswordFinish } from "./crossword-motion.js";
+import { playSudokuMove } from "./sudoku-motion.js";
 import { playSudokuFinish } from "./sudoku-motion.js";
 import { playCrownsFinish } from "./crowns-motion.js";
 import { playPathFinish } from "./path-motion.js";
@@ -327,6 +328,8 @@ function act(action: BoardAction, deferDraw = false) {
     playPathFinish(quiz, state.phase === "solved");
   if (ended && puzzle.kind === "crowns")
     playCrownsFinish(quiz, state.phase === "solved");
+  if (!ended && puzzle.kind === "sudoku" && action.type === "input")
+    playSudokuMove(quiz, prior, state.values, action.index);
   if (ended && puzzle.kind === "sudoku")
     playSudokuFinish(quiz, prior, state.phase === "solved");
   if (ended && puzzle.kind === "balance")
@@ -427,6 +430,28 @@ function resultLine() {
       return "";
   }
 }
+/** Selection feedback comes only from visible values, never the solution. */
+function updateSudokuSelection(root: ParentNode) {
+  if (puzzle.kind !== "sudoku") return;
+  const active = state.phase === "playing" ? sudokuCell : null;
+  const value = active === null ? "" : state.values[active];
+  root.querySelectorAll<HTMLElement>(".sudoku-cell").forEach((cell) => {
+    const i = Number(cell.dataset.cell);
+    const peer =
+      active !== null &&
+      i !== active &&
+      (Math.floor(i / 6) === Math.floor(active / 6) ||
+        i % 6 === active % 6 ||
+        (Math.floor(i / 12) === Math.floor(active / 12) &&
+          Math.floor((i % 6) / 3) === Math.floor((active % 6) / 3)));
+    cell.classList.toggle("is-peer", peer);
+    cell.classList.toggle(
+      "is-matching",
+      Boolean(value && state.values[i] === value && i !== active),
+    );
+    cell.setAttribute("aria-current", String(i === active));
+  });
+}
 function drawSudoku() {
   if (puzzle.kind !== "sudoku") throw new Error("Wrong board");
   const section = el("div");
@@ -464,11 +489,7 @@ function drawSudoku() {
     cell.classList.toggle("box-bottom", Math.floor(i / 6) % 2 === 1 && i < 30);
     cell.onfocus = () => {
       sudokuCell = i;
-      grid
-        .querySelectorAll("[data-cell]")
-        .forEach((node) =>
-          node.setAttribute("aria-current", String(node === cell)),
-        );
+      updateSudokuSelection(section);
       section
         .querySelectorAll<HTMLButtonElement>(".sudoku-palette button")
         .forEach((node) => (node.disabled = false));
@@ -491,12 +512,19 @@ function drawSudoku() {
     palette.setAttribute("role", "group");
     palette.setAttribute("aria-label", "Number palette");
     for (const digit of ["1", "2", "3", "4", "5", "6", ""]) {
-      const key = button(digit || "Erase", () => {
+      const key = button(digit ? digit + " " : "Erase", () => {
         if (sudokuCell !== null)
           act({ type: "input", index: sudokuCell, value: digit });
       });
       key.dataset.digit = digit || "erase";
-      key.setAttribute("aria-label", digit ? `Place ${digit}` : "Erase");
+      if (digit) {
+        const placed = state.values.filter((v) => v === digit).length;
+        const left = Math.max(0, 6 - placed);
+        const count = placed > 6 ? `${placed - 6} extra` : `${left} left`;
+        key.append(el("span", count, "sudoku-key-count"));
+        key.setAttribute("aria-label", `Place ${digit} ${count}`);
+        key.classList.toggle("is-used-up", placed === 6);
+      } else key.setAttribute("aria-label", "Erase");
       key.disabled = sudokuCell === null;
       palette.append(key);
     }
@@ -1549,6 +1577,7 @@ function draw() {
   crosswordLayout?.append(...boardContent);
   quiz.replaceChildren(...content);
   updateCrosswordSelection();
+  updateSudokuSelection(quiz);
   if (focus && state.phase === "playing")
     quiz
       .querySelector<HTMLElement>(`[data-cell="${focus}"]`)

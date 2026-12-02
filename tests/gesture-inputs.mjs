@@ -115,7 +115,7 @@ try {
       await cell.fill("9");
       assert.equal(await cell.inputValue(), "2");
       await cell.click();
-      await page.getByRole("button", { name: "Place 3", exact: true }).click();
+      await page.getByRole("button", { name: /^Place 3 / }).click();
       assert.equal(await cell.inputValue(), "3");
       await page.reload();
       assert.equal(await cell.inputValue(), "3");
@@ -152,8 +152,7 @@ try {
           await page.locator(`[data-cell="${i}"]`).click();
           await page
             .getByRole("button", {
-              name: `Place ${puzzle.solution[i]}`,
-              exact: true,
+              name: new RegExp(`^Place ${puzzle.solution[i]} `),
             })
             .click();
         }
