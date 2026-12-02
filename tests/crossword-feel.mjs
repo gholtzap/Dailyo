@@ -38,6 +38,67 @@ try {
           await page.waitForFunction(() =>
             document.getAnimations().every((a) => a.playState !== "running"),
           );
+          // Native text inputs can silently clip glyphs even when their outer
+          // control bounds pass layout checks. Reserve room for every letter.
+          const clipped = await page
+            .locator(".crossword-grid input")
+            .evaluateAll(async (cells) => {
+              await document.fonts.ready;
+              const canvas = document.createElement("canvas");
+              const painter = canvas.getContext("2d");
+              return cells.flatMap((cell) => {
+                const style = getComputedStyle(cell);
+                painter.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+                const glyphs = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letter) =>
+                  painter.measureText(letter),
+                );
+                const widest = Math.max(
+                  ...glyphs.map((glyph) =>
+                    Math.max(
+                      glyph.width,
+                      glyph.actualBoundingBoxLeft +
+                        glyph.actualBoundingBoxRight,
+                    ),
+                  ),
+                );
+                const tallest = Math.max(
+                  ...glyphs.map(
+                    (glyph) =>
+                      glyph.actualBoundingBoxAscent +
+                      glyph.actualBoundingBoxDescent,
+                  ),
+                );
+                const bounds = cell.getBoundingClientRect();
+                const width =
+                  bounds.width -
+                  parseFloat(style.borderLeftWidth) -
+                  parseFloat(style.borderRightWidth) -
+                  parseFloat(style.paddingLeft) -
+                  parseFloat(style.paddingRight);
+                const height =
+                  bounds.height -
+                  parseFloat(style.borderTopWidth) -
+                  parseFloat(style.borderBottomWidth) -
+                  parseFloat(style.paddingTop) -
+                  parseFloat(style.paddingBottom);
+                return width < widest + 2 || height < tallest
+                  ? [
+                      {
+                        cell: cell.dataset.cell,
+                        width,
+                        height,
+                        widest,
+                        tallest,
+                      },
+                    ]
+                  : [];
+              });
+            });
+          assert.deepEqual(
+            clipped,
+            [],
+            "Every crossword letter must fit inside the input's content box",
+          );
           const report = await checkPage(page, policy);
           reports.push({ width, colorScheme, reducedMotion, state, ...report });
           await page.screenshot({

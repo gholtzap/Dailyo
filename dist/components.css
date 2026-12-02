@@ -1480,6 +1480,10 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .puzzle-input[readonly] { background: var(--success-surface); }
 .puzzle-entry:has(.puzzle-input[readonly]) .puzzle-number { color: var(--success-ink); }
 .puzzle-number { position: absolute; top: var(--space-2); left: var(--space-2); font-size: var(--font-size-12); color: var(--muted); pointer-events: none; }
+/* Letter cells need their own content box; ordinary text-field padding can
+   leave only a sliver of space inside a phone-sized crossword square. */
+.crossword-grid input.puzzle-input { padding: var(--space-3) var(--space-1) var(--space-1); line-height: var(--leading-1); }
+.crossword-grid .puzzle-number { top: var(--space-1); left: var(--space-1); line-height: var(--leading-1); }
 /* Check marks a wrong letter until that square changes; a fresh Check shakes it. */
 .puzzle-input.is-wrong { background: var(--candy-red); border-color: var(--error); color: var(--error-ink); }
 .puzzle-input.is-wrong.is-fresh { animation: answer-shake var(--duration-feedback) var(--ease-out); }
