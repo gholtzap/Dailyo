@@ -314,8 +314,7 @@ try {
           );
           await page
             .getByRole("button", {
-              name: `Place ${puzzle.solution[index]}`,
-              exact: true,
+              name: new RegExp(`^Place ${puzzle.solution[index]} `),
             })
             .click();
           const paint = () =>

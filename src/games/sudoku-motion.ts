@@ -60,3 +60,50 @@ export function playSudokuFinish(
   }
   playRoundVerdict(root, last);
 }
+
+/** A filled, non-repeating row/column/box earns a small sweep. This says
+ * only what the visible digits establish, without checking the hidden answer. */
+export function playSudokuMove(
+  root: ParentNode,
+  before: string[],
+  after: string[],
+  index: number,
+) {
+  if (!revealMotionAllowed()) return;
+  const groups = [
+    Array.from({ length: 6 }, (_, c) => Math.floor(index / 6) * 6 + c),
+    Array.from({ length: 6 }, (_, r) => r * 6 + (index % 6)),
+    Array.from(
+      { length: 6 },
+      (_, i) =>
+        Math.floor(index / 12) * 12 +
+        Math.floor((index % 6) / 3) * 3 +
+        Math.floor(i / 3) * 6 +
+        (i % 3),
+    ),
+  ];
+  const complete = (values: string[], cells: number[]) =>
+    cells.every((i) => Boolean(values[i])) &&
+    new Set(cells.map((i) => values[i])).size === 6;
+  const completed = groups.filter(
+    (cells) => complete(after, cells) && !complete(before, cells),
+  );
+  const cells = [...new Set(completed.flat())];
+  if (!cells.length) cells.push(index);
+  cells.forEach((i, n) =>
+    root
+      .querySelector(`.sudoku-cell[data-cell="${i}"]`)
+      ?.animate(
+        [{ scale: "1" }, { scale: "1.08", offset: 0.4 }, { scale: "1" }],
+        {
+          delay: completed.length
+            ? (n * designDuration("--duration-fast")) / 2
+            : 0,
+          duration: designDuration(
+            completed.length ? "--duration-pop" : "--duration-enter",
+          ),
+          easing: designValue("--ease-spring"),
+        },
+      ),
+  );
+}

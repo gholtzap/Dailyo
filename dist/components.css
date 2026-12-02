@@ -2256,3 +2256,10 @@ input.rare-ocean-input::placeholder { color: var(--ocean-mist); }
 .site-more-links a[href="/rare/"]::before { mask: none; background: url('/assets/oddfish/submarine.webp') center / contain no-repeat; }
 
 .rare-notice:not(:empty) { padding: var(--space-2); border-radius: var(--radius-control); background: var(--ocean-ink); }
+
+/* The selected square leads; peers and matching digits remain subordinate. */
+.sudoku-cell.is-peer:not([aria-current=true]):not(.is-wrong) { background: var(--surface-raised); box-shadow: inset 0 0 0 var(--stroke-1) var(--line-strong); }
+.sudoku-cell.is-matching:not([aria-current=true]):not(.is-wrong) { background: var(--candy-blue); color: var(--ink); box-shadow: inset 0 0 0 var(--stroke-2) var(--brand-sky); }
+.sudoku-palette button:not(:last-child) { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); min-height: var(--space-15); }
+.sudoku-key-count { font-size: var(--font-size-12); font-weight: var(--font-weight-body); color: var(--muted); }
+.sudoku-palette button.is-used-up { background: var(--well); color: var(--muted); box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
