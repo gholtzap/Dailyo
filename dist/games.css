@@ -1945,3 +1945,5 @@ body[data-game=maprot] > .city-main {
 @media (prefers-reduced-motion:reduce) {
   .rare-question, .rare-dock { transition: none; }
 }
+
+body[data-game=crowns] .puzzle-progress { min-height: var(--space-12); }

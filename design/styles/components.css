@@ -2255,3 +2255,10 @@ input.rare-ocean-input::placeholder { color: var(--ocean-mist); }
 .site-more-links a[href="/rare/"]::before { mask: none; background: url('/assets/oddfish/submarine.webp') center / contain no-repeat; }
 
 .rare-notice:not(:empty) { padding: var(--space-2); border-radius: var(--radius-control); background: var(--ocean-ink); }
+
+/* Conflicts retain the region colour; the ring identifies the offending crowns. */
+.crowns-grid .puzzle-cell.is-fresh { animation: none; }
+.crowns-grid .puzzle-cell.is-conflict { outline: var(--stroke-3) solid var(--error); outline-offset: calc(-1 * var(--space-1)); }
+.crowns-grid .is-conflict .crowns-crown { background: var(--error); }
+.crowns-ruled-out { width: var(--space-4); height: var(--space-4); border: var(--stroke-2) solid var(--ink); background: transparent; opacity: 1; }
+.crowns-feedback { display: block; color: var(--error); font-size: var(--font-size-13); }

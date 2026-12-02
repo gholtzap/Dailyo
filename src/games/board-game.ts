@@ -23,6 +23,8 @@ import { roundVerdict, type RoundTone } from "./round-verdict.js";
 import { playGroupsMotion, snapshotTiles } from "./groups-motion.js";
 import { playCrosswordFinish } from "./crossword-motion.js";
 import { playSudokuFinish } from "./sudoku-motion.js";
+import { crownConflicts } from "./boards/crowns.js";
+import { playCrownPlacement } from "./crowns-motion.js";
 import { playCrownsFinish } from "./crowns-motion.js";
 import { playPathFinish } from "./path-motion.js";
 import { playWordGrid, snapshotSwap } from "./word-grid-motion.js";
@@ -325,6 +327,8 @@ function act(action: BoardAction, deferDraw = false) {
     );
   if (ended && puzzle.kind === "path")
     playPathFinish(quiz, state.phase === "solved");
+  if (!ended && puzzle.kind === "crowns" && action.type === "cell")
+    playCrownPlacement(quiz, action.index, state.values[action.index] === "C");
   if (ended && puzzle.kind === "crowns")
     playCrownsFinish(quiz, state.phase === "solved");
   if (ended && puzzle.kind === "sudoku")
@@ -1239,6 +1243,13 @@ function drawBoard() {
   grid.setAttribute("aria-label", `${info.name} board`);
   grid.classList.toggle("is-revealed", state.phase === "revealed");
   grid.classList.toggle("is-solved", state.phase === "solved");
+  const conflicts =
+    puzzle.kind === "crowns" && state.phase === "playing"
+      ? crownConflicts(
+          puzzle,
+          state.values.flatMap((value, i) => (value === "C" ? [i] : [])),
+        )
+      : new Map<number, Set<string>>();
   for (let i = 0; i < puzzle.size * puzzle.size; i++) {
     const checkpoint =
       puzzle.kind === "path" ? puzzle.checkpoints.indexOf(i) : -1;
@@ -1306,6 +1317,8 @@ function drawBoard() {
     if (puzzle.kind === "crowns") {
       const region = String.fromCharCode(65 + puzzle.regions[i]);
       b.classList.add(`region-${puzzle.regions[i]}`);
+      b.classList.toggle("is-conflict", conflicts.has(i));
+      if (conflicts.has(i)) b.setAttribute("aria-invalid", "true");
       b.append(el("span", region, "puzzle-region"));
       // A crown, or the small dot a player uses to rule a square out.
       if (state.values[i]) {
@@ -1319,7 +1332,7 @@ function drawBoard() {
       }
       b.setAttribute(
         "aria-label",
-        `${state.values[i] === "C" ? "C " : state.values[i] === "x" ? "No " : ""}${region}, row ${Math.floor(i / puzzle.size) + 1}, column ${(i % puzzle.size) + 1}, region ${region}, ${state.values[i] === "C" ? "Crown" : state.values[i] === "x" ? "No crown" : "empty"}`,
+        `${state.values[i] === "C" ? "C " : state.values[i] === "x" ? "No " : ""}${region}, row ${Math.floor(i / puzzle.size) + 1}, column ${(i % puzzle.size) + 1}, region ${region}, ${state.values[i] === "C" ? "Crown" : state.values[i] === "x" ? "No crown" : "empty"}${conflicts.has(i) ? `, conflict: ${[...conflicts.get(i)!].join(", ")}` : ""}`,
       );
     }
     // A Crowns square shows its region letter, and its name carries the
@@ -1411,6 +1424,19 @@ function draw() {
                     : `${state.selected.length} of ${puzzle.size * puzzle.size} squares`,
       "puzzle-progress",
     );
+  if (progress && puzzle.kind === "crowns") {
+    const conflicts = crownConflicts(
+      puzzle,
+      state.values.flatMap((v, i) => (v === "C" ? [i] : [])),
+    );
+    const feedback = el(
+      "span",
+      conflicts.size ? `${conflicts.size} crowns conflict` : "",
+      "crowns-feedback",
+    );
+    feedback.setAttribute("role", "status");
+    progress.append(feedback);
+  }
   if (progress && puzzle.kind === "balance") {
     const time = el("span", formatSolveTime(state.elapsed));
     time.dataset.clock = "";
