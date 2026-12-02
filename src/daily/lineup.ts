@@ -24,13 +24,14 @@ export const feedCatalog: FeedGame[] = [
   { id: "capitalrot", label: "capitalrot", path: "/capitalrot/" },
   { id: "chessrot", label: "chessrot", path: "/chessrot/" },
   { id: "shaperot", label: "shaperot", path: "/shaperot/" },
+  { id: "rare", label: "rare", path: "/rare/" },
   ...boardGames.map(({ id }) => ({ id, label: id, path: `/${id}/` })),
 ].sort((a, b) =>
   compareGamePopularity(a.path.split("/")[1]!, b.path.split("/")[1]!),
 );
 
 /** What a new player's feed starts with until they choose their own games. */
-export const defaultLineup = ["wordguess", "groups", "hive"];
+export const defaultLineup = ["wordguess", "groups", "hive", "rare"];
 
 const key = "dailyo:feed:lineup";
 
