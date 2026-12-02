@@ -27,6 +27,8 @@ The PolyForm Noncommercial License 1.0.0 covers dailyo's original software. The 
 
 `dist/assets/nucleo/eye-2.svg` and `chevron-right.svg` are the free Nucleo Core outline exports from [Eye](https://nucleoapp.com/icon/eye) and [Chevron Right](https://nucleoapp.com/icon/chevron-right). Copyright © Nucleo. Used under the [Nucleo license](https://nucleoapp.com/license). The original 32px assets have 2px strokes and are displayed at 16px for a 1px stroke.
 
+`dist/assets/nucleo/trash-3.svg` is the free Nucleo Core outline export from [Trash](https://nucleoapp.com/icon/trash). Copyright © Nucleo. Used under the [Nucleo license](https://nucleoapp.com/license). The original 32px asset has 2px strokes and is displayed at 16px for a 1px stroke.
+
 `dist/assets/nucleo/square-grid.svg` is the free Nucleo Core outline export from [Square Grid](https://nucleoapp.com/icon/square-grid), customized to a 1px stroke and displayed at its native 32px size. Copyright © Nucleo. Used under the [Nucleo license](https://nucleoapp.com/license).
 
 ## Subway data

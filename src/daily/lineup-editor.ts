@@ -1,6 +1,7 @@
 import { gameName } from "../game-names.js";
 import { feedCatalog, lineupLink } from "./lineup.js";
 import { writeClipboard } from "../share.js";
+import { setActionLabel } from "../action-control.js";
 
 const name = (id: string) =>
   gameName(feedCatalog.find((game) => game.id === id)!.label);
@@ -135,6 +136,20 @@ export function openLineupEditor(
         // The feed always has at least one game.
         remove.disabled = draft.length === 1;
         row.append(up, down, remove);
+        for (const [control, icon] of [
+          [up, "up"],
+          [down, "down"],
+          [remove, "remove"],
+        ] as const) {
+          const label = control.getAttribute("aria-label")!;
+          control.id = `lineup-${id}-${icon}`;
+          setActionLabel(
+            control,
+            icon === "remove" ? "Remove" : `Move ${icon}`,
+            icon,
+          );
+          control.setAttribute("aria-label", label);
+        }
         return row;
       }),
     );
