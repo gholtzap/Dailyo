@@ -27,6 +27,7 @@ import { playCrownsFinish } from "./crowns-motion.js";
 import { playPathFinish } from "./path-motion.js";
 import { playWordGrid, snapshotSwap } from "./word-grid-motion.js";
 import { playBalanceFinish } from "./balance-motion.js";
+import { snapshotHive, playHiveMove, playHiveLetter } from "./hive-motion.js";
 import { popGuessLetter, revealGuess } from "./wordguess-motion.js";
 import { balanceConflicts, formatSolveTime } from "./boards/balance.js";
 import {
@@ -112,7 +113,6 @@ function showGuessTurn() {
 let hiveOrder: string[] = [];
 let hiveFound = "";
 let hiveStale = false;
-let hiveShuffled = false;
 // Set when the accepted-guess list could not load for the last check.
 let listFailed = false;
 let wordList: Promise<Set<string>> | null = null;
@@ -1059,15 +1059,19 @@ function typeHive(key: string) {
         : base;
   hiveStale = false;
   if (next === draft) return;
+  const added = next.length > draft.length;
   draft = next;
   hiveFound = "";
   paintDraft();
+  if (added) playHiveLetter(quiz, key.toUpperCase());
 }
 function submitHive() {
   if (puzzle.kind !== "hive" || state.phase !== "playing" || hiveStale) return;
   if (!draft) return;
   const word = draft;
+  const before = snapshotHive(quiz);
   const next = stepBoard(puzzle, state, { type: "word", word });
+  const accepted = next.values.length > state.values.length;
   if (next.values.length > state.values.length) {
     draft = "";
     hiveFound = word;
@@ -1077,9 +1081,11 @@ function submitHive() {
   }
   if (next === state) draw();
   else act({ type: "word", word });
+  if (accepted) playHiveMove(quiz, before, "word", usesAllLetters(word));
 }
 function shuffleHive() {
   if (puzzle.kind !== "hive" || state.phase !== "playing") return;
+  const positions = snapshotHive(quiz);
   const before = hiveOrder.join("");
   do
     for (let i = hiveOrder.length - 1; i > 0; i--) {
@@ -1087,8 +1093,8 @@ function shuffleHive() {
       [hiveOrder[i], hiveOrder[j]] = [hiveOrder[j], hiveOrder[i]];
     }
   while (hiveOrder.join("") === before);
-  hiveShuffled = true;
   draw();
+  playHiveMove(quiz, positions, "shuffle");
 }
 function hiveMeter() {
   if (puzzle.kind !== "hive") throw new Error("Wrong board");
@@ -1185,8 +1191,6 @@ function drawHive() {
   const board = el("div", undefined, "puzzle-grid hive-board");
   board.setAttribute("role", "group");
   board.setAttribute("aria-label", "Letters");
-  board.classList.toggle("is-shuffled", hiveShuffled);
-  hiveShuffled = false;
   [current.center, ...hiveOrder].forEach((letter, slot) => {
     const place = el("div", undefined, "hive-slot");
     place.dataset.slot = String(slot);
@@ -1211,14 +1215,24 @@ function drawHive() {
     control.onmousedown = (e) => e.preventDefault();
     controls.append(control);
   }
-  section.append(hiveMeter(), entry, status, board, controls);
-  section.append(
-    hiveWordList(
-      found,
-      `${found.length} ${found.length === 1 ? "word" : "words"}`,
-      "found",
-    ),
+  const tray = el("details", undefined, "hive-found");
+  tray.open =
+    quiz.querySelector<HTMLDetailsElement>(".hive-found")?.open ?? false;
+  const summary = el("summary");
+  summary.append(
+    el("span", `${found.length} ${found.length === 1 ? "word" : "words"}`),
   );
+  if (found.length)
+    summary.append(el("span", capitalize(found.at(-1)!), "hive-latest"));
+  const disclosure = el("span", undefined, "action-glyph");
+  disclosure.dataset.icon = "skip";
+  disclosure.setAttribute("aria-hidden", "true");
+  summary.append(disclosure);
+  const foundWords = hiveWordList(found, "Found words", "found");
+  foundWords.querySelector("h3")?.remove();
+  foundWords.setAttribute("aria-label", "Found words");
+  tray.append(summary, foundWords);
+  section.append(hiveMeter(), tray, entry, status, board, controls);
   hiveFound = "";
   return section;
 }
@@ -1381,7 +1395,10 @@ function draw() {
   );
   title.id = "puzzle-title";
   title.tabIndex = -1;
-  if ((puzzleModes || puzzle.kind === "wordguess") && state.phase === "playing")
+  if (
+    (puzzleModes || puzzle.kind === "wordguess" || puzzle.kind === "hive") &&
+    state.phase === "playing"
+  )
     title.className = "screen-reader-only";
   const resultBelowBoard =
     (puzzle.kind === "sudoku" || puzzle.kind === "balance") &&
