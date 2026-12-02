@@ -114,7 +114,7 @@ try {
   assert.equal(await shown.count(), 1);
   assert.notEqual(await shown.getAttribute("title"), first);
   await moving.close();
-  // A new player's feed is Word guess, Groups, then Letter hive; Edit games chooses and orders
+  // A new player's feed is Word guess, Groups, Letter hive, then Oddfish; Edit games chooses and orders
   // the day's games, and the choice is kept for the next visit.
   const chooser = await b.newPage({ viewport: { width: 390, height: 844 } });
   await chooser.goto(`${base}/daily/`);
@@ -127,7 +127,7 @@ try {
     .locator(".wordguess-key")
     .first()
     .waitFor();
-  assert.equal(await chooser.locator("#feed-progress").textContent(), "1 of 3");
+  assert.equal(await chooser.locator("#feed-progress").textContent(), "1 of 4");
   assert.equal(await showing(), "wordguess");
   await chooser
     .getByRole("button", { name: "Edit games", exact: true })
@@ -138,14 +138,14 @@ try {
   await editor.waitFor({ state: "detached" });
   assert.equal(
     await chooser.locator("#feed-progress").textContent(),
-    "1 of 3",
+    "1 of 4",
     "Closing without Save keeps the current games",
   );
   await chooser
     .getByRole("button", { name: "Edit games", exact: true })
     .click();
   await editor.getByRole("button", { name: "Add Flags", exact: true }).click();
-  for (let i = 0; i < 3; i++)
+  for (let i = 0; i < 4; i++)
     await editor
       .getByRole("button", { name: "Move Flags up", exact: true })
       .click();
@@ -154,12 +154,13 @@ try {
     "Word guess",
     "Groups",
     "Letter hive",
+    "Oddfish",
   ]);
   await editor.getByRole("button", { name: "Save", exact: true }).click();
   await chooser
     .locator("#feed-game iframe[title=flagrot]:not(.feed-loading)")
     .waitFor();
-  assert.equal(await chooser.locator("#feed-progress").textContent(), "1 of 4");
+  assert.equal(await chooser.locator("#feed-progress").textContent(), "1 of 5");
   await chooser.reload();
   await chooser
     .locator("#feed-game iframe[title=flagrot]:not(.feed-loading)")
@@ -167,7 +168,7 @@ try {
   await chooser
     .getByRole("button", { name: "Edit games", exact: true })
     .click();
-  for (const game of ["Word guess", "Groups", "Letter hive"])
+  for (const game of ["Word guess", "Groups", "Letter hive", "Oddfish"])
     await editor
       .getByRole("button", { name: `Remove ${game}`, exact: true })
       .click();

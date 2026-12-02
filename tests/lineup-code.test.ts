@@ -54,7 +54,7 @@ test("all games and large ranks round trip without Number precision loss", () =>
       assert.deepEqual(decodeLineup(encodeLineup(queue)), queue);
     }
   }
-  assert.ok(encodeLineup([...lineupLinkIds].reverse()).length <= 15);
+  assert.ok(encodeLineup([...lineupLinkIds].reverse()).length <= 16);
 });
 
 test("invalid codes and invalid queues cannot silently become another queue", () => {
@@ -68,7 +68,7 @@ test("invalid codes and invalid queues cannot silently become another queue", ()
     "%41",
     " N",
     "N\n",
-    "_".repeat(15),
+    "_".repeat(16),
     "A".repeat(100000),
   ])
     assert.equal(decodeLineup(code), null);

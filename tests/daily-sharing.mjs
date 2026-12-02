@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { chromium } from "playwright";
 import { checkPage } from "lintapple";
-import { base, collectErrors } from "./browser-helpers.mjs";
+import { base, collectErrors, useLineup } from "./browser-helpers.mjs";
 import { ciWidths } from "./ci-parts.mjs";
 import { makeBoard } from "../dist/games/board-factory.js";
 
@@ -23,6 +23,7 @@ try {
         hasTouch: width === 390,
       });
       const page = await context.newPage();
+      await useLineup(page, ["wordguess", "groups", "hive"]);
       page.setDefaultTimeout(10000);
       await page.clock.install({ time: new Date(`${day}T17:00:00Z`) });
       await context.addInitScript(() => {

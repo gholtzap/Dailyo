@@ -16,6 +16,108 @@ const policy = JSON.parse(await fs.readFile("ui-policy.json", "utf8"));
 const browser = await chromium.launch();
 const receipts = [];
 
+async function verifyDefault(viewport, colorScheme) {
+  const context = await browser.newContext({
+    viewport,
+    colorScheme,
+    reducedMotion: "reduce",
+    hasTouch: viewport.width === 390,
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  const errors = collectErrors(page);
+  const reports = [];
+  const ids = ["wordguess", "groups", "hive", "rare"];
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text) => {
+          window.sharedDefault = text;
+        },
+      },
+    });
+  });
+  await page.clock.setFixedTime(new Date("2026-12-03T17:00:00Z"));
+  await page.goto(base + "/");
+  for (const [index, id] of ids.entries()) {
+    await page.locator(`iframe[title="${id}"]:not(.feed-loading)`).waitFor();
+    assert.equal(
+      await page.locator("#feed-progress").innerText(),
+      `${index + 1} of 4`,
+    );
+    if (id !== "rare")
+      await page
+        .getByRole("button", { name: "Skip game", exact: true })
+        .click();
+  }
+  const rare = page.frameLocator('iframe[title="rare"]');
+  const inspect = async (name) => {
+    const child = page.frames().find((frame) => frame.url().includes("/rare/"));
+    for (const target of [page, ...(child ? [child] : [])]) {
+      const report = await checkPage(target, policy);
+      reports.push({ name, url: target.url(), ...report });
+      assert.deepEqual(
+        report.findings.filter((finding) => finding.status !== "unresolved"),
+        [],
+      );
+    }
+    await page.screenshot({
+      path: `${out}/${viewport.width}-${colorScheme}-default-${name}.png`,
+    });
+  };
+  await rare.getByRole("button", { name: "Start dive", exact: true }).waitFor();
+  await inspect("ready");
+  await page.reload();
+  await rare.getByRole("button", { name: "Start dive", exact: true }).click();
+  await rare
+    .getByRole("textbox", { name: "Your answer", exact: true })
+    .fill("draft");
+  await page.reload();
+  assert.equal(
+    await rare
+      .getByRole("textbox", { name: "Your answer", exact: true })
+      .inputValue(),
+    "draft",
+  );
+  await inspect("playing");
+  for (let index = 0; index < 7; index++) {
+    await rare.getByRole("button", { name: "Pass", exact: true }).click();
+    if (index === 0) await inspect("feedback");
+    await rare
+      .getByRole("button", {
+        name: index === 6 ? "Surface" : "Dive deeper",
+        exact: true,
+      })
+      .click();
+  }
+  await rare.locator(".rare-final-score").waitFor();
+  await inspect("complete");
+  await page.getByRole("button", { name: "See recap", exact: true }).click();
+  await page.locator("#feed-recap").waitFor();
+  assert.deepEqual(await page.locator("#feed-results li").allTextContents(), [
+    "Word guessSkipped",
+    "GroupsSkipped",
+    "Letter hiveSkipped",
+    "Oddfish0/700",
+  ]);
+  await page.locator("#feed-copy").click();
+  await page
+    .locator("#feed-copy-status")
+    .filter({ hasText: "Copied" })
+    .waitFor();
+  assert.ok(
+    (await page.evaluate(() => window.sharedDefault)).startsWith(
+      lineupLink(ids) + "\n",
+    ),
+  );
+  await inspect("recap");
+  await page.reload();
+  await page.locator("#feed-recap").waitFor();
+  assert.deepEqual(errors, []);
+  await context.close();
+  return { ids, reports, errors };
+}
+
 async function verifyRecipient(viewport, colorScheme, link) {
   const context = await browser.newContext({ viewport, colorScheme });
   const page = await context.newPage();
@@ -143,6 +245,7 @@ try {
     { width: 1440, height: 1000 },
   ].filter((v) => ciWidths([390, 1440]).includes(v.width)))
     for (const colorScheme of ["light", "dark"]) {
+      const defaults = await verifyDefault(viewport, colorScheme);
       const context = await browser.newContext({
         viewport,
         colorScheme,
@@ -169,7 +272,7 @@ try {
         .locator(".wordguess-key")
         .first()
         .waitFor();
-      assert.equal(await page.locator("#feed-progress").innerText(), "1 of 3");
+      assert.equal(await page.locator("#feed-progress").innerText(), "1 of 4");
       await page
         .getByRole("button", { name: "Edit games", exact: true })
         .press("Enter");
@@ -178,9 +281,10 @@ try {
         "Word guess",
         "Groups",
         "Letter hive",
+        "Oddfish",
       ]);
       // Removing the penultimate game must retain focus inside the modal.
-      for (const name of ["Word guess", "Groups"])
+      for (const name of ["Word guess", "Groups", "Oddfish"])
         await editor
           .getByRole("button", { name: `Remove ${name}`, exact: true })
           .press("Enter");
@@ -554,6 +658,13 @@ try {
       await page
         .getByRole("button", { name: "Skip game", exact: true })
         .press("Enter");
+      await page
+        .frameLocator('iframe[title="rare"]')
+        .getByRole("button", { name: "Start dive", exact: true })
+        .waitFor();
+      await page
+        .getByRole("button", { name: "Skip game", exact: true })
+        .press("Enter");
       await page.locator("#feed-recap").waitFor();
       const result = page
         .locator("#feed-results li")
@@ -597,9 +708,8 @@ try {
         .getByRole("button", { name: "Undo skip", exact: true })
         .press("Enter");
       await page
-        .frameLocator('iframe[title="hive"]')
-        .locator(".hive-cell")
-        .first()
+        .frameLocator('iframe[title="rare"]')
+        .getByRole("button", { name: "Start dive", exact: true })
         .waitFor();
       await page
         .getByRole("button", { name: "Skip game", exact: true })
@@ -616,6 +726,7 @@ try {
         viewport,
         colorScheme,
         chosen,
+        defaults,
         progress: "3 of 5",
         errors,
         reports: [minimumReport, editorReport, resumed, recapReport],

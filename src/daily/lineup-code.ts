@@ -27,6 +27,7 @@ export const lineupLinkIds = [
   "ladderrot",
   "train",
   "borderrot",
+  "rare",
 ] as const;
 
 const alphabet =
