@@ -54,3 +54,36 @@ export function playCrosswordFinish(
   }
   playRoundVerdict(root, last);
 }
+
+/** Filled clues get a neutral sweep: filling a word never promises correctness. */
+export function playCrosswordEntry(
+  root: ParentNode,
+  before: string[],
+  after: string[],
+  clues: { cells: number[] }[],
+  index: number,
+) {
+  if (!revealMotionAllowed()) return;
+  const completed = clues.filter(
+    (c) => c.cells.every((i) => after[i]) && !c.cells.every((i) => before[i]),
+  );
+  const cells = completed.length
+    ? [...new Set(completed.flatMap((c) => c.cells))]
+    : [index];
+  cells.forEach((i, n) =>
+    root
+      .querySelector(`[data-cell="${i}"]`)
+      ?.animate(
+        [{ scale: "1" }, { scale: "1.07", offset: 0.4 }, { scale: "1" }],
+        {
+          delay: completed.length
+            ? (n * designDuration("--duration-fast")) / 2
+            : 0,
+          duration: designDuration(
+            completed.length ? "--duration-pop" : "--duration-enter",
+          ),
+          easing: designValue("--ease-out"),
+        },
+      ),
+  );
+}

@@ -1480,6 +1480,10 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .puzzle-input[readonly] { background: var(--success-surface); }
 .puzzle-entry:has(.puzzle-input[readonly]) .puzzle-number { color: var(--success-ink); }
 .puzzle-number { position: absolute; top: var(--space-2); left: var(--space-2); font-size: var(--font-size-12); color: var(--muted); pointer-events: none; }
+/* Letter cells need their own content box; ordinary text-field padding can
+   leave only a sliver of space inside a phone-sized crossword square. */
+.crossword-grid input.puzzle-input { padding: var(--space-3) var(--space-1) var(--space-1); line-height: var(--leading-1); }
+.crossword-grid .puzzle-number { top: var(--space-1); left: var(--space-1); line-height: var(--leading-1); }
 /* Check marks a wrong letter until that square changes; a fresh Check shakes it. */
 .puzzle-input.is-wrong { background: var(--candy-red); border-color: var(--error); color: var(--error-ink); }
 .puzzle-input.is-wrong.is-fresh { animation: answer-shake var(--duration-feedback) var(--ease-out); }
@@ -2256,3 +2260,9 @@ input.rare-ocean-input::placeholder { color: var(--ocean-mist); }
 .site-more-links a[href="/rare/"]::before { mask: none; background: url('/assets/oddfish/submarine.webp') center / contain no-repeat; }
 
 .rare-notice:not(:empty) { padding: var(--space-2); border-radius: var(--radius-control); background: var(--ocean-ink); }
+
+.puzzle-clue.is-filled:not([aria-pressed=true]) { color: var(--muted); background: var(--well); box-shadow: inset 0 0 0 var(--stroke-1) var(--line-strong); }
+.puzzle-clue.is-filled { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: var(--space-1); }
+
+.crossword-active-clue { min-height: var(--space-20); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); }
+.crossword-clue-copy { display: flex; flex-direction: column; }

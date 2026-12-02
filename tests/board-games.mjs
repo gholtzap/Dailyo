@@ -176,13 +176,16 @@ try {
         await page.waitForFunction(() => document.activeElement?.id === "help");
         const puzzle = makeBoard(game.id, day);
         if (puzzle.kind === "crossword") {
-          const activeClue = page.locator("#crossword-active-clue");
+          const activeClue = page.locator(
+            "#crossword-active-clue .crossword-clue-copy",
+          );
           const down = puzzle.clues.find((c) => c.direction === "Down");
           const across = puzzle.clues.find((c) => c.direction === "Across");
           const choose = (clue) =>
             page.getByRole("button", {
               name: `${clue.number}. ${clue.text}`,
               exact: true,
+              includeHidden: true,
             });
           const expectWord = async (clue, cell) => {
             assert.equal(
@@ -240,6 +243,10 @@ try {
             );
             await page.setViewportSize(viewport);
           }
+          if (viewport.width === 390)
+            await page
+              .getByRole("button", { name: "All clues", exact: true })
+              .click();
           await choose(down).click();
           await expectWord(down, 0);
           await page.keyboard.press(puzzle.solution[0]);

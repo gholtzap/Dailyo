@@ -21,6 +21,8 @@ import {
 } from "../daily/bridge.js";
 import { roundVerdict, type RoundTone } from "./round-verdict.js";
 import { playGroupsMotion, snapshotTiles } from "./groups-motion.js";
+import { crosswordKeyboard } from "./crossword-keyboard.js";
+import { playCrosswordEntry } from "./crossword-motion.js";
 import { playCrosswordFinish } from "./crossword-motion.js";
 import { playSudokuFinish } from "./sudoku-motion.js";
 import { playCrownsFinish } from "./crowns-motion.js";
@@ -308,6 +310,13 @@ function act(action: BoardAction, deferDraw = false) {
     quiz
       .querySelector<HTMLElement>("#puzzle-title")
       ?.focus({ preventScroll: true });
+  if (
+    !ended &&
+    puzzle.kind === "crossword" &&
+    action.type === "input" &&
+    action.value
+  )
+    playCrosswordEntry(quiz, prior, state.values, puzzle.clues, action.index);
   if (ended && puzzle.kind === "crossword")
     playCrosswordFinish(quiz, prior, state.phase === "solved");
   if (puzzle.kind === "wordgrid" && (swap || ended))
@@ -659,6 +668,53 @@ function selectCrosswordCell(
   crosswordSelection = { clue: next, cell };
   updateCrosswordSelection();
 }
+// Typing advances within a clue, then to the next unfinished clue. Next always
+// cycles; deletion clears the square, or steps back when it is already empty.
+// These synchronous selection changes never validate a partially filled word.
+function enterCrosswordKey(key: string) {
+  if (puzzle.kind !== "crossword" || state.phase !== "playing") return;
+  const current = puzzle;
+  const clue = currentCrosswordClue();
+  let cell = crosswordSelection.cell;
+  const nextClue = () => {
+    if (puzzle.kind !== "crossword") return;
+    const start = crosswordSelection.clue;
+    const candidates = Array.from(
+      { length: current.clues.length },
+      (_, i) => (start + i + 1) % current.clues.length,
+    );
+    const index =
+      candidates.find((i) =>
+        current.clues[i].cells.some((c) => !state.values[c]),
+      ) ?? candidates[0];
+    const next = current.clues[index];
+    crosswordSelection = {
+      clue: index,
+      cell: next.cells.find((c) => !state.values[c]) ?? next.cells[0],
+    };
+  };
+  if (key === "Enter") nextClue();
+  else if (key === "Backspace") {
+    if (!state.values[cell])
+      cell = clue.cells[Math.max(0, clue.cells.indexOf(cell) - 1)];
+    crosswordSelection.cell = cell;
+    act({ type: "input", index: cell, value: "" });
+  } else if (/^[a-zA-Z]$/.test(key)) {
+    act({ type: "input", index: cell, value: key });
+    if (state.phase !== "playing") return;
+    const remaining =
+      clue.cells
+        .slice(clue.cells.indexOf(cell) + 1)
+        .find((c) => !state.values[c]) ??
+      clue.cells.find((c) => !state.values[c]);
+    if (remaining !== undefined) crosswordSelection.cell = remaining;
+    else nextClue();
+  } else return;
+  updateCrosswordSelection();
+  quiz
+    .querySelector<HTMLElement>(`[data-cell="${crosswordSelection.cell}"]`)
+    ?.focus({ preventScroll: true });
+}
 function updateCrosswordSelection() {
   if (puzzle.kind !== "crossword" || state.phase !== "playing") return;
   const clue = currentCrosswordClue();
@@ -668,10 +724,16 @@ function updateCrosswordSelection() {
     input.classList.toggle("is-current-cell", cell === crosswordSelection.cell);
   });
   quiz.querySelectorAll<HTMLElement>("[data-clue]").forEach((button) => {
+    const index = Number(button.dataset.clue);
     button.setAttribute(
       "aria-pressed",
-      String(Number(button.dataset.clue) === crosswordSelection.clue),
+      String(index === crosswordSelection.clue),
     );
+    const filled =
+      puzzle.kind === "crossword" &&
+      puzzle.clues[index].cells.every((i) => Boolean(state.values[i]));
+    button.classList.toggle("is-filled", filled);
+    button.setAttribute("aria-description", filled ? "Filled" : "Unfinished");
   });
   const active = quiz.querySelector("#crossword-active-clue");
   if (active) {
@@ -686,7 +748,25 @@ function crosswordActiveClue() {
   const active = el("div", undefined, "crossword-active-clue");
   active.id = "crossword-active-clue";
   active.setAttribute("aria-live", "polite");
-  active.append(el("strong"), el("span"));
+  const copy = el("div", undefined, "crossword-clue-copy");
+  copy.append(el("strong"), el("span"));
+  const expanded =
+    quiz.querySelector(".crossword-clues")?.classList.contains("is-expanded") ??
+    false;
+  const toggle = button(
+    "All clues",
+    () => {
+      const open =
+        quiz
+          .querySelector(".crossword-clues")
+          ?.classList.toggle("is-expanded") ?? false;
+      toggle.setAttribute("aria-expanded", String(open));
+    },
+    "secondary crossword-clues-toggle",
+  );
+  toggle.setAttribute("aria-expanded", String(expanded));
+  toggle.setAttribute("aria-controls", "crossword-clue-list");
+  active.append(copy, toggle);
   return active;
 }
 function drawCrossword() {
@@ -709,6 +789,7 @@ function drawCrossword() {
     const input = el("input", undefined, "puzzle-input");
     input.type = "text";
     input.maxLength = 1;
+    input.inputMode = "none";
     input.autocomplete = "off";
     input.autocapitalize = "characters";
     input.spellcheck = false;
@@ -733,13 +814,9 @@ function drawCrossword() {
         input.value = state.values[i];
         return;
       }
-      const clue = currentCrosswordClue();
-      act({ type: "input", index: i, value });
-      if (value && state.phase === "playing") {
-        const next = clue.cells[clue.cells.indexOf(i) + 1];
-        if (next !== undefined)
-          quiz.querySelector<HTMLElement>(`[data-cell="${next}"]`)?.focus();
-      }
+      crosswordSelection.cell = i;
+      if (value) enterCrosswordKey(value);
+      else act({ type: "input", index: i, value: "" });
     };
     square.append(input);
     if (current.numbers[i])
@@ -1461,7 +1538,23 @@ function draw() {
     outcome.append(...resultRows());
     boardContent.push(outcome);
   }
-  if (crosswordLayout) boardContent.push(crosswordClues());
+  if (crosswordLayout) {
+    if (state.phase === "playing")
+      boardContent.push(crosswordKeyboard(enterCrosswordKey));
+    const drawer = el("div", undefined, "crossword-clues");
+    const expanded =
+      quiz
+        .querySelector(".crossword-clues")
+        ?.classList.contains("is-expanded") ?? false;
+    drawer.classList.toggle(
+      "is-expanded",
+      expanded || state.phase !== "playing",
+    );
+    const clues = crosswordClues();
+    clues.id = "crossword-clue-list";
+    drawer.append(clues);
+    boardContent.push(drawer);
+  }
   if (
     state.notice &&
     puzzle.kind !== "groups" &&
@@ -1678,6 +1771,18 @@ quiz.addEventListener("keydown", (e) => {
   const cell = (e.target as HTMLElement).closest<HTMLElement>("[data-cell]");
   if (!cell) return;
   const i = Number(cell.dataset.cell);
+  if (
+    puzzle.kind === "crossword" &&
+    state.phase === "playing" &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    (/^[a-zA-Z]$/.test(e.key) || e.key === "Backspace" || e.key === "Enter")
+  ) {
+    e.preventDefault();
+    enterCrosswordKey(e.key);
+    return;
+  }
   const delta = {
     ArrowRight: 1,
     ArrowLeft: -1,
