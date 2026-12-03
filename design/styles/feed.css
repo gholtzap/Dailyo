@@ -711,6 +711,12 @@ body:has(.feed-actions[hidden]) .rush-controls {
   margin: calc(var(--space-4) * -1) 0 0;
   color: var(--muted);
 }
+#feed-streak {
+  order: 2;
+  margin: var(--space-2) 0 0;
+  color: var(--streak);
+  font-weight: var(--font-weight-bold);
+}
 #feed-results {
   order: 3;
   text-align: left;
