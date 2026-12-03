@@ -142,6 +142,24 @@ try {
     );
     assert.equal((await found.boundingBox()).height, tileHeight);
     assert.equal(await actionsTop(), top, "Solving a group moved the actions");
+    // Shuffle reorders the tiles in play and keeps the player's selection.
+    const order = () =>
+      page.$$eval(".groups-grid .group-word", (t) =>
+        t.map((b) => b.textContent),
+      );
+    const unshuffled = await order();
+    await tile(groups.groups[1].words[0]).click();
+    await page.getByRole("button", { name: "Shuffle", exact: true }).click();
+    const shuffled = await order();
+    assert.notDeepEqual(shuffled, unshuffled);
+    assert.deepEqual([...shuffled].sort(), [...unshuffled].sort());
+    assert.equal(
+      await tile(groups.groups[1].words[0]).getAttribute("aria-pressed"),
+      "true",
+    );
+    assert.equal(await found.count(), 1);
+    assert.equal(await actionsTop(), top, "Shuffling moved the actions");
+    await deselect.click();
     const remaining = groups.groups.slice(1);
     for (let guess = 0; guess < 4; guess++) {
       for (const word of [

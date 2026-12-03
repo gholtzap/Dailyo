@@ -1516,6 +1516,8 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .puzzle-found[data-outcome="missed"] p { color: var(--muted); }
 /* Decorative copies of tiles flying into a group's bar; they remove themselves. */
 .groups-grid { position: relative; }
+.groups-actions { flex-wrap: nowrap; }
+.groups-actions button { flex: 1 1 0; min-width: 0; padding-inline: var(--space-2); white-space: nowrap; font-size: var(--font-size-13); }
 .groups-flight { position: absolute; inset: 0; pointer-events: none; }
 .puzzle-cell.groups-flight-tile { position: absolute; opacity: 0; animation: none; }
 .puzzle-input.is-given { background: var(--well); color: var(--muted); }
