@@ -1998,6 +1998,12 @@ body[data-game=maprot] :is(.game-help-dialog, .rot-map-dialog) {
 .action-glyph[data-icon=remove] { mask-image: url('/assets/nucleo/trash-3.svg'); }
 .lineup-list .action-control:last-child .game-tooltip { left: auto; right: 0; }
 .action-control:has(> #feed-skip) .game-tooltip { left: auto; right: 0; }
+/* Touch screens have no hover tooltip, and a lone chevron reads as "Next". Name Skip. */
+@media (hover: none) {
+  .action-control > button[data-action-icon=skip] { flex-direction: row-reverse; gap: var(--space-1); padding-inline: var(--space-4) var(--space-3); }
+  .action-control > button[data-action-icon=skip] > .screen-reader-only { position: static; width: auto; height: auto; margin: 0; opacity: 1; overflow: visible; clip: auto; clip-path: none; white-space: nowrap; }
+  .action-control:has(> button[data-action-icon=skip]) .game-tooltip { display: none; }
+}
 
 /* Prices keeps the package and estimate above mobile browser controls. */
 :root[data-daily-feed] body[data-game=pricerot] > .main { padding: var(--space-3) var(--space-4); }
