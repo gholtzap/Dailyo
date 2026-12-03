@@ -55,6 +55,44 @@ export function readProgress(day: string, version: string): DailyProgress {
   }
 }
 
+// Consecutive days with at least one Daily mix game completed. Kept apart
+// from the dated saves, which are pruned after 90 days.
+const streakKey = "dailyo:streak:v1";
+type Streak = { day: string; count: number };
+const previousDay = (day: string) =>
+  new Date(Date.parse(`${day}T00:00:00Z`) - 86_400_000)
+    .toISOString()
+    .slice(0, 10);
+
+function storedStreak(): Streak | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem(streakKey) ?? "null");
+    return typeof saved?.day === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(saved.day) &&
+      Number.isSafeInteger(saved.count) &&
+      saved.count > 0
+      ? { day: saved.day, count: saved.count }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The streak including `day`, or 0 when nothing was completed that day. */
+export function readStreak(day: string) {
+  const saved = storedStreak();
+  return saved?.day === day ? saved.count : 0;
+}
+
+export function recordStreak(day: string) {
+  const saved = storedStreak();
+  if (saved?.day === day) return;
+  const count = saved?.day === previousDay(day) ? saved.count + 1 : 1;
+  try {
+    localStorage.setItem(streakKey, JSON.stringify({ day, count }));
+  } catch {}
+}
+
 export function saveProgress(
   day: string,
   version: string,

@@ -36,6 +36,17 @@ try {
           },
         });
       });
+      // Four days in a row before today: finishing a game today makes five.
+      await context.addInitScript(() => {
+        if (
+          location.pathname === "/" &&
+          !localStorage.getItem("dailyo:streak:v1")
+        )
+          localStorage.setItem(
+            "dailyo:streak:v1",
+            JSON.stringify({ day: "2026-11-30", count: 4 }),
+          );
+      });
       const errors = collectErrors(page);
       const reports = [];
       const act = (locator) => locator[width === 390 ? "tap" : "click"]();
@@ -174,9 +185,13 @@ try {
       const text = await copy();
       assert.match(
         text,
-        /^https:\/\/trainrot\.vercel\.app\/#\S+\nDec 1, 2026\n\n🟥 Word guess · Answer revealed\n🟩 Groups · Solved in 0:\d\d · 1 mistake\n🟥 Letter hive · 0 points$/,
+        /^https:\/\/trainrot\.vercel\.app\/#\S+\nDec 1, 2026\n5-day streak\n\n🟥 Word guess · Answer revealed\n🟩 Groups · Solved in 0:\d\d · 1 mistake\n🟥 Letter hive · 0 points$/,
       );
       assert.ok(!text.includes(makeBoard("wordguess", day).answer));
+      assert.equal(
+        await page.locator("#feed-streak").innerText(),
+        "5-day streak",
+      );
       assert.equal(
         await page.locator('#feed-results li[data-state="failed"]').count(),
         2,

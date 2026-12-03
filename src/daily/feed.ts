@@ -2,6 +2,8 @@ import { setActionLabel } from "../action-control.js";
 import { enableDatasetCache } from "../data.js";
 import {
   readProgress,
+  readStreak,
+  recordStreak,
   saveProgress,
   unchanged,
   type DailyProgress,
@@ -227,6 +229,9 @@ function showGame(position: number) {
     score.classList.toggle("result-score", completed > 0);
     $("#feed-summary").textContent =
       `games completed${completed < games.length ? ` · ${games.length - completed} skipped` : ""}`;
+    const streak = $("#feed-streak");
+    streak.textContent = streakText();
+    streak.hidden = !streak.textContent;
     const rows = games.map(({ id, label }) => {
       const li = document.createElement("li");
       const name = document.createElement("span"),
@@ -341,9 +346,10 @@ window.addEventListener("message", (event: MessageEvent<DailyMessage>) => {
     delete savedProgress[game.id];
     saveProgress(day, version, savedProgress);
   }
-  if (reported === "complete")
+  if (reported === "complete") {
     results.set(game.id, typeof result === "string" ? result : "Played");
-  else results.delete(game.id);
+    recordStreak(day);
+  } else results.delete(game.id);
   if (phase === "loading") {
     if (reported === "complete" || skipped.has(game.id)) {
       showGame(index + 1);
@@ -401,6 +407,12 @@ replay.onclick = () => {
   showGame(0);
 };
 
+// One day is not yet a streak.
+function streakText() {
+  const days = readStreak(day);
+  return days > 1 ? `${days}-day streak` : "";
+}
+
 function recapText() {
   const rows = games.map(({ id, label }) => {
     const result = recapResult(id, results.get(id));
@@ -409,6 +421,7 @@ function recapText() {
   return [
     lineupLink(games.map(({ id }) => id)),
     recapDate.format(new Date(`${day}T00:00:00Z`)),
+    ...(streakText() ? [streakText()] : []),
     "",
     ...rows,
   ].join("\n");
