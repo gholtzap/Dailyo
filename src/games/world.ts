@@ -400,16 +400,18 @@ function draw() {
         : `Question ${s.total + (selected === null ? 1 : 0)}`,
     ),
     answered =
-      mode === "daily" ? s.index + (selected !== null ? 1 : 0) : s.total,
-    score = make(
-      "p",
-      mode === "daily"
-        ? `${s.answers.slice(0, answered).filter((v, i) => v === dailyDeck()[i].id).length} correct`
-        : `${s.correct} correct`,
-    );
+      mode === "daily" ? s.index + (selected !== null ? 1 : 0) : s.total;
   if (mode !== "daily") head.append(counter);
-  // A score appears once there is an answer to count.
-  if (rushRound === null && answered > 0) head.append(score);
+  // A score appears once there is an answer to count. Rush keeps its own.
+  if (rushRound === null && answered > 0)
+    head.append(
+      make(
+        "p",
+        mode === "daily"
+          ? `${s.answers.slice(0, answered).filter((v, i) => v === dailyDeck()[i].id).length} correct`
+          : `${s.correct} correct`,
+      ),
+    );
   showGameProgress(
     rushRound === null && head.childElementCount ? head : undefined,
   );
