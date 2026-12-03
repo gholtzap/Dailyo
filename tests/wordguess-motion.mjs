@@ -82,9 +82,11 @@ try {
         assert.ok(
           Math.abs(geometry[2][0].width / geometry[2][1].width - 1.5) < 0.02,
         );
-        assert.equal(geometry[0][0].height, 58);
+        // Phones get taller keys; wider screens grow the board instead.
+        const keyHeight = width === 390 ? 58 : 50;
+        assert.equal(geometry[0][0].height, keyHeight);
         assert.ok(
-          geometry[2][0].y + 58 <= 844,
+          geometry[2][0].y + keyHeight <= 844,
           "all three rows fit the opening phone viewport",
         );
         assert.equal(

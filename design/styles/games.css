@@ -1510,6 +1510,13 @@ body[data-game=balance] > .main.puzzle-main {
 @media (max-width: breakpoint(mobile)) {
   .wordguess-keys { margin-top: var(--space-4); margin-inline: calc(-1 * var(--space-3)); }
 }
+/* Wider screens grow the board and keep the keyboard near its width, so the
+   guesses lead and the keys stay within reach of each other. */
+@media (min-width: breakpoint(mobile)) {
+  .wordguess-grid { --wordguess-grid-width: 304px; }
+  .wordguess-keys .wordguess-key { --wordguess-key-height: 50px; }
+  .wordguess-keys { --wordguess-keys-width: 500px; width: min(100%, var(--wordguess-keys-width)); margin-inline: auto; }
+}
 
 /* Letter hive: rank, the word being made, the seven hexagons, controls and
    found words in one column. Six letters ring the centre one; each sits one
