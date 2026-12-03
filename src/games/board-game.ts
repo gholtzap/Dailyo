@@ -113,6 +113,9 @@ let hiveOrder: string[] = [];
 let hiveFound = "";
 let hiveStale = false;
 let hiveShuffled = false;
+// Groups: the on-screen order of the tiles still in play. Shuffling changes
+// only this view; the saved puzzle keeps its own order.
+let groupsOrder: number[] = [];
 // Set when the accepted-guess list could not load for the last check.
 let listFailed = false;
 let wordList: Promise<Set<string>> | null = null;
@@ -231,6 +234,7 @@ function load() {
   )
     draft = raw.draft;
   if (puzzle.kind === "hive") hiveOrder = [...puzzle.outer];
+  groupsOrder = puzzle.kind === "groups" ? puzzle.items.map((_, i) => i) : [];
   save();
 }
 function save() {
@@ -633,7 +637,8 @@ function drawGroups() {
     solved.append(el("h3", group.name), words);
     grid.append(solved);
   }
-  current.items.forEach((word, i) => {
+  groupsOrder.forEach((i) => {
+    const word = current.items[i];
     if (bars.some((g) => current.groups[g].words.includes(word))) return;
     const b = button(
       label(word),
@@ -1101,6 +1106,19 @@ function shuffleHive() {
   hiveShuffled = true;
   draw();
 }
+function shuffleGroups() {
+  if (puzzle.kind !== "groups" || state.phase !== "playing") return;
+  const before = groupsOrder.join();
+  do
+    for (let i = groupsOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [groupsOrder[i], groupsOrder[j]] = [groupsOrder[j], groupsOrder[i]];
+    }
+  while (groupsOrder.join() === before);
+  const tiles = snapshotTiles(quiz);
+  draw();
+  playGroupsMotion(quiz, tiles, null);
+}
 function hiveMeter() {
   if (puzzle.kind !== "hive") throw new Error("Wrong board");
   const score = hiveScore(state.values);
@@ -1492,7 +1510,8 @@ function draw() {
         "primary",
       );
       submit.disabled = state.selected.length !== 4;
-      actions.append(submit);
+      actions.classList.add("groups-actions");
+      actions.append(submit, button("Shuffle", shuffleGroups));
     }
     const undo =
       puzzle.kind === "wordguess" || puzzle.kind === "hive"
