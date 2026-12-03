@@ -284,7 +284,9 @@ try {
       await page.evaluate(() =>
         document.dispatchEvent(new Event("visibilitychange")),
       );
-      assert.match(await page.locator(".round-head").innerText(), /0 correct/);
+      // The new day's set has no score until its first answer.
+      await page.locator(".choice:not(:disabled)").first().waitFor();
+      assert.equal(await page.locator(".round-head").count(), 0);
       assert.equal(
         await dots.nth(0).getAttribute("aria-label"),
         "Question 1: current",
@@ -404,10 +406,7 @@ try {
         previous,
         { timeout: 3000 },
       );
-      assert.match(
-        await midnight.locator(".round-head").innerText(),
-        /0 correct/,
-      );
+      assert.equal(await midnight.locator(".round-head").count(), 0);
       assert.equal(await midnight.locator("#answer-feedback").count(), 0);
       await midnight.close();
     }

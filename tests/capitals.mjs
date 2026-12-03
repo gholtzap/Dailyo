@@ -158,7 +158,11 @@ try {
     assert.equal(await difficulty.inputValue(), "easy");
     assert.match(await page.locator(".round-head").innerText(), /6 correct/);
     await difficulty.selectOption("hard");
-    assert.match(await page.locator(".round-head").innerText(), /0 correct/);
+    // A fresh set has nothing to score yet, so only the question number shows.
+    assert.equal(
+      (await page.locator(".round-head").innerText()).trim(),
+      "Question 1",
+    );
     shown = "";
     for (let i = 0; i < 3; i++) {
       const item = await nextCountry(shown);

@@ -399,17 +399,20 @@ function draw() {
         ? `Question ${s.index + 1} of ${roundCount}`
         : `Question ${s.total + (selected === null ? 1 : 0)}`,
     ),
+    answered =
+      mode === "daily" ? s.index + (selected !== null ? 1 : 0) : s.total,
     score = make(
       "p",
-      rushRound !== null
-        ? ""
-        : mode === "daily"
-          ? `${s.answers.slice(0, s.index + (selected !== null ? 1 : 0)).filter((v, i) => v === dailyDeck()[i].id).length} correct`
-          : `${s.correct} correct`,
+      mode === "daily"
+        ? `${s.answers.slice(0, answered).filter((v, i) => v === dailyDeck()[i].id).length} correct`
+        : `${s.correct} correct`,
     );
   if (mode !== "daily") head.append(counter);
-  head.append(score);
-  showGameProgress(rushRound === null ? head : undefined);
+  // A score appears once there is an answer to count.
+  if (rushRound === null && answered > 0) head.append(score);
+  showGameProgress(
+    rushRound === null && head.childElementCount ? head : undefined,
+  );
   const prompt = make("div", undefined, "prompt");
   prompt.id = "question-title";
   prompt.tabIndex = -1;
