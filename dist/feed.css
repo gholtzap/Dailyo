@@ -342,10 +342,13 @@
     padding-inline: 0;
   }
 }
-.daily-feed:not(.rush-feed):has(iframe[title=zoomrot]:not([hidden])) > :is(.feed-body, .feed-actions) {
+/* A Close-up clue is a magnified crop; a wider card only enlarges the blur. */
+.daily-feed:has(iframe[title=zoomrot]:not([hidden])) > :is(.feed-body, .feed-actions, .rush-controls) {
   --feed-body-closeup-width: 520px;
   max-width: var(--feed-body-closeup-width);
 }
+/* At this width the game paints its compact page; the Rush header matches it. */
+.rush-feed:has(iframe[title=zoomrot]:not([hidden])) .feed-actions { background: var(--paper); }
 .daily-feed:not(.rush-feed):has(iframe:is([title=skyrot], [title=skylinerot]):not([hidden])) > :is(.feed-body, .feed-actions) {
   max-width: var(--layout-city-photo);
 }
