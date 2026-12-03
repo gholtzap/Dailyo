@@ -333,6 +333,15 @@
   border: 0;
   box-shadow: 0 var(--lip-large) 0 var(--panel-lip), var(--shadow-drop);
 }
+/* On wider screens, Edit games and Skip line up with the game card's edges
+   instead of the window's corners. */
+@media (min-width: 700px) {
+  .daily-feed:not(.rush-feed) > .feed-actions {
+    width: min(var(--layout-playfield), calc(100% - var(--control-size-large)));
+    margin: calc(var(--space-8) * -1 + var(--space-4)) auto var(--space-6);
+    padding-inline: 0;
+  }
+}
 .daily-feed:not(.rush-feed):has(iframe[title=zoomrot]:not([hidden])) > :is(.feed-body, .feed-actions) {
   --feed-body-closeup-width: 520px;
   max-width: var(--feed-body-closeup-width);
