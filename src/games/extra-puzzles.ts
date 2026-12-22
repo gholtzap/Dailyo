@@ -154,25 +154,22 @@ export function initialExtra(game: string, puzzle: ExtraPuzzle): ExtraState {
   return state;
 }
 
+// Removes the last accepted step, so the saved move list stays replayable.
+export function undoLadder(state: ExtraState): ExtraState {
+  if (state.phase !== "playing" || state.path.length < 2) return state;
+  return {
+    ...state,
+    moves: state.moves.slice(0, -1),
+    path: state.path.slice(0, -1),
+  };
+}
+
 export function stepExtra(
   game: string,
   puzzle: ExtraPuzzle,
   state: ExtraState,
   move: JsonValue,
 ): ExtraState {
-  // Undo removes the last accepted step, so the saved move list remains replayable.
-  if (
-    puzzle.game === "ladderrot" &&
-    state.phase === "playing" &&
-    move === "undo"
-  ) {
-    if (state.path.length < 2) return state;
-    return {
-      ...state,
-      moves: state.moves.slice(0, -1),
-      path: state.path.slice(0, -1),
-    };
-  }
   if (state.phase !== "playing" || state.moves.length >= moveLimit)
     return state;
   if (typeof move !== "string" && move !== null) return state;

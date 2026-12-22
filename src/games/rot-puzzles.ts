@@ -127,6 +127,13 @@ export const shapePool = (
   difficulty: PracticeDifficulty = "standard",
 ) => data.items.filter(([, level]) => shapeLevels[difficulty].includes(level));
 
+/** The city's name, with its country when another city shares the name. */
+export function cityName([city, country]: Place, places: Place[]) {
+  return places.filter(([name]) => name === city).length > 1
+    ? `${city}, ${country}`
+    : city;
+}
+
 export function preparePuzzles(kind: string, raw: JsonValue): RotData {
   if (kind === "shaperot") return prepareShapes(raw);
   if (kind === "maprot") {

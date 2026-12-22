@@ -10,9 +10,10 @@ import {
   extraPuzzle,
   initialExtra,
   stepExtra,
+  undoLadder,
   replayExtra,
 } from "../src/games/extra-puzzles.js";
-import { makeSet, preparePuzzles } from "../src/games/rot-puzzles.js";
+import { cityName, makeSet, preparePuzzles } from "../src/games/rot-puzzles.js";
 import {
   visualSet,
   prepareVisual,
@@ -78,26 +79,51 @@ test("ladder undo restores a replayable prefix, including at the move limit", ()
   assert.equal(puzzle.game, "ladderrot");
   if (puzzle.game !== "ladderrot") return;
   const initial = initialExtra("ladderrot", puzzle);
-  assert.equal(stepExtra("ladderrot", puzzle, initial, "undo"), initial);
+  assert.equal(undoLadder(initial), initial);
   const advanced = stepExtra("ladderrot", puzzle, initial, puzzle.solution[1]);
-  const undone = stepExtra("ladderrot", puzzle, advanced, "undo");
+  const undone = undoLadder(advanced);
   assert.deepEqual(undone, initial);
   assert.deepEqual(replayExtra("ladderrot", puzzle, undone.moves), initial);
-  assert.equal(
-    stepExtra("ladderrot", puzzle, { ...advanced, phase: "complete" }, "undo")
-      .phase,
-    "complete",
-  );
+  const complete = { ...advanced, phase: "complete" as const };
+  assert.equal(undoLadder(complete), complete);
   const limited = { ...advanced, moves: Array(100).fill(puzzle.solution[1]) };
-  assert.equal(
-    stepExtra("ladderrot", puzzle, limited, "undo").moves.length,
-    99,
-  );
+  assert.equal(undoLadder(limited).moves.length, 99);
   let finished = initial;
   for (const word of puzzle.solution.slice(1))
     finished = stepExtra("ladderrot", puzzle, finished, word);
   assert.equal(finished.score, puzzle.solution.length - 1);
   assert.deepEqual(replayExtra("ladderrot", puzzle, finished.moves), finished);
+});
+
+test("the word UNDO is a ladder step, never a command", () => {
+  const prepared = prepareExtra(
+    "ladderrot",
+    data("ladderrot"),
+    data("ladder-words"),
+  );
+  const daily = extraPuzzle("ladderrot", prepared, "2026-11-17");
+  if (daily.game !== "ladderrot") throw new Error("Expected a ladder");
+  const puzzle = { ...daily, start: "into", goal: "undy" };
+  const unto = stepExtra(
+    "ladderrot",
+    puzzle,
+    initialExtra("ladderrot", puzzle),
+    "unto",
+  );
+  const undo = stepExtra("ladderrot", puzzle, unto, "undo");
+  assert.deepEqual(undo.path, ["into", "unto", "undo"]);
+  assert.deepEqual(replayExtra("ladderrot", puzzle, undo.moves), undo);
+  assert.equal(stepExtra("ladderrot", puzzle, undo, "undo"), undo);
+});
+
+test("a city question names the country when two cities share a name", () => {
+  const atlas = preparePuzzles("maprot", data("maprot"));
+  if (atlas.kind !== "maprot") throw new Error("Expected the atlas");
+  const names = atlas.items.map((place) => cityName(place, atlas.items));
+  assert.ok(names.includes("St. Petersburg, United States"));
+  assert.ok(names.includes("St. Petersburg, Russia"));
+  assert.ok(names.includes("Astana"));
+  assert.equal(new Set(names).size, names.length);
 });
 
 test("difficulty preferences safely default and isolate existing practice saves", () => {
