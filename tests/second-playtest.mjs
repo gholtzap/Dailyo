@@ -61,11 +61,11 @@ async function inspect(page, name) {
 }
 const orderRows = Array.from({ length: 5 }, (_, i) => ({
   id: `measure-${i}`,
-  name: i === 4 ? "Space missions by launch year" : "SI prefixes",
+  name: i > 2 ? "Space missions by launch year" : "SI prefixes",
   source: "https://example.test/fixture",
-  unit: i === 4 ? "CE" : "multiplier",
+  unit: i === 4 ? "CE" : i === 3 ? "year" : "multiplier",
   items:
-    i === 4
+    i > 2
       ? [
           { id: "sputnik", name: "Sputnik", value: 1957 },
           { id: "apollo", name: "Apollo", value: 1969 },
@@ -186,6 +186,9 @@ try {
         if (q.item.unit === "CE") {
           assert.match(text, /1957 CE/);
           assert.doesNotMatch(text, /1,957/);
+        } else if (q.item.unit === "year") {
+          assert.match(text, /\b1957\b/);
+          assert.doesNotMatch(text, /1,957|1957 year/);
         } else assert.match(text, /micro\s+0\.000001 multiplier/);
         await inspect(page, `precise-values-${sizeName}-${index}`);
         await page

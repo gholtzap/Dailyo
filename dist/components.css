@@ -1477,6 +1477,8 @@ body:has(dialog[open]) .puzzle-tooltip { display: none; }
 .word-grid.is-revealed .puzzle-cell { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 var(--stroke-1) var(--line); }
 .puzzle-entry { position: relative; }
 .puzzle-input { display: block; width: 100%; min-width: 0; aspect-ratio: 1; padding: var(--space-2); text-align: center; font: inherit; font-size: var(--font-size-20); font-weight: var(--font-weight-black); color: var(--ink); background: var(--surface-raised); border: 0; border-radius: var(--radius-control); box-shadow: 0 var(--lip-small) 0 var(--plate-lip), var(--shadow-gloss); }
+/* One letter needs the whole cell; the general input padding would cut wide letters. */
+input.puzzle-input { padding: 0; }
 .puzzle-input[readonly] { background: var(--success-surface); }
 .puzzle-entry:has(.puzzle-input[readonly]) .puzzle-number { color: var(--success-ink); }
 .puzzle-number { position: absolute; top: var(--space-2); left: var(--space-2); font-size: var(--font-size-12); color: var(--muted); pointer-events: none; }
