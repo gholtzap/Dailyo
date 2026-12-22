@@ -209,6 +209,20 @@ try {
             );
           };
           await expectWord(across, 0);
+          const widest = await page
+            .locator(".crossword-grid .puzzle-input")
+            .first()
+            .evaluate((input) => {
+              const previous = input.value;
+              input.value = "W";
+              const widths = [input.scrollWidth, input.clientWidth];
+              input.value = previous;
+              return widths;
+            });
+          assert.ok(
+            widest[0] <= widest[1],
+            `A crossword cell must fit the letter W: ${widest}`,
+          );
           await page.evaluate(() => scrollTo(0, 0));
           const check = await page
             .getByRole("button", { name: "Check answers" })

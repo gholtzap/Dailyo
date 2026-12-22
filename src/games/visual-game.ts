@@ -335,10 +335,11 @@ function formatOrderValue(value: number, unit?: string) {
     value !== 0 && Math.abs(value) < 0.001
       ? { maximumSignificantDigits: 3 }
       : { maximumFractionDigits: 3 };
-  return value.toLocaleString("en-US", {
+  const number = value.toLocaleString("en-US", {
     ...precision,
-    useGrouping: unit !== "CE",
+    useGrouping: unit !== "CE" && unit !== "year",
   });
+  return !unit || unit === "year" ? number : `${number} ${unit}`;
 }
 function reveal(q: VisualQuestion, a: VisualAnswer, review = false) {
   const content = el("div", undefined, "visual-reveal");
@@ -554,9 +555,7 @@ function orderResult(
         numeric &&
         Number(numeric[1]!.replaceAll(",", "")) === item.value &&
         numeric[2] === q.item.unit;
-      return sameValue
-        ? ""
-        : `${formatOrderValue(item.value, q.item.unit)}${q.item.unit ? ` ${q.item.unit}` : ""}`;
+      return sameValue ? "" : formatOrderValue(item.value, q.item.unit);
     }),
   );
   if (q.item.explanation) content.append(el("p", q.item.explanation));
