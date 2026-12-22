@@ -25,6 +25,7 @@ type Content = (HTMLElement | SVGElement | null)[];
 import { showGameProgress } from "./help.js";
 import {
   borderGraph,
+  cityName,
   EARTH_RADIUS_KM,
   makeSet,
   newSession,
@@ -350,10 +351,11 @@ function drawMap(
   recap = false,
 ): Content {
   const [city, country, lon, lat] = question;
-  const heading = element(
-    "h2",
-    reviewing ? `${city}, ${country}` : `Find ${city}`,
-  );
+  const atlas = data as Extract<RotData, { kind: "maprot" }>;
+  const title = reviewing
+    ? `${city}, ${country}`
+    : `Find ${cityName(question, atlas.items)}`;
+  const heading = element("h2", title);
   const map = svg("svg", {
     viewBox: "0 0 360 180",
     class: reviewing ? "rot-map rot-reviewing" : "rot-map rot-picking",
@@ -367,7 +369,7 @@ function drawMap(
   geography.id = `city-geography-${++mapSequence}`;
   geography.append(
     svg("path", {
-      d: (data as Extract<RotData, { kind: "maprot" }>).land,
+      d: atlas.land,
       class: "rot-land",
       "fill-rule": "evenodd",
     }),
@@ -460,7 +462,7 @@ function drawMap(
   dialog.setAttribute("aria-label", reviewing ? "Map answer" : "Find the city");
   const header = element("div", undefined, "rot-map-dialog-heading");
   header.append(
-    element("h2", reviewing ? `${city}, ${country}` : `Find ${city}`),
+    element("h2", title),
     button("Close", () => dialog.close()),
   );
   dialog.append(header);

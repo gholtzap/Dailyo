@@ -178,6 +178,13 @@ try {
         );
       } else {
         const input = page.getByLabel("Your guess");
+        await input.fill("   ");
+        await input.press("Enter");
+        assert.equal(await heading.innerText(), "Clue 1 of 5");
+        assert.equal(
+          await page.locator(".rot-feedback").first().innerText(),
+          "Enter a guess.",
+        );
         await page.getByRole("button", { name: "Next clue" }).click();
         await page.reload();
         await input.waitFor();

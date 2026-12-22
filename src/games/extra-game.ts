@@ -42,6 +42,7 @@ import {
   moveLimit,
   replayExtra,
   stepExtra,
+  undoLadder,
   nextPracticePuzzle,
 } from "./extra-puzzles.js";
 
@@ -154,6 +155,18 @@ function move(value: ExtraMove) {
   return true;
 }
 
+function undo() {
+  if (resetDay() && mode === "daily") {
+    draw();
+    return;
+  }
+  const session = sessions[mode];
+  session.state = undoLadder(session.state);
+  save(session);
+  draw();
+  quiz.querySelector("input")?.focus();
+}
+
 function form(
   labelText: string,
   submit: string,
@@ -206,7 +219,9 @@ function form(
   form.append(label, input, check);
   form.onsubmit = (event) => {
     event.preventDefault();
-    if (!move(parse(input))) feedback.textContent = invalid;
+    // An empty move reveals the next clue, which only its own button may do.
+    const value = parse(input);
+    if (value === "" || !move(value)) feedback.textContent = invalid;
   };
   return form;
 }
@@ -231,7 +246,7 @@ function drawPlaying({ puzzle, state }: ExtraSession): HTMLElement[] {
       "extra-metric",
     );
     if (state.path.length > 1 && rushRound === null)
-      actions.append(button("Undo last word", () => move("undo")));
+      actions.append(button("Undo last word", undo));
     actions.append(
       button("Show solution", () => move(null), "secondary reveal-answer"),
     );
