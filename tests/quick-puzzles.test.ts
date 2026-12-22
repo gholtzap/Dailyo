@@ -11,6 +11,7 @@ import {
   numberDeck,
   type NumberStep,
 } from "../src/games/quick-puzzles.js";
+import { hiveWords } from "../src/games/boards/hive-data.js";
 
 test("accepted anagrams validate the dictionary and retain the preferred reveal", () => {
   const puzzle = anagramDeck.find((p) => p.answers.includes("STARE"))!;
@@ -54,6 +55,26 @@ test("anagrams use five or six letters, accept alternate words and never open so
     }
   }
   assert.deepEqual(anagramPuzzle("test", 7), anagramPuzzle("test", 7));
+});
+
+test("six-letter anagrams accept every word that Letter Hive accepts", () => {
+  const words = new Map<string, string[]>();
+  for (const word of hiveWords) {
+    const key = [...word.toUpperCase()].sort().join("");
+    words.set(key, [...(words.get(key) ?? []), word.toUpperCase()]);
+  }
+  const missing = anagramDeck
+    .filter((p) => p.letters.length === 6)
+    .flatMap((p) =>
+      (words.get([...p.letters].sort().join("")) ?? []).filter(
+        (word) => !p.answers.includes(word),
+      ),
+    );
+  assert.deepEqual(missing, []);
+  const mental = anagramDeck.find((p) => p.answers.includes("MENTAL"))!;
+  assert.equal(mental.answers[0], "MENTAL", "The revealed answer stays");
+  assert.ok(mental.answers.includes("LAMENT"));
+  assert.ok(mental.answers.includes("MANTLE"));
 });
 
 test("every easy Number target has a legal exact solution using every number once", () => {

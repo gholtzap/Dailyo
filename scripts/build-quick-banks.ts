@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { shuffle } from "../src/daily/puzzles.js";
 import { wordguessAnswers } from "../src/games/boards/wordguess-answers.js";
-import { legacyHiveWords as hiveWords } from "../src/games/boards/hive-data.js";
+import { hiveWords, legacyHiveWords } from "../src/games/boards/hive-data.js";
 import type {
   AnagramPuzzle,
   NumberPuzzle,
@@ -10,18 +10,28 @@ import type {
 } from "../src/games/quick-puzzles.js";
 const groups = new Map<string, string[]>();
 for (const word of new Set(
-  [...wordguessAnswers, ...hiveWords].map((w) => w.toUpperCase()),
+  [...wordguessAnswers, ...legacyHiveWords].map((w) => w.toUpperCase()),
 )) {
   if (!/^[A-Z]{5,6}$/.test(word) || new Set(word).size < 3) continue;
   const key = [...word].sort().join("");
   if (!groups.has(key)) groups.set(key, []);
   groups.get(key)!.push(word);
 }
+// Later words only add accepted answers, so the seeded puzzles stay the same.
+// Five-letter puzzles add theirs from Word guess's list when they load.
+const accepted = new Map<string, string[]>();
+for (const word of new Set(hiveWords.map((w) => w.toUpperCase()))) {
+  if (word.length !== 6) continue;
+  const key = [...word].sort().join("");
+  accepted.set(key, [...(accepted.get(key) ?? []), word]);
+}
 /** Existing reviewed SCOWL/ENABLE words; every listed anagram is accepted. */
 export const anagramDeck: AnagramPuzzle[] = [...groups]
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([key, words]) => {
-    const answers = words.sort();
+    const answers = [
+      ...new Set([...words.sort(), ...(accepted.get(key) ?? []).sort()]),
+    ];
     let letters = [...key];
     for (let i = 0; i < 100; i++) {
       letters = shuffle([...key], `anagram:letters:v1:${key}:${i}`);

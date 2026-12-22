@@ -10,7 +10,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "O", "R", "B", "D", "A"],
-    answers: ["ABROAD"],
+    answers: ["ABROAD", "ABOARD"],
   },
   { kind: "anagram", letters: ["A", "E", "A", "B", "T"], answers: ["ABATE"] },
   { kind: "anagram", letters: ["L", "N", "B", "A", "A"], answers: ["BANAL"] },
@@ -38,7 +38,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "V", "E", "C", "A", "T"],
-    answers: ["CAVEAT"],
+    answers: ["CAVEAT", "VACATE"],
   },
   {
     kind: "anagram",
@@ -134,7 +134,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["I", "F", "A", "A", "R", "F"],
-    answers: ["AFFAIR"],
+    answers: ["AFFAIR", "RAFFIA"],
   },
   { kind: "anagram", letters: ["L", "A", "A", "T", "F"], answers: ["FATAL"] },
   { kind: "anagram", letters: ["A", "A", "U", "N", "F"], answers: ["FAUNA"] },
@@ -160,7 +160,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "A", "I", "L", "M", "N"],
-    answers: ["ANIMAL"],
+    answers: ["ANIMAL", "LAMINA", "MANILA"],
   },
   { kind: "anagram", letters: ["I", "A", "V", "L", "A"], answers: ["AVAIL"] },
   { kind: "anagram", letters: ["M", "N", "A", "I", "A"], answers: ["MANIA"] },
@@ -190,7 +190,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "A", "N", "U", "M", "L"],
-    answers: ["MANUAL"],
+    answers: ["MANUAL", "ALUMNA"],
   },
   { kind: "anagram", letters: ["A", "M", "R", "A", "L"], answers: ["ALARM"] },
   {
@@ -281,13 +281,13 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "R", "B", "D", "K", "A"],
-    answers: ["BARKED"],
+    answers: ["BARKED", "BRAKED", "DEBARK"],
   },
   { kind: "anagram", letters: ["A", "D", "B", "E", "L"], answers: ["BLADE"] },
   {
     kind: "anagram",
     letters: ["M", "L", "B", "A", "E", "D"],
-    answers: ["BLAMED"],
+    answers: ["BLAMED", "AMBLED", "BEDLAM", "LAMBED"],
   },
   {
     kind: "anagram",
@@ -332,7 +332,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "L", "E", "B", "E", "A"],
-    answers: ["ENABLE"],
+    answers: ["ENABLE", "BALEEN"],
   },
   {
     kind: "anagram",
@@ -370,13 +370,13 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "H", "B", "T", "R", "A"],
-    answers: ["BREATH"],
+    answers: ["BREATH", "BATHER"],
   },
   { kind: "anagram", letters: ["B", "A", "H", "T", "E"], answers: ["BATHE"] },
   {
     kind: "anagram",
     letters: ["B", "L", "I", "E", "A", "L"],
-    answers: ["LIABLE"],
+    answers: ["LIABLE", "LABILE"],
   },
   {
     kind: "anagram",
@@ -408,7 +408,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["B", "E", "L", "N", "A", "U"],
-    answers: ["UNABLE"],
+    answers: ["UNABLE", "NEBULA"],
   },
   { kind: "anagram", letters: ["A", "R", "B", "E", "L"], answers: ["BLARE"] },
   {
@@ -424,7 +424,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["B", "L", "E", "R", "A", "Y"],
-    answers: ["BARELY"],
+    answers: ["BARELY", "BARLEY", "BLEARY"],
   },
   {
     kind: "anagram",
@@ -434,7 +434,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "E", "T", "A", "B", "L"],
-    answers: ["BATTLE"],
+    answers: ["BATTLE", "TABLET"],
   },
   { kind: "anagram", letters: ["A", "Z", "B", "E", "L"], answers: ["BLAZE"] },
   { kind: "anagram", letters: ["E", "B", "M", "A", "R"], answers: ["AMBER"] },
@@ -447,7 +447,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["B", "Y", "R", "A", "E", "N"],
-    answers: ["NEARBY"],
+    answers: ["NEARBY", "BARNEY"],
   },
   { kind: "anagram", letters: ["B", "O", "E", "V", "A"], answers: ["ABOVE"] },
   { kind: "anagram", letters: ["A", "E", "B", "R", "S"], answers: ["SABER"] },
@@ -489,7 +489,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["R", "Y", "B", "A", "I", "N"],
-    answers: ["BINARY"],
+    answers: ["BINARY", "BRAINY"],
   },
   { kind: "anagram", letters: ["A", "I", "S", "B", "N"], answers: ["BASIN"] },
   { kind: "anagram", letters: ["I", "S", "S", "A", "B"], answers: ["BASIS"] },
@@ -604,7 +604,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["K", "L", "E", "A", "D", "C"],
-    answers: ["LACKED"],
+    answers: ["LACKED", "CALKED"],
   },
   {
     kind: "anagram",
@@ -635,7 +635,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "C", "A", "D", "R", "T"],
-    answers: ["TRACED"],
+    answers: ["TRACED", "CARTED", "CRATED", "REDACT"],
   },
   {
     kind: "anagram",
@@ -724,7 +724,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "M", "I", "A", "E", "C"],
-    answers: ["CINEMA"],
+    answers: ["CINEMA", "ANEMIC", "ICEMAN"],
   },
   {
     kind: "anagram",
@@ -750,12 +750,12 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["K", "A", "T", "C", "E", "R"],
-    answers: ["RACKET"],
+    answers: ["RACKET", "TACKER"],
   },
   {
     kind: "anagram",
     letters: ["L", "C", "E", "A", "L", "R"],
-    answers: ["CALLER", "RECALL"],
+    answers: ["CALLER", "RECALL", "CELLAR"],
   },
   { kind: "anagram", letters: ["C", "A", "E", "M", "L"], answers: ["CAMEL"] },
   {
@@ -845,7 +845,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["C", "R", "I", "G", "N", "A"],
-    answers: ["CARING", "RACING"],
+    answers: ["CARING", "RACING", "ARCING"],
   },
   {
     kind: "anagram",
@@ -914,7 +914,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["C", "T", "O", "I", "N", "A"],
-    answers: ["ACTION"],
+    answers: ["ACTION", "CATION"],
   },
   { kind: "anagram", letters: ["N", "A", "P", "I", "C"], answers: ["PANIC"] },
   { kind: "anagram", letters: ["I", "C", "N", "A", "T"], answers: ["ANTIC"] },
@@ -975,7 +975,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "N", "O", "C", "T", "A"],
-    answers: ["CANNOT"],
+    answers: ["CANNOT", "CANTON"],
   },
   { kind: "anagram", letters: ["N", "N", "C", "Y", "A"], answers: ["CANNY"] },
   { kind: "anagram", letters: ["R", "C", "N", "O", "A"], answers: ["ACORN"] },
@@ -1019,12 +1019,12 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "E", "D", "D", "I", "L"],
-    answers: ["DIALED"],
+    answers: ["DIALED", "LADDIE"],
   },
   {
     kind: "anagram",
     letters: ["A", "N", "L", "E", "D", "D"],
-    answers: ["LANDED"],
+    answers: ["LANDED", "DANDLE"],
   },
   {
     kind: "anagram",
@@ -1034,7 +1034,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["L", "D", "R", "A", "D", "E"],
-    answers: ["LADDER"],
+    answers: ["LADDER", "LARDED"],
   },
   {
     kind: "anagram",
@@ -1044,7 +1044,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["D", "M", "E", "A", "N", "D"],
-    answers: ["DEMAND"],
+    answers: ["DEMAND", "MADDEN"],
   },
   {
     kind: "anagram",
@@ -1054,7 +1054,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["D", "R", "D", "T", "E", "A"],
-    answers: ["TRADED"],
+    answers: ["TRADED", "DARTED"],
   },
   { kind: "anagram", letters: ["E", "T", "D", "A", "D"], answers: ["DATED"] },
   { kind: "anagram", letters: ["A", "W", "D", "D", "E"], answers: ["WADED"] },
@@ -1072,7 +1072,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["D", "R", "F", "A", "E", "E"],
-    answers: ["FEARED"],
+    answers: ["FEARED", "DEAFER"],
   },
   {
     kind: "anagram",
@@ -1097,7 +1097,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "L", "A", "E", "N", "D"],
-    answers: ["LEANED"],
+    answers: ["LEANED", "LEADEN"],
   },
   {
     kind: "anagram",
@@ -1107,18 +1107,18 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "A", "N", "E", "D", "R"],
-    answers: ["EARNED"],
+    answers: ["EARNED", "ENDEAR", "NEARED"],
   },
   {
     kind: "anagram",
     letters: ["R", "R", "E", "E", "D", "A"],
-    answers: ["READER", "REREAD"],
+    answers: ["READER", "REREAD", "DEARER", "REARED"],
   },
   { kind: "anagram", letters: ["E", "A", "D", "V", "E"], answers: ["EVADE"] },
   {
     kind: "anagram",
     letters: ["A", "L", "F", "D", "I", "E"],
-    answers: ["FAILED"],
+    answers: ["FAILED", "AFIELD"],
   },
   {
     kind: "anagram",
@@ -1139,14 +1139,14 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["G", "E", "N", "A", "R", "D"],
-    answers: ["DANGER", "GARDEN", "RANGED"],
+    answers: ["DANGER", "GARDEN", "RANGED", "GANDER"],
   },
   { kind: "anagram", letters: ["A", "D", "P", "E", "G"], answers: ["PAGED"] },
   { kind: "anagram", letters: ["E", "G", "R", "A", "D"], answers: ["GRADE"] },
   {
     kind: "anagram",
     letters: ["E", "D", "R", "R", "A", "G"],
-    answers: ["REGARD"],
+    answers: ["REGARD", "GRADER"],
   },
   {
     kind: "anagram",
@@ -1161,7 +1161,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "H", "L", "D", "E", "T"],
-    answers: ["HALTED"],
+    answers: ["HALTED", "LATHED"],
   },
   {
     kind: "anagram",
@@ -1177,7 +1177,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["H", "E", "R", "D", "T", "A"],
-    answers: ["HATRED", "THREAD"],
+    answers: ["HATRED", "THREAD", "DEARTH"],
   },
   { kind: "anagram", letters: ["D", "E", "H", "S", "A"], answers: ["SHADE"] },
   {
@@ -1190,17 +1190,17 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["I", "A", "L", "D", "E", "M"],
-    answers: ["MAILED"],
+    answers: ["MAILED", "MEDIAL"],
   },
   {
     kind: "anagram",
     letters: ["D", "N", "E", "L", "I", "A"],
-    answers: ["NAILED"],
+    answers: ["NAILED", "DENIAL"],
   },
   {
     kind: "anagram",
     letters: ["I", "E", "A", "D", "T", "L"],
-    answers: ["DETAIL"],
+    answers: ["DETAIL", "DILATE", "TAILED"],
   },
   {
     kind: "anagram",
@@ -1269,7 +1269,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["D", "L", "O", "E", "R", "A"],
-    answers: ["LOADER"],
+    answers: ["LOADER", "ORDEAL", "RELOAD"],
   },
   {
     kind: "anagram",
@@ -1305,7 +1305,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "M", "A", "N", "D", "O"],
-    answers: ["MOANED"],
+    answers: ["MOANED", "DAEMON"],
   },
   {
     kind: "anagram",
@@ -1325,17 +1325,17 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["O", "D", "A", "N", "E", "T"],
-    answers: ["DONATE"],
+    answers: ["DONATE", "ATONED"],
   },
   {
     kind: "anagram",
     letters: ["E", "P", "D", "N", "P", "A"],
-    answers: ["APPEND"],
+    answers: ["APPEND", "NAPPED"],
   },
   {
     kind: "anagram",
     letters: ["T", "N", "A", "D", "P", "E"],
-    answers: ["PEDANT"],
+    answers: ["PEDANT", "PANTED"],
   },
   {
     kind: "anagram",
@@ -1345,7 +1345,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "E", "N", "A", "D", "R"],
-    answers: ["RANTED"],
+    answers: ["RANTED", "ARDENT"],
   },
   {
     kind: "anagram",
@@ -1355,7 +1355,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "A", "D", "R", "N", "W"],
-    answers: ["WANDER", "WARNED"],
+    answers: ["WANDER", "WARNED", "WARDEN"],
   },
   { kind: "anagram", letters: ["N", "E", "S", "A", "D"], answers: ["SEDAN"] },
   {
@@ -1395,7 +1395,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["R", "R", "W", "A", "D", "E"],
-    answers: ["REWARD"],
+    answers: ["REWARD", "DRAWER", "REDRAW", "WARDER", "WARRED"],
   },
   {
     kind: "anagram",
@@ -1611,7 +1611,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "V", "R", "E", "L", "A"],
-    answers: ["REVEAL"],
+    answers: ["REVEAL", "LEAVER"],
   },
   {
     kind: "anagram",
@@ -1622,12 +1622,12 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "E", "E", "R", "M", "A"],
-    answers: ["RENAME"],
+    answers: ["RENAME", "MEANER"],
   },
   {
     kind: "anagram",
     letters: ["A", "R", "N", "E", "R", "E"],
-    answers: ["NEARER"],
+    answers: ["NEARER", "EARNER"],
   },
   { kind: "anagram", letters: ["E", "T", "N", "A", "E"], answers: ["EATEN"] },
   {
@@ -1680,7 +1680,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["R", "A", "F", "E", "R", "M"],
-    answers: ["FARMER"],
+    answers: ["FARMER", "FRAMER"],
   },
   { kind: "anagram", letters: ["R", "S", "F", "A", "E"], answers: ["SAFER"] },
   { kind: "anagram", letters: ["F", "E", "T", "R", "A"], answers: ["AFTER"] },
@@ -1697,7 +1697,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["I", "G", "N", "R", "A", "E"],
-    answers: ["REGAIN"],
+    answers: ["REGAIN", "GAINER"],
   },
   {
     kind: "anagram",
@@ -1709,7 +1709,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "L", "M", "G", "A", "E"],
-    answers: ["MANGLE"],
+    answers: ["MANGLE", "LEGMAN"],
   },
   {
     kind: "anagram",
@@ -1834,7 +1834,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "E", "H", "T", "A", "R"],
-    answers: ["THREAT"],
+    answers: ["THREAT", "HATTER"],
   },
   { kind: "anagram", letters: ["S", "E", "H", "T", "A"], answers: ["HASTE"] },
   { kind: "anagram", letters: ["V", "A", "E", "S", "H"], answers: ["SHAVE"] },
@@ -1868,14 +1868,14 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "N", "E", "I", "M", "R"],
-    answers: ["REMAIN"],
+    answers: ["REMAIN", "AIRMEN", "MARINE"],
   },
   { kind: "anagram", letters: ["E", "A", "I", "Z", "M"], answers: ["MAIZE"] },
   { kind: "anagram", letters: ["N", "I", "E", "A", "N"], answers: ["INANE"] },
   {
     kind: "anagram",
     letters: ["R", "I", "A", "T", "N", "E"],
-    answers: ["RETAIN"],
+    answers: ["RETAIN", "RETINA"],
   },
   {
     kind: "anagram",
@@ -1886,7 +1886,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["P", "R", "I", "A", "E", "R"],
-    answers: ["REPAIR"],
+    answers: ["REPAIR", "RAPIER"],
   },
   {
     kind: "anagram",
@@ -1958,12 +1958,12 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "L", "M", "T", "E", "N"],
-    answers: ["MENTAL"],
+    answers: ["MENTAL", "LAMENT", "MANTEL", "MANTLE"],
   },
   {
     kind: "anagram",
     letters: ["Y", "N", "L", "E", "A", "M"],
-    answers: ["NAMELY"],
+    answers: ["NAMELY", "LAYMEN", "MEANLY"],
   },
   {
     kind: "anagram",
@@ -1982,13 +1982,13 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "E", "L", "P", "N", "T"],
-    answers: ["PLANET"],
+    answers: ["PLANET", "PLATEN"],
   },
   { kind: "anagram", letters: ["E", "R", "L", "N", "A"], answers: ["LEARN"] },
   {
     kind: "anagram",
     letters: ["A", "U", "E", "L", "N", "R"],
-    answers: ["NEURAL"],
+    answers: ["NEURAL", "UNREAL"],
   },
   {
     kind: "anagram",
@@ -1998,7 +1998,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "T", "L", "T", "E", "N"],
-    answers: ["TALENT"],
+    answers: ["TALENT", "LATENT"],
   },
   {
     kind: "anagram",
@@ -2015,7 +2015,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "L", "Y", "R", "A", "P"],
-    answers: ["PLAYER"],
+    answers: ["PLAYER", "PARLEY", "PEARLY", "REPLAY"],
   },
   { kind: "anagram", letters: ["A", "S", "P", "L", "E"], answers: ["LAPSE"] },
   {
@@ -2043,7 +2043,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["L", "A", "E", "V", "T", "R"],
-    answers: ["TRAVEL"],
+    answers: ["TRAVEL", "VARLET"],
   },
   { kind: "anagram", letters: ["R", "A", "L", "V", "E"], answers: ["RAVEL"] },
   {
@@ -2113,7 +2113,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "T", "R", "P", "A", "N"],
-    answers: ["PARENT"],
+    answers: ["PARENT", "ENTRAP"],
   },
   { kind: "anagram", letters: ["S", "P", "E", "N", "A"], answers: ["ASPEN"] },
   {
@@ -2283,7 +2283,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "P", "A", "G", "G", "I"],
-    answers: ["PAGING"],
+    answers: ["PAGING", "GAPING"],
   },
   {
     kind: "anagram",
@@ -2350,7 +2350,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "A", "G", "R", "I", "N"],
-    answers: ["RATING"],
+    answers: ["RATING", "GRATIN", "TARING"],
   },
   {
     kind: "anagram",
@@ -2499,7 +2499,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "N", "O", "N", "I", "A"],
-    answers: ["NATION"],
+    answers: ["NATION", "ANOINT"],
   },
   { kind: "anagram", letters: ["O", "A", "P", "I", "N"], answers: ["PIANO"] },
   { kind: "anagram", letters: ["P", "I", "T", "A", "N"], answers: ["PAINT"] },
@@ -2579,7 +2579,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["A", "U", "M", "T", "U", "L"],
-    answers: ["MUTUAL"],
+    answers: ["MUTUAL", "UMLAUT"],
   },
   { kind: "anagram", letters: ["N", "U", "N", "A", "L"], answers: ["ANNUL"] },
   { kind: "anagram", letters: ["O", "L", "A", "N", "S"], answers: ["SALON"] },
@@ -2600,13 +2600,13 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "U", "L", "Y", "O", "A"],
-    answers: ["LAYOUT"],
+    answers: ["LAYOUT", "OUTLAY"],
   },
   { kind: "anagram", letters: ["Y", "P", "L", "P", "A"], answers: ["APPLY"] },
   {
     kind: "anagram",
     letters: ["L", "T", "R", "A", "P", "Y"],
-    answers: ["PARTLY"],
+    answers: ["PARTLY", "PALTRY", "RAPTLY"],
   },
   { kind: "anagram", letters: ["A", "T", "L", "P", "S"], answers: ["SPLAT"] },
   { kind: "anagram", letters: ["A", "P", "Y", "T", "L"], answers: ["APTLY"] },
@@ -2666,7 +2666,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["O", "T", "R", "A", "R", "P"],
-    answers: ["PARROT"],
+    answers: ["PARROT", "RAPTOR"],
   },
   { kind: "anagram", letters: ["R", "A", "O", "P", "V"], answers: ["VAPOR"] },
   { kind: "anagram", letters: ["S", "P", "O", "Y", "A"], answers: ["SOAPY"] },
@@ -2700,7 +2700,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["B", "D", "E", "O", "B", "M"],
-    answers: ["BOMBED"],
+    answers: ["BOMBED", "MOBBED"],
   },
   { kind: "anagram", letters: ["I", "B", "E", "R", "B"], answers: ["BRIBE"] },
   {
@@ -2890,7 +2890,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["U", "R", "B", "E", "F", "F"],
-    answers: ["BUFFER"],
+    answers: ["BUFFER", "REBUFF"],
   },
   {
     kind: "anagram",
@@ -3034,7 +3034,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["G", "R", "N", "O", "I", "B"],
-    answers: ["BORING"],
+    answers: ["BORING", "ROBING"],
   },
   { kind: "anagram", letters: ["R", "I", "G", "N", "B"], answers: ["BRING"] },
   {
@@ -3128,13 +3128,13 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["O", "C", "I", "C", "H", "E"],
-    answers: ["CHOICE"],
+    answers: ["CHOICE", "ECHOIC"],
   },
   { kind: "anagram", letters: ["C", "E", "H", "K", "C"], answers: ["CHECK"] },
   {
     kind: "anagram",
     letters: ["I", "C", "R", "L", "E", "C"],
-    answers: ["CIRCLE"],
+    answers: ["CIRCLE", "CLERIC"],
   },
   { kind: "anagram", letters: ["Y", "C", "C", "L", "E"], answers: ["CYCLE"] },
   {
@@ -3159,7 +3159,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "C", "I", "C", "R", "I"],
-    answers: ["CRITIC"],
+    answers: ["CRITIC", "CITRIC"],
   },
   { kind: "anagram", letters: ["I", "I", "C", "C", "V"], answers: ["CIVIC"] },
   { kind: "anagram", letters: ["C", "L", "C", "K", "I"], answers: ["CLICK"] },
@@ -3189,7 +3189,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["I", "D", "C", "E", "D", "E"],
-    answers: ["DECIDE"],
+    answers: ["DECIDE", "DEICED"],
   },
   {
     kind: "anagram",
@@ -3199,7 +3199,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["U", "D", "E", "E", "C", "D"],
-    answers: ["DEDUCE"],
+    answers: ["DEDUCE", "EDUCED"],
   },
   { kind: "anagram", letters: ["E", "D", "D", "O", "C"], answers: ["CODED"] },
   {
@@ -3401,7 +3401,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["P", "E", "E", "C", "I", "R"],
-    answers: ["RECIPE"],
+    answers: ["RECIPE", "PIERCE"],
   },
   {
     kind: "anagram",
@@ -3426,7 +3426,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "E", "N", "R", "C", "E"],
-    answers: ["CENTER", "RECENT"],
+    answers: ["CENTER", "RECENT", "CENTRE"],
   },
   { kind: "anagram", letters: ["E", "N", "C", "S", "E"], answers: ["SCENE"] },
   {
@@ -3465,7 +3465,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["I", "E", "C", "R", "H", "O"],
-    answers: ["HEROIC"],
+    answers: ["HEROIC", "COHEIR"],
   },
   {
     kind: "anagram",
@@ -3556,7 +3556,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "N", "I", "R", "P", "C"],
-    answers: ["PRINCE"],
+    answers: ["PRINCE", "PINCER"],
   },
   { kind: "anagram", letters: ["E", "I", "R", "N", "C"], answers: ["NICER"] },
   { kind: "anagram", letters: ["C", "N", "S", "I", "E"], answers: ["SINCE"] },
@@ -3580,7 +3580,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "R", "C", "O", "K", "N"],
-    answers: ["RECKON"],
+    answers: ["RECKON", "CONKER"],
   },
   {
     kind: "anagram",
@@ -3638,7 +3638,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "R", "E", "O", "V", "C"],
-    answers: ["VECTOR"],
+    answers: ["VECTOR", "COVERT"],
   },
   { kind: "anagram", letters: ["R", "E", "C", "O", "V"], answers: ["COVER"] },
   { kind: "anagram", letters: ["W", "E", "C", "R", "O"], answers: ["COWER"] },
@@ -3676,7 +3676,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["G", "M", "C", "O", "N", "I"],
-    answers: ["COMING"],
+    answers: ["COMING", "GNOMIC"],
   },
   {
     kind: "anagram",
@@ -3873,7 +3873,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["D", "E", "N", "D", "E", "F"],
-    answers: ["DEFEND"],
+    answers: ["DEFEND", "FENDED"],
   },
   {
     kind: "anagram",
@@ -3883,7 +3883,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "E", "I", "D", "E", "D"],
-    answers: ["EDITED"],
+    answers: ["EDITED", "DIETED"],
   },
   {
     kind: "anagram",
@@ -3894,12 +3894,12 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "D", "D", "P", "N", "E"],
-    answers: ["DEPEND"],
+    answers: ["DEPEND", "PENDED"],
   },
   {
     kind: "anagram",
     letters: ["D", "E", "T", "N", "E", "D"],
-    answers: ["TENDED"],
+    answers: ["TENDED", "DENTED"],
   },
   {
     kind: "anagram",
@@ -3950,7 +3950,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["D", "M", "N", "D", "E", "I"],
-    answers: ["MINDED"],
+    answers: ["MINDED", "MIDDEN"],
   },
   { kind: "anagram", letters: ["E", "I", "D", "D", "N"], answers: ["DINED"] },
   {
@@ -3966,7 +3966,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["V", "E", "I", "D", "O", "D"],
-    answers: ["DEVOID"],
+    answers: ["DEVOID", "VOIDED"],
   },
   {
     kind: "anagram",
@@ -4025,7 +4025,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "P", "E", "E", "R", "D"],
-    answers: ["DEEPER"],
+    answers: ["DEEPER", "PEERED"],
   },
   {
     kind: "anagram",
@@ -4063,7 +4063,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["R", "D", "E", "G", "E", "Y"],
-    answers: ["GREEDY"],
+    answers: ["GREEDY", "GREYED"],
   },
   { kind: "anagram", letters: ["E", "E", "G", "D", "W"], answers: ["WEDGE"] },
   {
@@ -4074,7 +4074,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "R", "D", "I", "L", "E"],
-    answers: ["RELIED"],
+    answers: ["RELIED", "LIEDER"],
   },
   {
     kind: "anagram",
@@ -4095,7 +4095,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["Y", "E", "L", "E", "D", "P"],
-    answers: ["DEEPLY"],
+    answers: ["DEEPLY", "YELPED"],
   },
   { kind: "anagram", letters: ["E", "R", "E", "D", "L"], answers: ["ELDER"] },
   { kind: "anagram", letters: ["D", "E", "L", "E", "U"], answers: ["ELUDE"] },
@@ -4128,7 +4128,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["R", "E", "N", "E", "T", "D"],
-    answers: ["TENDER"],
+    answers: ["TENDER", "RENTED"],
   },
   { kind: "anagram", letters: ["E", "S", "E", "D", "N"], answers: ["DENSE"] },
   {
@@ -4141,7 +4141,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["T", "E", "E", "O", "D", "V"],
-    answers: ["DEVOTE"],
+    answers: ["DEVOTE", "VETOED"],
   },
   { kind: "anagram", letters: ["P", "S", "E", "D", "E"], answers: ["SPEED"] },
   {
@@ -4156,7 +4156,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "F", "D", "R", "F", "I"],
-    answers: ["DIFFER"],
+    answers: ["DIFFER", "RIFFED"],
   },
   {
     kind: "anagram",
@@ -4192,7 +4192,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "D", "E", "I", "R", "F"],
-    answers: ["FRIEND"],
+    answers: ["FRIEND", "FINDER"],
   },
   {
     kind: "anagram",
@@ -4215,17 +4215,17 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["O", "E", "F", "R", "D", "L"],
-    answers: ["FOLDER"],
+    answers: ["FOLDER", "REFOLD"],
   },
   {
     kind: "anagram",
     letters: ["O", "E", "W", "L", "F", "D"],
-    answers: ["FLOWED"],
+    answers: ["FLOWED", "FOWLED", "WOLFED"],
   },
   {
     kind: "anagram",
     letters: ["E", "O", "D", "M", "F", "R"],
-    answers: ["FORMED"],
+    answers: ["FORMED", "DEFORM"],
   },
   {
     kind: "anagram",
@@ -4235,14 +4235,14 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["D", "L", "G", "O", "E", "G"],
-    answers: ["LOGGED"],
+    answers: ["LOGGED", "DOGLEG"],
   },
   { kind: "anagram", letters: ["I", "D", "G", "L", "E"], answers: ["GLIDE"] },
   { kind: "anagram", letters: ["I", "D", "G", "N", "E"], answers: ["DEIGN"] },
   {
     kind: "anagram",
     letters: ["N", "E", "N", "G", "I", "D"],
-    answers: ["ENDING"],
+    answers: ["ENDING", "GINNED"],
   },
   {
     kind: "anagram",
@@ -4259,7 +4259,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["D", "G", "L", "N", "E", "O"],
-    answers: ["GOLDEN"],
+    answers: ["GOLDEN", "DONGLE", "LONGED"],
   },
   { kind: "anagram", letters: ["L", "E", "G", "O", "D"], answers: ["LODGE"] },
   {
@@ -4323,7 +4323,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "L", "D", "I", "K", "E"],
-    answers: ["LINKED"],
+    answers: ["LINKED", "KILNED", "KINDLE"],
   },
   {
     kind: "anagram",
@@ -4371,7 +4371,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "I", "D", "E", "M", "R"],
-    answers: ["REMIND"],
+    answers: ["REMIND", "MINDER"],
   },
   { kind: "anagram", letters: ["D", "M", "I", "T", "E"], answers: ["TIMED"] },
   { kind: "anagram", letters: ["E", "I", "D", "X", "M"], answers: ["MIXED"] },
@@ -4383,13 +4383,13 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["I", "D", "E", "N", "N", "T"],
-    answers: ["INDENT", "INTEND"],
+    answers: ["INDENT", "INTEND", "DENTIN", "TINNED"],
   },
   { kind: "anagram", letters: ["R", "E", "N", "I", "D"], answers: ["DINER"] },
   {
     kind: "anagram",
     letters: ["N", "U", "I", "R", "E", "D"],
-    answers: ["RUINED"],
+    answers: ["RUINED", "INURED"],
   },
   {
     kind: "anagram",
@@ -4400,26 +4400,26 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["U", "N", "E", "I", "D", "T"],
-    answers: ["UNITED"],
+    answers: ["UNITED", "UNTIED"],
   },
   { kind: "anagram", letters: ["W", "D", "I", "N", "E"], answers: ["WIDEN"] },
   { kind: "anagram", letters: ["I", "E", "N", "X", "D"], answers: ["INDEX"] },
   {
     kind: "anagram",
     letters: ["R", "E", "D", "I", "P", "O"],
-    answers: ["PERIOD"],
+    answers: ["PERIOD", "DOPIER"],
   },
   {
     kind: "anagram",
     letters: ["R", "D", "I", "E", "T", "O"],
-    answers: ["EDITOR"],
+    answers: ["EDITOR", "RIOTED"],
   },
   { kind: "anagram", letters: ["I", "E", "O", "V", "D"], answers: ["VIDEO"] },
   { kind: "anagram", letters: ["I", "E", "D", "X", "O"], answers: ["OXIDE"] },
   {
     kind: "anagram",
     letters: ["I", "P", "D", "E", "P", "R"],
-    answers: ["RIPPED"],
+    answers: ["RIPPED", "DIPPER"],
   },
   { kind: "anagram", letters: ["E", "R", "I", "D", "P"], answers: ["PRIDE"] },
   { kind: "anagram", letters: ["T", "D", "I", "P", "E"], answers: ["TEPID"] },
@@ -4502,7 +4502,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["R", "U", "E", "O", "L", "D"],
-    answers: ["LOUDER"],
+    answers: ["LOUDER", "LOURED"],
   },
   { kind: "anagram", letters: ["E", "D", "L", "O", "V"], answers: ["LOVED"] },
   { kind: "anagram", letters: ["O", "Y", "D", "E", "L"], answers: ["YODEL"] },
@@ -4544,7 +4544,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["R", "N", "O", "E", "W", "D"],
-    answers: ["WONDER"],
+    answers: ["WONDER", "DOWNER"],
   },
   { kind: "anagram", letters: ["O", "T", "D", "N", "E"], answers: ["NOTED"] },
   {
@@ -4578,7 +4578,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "P", "D", "T", "O", "R"],
-    answers: ["PORTED"],
+    answers: ["PORTED", "DEPORT"],
   },
   {
     kind: "anagram",
@@ -4609,7 +4609,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["R", "E", "T", "D", "O", "U"],
-    answers: ["ROUTED"],
+    answers: ["ROUTED", "DETOUR", "TOURED"],
   },
   { kind: "anagram", letters: ["R", "E", "D", "V", "O"], answers: ["DROVE"] },
   { kind: "anagram", letters: ["O", "D", "U", "E", "S"], answers: ["DOUSE"] },
@@ -4738,7 +4738,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["I", "T", "U", "D", "N", "Y"],
-    answers: ["UNTIDY"],
+    answers: ["UNTIDY", "NUDITY"],
   },
   { kind: "anagram", letters: ["N", "D", "W", "I", "Y"], answers: ["WINDY"] },
   { kind: "anagram", letters: ["O", "D", "I", "T", "T"], answers: ["DITTO"] },
@@ -4821,7 +4821,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["L", "R", "E", "E", "F", "I"],
-    answers: ["RELIEF"],
+    answers: ["RELIEF", "LIEFER", "REFILE"],
   },
   {
     kind: "anagram",
@@ -4976,7 +4976,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["L", "E", "P", "E", "T", "M"],
-    answers: ["TEMPLE"],
+    answers: ["TEMPLE", "PELMET"],
   },
   {
     kind: "anagram",
@@ -5027,7 +5027,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["R", "E", "T", "M", "E", "O"],
-    answers: ["REMOTE"],
+    answers: ["REMOTE", "METEOR"],
   },
   {
     kind: "anagram",
@@ -5157,7 +5157,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["I", "F", "T", "L", "R", "E"],
-    answers: ["FILTER", "TRIFLE"],
+    answers: ["FILTER", "TRIFLE", "LIFTER"],
   },
   { kind: "anagram", letters: ["I", "F", "E", "T", "L"], answers: ["FILET"] },
   {
@@ -5449,7 +5449,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["L", "Y", "V", "E", "I", "L"],
-    answers: ["LIVELY"],
+    answers: ["LIVELY", "EVILLY", "VILELY"],
   },
   { kind: "anagram", letters: ["E", "I", "P", "M", "L"], answers: ["IMPEL"] },
   {
@@ -5495,7 +5495,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["M", "T", "I", "N", "E", "U"],
-    answers: ["MINUTE"],
+    answers: ["MINUTE", "MINUET"],
   },
   {
     kind: "anagram",
@@ -5536,7 +5536,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["I", "E", "R", "N", "T", "O"],
-    answers: ["ORIENT"],
+    answers: ["ORIENT", "TONIER"],
   },
   { kind: "anagram", letters: ["E", "I", "N", "O", "S"], answers: ["NOISE"] },
   { kind: "anagram", letters: ["P", "N", "E", "I", "R"], answers: ["RIPEN"] },
@@ -5569,7 +5569,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["W", "T", "R", "E", "I", "N"],
-    answers: ["WINTER"],
+    answers: ["WINTER", "TWINER"],
   },
   {
     kind: "anagram",
@@ -5650,7 +5650,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["K", "R", "O", "W", "E", "R"],
-    answers: ["WORKER"],
+    answers: ["WORKER", "REWORK"],
   },
   { kind: "anagram", letters: ["T", "O", "S", "E", "K"], answers: ["STOKE"] },
   { kind: "anagram", letters: ["R", "Y", "P", "E", "K"], answers: ["PERKY"] },
@@ -5664,7 +5664,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["E", "L", "L", "V", "O", "Y"],
-    answers: ["LOVELY"],
+    answers: ["LOVELY", "VOLLEY"],
   },
   {
     kind: "anagram",
@@ -5818,7 +5818,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["R", "R", "E", "T", "N", "U"],
-    answers: ["RETURN"],
+    answers: ["RETURN", "TURNER"],
   },
   { kind: "anagram", letters: ["R", "S", "E", "N", "T"], answers: ["STERN"] },
   { kind: "anagram", letters: ["S", "R", "N", "E", "U"], answers: ["NURSE"] },
@@ -6164,7 +6164,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "N", "I", "L", "I", "G"],
-    answers: ["LINING"],
+    answers: ["LINING", "LIGNIN"],
   },
   {
     kind: "anagram",
@@ -6222,7 +6222,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["I", "R", "U", "G", "N", "L"],
-    answers: ["RULING"],
+    answers: ["RULING", "LURING"],
   },
   { kind: "anagram", letters: ["L", "N", "G", "S", "I"], answers: ["SLING"] },
   { kind: "anagram", letters: ["T", "N", "L", "I", "G"], answers: ["GLINT"] },
@@ -6243,7 +6243,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "N", "O", "I", "T", "G"],
-    answers: ["NOTING"],
+    answers: ["NOTING", "TONING"],
   },
   {
     kind: "anagram",
@@ -6497,7 +6497,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["N", "O", "I", "P", "O", "T"],
-    answers: ["OPTION"],
+    answers: ["OPTION", "POTION"],
   },
   { kind: "anagram", letters: ["I", "T", "N", "P", "O"], answers: ["POINT"] },
   { kind: "anagram", letters: ["O", "R", "Y", "I", "N"], answers: ["IRONY"] },
@@ -6624,7 +6624,7 @@ export const anagramDeck: AnagramPuzzle[] = [
   {
     kind: "anagram",
     letters: ["P", "U", "T", "U", "O", "T"],
-    answers: ["OUTPUT"],
+    answers: ["OUTPUT", "PUTOUT"],
   },
   { kind: "anagram", letters: ["O", "R", "S", "R", "Y"], answers: ["SORRY"] },
   { kind: "anagram", letters: ["O", "R", "R", "W", "Y"], answers: ["WORRY"] },
