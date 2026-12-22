@@ -555,9 +555,7 @@ function orderResult(
         numeric &&
         Number(numeric[1]!.replaceAll(",", "")) === item.value &&
         numeric[2] === q.item.unit;
-      return sameValue
-        ? ""
-        : formatOrderValue(item.value, q.item.unit);
+      return sameValue ? "" : formatOrderValue(item.value, q.item.unit);
     }),
   );
   if (q.item.explanation) content.append(el("p", q.item.explanation));
