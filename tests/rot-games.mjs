@@ -159,7 +159,11 @@ async function checkMapResult(map, maxWidth) {
       };
     },
   );
-  assert.ok(width > 0 && width <= maxWidth && height > 0);
+  // A pin far from the city needs a wider view, but not much wider than the line.
+  assert.ok(
+    width > 0 && width <= Math.max(maxWidth, lineLength * 1.5) && height > 0,
+    `The result map is zoomed to the pins: ${width} for a ${lineLength} line`,
+  );
   assert.ok(
     visible && dotted && lineLength <= width,
     "Draw a dotted line with both pins inside the zoomed map",

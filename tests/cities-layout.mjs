@@ -42,9 +42,11 @@ try {
       await f.getByRole("button", { name: "Enlarge map", exact: true }).click();
       await f.locator("dialog[open]").waitFor();
       const expanded = await map.boundingBox();
+      // The part of the map below the window cannot be used without scrolling.
+      const usable = ({ y, width, height }) =>
+        width * (Math.min(y + height, 568) - y);
       assert.ok(
-        expanded.width >= before.width &&
-          expanded.width * expanded.height > before.width * before.height,
+        expanded.width >= before.width && usable(expanded) > usable(before),
         "Enlarge gives the atlas more usable area",
       );
       const frame = await page.locator('iframe[title="maprot"]').boundingBox();

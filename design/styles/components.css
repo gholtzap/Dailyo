@@ -929,7 +929,6 @@ body:has(#app) .game-help-header h2 {
   line-height: var(--leading-1);
   letter-spacing: var(--tracking-brand);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
   text-shadow: 0 var(--lip) 0 var(--plate-lip);
   animation: result-slam var(--duration-reveal) var(--ease-spring) both;
 }
