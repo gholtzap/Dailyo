@@ -7,7 +7,8 @@ export function recapResult(id: string, result?: string) {
   if ((id === "ladderrot" || id === "cluerot") && text !== "Answer revealed")
     text = "Completed";
   text = text.replace(/^(\d+) out of (\d+)$/, "$1/$2");
-  const score = /^(\d+)\/(\d+)/.exec(text);
+  // Photo and price games report "120 / 500 points"; the rest report "3/5".
+  const score = /^(\d+) ?\/ ?(\d+)/.exec(text);
   const points = /^(\d+) points?\b/.exec(text);
   const failed = /^(?:Answer revealed|Not solved|0 points)\b/.test(text);
   const solved =
