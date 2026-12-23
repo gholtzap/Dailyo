@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
 import {
+  automaticCountryMatch,
   searchCountries,
   exactCountryMatch,
 } from "../src/games/country-search.js";
@@ -67,6 +68,33 @@ test("country search finds words, common aliases, abbreviations and accent varia
     0,
     "selected countries stay excluded",
   );
+});
+
+test("country search accepts the everyday names people type", () => {
+  const atlas: Country[] = data("shaperot").countries.map(
+    ([id, name]: [string, string]) => ({ id, name, neighbours: [] }),
+  );
+  for (const [query, id] of [
+    ["Cape Verde", "CV"],
+    ["St Lucia", "LC"],
+    ["St. Kitts and Nevis", "KN"],
+    ["St Vincent & the Grenadines", "VC"],
+    ["The Gambia", "GM"],
+    ["The Bahamas", "BS"],
+    ["Trinidad & Tobago", "TT"],
+    ["UAE", "AE"],
+    ["Holland", "NL"],
+  ]) {
+    const country = atlas.find((c) => c.id === id)!;
+    assert.equal(searchCountries(atlas, query)[0]?.id, id, query);
+    assert.ok(exactCountryMatch(country, query), query);
+    assert.equal(automaticCountryMatch(atlas, query)?.id, id, query);
+  }
+  for (const country of atlas)
+    assert.equal(searchCountries(atlas, country.name)[0]?.id, country.id);
+  assert.equal(searchCountries(atlas, "St L")[0]?.id, "LC");
+  assert.equal(searchCountries(atlas, "United St")[0]?.id, "US");
+  assert.equal(automaticCountryMatch(atlas, "Guinea"), undefined);
 });
 
 test("ladder undo restores a replayable prefix, including at the move limit", () => {

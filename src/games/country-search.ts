@@ -32,6 +32,11 @@ const aliases: Record<string, readonly string[]> = {
   VE: ["Venezuela"],
   BN: ["Brunei"],
   TW: ["Taiwan"],
+  CV: ["Cape Verde"],
+  AE: ["UAE", "U.A.E.", "Emirates"],
+  NL: ["Holland"],
+  IE: ["Republic of Ireland"],
+  PG: ["PNG"],
 };
 
 // Fold accents, case and punctuation so typed answers match display names.
@@ -42,8 +47,13 @@ export const normalizeName = (value: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+// People type "St Lucia", "The Gambia" and "Trinidad & Tobago".
+const foldCountry = (value: string) =>
+  normalizeName(value.replaceAll("&", " and "))
+    .replace(/^the (?=\S)/, "")
+    .replace(/^st (?=\S)/, "saint ");
 const names = (country: Country) =>
-  [country.name, country.id, ...(aliases[country.id] ?? [])].map(normalizeName);
+  [country.name, country.id, ...(aliases[country.id] ?? [])].map(foldCountry);
 
 // A complete name can commit immediately unless it is part of another country's
 // name (Guinea / Equatorial Guinea). Check the whole atlas, including selections.
@@ -51,10 +61,10 @@ export function automaticCountryMatch(
   countries: readonly Country[],
   query: string,
 ): Country | undefined {
-  const normalized = normalizeName(query);
+  const normalized = foldCountry(query);
   if (!normalized) return;
   const labels = (country: Country) =>
-    [country.name, ...(aliases[country.id] ?? [])].map(normalizeName);
+    [country.name, ...(aliases[country.id] ?? [])].map(foldCountry);
   const exact = countries.filter((country) =>
     labels(country).includes(normalized),
   );
@@ -71,7 +81,7 @@ export function automaticCountryMatch(
 }
 
 export function exactCountryMatch(country: Country, query: string) {
-  const normalized = normalizeName(query);
+  const normalized = foldCountry(query);
   return Boolean(normalized) && names(country).includes(normalized);
 }
 
@@ -80,7 +90,7 @@ export function searchCountries(
   query: string,
   limit = 6,
 ): Country[] {
-  const normalized = normalizeName(query);
+  const normalized = foldCountry(query);
   if (!normalized) return [];
   const tokens = normalized.split(" ");
   const rank = (country: Country) => {
