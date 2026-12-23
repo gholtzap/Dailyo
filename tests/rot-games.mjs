@@ -58,7 +58,7 @@ async function answerMap(page, [city, , lon, lat], index) {
   if (page.viewportSize().width < 700) await page.touchscreen.tap(x, y);
   else await page.mouse.click(x, y);
   await page.getByRole("button", { name: "Check pin", exact: true }).click();
-  await checkMapResult(map, 20);
+  await checkMapResult(map);
   const feedback = await page.locator(".rot-feedback").innerText();
   assert.ok(parseInt(feedback, 10) < 250, feedback);
   assert.ok(feedback.includes(city));
@@ -134,17 +134,24 @@ async function checkCityMotion(viewport) {
   await page.close();
 }
 
-async function checkMapResult(map, maxWidth) {
-  const { width, height, lineLength, visible, dotted } = await map.evaluate(
-    (node) => {
+async function checkMapResult(map) {
+  const { width, height, closest, lineLength, visible, dotted } =
+    await map.evaluate((node) => {
       const { x, y, width, height } = node.viewBox.baseVal;
       const line = node.querySelector(".rot-connector");
       const pins = [...node.querySelectorAll(".rot-pin")].map((pin) =>
         ["cx", "cy", "r"].map((attr) => Number(pin.getAttribute(attr))),
       );
+      // The closest view that fits both pins, widened to fill a wide screen.
+      const box = node.getBoundingClientRect();
+      const [[ax, ay], [bx, by]] = pins;
+      const closest =
+        Math.max(12, Math.abs(ax - bx) * 1.24, Math.abs(ay - by) * 2.48) *
+        Math.max(1, box.width / box.height / 2);
       return {
         width,
         height,
+        closest,
         lineLength: line?.getTotalLength(),
         dotted: line && getComputedStyle(line).strokeDasharray !== "none",
         visible:
@@ -157,12 +164,10 @@ async function checkMapResult(map, maxWidth) {
               cy + r <= y + height,
           ),
       };
-    },
-  );
-  // A pin far from the city needs a wider view, but not much wider than the line.
+    });
   assert.ok(
-    width > 0 && width <= Math.max(maxWidth, lineLength * 1.5) && height > 0,
-    `The result map is zoomed to the pins: ${width} for a ${lineLength} line`,
+    width > 0 && width <= closest + 0.01 && height > 0,
+    `The result map is zoomed to the pins: ${width}, expected ${closest}`,
   );
   assert.ok(
     visible && dotted && lineLength <= width,
@@ -450,7 +455,7 @@ try {
     });
     await suva.mouse.click(nearDateLine.x, nearDateLine.y);
     await suva.getByRole("button", { name: "Check pin" }).click();
-    await checkMapResult(map, 20);
+    await checkMapResult(map);
     assert.equal(await map.locator(".rot-land").count(), 2);
     await suva.close();
 
@@ -550,8 +555,7 @@ try {
           );
           await page.reload();
           await next.waitFor();
-          if (kind === "maprot")
-            await checkMapResult(page.locator(".rot-map"), 20);
+          if (kind === "maprot") await checkMapResult(page.locator(".rot-map"));
           await inspect("review");
         }
         await next.click();
