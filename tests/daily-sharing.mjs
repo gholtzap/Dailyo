@@ -304,6 +304,66 @@ try {
       const legacy = await copy();
       assert.match(legacy, /🟩 Groups · Solved · 1 mistake$/);
       assert.ok(!legacy.includes("0:00"));
+
+      // Games scored in points: none earned is red, all earned is green.
+      await page.evaluate(() => {
+        localStorage.clear();
+        localStorage.setItem(
+          "dailyo:feed:lineup",
+          JSON.stringify(["pricerot", "skylinerot", "zoomrot"]),
+        );
+      });
+      await page.goto(`${base}/`);
+      const prices = frame("pricerot");
+      for (let question = 1; question <= 5; question++) {
+        await act(
+          prices.getByRole("button", { name: "Show answer", exact: true }),
+        );
+        await act(
+          prices.getByRole("button", {
+            name: question === 5 ? "See results" : "Next",
+            exact: true,
+          }),
+        );
+      }
+      await next();
+      for (const [game, result] of [
+        ["skylinerot", "100 / 500 points"],
+        ["zoomrot", "500 / 500 points"],
+      ]) {
+        await frame(game)
+          .getByRole("button", { name: "Show answer", exact: true })
+          .waitFor();
+        await page
+          .frames()
+          .find((f) => f.url().includes(`/${game}/`))
+          .evaluate(
+            ({ day, result }) =>
+              parent.postMessage(
+                { type: "daily-game", date: day, phase: "complete", result },
+                location.origin,
+              ),
+            { day, result },
+          );
+        await act(
+          page.getByRole("button", {
+            name: game === "zoomrot" ? "See recap" : "Next game",
+            exact: true,
+          }),
+        );
+      }
+      await page.locator("#feed-recap").waitFor();
+      assert.match(
+        await copy(),
+        /🟥 Prices · 0 \/ 500 points\n🟧 Skylines · 100 \/ 500 points\n🟩 Close-up · 500 \/ 500 points$/,
+      );
+      assert.deepEqual(
+        await page
+          .locator("#feed-results li")
+          .evaluateAll((rows) => rows.map((row) => row.dataset.state)),
+        ["failed", "partial", "played"],
+      );
+      await inspect("points");
       receipts.push({
         width,
         colorScheme,
